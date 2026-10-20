@@ -55,22 +55,21 @@ try:
         assert info["topics"] == 57 and info["valid"] and info["voices"] == 342 and not info["missing"], info
         page.locator("#entry-words").click()
         page.locator(".word-thumb").nth(620).click()
-        page.locator('[data-pager-mode="dialogues"]').click()
-        assert page.evaluate("pagerState.cards.length") >= 7
+        assert page.locator('[data-pager-mode="dialogues"]').count() == 0
+        assert page.locator("#pager .word-card .card-dlg").count() >= 1
         page.locator('[data-pager-mode="practice"]').click()
-        card = page.locator("#pager .pager-slide").first
-        assert card.locator(".swap-slot").count() >= 2
-        assert card.locator(".lesson-grammar").is_visible()
-        assert "问答逻辑" in card.locator(".lesson-grammar").inner_text()
-        before = page.evaluate("pagerState.idx")
+        card = page.locator("#pager .pager-practice")
+        assert card.locator(".swap-slot").count() >= 1
+        assert card.locator(".practice-learning-row").is_visible()
+        assert "语法：" in card.locator(".practice-learning-row").inner_text()
+        before = page.evaluate("pagerState.topic.practice.getIndex()")
         card.locator(".practice-option").nth(1).click()
-        assert page.evaluate("pagerState.idx") != before
-        card = page.locator("#pager .pager-slide").nth(1)
-        assert card.locator(".swap-slot").count() >= 2
-        card.get_by_role("button", name="揭晓并听回答").click()
-        assert card.locator(".practice-answer").is_visible()
-        card.get_by_role("button", name="还不熟 · 稍后再练").click()
-        assert "10 分钟" in card.locator(".lesson-feedback").inner_text()
+        assert page.evaluate("pagerState.topic.practice.getIndex()") != before
+        assert card.locator(".swap-slot").count() >= 1
+        card.get_by_role("button", name="听回答", exact=True).click()
+        assert card.locator(".practice-turn.answer").is_visible()
+        card.get_by_role("button", name="还不熟 · 10分钟后练").click()
+        assert "稍后" in card.locator(".lesson-feedback").inner_text()
         assert page.evaluate("Object.keys(recallProgress).length") >= 1
         card.get_by_role("button", name="会了 · 间隔复习").click()
         assert "1 天" in card.locator(".lesson-feedback").inner_text()

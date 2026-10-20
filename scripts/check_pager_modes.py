@@ -25,36 +25,41 @@ def run():
             page.locator("#entry-words").click()
             page.locator(".word-thumb").nth(620).click()
             assert page.locator("#pager-modes").is_visible()
-            assert page.locator("#pager-modes .pager-mode-btn").count() == 3
+            assert page.locator("#pager-modes .pager-mode-btn").count() == 2
             assert page.evaluate("pagerState.mode") == "words"
             key = page.evaluate("pagerState.cards[pagerState.idx]._resumeKey")
             topic = page.evaluate("pagerState.topic.key")
             assert page.evaluate("pagerState.topic.group.name") == "家庭人物与个人信息"
 
-            # Main word card -> topic dialogue cards, preserving the topic.
-            page.locator('[data-pager-mode="dialogues"]').click()
-            assert page.evaluate("pagerState.mode") == "dialogues"
-            assert page.evaluate("pagerState.topic.key") == topic
-            assert page.locator("#pager .pager-slide .dlg, #pager .pager-slide .card-dlg").count() > 0
-            assert page.locator('[data-pager-mode="dialogues"]').get_attribute("aria-pressed") == "true"
+            # Every word card already includes its own A/B mini-dialogue.
+            assert page.locator("#pager .word-card .card-dlg").count() > 0
+            assert page.locator("#pager .word-card .focus-term").count() > 0
+            assert page.locator("#pager [data-pager-mode='dialogues']").count() == 0
+            first_word = page.locator("#pager .pager-slide").nth(
+                page.evaluate("pagerState.idx")).locator(".word-card")
+            first_word.locator(".word-study-toolbar button", has_text="盲听").click()
+            assert first_word.evaluate("(el)=>el.classList.contains('blind-listening')")
+            first_word.locator(".word-study-toolbar button", has_text="显示英文").click()
             before = page.evaluate("playToken")
+            page.locator("#pager").focus()
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
-            assert page.evaluate("pagerState.cards[0]._fullIds.length") >= 2
 
-            # Dialogue -> auto-answer cards, not the old embedded long-form panel.
+            # Swap uses ONE generous theme-wide panel, not a slide per line.
             page.locator('[data-pager-mode="practice"]').click()
             assert page.evaluate("pagerState.mode") == "practice"
-            assert page.evaluate("pagerState.cards.length") >= 4
-            assert page.locator("#pager .practice-flip-card").count() == page.evaluate("pagerState.cards.length")
+            assert page.evaluate("pagerState.cards.length") == 1
+            assert page.locator("#pager .pager-practice").count() == 1
+            assert page.locator("#pager .practice-option").count() >= 9
             assert page.locator("#pager-topic-once").inner_text() == "▶ 自动问答"
             assert page.locator("#pager-topic-loop").inner_text() == "↻ 循环问答"
-            assert page.locator("#pager .pager-slide").first.locator(".practice-answer").is_hidden()
-            page.locator("#pager .pager-slide").first.locator("button", has_text="揭晓并听回答").click()
-            assert page.locator("#pager .pager-slide").first.locator(".practice-answer").is_visible()
+            panel = page.locator("#pager .pager-practice")
+            assert panel.locator(".practice-turn.answer").is_hidden()
+            panel.locator("button", has_text="听回答").click()
+            assert panel.locator(".practice-turn.answer").is_visible()
             page.keyboard.press("ArrowRight")
-            assert page.evaluate("pagerState.idx") == 1
-            assert page.locator("#pager .pager-slide").nth(1).locator(".practice-answer").is_hidden()
+            assert page.evaluate("pagerState.topic.practice.getIndex()") == 1
+            assert panel.locator(".practice-turn.answer").is_hidden()
             page.locator("#pager-topic-loop").click()
             assert page.locator("#pager-topic-loop").get_attribute("class").find("on") >= 0
             page.locator("#pager-topic-loop").click()
@@ -63,10 +68,10 @@ def run():
             # Refresh stays in the exact practice mode and question.
             assert page.evaluate("lastPlace.kind") == "pagerMode"
             assert page.evaluate("lastPlace.mode") == "practice"
-            saved_index = page.evaluate("pagerState.idx")
+            saved_index = page.evaluate("pagerState.topic.practice.getIndex()")
             page.reload(wait_until="domcontentloaded")
             assert page.evaluate("pagerState.mode") == "practice"
-            assert page.evaluate("pagerState.idx") == saved_index
+            assert page.evaluate("pagerState.topic.practice.getIndex()") == saved_index
             assert page.locator("#pager-modes").is_visible()
 
             # Switching back gets the original topic rather than resetting to
@@ -80,10 +85,10 @@ def run():
             assert page.evaluate("TOPIC_RECORDS.find(t=>t.key===%r).sceneHolder.children.length" % topic) > 0
 
             # Direct entry from theme sections (without a word card) is possible.
-            page.locator("#" + topic + " button", has_text="进入对话卡片").click()
-            assert page.evaluate("pagerState.mode") == "dialogues"
+            page.locator("#" + topic + " button", has_text="打开本主题词卡").click()
+            assert page.evaluate("pagerState.mode") == "words"
             page.locator("#pager-close").click()
-            page.locator("#" + topic + " button", has_text="进入替换卡片").click()
+            page.locator("#" + topic + " button", has_text="进入宽屏替换练习").click()
             assert page.evaluate("pagerState.mode") == "practice"
             page.locator("#pager-close").click()
 
@@ -96,7 +101,7 @@ def run():
             assert not errors, errors[:5]
             context.close()
             browser.close()
-            print("PASS: mobile three-way card mode switching, audio, questions, loops, "
+            print("PASS: mobile word-dialogue integration and large-panel practice, audio, loops, "
                   "history, direct entry, phonics isolation and no JS errors")
     finally:
         server.shutdown()

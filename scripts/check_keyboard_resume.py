@@ -116,17 +116,18 @@ def run():
             page.keyboard.press("Space")
             assert not page.locator("#pager").is_visible()
 
-            # Dialogue: restore the exact dialogue sentence.
+            # Mini-dialogue is inside the word card, not a separate page.
             page.locator("#tab-words").click()
-            page.locator('[data-dialogue-index="2"]').locator(".bubble").nth(3).click()
-            assert page.evaluate("lastPlace.kind") == "dialogue"
-            assert page.evaluate("lastPlace.dialogue") == 2
-            assert page.evaluate("lastPlace.line") == 3
+            page.locator(".word-thumb").nth(620).click()
+            card_idx = page.evaluate("pagerState.idx")
+            audio_bubble = page.locator("#pager .pager-slide").nth(card_idx).locator(".word-card .card-dlg .bubble").nth(1)
+            audio_bubble.click()
+            assert page.evaluate("lastPlace.kind") == "pager"
             page.reload(wait_until="domcontentloaded")
-            assert page.locator('[data-dialogue-index="2"]').locator(".bubble").nth(3).evaluate(
-                "(el) => el.classList.contains('resume-target')"
-            )
+            assert page.evaluate("pagerState.mode") == "words"
+            assert page.locator("#pager .pager-slide").nth(card_idx).locator(".word-card .card-dlg").count() == 1
             before = page.evaluate("playToken")
+            page.locator("#pager").focus()
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
 

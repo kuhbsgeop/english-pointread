@@ -71,6 +71,8 @@
         padding: 4px 10px; border-radius: 999px;
       }
       h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.2; margin: 12px 0 0; font-weight: 800; }
+      .resume-note { margin: 10px 0 4px; color: var(--accent); font-size: 13px; font-weight: 700; }
+      .resume-target { outline: 2px solid var(--accent); outline-offset: 3px; }
 
       /* ---------- sticky tabs ---------- */
       .tabs {
@@ -417,6 +419,7 @@
       <header class="intro">
         <span class="issue">第 1 期</span>
         <h1>英语点读卡片</h1>
+        <p class="resume-note" id="resume-note" role="status" hidden>已恢复上次学习位置，按空格继续播放。</p>
       </header>
 
       <nav class="tabs" aria-label="本页导航">
@@ -515,7 +518,7 @@
     <div class="pager" id="pager" hidden role="dialog" aria-modal="true" aria-label="卡片翻页模式">
       <div class="pager-head">
         <span class="pager-title" id="pager-title"></span>
-        <span class="pager-hint">左右滑动翻页</span>
+        <span class="pager-hint">左右滑动 / 方向键翻页 · 空格播放</span>
         <span class="pager-count" id="pager-count"></span>
         <button type="button" class="pager-close" id="pager-close">关闭</button>
       </div>
@@ -528,6 +531,30 @@
     <script src="assets/ielts45.js?v=20261020-1"></script>
     <script>
       "use strict";
+      /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
+      var HISTORY_KEY = "english-pointread:last-place:v1";
+      var lastPlace = null;
+      var restoringPlace = false;
+      try { lastPlace = JSON.parse(localStorage.getItem(HISTORY_KEY) || "null"); } catch (e) {}
+      function rememberPlace(place) {
+        if (restoringPlace || !place) return;
+        lastPlace = place;
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(place)); } catch (e) {}
+        var resumed = document.getElementById("resume-note");
+        if (resumed) resumed.hidden = true;
+      }
+      function rememberAudioElement(el) {
+        if (!el || !el.closest) return;
+        var card = el.closest(".word-card, .ph-card");
+        if (card && card._resumeKey) {
+          rememberPlace({ kind: "pager", section: card._resumeSection, key: card._resumeKey });
+          return;
+        }
+        var bubble = el.closest(".bubble");
+        if (bubble && bubble._resumePlace) { rememberPlace(bubble._resumePlace); return; }
+        var drill = el.closest(".drill");
+        if (drill && drill._resumePlace) rememberPlace(drill._resumePlace());
+      }
       var AUDIO = "assets/audio/";
       var slow = false;
       var playToken = 0;
@@ -668,6 +695,7 @@
         halt();
         clearMarks();
         resetAutoBtns();
+        rememberAudioElement(el);
         if (el) el.classList.add("playing");
         playOne(id, function () {
           if (my !== playToken) return;
@@ -732,6 +760,7 @@
           if (opts.onStep) opts.onStep(idx);
           var el = els && els[idx] ? els[idx] : null;
           if (el) {
+            rememberAudioElement(el);
             el.classList.add("playing");
             if (opts.scroll && el.scrollIntoView) {
               try { el.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) {}
@@ -1282,6 +1311,10 @@
         grid.className = "thumb-grid";
         g.cards.forEach(function (c, ci) {
           var el = pnCard(c, gi, ci);
+          el._resumeSection = "phonics";
+          el._resumeKey = "ph_" + gi + "_" + ci;
+          el._resumeCards = ALL_PH_CARDS;
+          el._resumeTitle = "自然拼读";
           pnBank.appendChild(el);
           ALL_PH_CARDS.push(el);
           var thumb = document.createElement("button");
@@ -1378,6 +1411,7 @@
       }
       var wg = document.getElementById("word-groups");
       var wBank = document.getElementById("words-bank");
+      var WORD_CARD_BY_ID = {};
       var WORD_SEQ_IDS = [];
       var WORD_SEQ_ELS = [];
       WORD_BATCHES.forEach(function (batch) {
@@ -1399,6 +1433,11 @@
           var gIds = [], gEls = [];
           g.words.forEach(function (w) {
             var card = buildWordCard(w);
+            card._resumeSection = "words";
+            card._resumeKey = w[3];
+            card._resumeCards = batchCards;
+            card._resumeTitle = "高频词 · " + batch.name;
+            WORD_CARD_BY_ID[w[3]] = card;
             wBank.appendChild(card);
             batchCards.push(card);
             WORD_SEQ_IDS = WORD_SEQ_IDS.concat(w._unit.ids);
@@ -1460,7 +1499,7 @@
         });
       }
       var dlgList = document.getElementById("dlg-list");
-      DIALOGUES.forEach(function (d) {
+      DIALOGUES.forEach(function (d, di) {
         var box = document.createElement("div");
         box.className = "dlg";
         var head = document.createElement("div");
@@ -1480,7 +1519,7 @@
 
         var shadowOn = false;
         var bubbles = [];
-        d.lines.forEach(function (ln) {
+        d.lines.forEach(function (ln, li) {
           var row = document.createElement("div");
           row.className = "line" + (ln[0] === "B" ? " b" : "");
           var av = document.createElement("span");
@@ -1490,13 +1529,20 @@
           bub.className = "bubble tap";
           bub.innerHTML = '<span class="en">' + markWords(ln[1]) + '</span><span class="zh">' + ln[2] + "</span>";
           bub.setAttribute("aria-label", ln[1]);
+          function replayLine() {
+            if (box.classList.contains("hide-en")) bub.classList.add("peek");
+            if (shadowOn) playChain([ln[3], ln[3]], [bub, bub], 1100);
+            else playClip(ln[3], bub);
+          }
+          bub._playAgain = replayLine;
+          bub._resumePlace = { kind: "dialogue", dialogue: di, line: li };
           bub.addEventListener("click", function () {
+            rememberPlace({ kind: "dialogue", dialogue: di, line: li });
             if (box.classList.contains("hide-en") && !bub.classList.contains("peek")) {
               bub.classList.add("peek");
               return;
             }
-            if (shadowOn) playChain([ln[3], ln[3]], [bub, bub], 1100);
-            else playClip(ln[3], bub);
+            replayLine();
           });
           row.appendChild(av); row.appendChild(bub);
           box.appendChild(row);
@@ -1509,10 +1555,12 @@
         box.appendChild(hint);
 
         wireToggle(btnWhole, "整段读", function () {
-          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 300);
+          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 300,
+            { onStep: function (i) { rememberPlace({ kind: "dialogue", dialogue: di, line: i }); } });
         });
         wireToggle(btnLoop, "循环读", function () {
-          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 500, { scroll: true, loop: true });
+          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 500,
+            { scroll: true, loop: true, onStep: function (i) { rememberPlace({ kind: "dialogue", dialogue: di, line: i }); } });
         });
         btnShadow.addEventListener("click", function () {
           shadowOn = !shadowOn;
@@ -1537,7 +1585,7 @@
 
       /* ================= drills ================= */
       var drillList = document.getElementById("drill-list");
-      DRILLS.forEach(function (dr) {
+      DRILLS.forEach(function (dr, di) {
         var box = document.createElement("div");
         box.className = "drill";
         var cur = 0;
@@ -1563,7 +1611,7 @@
           c.className = "chip";
           c.innerHTML = op[0] + "<small>" + op[1] + "</small>";
           c.addEventListener("click", function () {
-            cur = i; render(); playClip(op[2], sent);
+            cur = i; render(); rememberPlace({ kind: "drill", drill: di, option: i }); playClip(op[2], sent);
           });
           chips.appendChild(c);
         });
@@ -1572,7 +1620,15 @@
         var chipEls = [];
         for (var ci = 0; ci < chips.children.length; ci++) chipEls.push(chips.children[ci]);
         function stepTo(i) { cur = i; render(); }
-        wireToggle(box.querySelector(".d-all"), "整句读", function () { playClip(dr.options[cur][2], sent); });
+        box._selectOption = function (i) {
+          if (i >= 0 && i < dr.options.length) { cur = i; render(); }
+        };
+        box._resumePlace = function () { return { kind: "drill", drill: di, option: cur }; };
+        box._playAgain = function () {
+          rememberPlace({ kind: "drill", drill: di, option: cur });
+          playClip(dr.options[cur][2], sent);
+        };
+        wireToggle(box.querySelector(".d-all"), "整句读", box._playAgain);
         wireToggle(box.querySelector(".d-loop"), "循环×2", function () { playChain(optIds, chipEls, 600, { onStep: stepTo, times: 2 }); });
         render();
         drillList.appendChild(box);
@@ -1585,7 +1641,48 @@
       var fcIpa = document.getElementById("fc-ipa");
       var fcBar = document.getElementById("fc-bar");
       var fcStatus = document.getElementById("fc-status");
-      var queue = [], mastered = 0, current = null, flipped = false;
+      var queue = [], mastered = 0, current = null, flipped = false, knownWords = {};
+      var REVIEW_KEY = "english-pointread:review-state:v1";
+      function saveReviewProgress() {
+        try {
+          localStorage.setItem(REVIEW_KEY, JSON.stringify({
+            queue: queue.map(function (w) { return w[3]; }),
+            mastered: mastered,
+            known: Object.keys(knownWords)
+          }));
+        } catch (e) {}
+      }
+      function restoreReviewProgress() {
+        try {
+          var record = JSON.parse(localStorage.getItem(REVIEW_KEY) || "null");
+          if (!record || !Array.isArray(record.queue) || !Array.isArray(record.known) ||
+              !Number.isInteger(record.mastered) ||
+              record.mastered < 0 || record.mastered > ALL_WORDS.length ||
+              record.queue.length > ALL_WORDS.length) return;
+          var byId = {};
+          ALL_WORDS.forEach(function (w) { byId[w[3]] = w; });
+          var seen = {};
+          var savedQueue = [];
+          var savedKnown = {};
+          record.known.forEach(function (id) {
+            if (typeof id === "string" && byId[id]) savedKnown[id] = true;
+          });
+          record.queue.forEach(function (id) {
+            if (typeof id === "string" && byId[id] && !seen[id] && !savedKnown[id]) {
+              savedQueue.push(byId[id]);
+              seen[id] = true;
+            }
+          });
+          /* 新加的词补进牌堆，已有已掌握词保留状态。 */
+          ALL_WORDS.forEach(function (w) {
+            if (!seen[w[3]] && !savedKnown[w[3]]) savedQueue.push(w);
+          });
+          knownWords = savedKnown;
+          queue = savedQueue;
+          mastered = Object.keys(knownWords).length;
+          nextCard();
+        } catch (e) {}
+      }
       function shuffle(a) {
         for (var i = a.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
@@ -1596,6 +1693,7 @@
       function resetDeck() {
         queue = shuffle(ALL_WORDS.slice());
         mastered = 0;
+        knownWords = {};
         nextCard();
       }
       function nextCard() {
@@ -1619,6 +1717,7 @@
       }
       fcCard.addEventListener("click", function () {
         if (!current) return;
+        rememberPlace({ kind: "flashcard", word: current[3] });
         flipped = !flipped;
         fcCard.classList.toggle("flipped", flipped);
         if (flipped) playClip(current[3], null);
@@ -1627,18 +1726,24 @@
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fcCard.click(); }
       });
       document.getElementById("fc-know").addEventListener("click", function () {
-        if (!current) { resetDeck(); return; }
+        if (!current) { resetDeck(); saveReviewProgress(); return; }
+        knownWords[current[3]] = true;
         queue.shift(); mastered++;
         nextCard();
+        saveReviewProgress();
+        if (current) rememberPlace({ kind: "flashcard", word: current[3] });
       });
       document.getElementById("fc-dont").addEventListener("click", function () {
-        if (!current) { resetDeck(); return; }
+        if (!current) { resetDeck(); saveReviewProgress(); return; }
         var c = queue.shift();
         var pos = Math.min(queue.length, 3 + Math.floor(Math.random() * 4));
         queue.splice(pos, 0, c);
         nextCard();
+        saveReviewProgress();
+        if (current) rememberPlace({ kind: "flashcard", word: current[3] });
       });
       resetDeck();
+      restoreReviewProgress();
 
       /* ================= 翻页模式（单元内左右滑动翻卡片） =================
          打开时把本单元的卡片节点移进全屏翻页层（事件与状态都保留），
@@ -1681,6 +1786,8 @@
         pagerEl.hidden = false;
         document.body.style.overflow = "hidden";
         pagerGo(startIdx || 0, true);
+        pagerEl.tabIndex = -1;
+        pagerEl.focus({ preventScroll: true });
       }
       function pagerGo(i, silent) {
         if (!pagerState) return;
@@ -1692,6 +1799,10 @@
         pagerTrack.style.transform = "translateX(" + (-idx * 100) + "%)";
         pagerCount.textContent = (idx + 1) + " / " + n;
         pagerBarFill.style.width = ((idx + 1) / n * 100) + "%";
+        var currentCard = pagerState.cards[idx];
+        if (currentCard && currentCard._resumeKey) {
+          rememberPlace({ kind: "pager", section: currentCard._resumeSection, key: currentCard._resumeKey });
+        }
         var slide = pagerTrack.children[idx];
         if (slide) slide.scrollTop = 0;
       }
@@ -1780,6 +1891,7 @@
       var viewHome = document.getElementById("view-home");
       var viewPhonics = document.getElementById("view-phonics");
       var viewWords = document.getElementById("view-words");
+      var activeAnchor = "";
       var tabBtns = {
         phonics: document.getElementById("tab-phonics"),
         words: document.getElementById("tab-words"),
@@ -1790,6 +1902,7 @@
       function showView(name, anchorId) {
         if (pagerState) closePager();
         stopPlayback();
+        activeAnchor = anchorId || "";
         viewHome.hidden = name !== "home";
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
@@ -1801,6 +1914,13 @@
           if (t) { try { t.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" }); } catch (e) {} }
         } else {
           window.scrollTo(0, 0);
+        }
+        /* 切换栏目后将焦点放回内容区，空格可直接点读而非再次触发导航按钮。 */
+        var focusArea = anchorId ? document.getElementById(anchorId) :
+          (name === "words" ? viewWords : name === "phonics" ? viewPhonics : viewHome);
+        if (focusArea) {
+          focusArea.tabIndex = -1;
+          try { focusArea.focus({ preventScroll: true }); } catch (e) { focusArea.focus(); }
         }
       }
       tabBtns.phonics.addEventListener("click", function () { showView("phonics"); });
@@ -1814,6 +1934,109 @@
       for (var bi = 0; bi < backBtns.length; bi++) {
         backBtns[bi].addEventListener("click", function () { showView("home"); });
       }
+
+      /* 页面重开时恢复上次学到的具体卡片/句子，不未经用户操作自动发声。 */
+      function resumeLearningPlace() {
+        var place = lastPlace;
+        if (!place || typeof place !== "object") return;
+        var target = null;
+        restoringPlace = true;
+        try {
+          if (place.kind === "pager") {
+            if (place.section === "phonics") {
+              for (var pi = 0; pi < ALL_PH_CARDS.length; pi++) {
+                if (ALL_PH_CARDS[pi]._resumeKey === place.key) { target = ALL_PH_CARDS[pi]; break; }
+              }
+            } else if (place.section === "words") {
+              target = WORD_CARD_BY_ID[place.key] || null;
+            }
+            if (target && target._resumeCards) {
+              showView(place.section);
+              openPager(target._resumeTitle, target._resumeCards, target._resumeCards.indexOf(target));
+            }
+          } else if (place.kind === "dialogue" && Number.isInteger(place.dialogue) && Number.isInteger(place.line)) {
+            var group = dlgList.children[place.dialogue];
+            var bubbles = group && group.querySelectorAll(".bubble");
+            target = bubbles && bubbles[place.line];
+            if (target) showView("home", "dialogues");
+          } else if (place.kind === "drill" && Number.isInteger(place.drill) && Number.isInteger(place.option)) {
+            target = drillList.children[place.drill];
+            if (target && target._selectOption) {
+              target._selectOption(place.option);
+              showView("home", "drills");
+            } else target = null;
+          } else if (place.kind === "flashcard" && typeof place.word === "string") {
+            for (var fi = 0; fi < queue.length; fi++) {
+              if (queue[fi][3] === place.word) {
+                queue.unshift(queue.splice(fi, 1)[0]);
+                saveReviewProgress();
+                nextCard();
+                target = fcCard;
+                showView("home", "flashcards");
+                break;
+              }
+            }
+          }
+        } finally {
+          restoringPlace = false;
+        }
+        if (!target) return;
+        var note = document.getElementById("resume-note");
+        note.hidden = false;
+        note.textContent = "已回到上次学习位置，按空格继续播放（左右方向键翻页）。";
+        if (!pagerState) {
+          target.classList.add("resume-target");
+          requestAnimationFrame(function () {
+            try { target.scrollIntoView({ block: "center", behavior: "auto" }); } catch (e) {}
+          });
+        }
+      }
+
+      /* 空格相当于点读当前内容；输入框、按钮等仍保持原生键盘功能。 */
+      document.addEventListener("keydown", function (e) {
+        if ((e.key !== " " && e.key !== "Spacebar" && e.code !== "Space") ||
+            e.defaultPrevented || e.repeat || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+        var target = e.target;
+        if (target && target.closest &&
+            target.closest("input, textarea, select, button, [role='button'], [contenteditable], [contenteditable='true']")) return;
+        var handled = false;
+        if (pagerState) {
+          var card = pagerState.cards[pagerState.idx];
+          if (card && card._playFull) { card._playFull(); handled = true; }
+        } else if (!viewWords.hidden && WORD_BATCHES.length) {
+          var firstBatch = WORD_BATCHES[0].groups[0].words[0];
+          var wordCard = WORD_CARD_BY_ID[firstBatch[3]];
+          if (wordCard) {
+            openPager(wordCard._resumeTitle, wordCard._resumeCards, 0);
+            wordCard._playFull();
+            handled = true;
+          }
+        } else if (!viewPhonics.hidden && ALL_PH_CARDS.length) {
+          openPager("自然拼读", ALL_PH_CARDS, 0);
+          ALL_PH_CARDS[0]._playFull();
+          handled = true;
+        } else if (!viewHome.hidden && (activeAnchor === "flashcards" ||
+                   (!activeAnchor && lastPlace && lastPlace.kind === "flashcard"))) {
+          if (current) {
+            if (flipped) playClip(current[3], fcCard);
+            else fcCard.click();
+            handled = true;
+          }
+        } else if (!viewHome.hidden && (activeAnchor === "drills" ||
+                   (!activeAnchor && lastPlace && lastPlace.kind === "drill"))) {
+          var dri = lastPlace && lastPlace.kind === "drill" ? lastPlace.drill : 0;
+          var drill = drillList.children[dri] || drillList.children[0];
+          if (drill && drill._playAgain) { drill._playAgain(); handled = true; }
+        } else if (!viewHome.hidden) {
+          var li = lastPlace && lastPlace.kind === "dialogue" ? lastPlace.dialogue : 0;
+          var si = lastPlace && lastPlace.kind === "dialogue" ? lastPlace.line : 0;
+          var dlg = dlgList.children[li] || dlgList.children[0];
+          var bubble = dlg && dlg.querySelectorAll(".bubble")[si];
+          if (bubble && bubble._playAgain) { bubble._playAgain(); handled = true; }
+        }
+        if (handled) e.preventDefault();
+      });
+      resumeLearningPlace();
 
       /* ================= lightweight warm-up, remaining audio loaded on demand ================= */
       var allIds = [];

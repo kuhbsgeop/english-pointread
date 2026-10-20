@@ -308,11 +308,24 @@
       .pager-topic-actions { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; align-items: center; }
       .pager-topic-actions .ctl { padding: 8px 11px; font-size: 12.5px; min-height: 40px; }
       .pager-topic-count { font-size: 12px; color: var(--accent); font-weight: 700; }
+      .pager-modes { display: flex; flex: 0 0 100%; gap: 7px; justify-content: center; align-items: center; }
+      .pager-modes[hidden] { display: none; }
+      .pager-mode-btn { padding: 9px 14px; min-height: 40px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface-2); color: var(--ink); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+      .pager-mode-btn.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+      .pager-slide .dlg, .pager-slide .card-dlg, .pager-slide .practice-flip-card {
+        width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; flex: 0 0 auto; }
+      .practice-flip-card { padding: 18px; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); }
+      .practice-flip-card h3 { font-size: 20px; margin: 0 0 10px; }
+      .practice-flip-card .practice-turn { margin: 12px 0; }
+      .practice-flip-card .practice-answer[hidden] { display: none; }
       @media (max-width: 640px) {
         .pager-hint { display: none; }
         .pager-title { flex-basis: 65%; }
         .pager-topic-actions { order: 3; width: 100%; justify-content: center; }
         .pager-close { order: 2; }
+        .pager-modes { gap: 5px; }
+        .pager-mode-btn { font-size: 12px; padding: 8px 10px; }
       }
       .pager-bar { height: 4px; background: var(--surface-2); flex: 0 0 auto; }
       .pager-bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.3s ease; }
@@ -562,6 +575,11 @@
         <span class="pager-title" id="pager-title"></span>
         <span class="pager-hint">左右滑动 / 方向键翻页 · 空格播放</span>
         <span class="pager-count" id="pager-count"></span>
+        <div class="pager-modes" id="pager-modes" role="group" aria-label="学习模式" hidden>
+          <button type="button" class="pager-mode-btn on" data-pager-mode="words">① 高频词</button>
+          <button type="button" class="pager-mode-btn" data-pager-mode="dialogues">② 小对话</button>
+          <button type="button" class="pager-mode-btn" data-pager-mode="practice">③ 自动替换</button>
+        </div>
         <div class="pager-topic-actions" role="group" aria-label="当前主题连续点读">
           <span class="pager-topic-count" id="pager-topic-count"></span>
           <button class="ctl" type="button" id="pager-topic-once">▶ 整个主题读一遍</button>
@@ -1564,6 +1582,7 @@
             card._resumeTitle = "高频词 · " + String(batchIndex + 1).padStart(2, "0");
             card._topicCards = topicCards;
             card._topicName = g.name;
+            card._topicRecord = topicRecord;
             WORD_CARD_BY_ID[w[3]] = card;
             wBank.appendChild(card);
             batchCards.push(card);
@@ -1609,6 +1628,12 @@
           sceneHelp.className = "lesson-sub";
           sceneHelp.textContent = "使用本主题的常用词和雅思词进行完整交流；点任意一句可跟读。";
           lesson.appendChild(sceneHelp);
+          var sceneOpen = document.createElement("button");
+          sceneOpen.type = "button";
+          sceneOpen.className = "mini-ctl";
+          sceneOpen.textContent = "进入对话卡片 →";
+          sceneOpen.addEventListener("click", function () { openTopicPager(topicRecord, "dialogues"); });
+          lesson.appendChild(sceneOpen);
           topicRecord.sceneHolder = document.createElement("div");
           topicRecord.sceneHolder.className = "topic-scene-grid";
           lesson.appendChild(topicRecord.sceneHolder);
@@ -1619,6 +1644,12 @@
           practiceHelp.className = "lesson-sub";
           practiceHelp.textContent = "同一主题换不同词、不同问法。听问题后先自己回答，再听示范；可自动换词和循环。";
           lesson.appendChild(practiceHelp);
+          var practiceOpen = document.createElement("button");
+          practiceOpen.type = "button";
+          practiceOpen.className = "mini-ctl";
+          practiceOpen.textContent = "进入替换卡片 →";
+          practiceOpen.addEventListener("click", function () { openTopicPager(topicRecord, "practice"); });
+          lesson.appendChild(practiceOpen);
           topicRecord.practiceHolder = document.createElement("div");
           lesson.appendChild(topicRecord.practiceHolder);
           topicSection.appendChild(lesson);
@@ -2121,9 +2152,138 @@
       var pagerBarFill = document.getElementById("pager-bar-fill");
       var pagerView = document.getElementById("pager-view");
       var pagerState = null;
+      var TOPIC_WORD_HISTORY_KEY = "english-pointread:topic-word:v1";
+      var topicWordHistory = {};
+      try { topicWordHistory = JSON.parse(localStorage.getItem(TOPIC_WORD_HISTORY_KEY) || "{}") || {}; }
+      catch (e) { topicWordHistory = {}; }
       var pagerScrollY = 0;
       var pagerTopicOnce = document.getElementById("pager-topic-once");
       var pagerTopicLoop = document.getElementById("pager-topic-loop");
+      var pagerModes = document.getElementById("pager-modes");
+      function buildPracticeFlipCards(topic) {
+        if (topic._flipPracticeCards) return topic._flipPracticeCards;
+        var cards = [];
+        if (!topic.practice) return cards;
+        topic.practice.deck.forEach(function (one, i) {
+          var card = document.createElement("section");
+          card.className = "practice-flip-card";
+          card._topicRecord = topic;
+          card._topicName = topic.group.name;
+          var h = document.createElement("h3");
+          h.textContent = "替换问答 · " + one.label;
+          var q = document.createElement("div");
+          q.className = "practice-turn";
+          q.textContent = "A · " + one.q[0];
+          var qzh = document.createElement("span");
+          qzh.className = "practice-zh";
+          qzh.textContent = one.q[1];
+          q.appendChild(qzh);
+          var a = document.createElement("div");
+          a.className = "practice-turn answer practice-answer";
+          a.textContent = "B · " + one.a[0];
+          var azh = document.createElement("span");
+          azh.className = "practice-zh";
+          azh.textContent = one.a[1];
+          a.appendChild(azh);
+          a.hidden = true;
+          var help = document.createElement("p");
+          help.className = "hint";
+          help.textContent = "先听问题并自己回答，再点“揭晓答案”或整组问答。左右滑动切换不同表达。";
+          var actions = document.createElement("div");
+          actions.className = "practice-controls";
+          function action(label, callback) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "ctl";
+            button.textContent = label;
+            button.addEventListener("click", callback);
+            actions.appendChild(button);
+            return button;
+          }
+          q.addEventListener("click", function () { playClip(one.q[2], q); });
+          a.addEventListener("click", function () { playClip(one.a[2], a); });
+          action("▶ 听问题", function () { a.hidden = true; playClip(one.q[2], q); });
+          action("揭晓并听回答", function () { a.hidden = false; playClip(one.a[2], a); });
+          action("▶ 听整组问答", function () {
+            a.hidden = true;
+            playChain([one.q[2], one.a[2]], [q, a], 1400, {
+              onStep: function (step) { if (step === 1) a.hidden = false; }
+            });
+          });
+          card._setAutoStep = function (step) { a.hidden = step === 0; };
+          card._fullIds = [one.q[2], one.a[2]];
+          card._fullEls = [q, a];
+          card._playFull = function () {
+            a.hidden = true;
+            playChain(card._fullIds, card._fullEls, 1400, {
+              onStep: function (step) { card._setAutoStep(step); }
+            });
+          };
+          card.appendChild(h);
+          card.appendChild(q);
+          card.appendChild(a);
+          card.appendChild(help);
+          card.appendChild(actions);
+          wBank.appendChild(card);
+          cards.push(card);
+        });
+        cards.forEach(function (card) { card._topicCards = cards; });
+        topic._flipPracticeCards = cards;
+        return cards;
+      }
+      function openTopicPager(topic, mode, startIdx) {
+        if (!topic) return;
+        var cards;
+        if (mode === "words") {
+          cards = topic.cards;
+        } else if (mode === "dialogues") {
+          cards = Array.from(topic.sceneHolder.children);
+          cards.forEach(function (card) {
+            var sceneIndex = Number(card.dataset.dialogueIndex);
+            if (card.dataset.dialogueIndex != null) {
+              card._fullIds = DIALOGUES[sceneIndex].lines.map(function (line) { return line[3]; });
+              card._fullEls = Array.from(card.querySelectorAll(".bubble"));
+            } else {
+              card._fullIds = card._ids || [];
+              card._fullEls = card._els || [];
+            }
+            card._topicRecord = topic;
+            card._topicName = topic.group.name;
+            card._playFull = function () { playChain(card._fullIds, card._fullEls, 450); };
+          });
+          cards.forEach(function (card) { card._topicCards = cards; });
+        } else if (mode === "practice") {
+          cards = buildPracticeFlipCards(topic);
+        } else return;
+        if (!cards.length) return;
+        var remembered = topic._pagerIndexes && topic._pagerIndexes[mode];
+        if (mode === "words" && !Number.isInteger(remembered) && topicWordHistory[topic.key]) {
+          remembered = topic.cards.findIndex(function (c) { return c._resumeKey === topicWordHistory[topic.key]; });
+        }
+        var initial = Number.isInteger(startIdx) ? startIdx : (remembered || 0);
+        openPager(topic.group.name, cards, initial, mode, topic);
+      }
+      function setPagerModeUI() {
+        var active = pagerState && pagerState.mode;
+        var supported = !!(pagerState && pagerState.topic);
+        pagerModes.hidden = !supported;
+        pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
+          button.classList.toggle("on", button.dataset.pagerMode === active);
+          button.setAttribute("aria-pressed", String(button.dataset.pagerMode === active));
+        });
+        var readLabel = active === "practice" ? "▶ 自动问答" : "▶ 整个主题读一遍";
+        var loopLabel = active === "practice" ? "↻ 循环问答" : "↻ 整个主题循环读";
+        pagerTopicOnce._idleLabel = readLabel;
+        pagerTopicLoop._idleLabel = loopLabel;
+        resetAutoBtns();
+      }
+      pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!pagerState || !pagerState.topic) return;
+          if (pagerState.mode === button.dataset.pagerMode) return;
+          openTopicPager(pagerState.topic, button.dataset.pagerMode);
+        });
+      });
       function playEntireTopic(repeat) {
         if (!pagerState) return;
         var selected = pagerState.cards[pagerState.idx];
@@ -2148,15 +2308,23 @@
               /* Keep continuous playback active while following the next card. */
               pagerGo(cardIndex, true, true);
             }
+            var activeCard = cardIndex >= 0 && pagerState.cards[cardIndex];
+            if (activeCard && activeCard._setAutoStep) {
+              var clipIndex = ids.slice(0, i + 1).filter(function (_, j) { return cardIndexes[j] === cardIndex; }).length - 1;
+              activeCard._setAutoStep(clipIndex);
+            }
           }
         });
       }
       wireToggle(pagerTopicOnce, "▶ 整个主题读一遍", function () { playEntireTopic(false); });
       wireToggle(pagerTopicLoop, "↻ 整个主题循环读", function () { playEntireTopic(true); });
-      function openPager(title, cards, startIdx) {
+      function openPager(title, cards, startIdx, mode, topic) {
         if (pagerState) closePager();
         pagerTrack.innerHTML = "";
-        var state = { cards: cards.slice(), idx: 0, homes: [] };
+        var first = cards[startIdx || 0] || cards[0];
+        var state = { cards: cards.slice(), idx: 0, homes: [],
+          mode: mode || (first && first._topicRecord ? "words" : "phonics"),
+          topic: topic || (first && first._topicRecord) || null };
         state.cards.forEach(function (card) {
           var ph = document.createElement("span");
           ph.style.display = "none";
@@ -2180,6 +2348,7 @@
         pagerTitle.textContent = title + " · 翻页模式";
         pagerEl.hidden = false;
         document.body.style.overflow = "hidden";
+        setPagerModeUI();
         pagerGo(startIdx || 0, true);
         pagerEl.tabIndex = -1;
         pagerEl.focus({ preventScroll: true });
@@ -2191,12 +2360,31 @@
         if (!silent && idx === pagerState.idx) return;
         pagerState.idx = idx;
         if (!keepPlaying) stopPlayback();
+        var currentCard = pagerState.cards[idx];
+        if (pagerState.mode === "words" && currentCard && currentCard._topicRecord &&
+            pagerState.topic !== currentCard._topicRecord) {
+          pagerState.topic = currentCard._topicRecord;
+          setPagerModeUI();
+        }
+        if (pagerState.topic) {
+          if (!pagerState.topic._pagerIndexes) pagerState.topic._pagerIndexes = {};
+          var inTopicIndex = pagerState.mode === "words" ?
+            pagerState.topic.cards.indexOf(currentCard) : idx;
+          if (inTopicIndex >= 0) pagerState.topic._pagerIndexes[pagerState.mode] = inTopicIndex;
+          if (pagerState.mode === "words" && currentCard && currentCard._resumeKey) {
+            topicWordHistory[pagerState.topic.key] = currentCard._resumeKey;
+            try { localStorage.setItem(TOPIC_WORD_HISTORY_KEY, JSON.stringify(topicWordHistory)); } catch (e) {}
+          }
+        }
         pagerTrack.style.transform = "translateX(" + (-idx * 100) + "%)";
         pagerCount.textContent = (idx + 1) + " / " + n;
         pagerBarFill.style.width = ((idx + 1) / n * 100) + "%";
-        var currentCard = pagerState.cards[idx];
+        if (currentCard && currentCard._setAutoStep && !keepPlaying) currentCard._setAutoStep(0);
         if (currentCard && currentCard._resumeKey) {
           rememberPlace({ kind: "pager", section: currentCard._resumeSection, key: currentCard._resumeKey });
+        } else if (pagerState.topic && pagerState.mode !== "phonics") {
+          rememberPlace({ kind: "pagerMode", mode: pagerState.mode,
+            topic: pagerState.topic.key, index: idx });
         }
         var topicCards = currentCard && currentCard._topicCards;
         document.getElementById("pager-topic-count").textContent = currentCard && currentCard._topicName ?
@@ -2215,6 +2403,7 @@
         pagerState = null;
         pagerTrack.innerHTML = "";
         pagerEl.hidden = true;
+        pagerModes.hidden = true;
         document.body.style.overflow = "";
         window.scrollTo(0, pagerScrollY);
       }
@@ -2347,6 +2536,15 @@
             if (target && target._resumeCards) {
               showView(place.section);
               openPager(target._resumeTitle, target._resumeCards, target._resumeCards.indexOf(target));
+            }
+          } else if (place.kind === "pagerMode" &&
+                     (place.mode === "dialogues" || place.mode === "practice" || place.mode === "words") &&
+                     typeof place.topic === "string" && Number.isInteger(place.index)) {
+            var savedTopic = TOPIC_RECORDS.find(function (topic) { return topic.key === place.topic; });
+            if (savedTopic) {
+              showView("words");
+              openTopicPager(savedTopic, place.mode, place.index);
+              target = pagerEl;
             }
           } else if (place.kind === "dialogue" && Number.isInteger(place.dialogue) && Number.isInteger(place.line)) {
             var group = DIALOGUE_EL_BY_ID[place.dialogue];

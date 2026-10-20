@@ -75,10 +75,12 @@ def run():
 
             # Switching sections moves focus from the tab to the content;
             # a plain Space must trigger audio immediately.
-            page.locator("#tab-dialogues").click()
+            page.locator("#tab-words").click()
             before = page.evaluate("playToken")
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
+            page.locator("#pager-close").click()
+            page.locator("#view-words [data-back]").click()
 
             # Words: a key press acts like full-card playback and the second page is saved.
             page.locator("#entry-words").click()
@@ -115,13 +117,13 @@ def run():
             assert not page.locator("#pager").is_visible()
 
             # Dialogue: restore the exact dialogue sentence.
-            page.locator("#tab-dialogues").click()
-            page.locator("#dlg-list .dlg").nth(2).locator(".bubble").nth(3).click()
+            page.locator("#tab-words").click()
+            page.locator('[data-dialogue-index="2"]').locator(".bubble").nth(3).click()
             assert page.evaluate("lastPlace.kind") == "dialogue"
             assert page.evaluate("lastPlace.dialogue") == 2
             assert page.evaluate("lastPlace.line") == 3
             page.reload(wait_until="domcontentloaded")
-            assert page.locator("#dlg-list .dlg").nth(2).locator(".bubble").nth(3).evaluate(
+            assert page.locator('[data-dialogue-index="2"]').locator(".bubble").nth(3).evaluate(
                 "(el) => el.classList.contains('resume-target')"
             )
             before = page.evaluate("playToken")
@@ -129,10 +131,12 @@ def run():
             assert page.evaluate("playToken") > before
 
             # Drill: restore the selected variation.
-            page.locator("#tab-drills").click()
-            page.locator("#drill-list .drill").nth(1).locator(".chip").nth(3).click()
+            if page.locator("#pager").is_visible():
+                page.locator("#pager-close").click()
+            page.locator("#tab-words").click()
+            page.locator(".topic-section .drill").nth(1).locator(".chip").nth(3).click()
             page.reload(wait_until="domcontentloaded")
-            assert page.locator("#drill-list .drill").nth(1).locator(".chip").nth(3).evaluate(
+            assert page.locator(".topic-section .drill").nth(1).locator(".chip").nth(3).evaluate(
                 "(el) => el.classList.contains('on')"
             )
 
@@ -149,6 +153,40 @@ def run():
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
             assert not errors, errors[:4]
+
+            # All topics have a navigable directory, a relevant dialogue,
+            # and an automatic replacement / question-and-answer panel.
+            page.locator("#tab-words").click()
+            assert page.locator(".topic-section").count() == 57
+            assert page.locator(".topic-link").count() == 57
+            assert page.locator(".topic-section .practice-panel").count() == 57
+            assert page.evaluate("""() => TOPIC_RECORDS.every(t =>
+              t.sceneHolder.children.length > 0 &&
+              t.practice && t.practice.deck.length >= 3
+            )"""), "Each topic must have relevant conversation and exercises"
+            assert not page.locator("#tab-dialogues").count()
+            assert not page.locator("#tab-drills").count()
+            page.locator("#topic-search").fill("环境")
+            assert 0 < page.locator(".topic-link:visible").count() < 57
+            page.locator("#topic-search").fill("")
+            first_practice = page.locator(".topic-section .practice-panel").first
+            first_practice.locator(".practice-auto-words").click()
+            assert first_practice.locator(".practice-auto-words").evaluate(
+                "(el) => el.classList.contains('on')"
+            )
+            first_practice.locator(".practice-stop").click()
+            first_practice.locator("input[type=checkbox]").check()
+            first_practice.locator(".practice-auto-qa").click()
+            assert first_practice.locator(".practice-auto-qa").evaluate(
+                "(el) => el.classList.contains('on')"
+            )
+            first_practice.locator(".practice-stop").click()
+            first_practice.locator(".practice-option").nth(2).click()
+            assert page.evaluate("lastPlace.kind") == "topicPractice"
+            page.reload(wait_until="domcontentloaded")
+            assert page.locator(".topic-section .practice-panel").first.locator(".practice-option").nth(2).evaluate(
+                "(el) => el.classList.contains('on')"
+            )
 
             # The controls remain usable on narrow mobile viewports.
             page.set_viewport_size({"width": 390, "height": 844})

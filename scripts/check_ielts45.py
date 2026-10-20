@@ -18,20 +18,30 @@ def main():
     assert json.loads(generated) == data, "Generated JS and source data disagree"
     words = sum(len(g["words"]) for g in data["groups"])
     assert words == 648 and 619 + words == 1267
-    assert len(data["groups"]) == 17 and len(data["dialogues"]) == 14
-    assert sum(len(d["lines"]) for d in data["dialogues"]) == 112
+    assert len(data["groups"]) == 17 and len(data["dialogues"]) == 19
+    assert sum(len(d["lines"]) for d in data["dialogues"]) == 152
     assert "src=\"assets/ielts45.js?v=" in index
     assert "warmUp(allIds.slice(0, 40))" in index
     assert "audioUrl(id)" in index and 'AUDIO + "ielts45/"' in index
     assert len(list((ROOT / "assets/audio").glob("*.mp3"))) == 2793
     ids = [x[0] for x in clips]
-    assert len(ids) == len(set(ids)) == 760
+    assert len(ids) == len(set(ids)) and len(ids) >= 1800
+    assert len(data["wordDialogues"]) == words, "Every new target word must have a dialogue"
+    assert len(data["sentences"]) == words, "Every new target word must have an example sentence"
+    for group in data["groups"]:
+        for word, _, _, aid in group["words"]:
+            rows = data["wordDialogues"][word]
+            assert len(rows) >= 2, word
+            assert any(re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", x[0], re.I)
+                       for x in rows), f"{word}: target missing from dialogue"
+            assert aid in ids, word
+            assert all(row[0].strip() and row[1].strip() and row[2] in ids for row in rows)
     if args.require_audio:
         missing = [name for name in ids if not (AUDIO / (name + ".m4a")).is_file()]
         short = [name for name in ids if (AUDIO / (name + ".m4a")).is_file()
                  and (AUDIO / (name + ".m4a")).stat().st_size < 1024]
         assert not missing and not short, f"missing {missing[:6]}; short {short[:6]}"
-    print(f"PASS: {619 + words} unique target words, 17 categories, 14 new dialogues, 112 spoken lines, {len(ids)} new audio ids")
+    print(f"PASS: {619 + words} unique target words, 17 categories, 19 new dialogues, 152 spoken lines, {len(ids)} new audio ids")
 
 
 if __name__ == "__main__":

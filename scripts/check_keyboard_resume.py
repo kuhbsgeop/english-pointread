@@ -37,6 +37,41 @@ def run():
             address = "http://127.0.0.1:%d/" % server.server_port
             page.goto(address, wait_until="domcontentloaded")
             assert page.evaluate("ALL_WORDS.length") == 1267
+            assert page.evaluate("""() => ALL_WORDS.every(w =>
+              WORD_DIALOGUES[w[0].toLowerCase()] &&
+              WORD_DIALOGUES[w[0].toLowerCase()].length >= 2
+            )"""), "Every baseline and IELTS word must have at least two spoken dialogue turns"
+            assert page.evaluate("""() => {
+              var words = window.IELTS45.groups.reduce(function(a,g){return a.concat(g.words);}, []);
+              return words.length === 648 && words.every(function(w){
+                return WORD_DIALOGUES[w[0]].length >= 2 &&
+                  WORD_CARD_BY_ID[w[3]]._dlgEl &&
+                  WORD_CARD_BY_ID[w[3]]._fullIds.length >= 4;
+              });
+            }"""), "Supplemental word cards must all include two-voice dialogues"
+
+            # Topic playback is scoped to the specific group and includes all
+            # the card dialogue clips, not the entire batch or global word list.
+            page.locator("#entry-words").click()
+            page.locator(".word-thumb").nth(619).click()
+            assert "家庭人物与个人信息" in page.locator("#pager-topic-count").inner_text()
+            scope = page.evaluate("""() => {
+              var card = pagerState.cards[pagerState.idx];
+              return [card._topicCards.length, pagerState.cards.length,
+                card._topicCards.every(c => c._fullIds.length >= 4)];
+            }""")
+            assert scope[0] > 1 and scope[0] < scope[1] and scope[2], scope
+            token = page.evaluate("playToken")
+            page.locator("#pager-topic-once").click()
+            assert page.evaluate("playToken") > token
+            assert page.locator("#pager-topic-once").evaluate("(el) => el.classList.contains('on')")
+            page.keyboard.press("ArrowRight")
+            assert not page.locator("#pager-topic-once").evaluate("(el) => el.classList.contains('on')")
+            page.locator("#pager-topic-loop").click()
+            assert page.locator("#pager-topic-loop").evaluate("(el) => el.classList.contains('on')")
+            page.locator("#pager-topic-loop").click()
+            assert not page.locator("#pager-topic-loop").evaluate("(el) => el.classList.contains('on')")
+            page.locator("#pager-close").click()
 
             # Switching sections moves focus from the tab to the content;
             # a plain Space must trigger audio immediately.
@@ -114,6 +149,18 @@ def run():
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
             assert not errors, errors[:4]
+
+            # The controls remain usable on narrow mobile viewports.
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.locator("#tab-words").click()
+            page.locator(".word-thumb").nth(620).click()
+            assert page.locator("#pager-topic-once").is_visible()
+            assert page.locator("#pager-topic-loop").is_visible()
+            page.locator("#pager-topic-loop").click()
+            assert page.locator("#pager-topic-loop").evaluate(
+                "(el) => el.classList.contains('on')"
+            )
+            page.locator("#pager-close").click()
             context.close()
             browser.close()
         print("PASS: words, Space playback, pager resume, inputs, native buttons,"

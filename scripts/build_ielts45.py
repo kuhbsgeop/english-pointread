@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from ielts45_minis import make_mini
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
@@ -90,6 +91,29 @@ def dataset():
                     sentences[key] = [line[1], line[2], line[3]]
                     pair = drows[hit:hit+2] if hit+1 < len(drows) else drows[max(0,hit-1):hit+1]
                     mini[key] = [[x[1], x[2], x[3]] for x in pair]
+    # The original extension only gave mini-dialogues to words found in the
+    # fourteen standalone conversations. Complete the remaining cards with
+    # fresh two-turn examples and independent offline audio for both turns.
+    for gi, group in enumerate(groups):
+        for wi, (word, _, chinese, _) in enumerate(group["words"]):
+            key = word.lower()
+            if key in mini:
+                continue
+            turns = make_mini(word, chinese, gi, wi)
+            if len(turns) != 2 or not any(re.search(
+                r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", line[0], re.I
+            ) for line in turns):
+                raise ValueError("Mini dialogue does not include target word: " + word)
+            created = []
+            for ti, (english, zh) in enumerate(turns, 1):
+                aid = f"i45d_v_{slug(word)}_{ti}"
+                created.append([english, zh, aid])
+                spoken.append((aid, english))
+            mini[key] = created
+            target = next((ln for ln in created if re.search(
+                r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", ln[0], re.I
+            )), created[0])
+            sentences[key] = target
     ids = [w[3] for g in groups for w in g["words"]]
     if len(ids) != len(set(ids)):
         raise ValueError("Audio ID collision")

@@ -194,5 +194,75 @@
       ["A", "Then we can compare the results and make a simple chart.", "然后我们可以比较结果并做一张简单图表。"],
       ["B", "Good idea. Let us finish the survey before Friday.", "好主意。我们在周五前完成调查吧。"]
     ]
+  },
+  {
+    "title": "生活对话 · 二手自行车和预算",
+    "scene": "周末市场：比较价格、问情况、给出理由",
+    "lines": [
+      ["A", "That bicycle looks almost new. Is it for sale?", "那辆自行车看起来很新。出售吗？"],
+      ["B", "Yes. I'm moving next month, so I won't need it.", "卖。我下个月搬家，所以用不上了。"],
+      ["A", "I'm on a tight budget. Would you accept sixty pounds?", "我预算比较紧。六十英镑可以吗？"],
+      ["B", "I was hoping for seventy, but you can try it first.", "我原本想卖七十，不过你可以先试骑。"],
+      ["A", "The brakes seem fine, and it's comfortable.", "刹车好像没问题，骑着也舒服。"],
+      ["B", "I used it for my daily journey to university.", "我以前每天骑它去大学。"],
+      ["A", "All right, seventy sounds fair. Can I pay by card?", "好吧，七十挺合理的。能刷卡吗？"],
+      ["B", "Cash would be easier. There's a bank around the corner.", "现金更方便，街角有家银行。"]
+    ]
+  },
+  {
+    "title": "生活对话 · 合租看房与生活习惯",
+    "scene": "问租金、交通、家务，练习礼貌追问而非只用 Yes 或 No",
+    "lines": [
+      ["A", "Thanks for showing me the flat. The room gets a lot of sunlight.", "谢谢带我看房间，这间屋子阳光很好。"],
+      ["B", "It does. The kitchen is shared with two other students.", "是的，厨房要和另外两名学生共用。"],
+      ["A", "That sounds fine. Is electricity included in the rent?", "没问题。房租包含电费吗？"],
+      ["B", "Not quite. We split the bill equally every month.", "不完全包含，我们每个月平均分摊账单。"],
+      ["A", "I sometimes study late. Would that be a problem?", "我有时学习到很晚，这会有影响吗？"],
+      ["B", "As long as you use headphones, nobody will mind.", "只要戴耳机，大家就不会介意。"],
+      ["A", "Great. I also like keeping shared spaces tidy.", "太好了，我也喜欢把公共空间保持整洁。"],
+      ["B", "Then you'll fit in well. We take turns cleaning on Sundays.", "那你会很适应。我们周日轮流打扫。"]
+    ]
+  },
+  {
+    "title": "雅思听力 · 交通中断后修改行程",
+    "scene": "听取变化、改述信息、确认时间和地点",
+    "lines": [
+      ["A", "Excuse me, is the train to Oxford still leaving at half past ten?", "打扰一下，去牛津的火车还是十点半发车吗？"],
+      ["B", "I'm afraid it's been cancelled because of the weather.", "很抱歉，天气原因已经取消了。"],
+      ["A", "Oh no. I have an interview this afternoon.", "糟了，我今天下午还有面试。"],
+      ["B", "There's a coach departing at eleven fifteen from Bay Four.", "十一点十五分有一班长途汽车从四号乘车区出发。"],
+      ["A", "Let me check I heard you correctly: eleven fifteen, Bay Four?", "我确认一下：十一点十五，四号乘车区，对吗？"],
+      ["B", "That's right. The journey takes around ninety minutes.", "对，车程大约九十分钟。"],
+      ["A", "Could I use my train ticket, or do I need another one?", "我可以用原来的火车票，还是要另买票？"],
+      ["B", "Keep your ticket. The staff will exchange it at no extra cost.", "保留车票，工作人员会免费替你换票。"]
+    ]
+  },
+  {
+    "title": "雅思口语 · 谈一次学会的新技能",
+    "scene": "从个人经历延伸到感受、困难与未来计划",
+    "lines": [
+      ["A", "Tell me about something useful you learned recently.", "说说你最近学到的一项有用技能。"],
+      ["B", "I learned to cook a few simple meals after moving away from home.", "搬出家后，我学会了做几道简单的饭菜。"],
+      ["A", "What made you decide to learn?", "是什么让你决定学习的？"],
+      ["B", "Eating out was expensive, and I wanted to eat more healthily.", "在外面吃很贵，我也希望吃得更健康。"],
+      ["A", "Was it difficult at the beginning?", "刚开始难吗？"],
+      ["B", "Absolutely. I burned dinner twice, but my friend showed me an easy recipe.", "很难。我把晚饭烧糊过两次，后来朋友教了我一道简单的菜。"],
+      ["A", "Has this experience changed your daily routine?", "这段经历改变了你的日常生活吗？"],
+      ["B", "Yes. I now prepare lunch at home, which saves money and gives me confidence.", "改变了。我现在在家准备午饭，省钱又让我更有信心。"]
+    ]
+  },
+  {
+    "title": "雅思讨论 · 社区活动与环保",
+    "scene": "表达观点、提出替代办法、补充例子与考虑限制",
+    "lines": [
+      ["A", "Our neighbourhood is planning a clean-up day near the river.", "我们社区打算在河边组织清洁日活动。"],
+      ["B", "That's worth doing, but how will we encourage people to join?", "这值得做，不过我们怎么鼓励大家参加？"],
+      ["A", "We could invite local families and explain the benefits on social media.", "我们可以邀请本地家庭，在社交媒体上说明好处。"],
+      ["B", "Good point. Children might learn why plastic waste harms wildlife.", "有道理。孩子们能了解到塑料垃圾为什么伤害野生动物。"],
+      ["A", "What about people who are busy at weekends?", "周末忙的人怎么办？"],
+      ["B", "Perhaps we could organise a shorter activity on Friday evening.", "也许可以在周五傍晚组织一场短一些的活动。"],
+      ["A", "So we're offering two options instead of just one.", "也就是说，我们提供两个选择，而不是一个。"],
+      ["B", "Exactly. That should make it easier for more people to participate.", "没错。这样更多人就更容易参与。"]
+    ]
   }
 ]

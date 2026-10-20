@@ -159,6 +159,16 @@ def run():
             page.locator("#tab-words").click()
             assert page.locator(".topic-section").count() == 57
             assert page.locator(".topic-link").count() == 57
+            assert page.locator(".topic-directory-batch").count() == 16
+            assert page.locator("#topic-directory details").count() == 0
+            assert page.locator(".topic-link:visible").count() == 57
+            assert page.locator(".topic-directory-number").all_inner_texts() == [
+                "%02d" % n for n in range(1, 17)
+            ]
+            assert page.evaluate("""() => Object.values(WORD_DIALOGUES).every(
+              lines => ANSWER_AUDIO_IDS[lines[1][2]] &&
+                audioUrl(lines[1][2]).includes('audio/answers/')
+            )""")
             assert page.locator(".topic-section .practice-panel").count() == 57
             assert page.evaluate("""() => TOPIC_RECORDS.every(t =>
               t.sceneHolder.children.length > 0 &&

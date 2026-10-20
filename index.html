@@ -366,9 +366,9 @@
       .topic-directory-heading { display: flex; justify-content: space-between; align-items: center; color: var(--ink); gap: 8px; }
       .topic-directory-heading span { font-size: 12px; color: var(--muted); }
       .topic-search { display: block; width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font: inherit; font-size: 14px; margin: 10px 0 2px; }
-      .topic-directory details { padding: 8px 0; border-bottom: 1px solid var(--line); }
-      .topic-directory details:last-child { border-bottom: none; }
-      .topic-directory summary { font-weight: 700; cursor: pointer; font-size: 14px; }
+      .topic-directory-batch { padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
+      .topic-directory-batch:last-child { border-bottom: none; }
+      .topic-directory-number { display: inline-block; min-width: 27px; font-weight: 800; font-size: 13px; color: var(--accent); }
       .topic-directory-items { display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 0 3px; }
       .topic-link { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 7px 11px; min-height: 37px; font: inherit; font-size: 12px; cursor: pointer; }
       .topic-link:hover, .topic-link.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
@@ -483,7 +483,7 @@
           <button class="entry" id="entry-words" type="button">
             <span class="e-main">
               <h3>高频词</h3>
-              <p>1267 个基础与雅思 4–5 场景词 · 分 16 批，支持单词点读、场景例句与跟读对话</p>
+              <p>1267 个基础与雅思 4–5 场景词 · 57 个主题直接展开，支持单词点读、例句与情景问答</p>
             </span>
             <span class="e-go">进入 ›</span>
           </button>
@@ -540,7 +540,7 @@
         <div class="view-head">
           <button class="back-btn" type="button" data-back>← 返回</button>
           <h2>高频词</h2>
-          <span class="tag">1267 个 · 分 16 批</span>
+          <span class="tag">1267 个 · 57 个主题</span>
         </div>
         <p class="view-note">先从目录选择主题，按「词卡 → 情景对话 → 自动替换问答」学习。词卡可按空格点读，支持整主题连续播放、循环朗读与历史位置恢复。</p>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
@@ -625,6 +625,8 @@
       var buffers = {};
       var fetching = {};
       var curSource = null;
+      var curGain = null;
+      var curSourceGuard = null;
       var player = new Audio();
       player.preload = "auto";
       if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e) {} }
@@ -685,14 +687,32 @@
       }
       function halt() {
         if (curSource) {
-          try { curSource.onended = null; curSource.stop(); } catch (e) {}
+          try {
+            curSource.onended = null;
+            /* Stop the previous clip with a 20 ms fade: cutting a PCM
+               waveform mid-cycle can sound like a sharp pop when B starts. */
+            if (actx && curGain) {
+              var now = actx.currentTime;
+              curGain.gain.cancelScheduledValues(now);
+              curGain.gain.setValueAtTime(curGain.gain.value, now);
+              curGain.gain.linearRampToValueAtTime(0, now + 0.02);
+              curSource.stop(now + 0.021);
+            } else {
+              curSource.stop();
+            }
+          } catch (e) { try { curSource.stop(); } catch (ignored) {} }
           curSource = null;
+          curGain = null;
         }
+        if (curSourceGuard) { clearTimeout(curSourceGuard); curSourceGuard = null; }
         player.onended = null;
         player.onerror = null;
         try { player.pause(); } catch (e) {}
       }
       function audioUrl(id) {
+        if (ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id]) {
+          return AUDIO + "answers/" + id + ".m4a?v=20261021-clean-1";
+        }
         return /^i45[wd]_/.test(id) ? AUDIO + "ielts45/" + id + ".m4a" : AUDIO + id + ".mp3";
       }
       function playViaElement(id, finish) {
@@ -726,12 +746,21 @@
           var src = ctx.createBufferSource();
           src.buffer = buf;
           src.playbackRate.value = slow ? 0.72 : 1;
-          src.connect(masterGain);
+          var gain = ctx.createGain();
+          gain.gain.value = 1;
+          src.connect(gain);
+          gain.connect(masterGain);
           curSource = src;
+          curGain = gain;
           var guard = setTimeout(finish, (buf.duration / (slow ? 0.72 : 1) + 2.5) * 1000);
+          curSourceGuard = guard;
           src.onended = function () {
             clearTimeout(guard);
-            if (curSource === src) curSource = null;
+            if (curSource === src) {
+              curSource = null;
+              curGain = null;
+              curSourceGuard = null;
+            }
             finish();
           };
           try { src.start(0); } catch (e) { clearTimeout(guard); finish(); }
@@ -1207,6 +1236,13 @@
         }
         supplement.dialogues.forEach(function (dialogue) { DIALOGUES.push(dialogue); });
       }
+      /* 每一张词卡的第二句使用独立重录、轻柔淡入淡出的回答音频。
+         老音频保持原样存档，便于随时回退；完整对话的其他句子不受影响。 */
+      var ANSWER_AUDIO_IDS = Object.create(null);
+      Object.keys(WORD_DIALOGUES).forEach(function (word) {
+        var pair = WORD_DIALOGUES[word];
+        if (pair && pair.length >= 2) ANSWER_AUDIO_IDS[pair[1][2]] = true;
+      });
 
       /* ================= 卡片小对话块（翻页模式里放进卡片框内） =================
          小对话和单词、例句同在一个卡片框里，并接在整卡顺序读的末尾
@@ -1473,10 +1509,11 @@
       var topicDirectoryList = document.getElementById("topic-directory-list");
       WORD_BATCHES.forEach(function (batch, batchIndex) {
         var batchCards = [];
-        var directorySection = document.createElement("details");
-        if (batchIndex === 0 || batchIndex === WORD_BATCHES.length - 1) directorySection.open = true;
-        var directoryLabel = document.createElement("summary");
-        directoryLabel.textContent = batch.name;
+        var directorySection = document.createElement("div");
+        directorySection.className = "topic-directory-batch";
+        var directoryLabel = document.createElement("span");
+        directoryLabel.className = "topic-directory-number";
+        directoryLabel.textContent = String(batchIndex + 1).padStart(2, "0");
         directorySection.appendChild(directoryLabel);
         var directoryItems = document.createElement("div");
         directoryItems.className = "topic-directory-items";
@@ -1485,7 +1522,7 @@
         var bHead = document.createElement("div");
         bHead.className = "batch-head";
         var bh = document.createElement("h3");
-        bh.textContent = "高频词 · " + batch.name;
+        bh.textContent = String(batchIndex + 1).padStart(2, "0");
         var bt = document.createElement("span");
         bt.className = "b-tag";
         var bCount = 0;
@@ -1509,7 +1546,6 @@
           directoryButton._topicRecord = topicRecord;
           directoryButton.addEventListener("click", function () {
             showView("words");
-            directorySection.open = true;
             topicSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
             var active = topicDirectoryList.querySelectorAll(".topic-link");
             for (var n = 0; n < active.length; n++) active[n].classList.remove("active");
@@ -1525,7 +1561,7 @@
             card._resumeSection = "words";
             card._resumeKey = w[3];
             card._resumeCards = batchCards;
-            card._resumeTitle = "高频词 · " + batch.name;
+            card._resumeTitle = "高频词 · " + String(batchIndex + 1).padStart(2, "0");
             card._topicCards = topicCards;
             card._topicName = g.name;
             WORD_CARD_BY_ID[w[3]] = card;
@@ -1545,7 +1581,7 @@
               '<span class="t-ipa">' + (w[1] ? '/' + w[1] + '/' : '点读发音') + '</span><span class="t-zh">' + w[2] + "</span>";
             (function (cardEl) {
               thumb.addEventListener("click", function () {
-                openPager("高频词 · " + batch.name, batchCards, batchCards.indexOf(cardEl));
+                openPager("高频词 · " + String(batchIndex + 1).padStart(2, "0"), batchCards, batchCards.indexOf(cardEl));
               });
             })(card);
             grid.appendChild(thumb);
@@ -1594,7 +1630,7 @@
       document.getElementById("topic-search").addEventListener("input", function () {
         var term = this.value.trim().toLocaleLowerCase();
         var visible = 0;
-        var blocks = topicDirectoryList.querySelectorAll("details");
+        var blocks = topicDirectoryList.querySelectorAll(".topic-directory-batch");
         for (var i = 0; i < blocks.length; i++) {
           var buttons = blocks[i].querySelectorAll(".topic-link");
           var matching = 0;
@@ -1609,7 +1645,6 @@
             if (found) { matching++; visible++; }
           }
           blocks[i].hidden = !!term && !matching;
-          if (term && matching) blocks[i].open = true;
         }
         document.getElementById("topic-directory-count").textContent = term ?
           "找到 " + visible + " 个主题" : TOPIC_RECORDS.length + " 个主题 · " + ALL_WORDS.length + " 词";

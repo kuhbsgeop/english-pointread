@@ -1,0 +1,198 @@
+[
+  {
+    "title": "雅思4–5 · 酒店预订与确认",
+    "scene": "听力 Part 1 常见场景：询问房间、价格和预订信息",
+    "lines": [
+      ["A", "Good afternoon. How can I help you?", "下午好，我能帮您什么？"],
+      ["B", "I would like to book a room for two nights.", "我想预订一间房，住两个晚上。"],
+      ["A", "Do you prefer a single room or a double room?", "您想要单人间还是双人间？"],
+      ["B", "A double room, please. Is breakfast included?", "请给我双人间。含早餐吗？"],
+      ["A", "Yes. The total price is eighty pounds.", "包含。总价是八十英镑。"],
+      ["B", "That sounds good. Is there a bus stop nearby?", "听起来不错。附近有公交车站吗？"],
+      ["A", "Yes, it is five minutes from the hotel.", "有，离酒店五分钟路程。"],
+      ["B", "Great. Can you confirm my booking by email?", "太好了。您能通过邮件确认我的预订吗？"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 问路和公共交通",
+    "scene": "生活和听力：询问交通路线、车费及到达时间",
+    "lines": [
+      ["A", "Excuse me. How can I get to the city centre?", "打扰一下，我怎么去市中心？"],
+      ["B", "You can take bus number twelve from this stop.", "您可以从这个站乘坐十二路公交车。"],
+      ["A", "How often does the bus come?", "这趟公交车多久来一班？"],
+      ["B", "Every fifteen minutes on weekdays.", "工作日每十五分钟一班。"],
+      ["A", "How much is a single ticket?", "单程票多少钱？"],
+      ["B", "It costs two pounds. You can pay by card.", "两英镑。可以刷卡。"],
+      ["A", "How long does the journey take?", "路程需要多久？"],
+      ["B", "About twenty minutes, but traffic can cause a delay.", "大约二十分钟，不过堵车可能导致延误。"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 预约医生",
+    "scene": "听力 Part 1：预约时间，描述简单症状",
+    "lines": [
+      ["A", "Good morning. I would like to make an appointment.", "早上好，我想预约看诊。"],
+      ["B", "Of course. What seems to be the problem?", "当然。您哪里不舒服？"],
+      ["A", "I have had a cough and a fever since Monday.", "从周一开始，我一直咳嗽和发烧。"],
+      ["B", "Do you also have a headache?", "您还头痛吗？"],
+      ["A", "Yes, but the pain is not very strong.", "是的，但疼得不严重。"],
+      ["B", "The doctor is available at ten thirty tomorrow.", "医生明天十点半有空。"],
+      ["A", "That is fine. Do I need to bring anything?", "好的。我需要带什么东西吗？"],
+      ["B", "Please bring your health card and arrive ten minutes early.", "请带上医保卡并提前十分钟到。"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 超市购物与比较",
+    "scene": "日常对话：价格、优惠、质量和选择",
+    "lines": [
+      ["A", "Do we have enough food for dinner?", "我们的晚餐食材够了吗？"],
+      ["B", "Not really. We need some vegetables and milk.", "不太够。我们需要一些蔬菜和牛奶。"],
+      ["A", "These tomatoes are fresh, but they are expensive.", "这些西红柿很新鲜，但很贵。"],
+      ["B", "There is a discount on the other ones.", "另一种正在打折。"],
+      ["A", "They look good. Let us choose those.", "它们看起来不错。我们选那些吧。"],
+      ["B", "We should check the price before paying.", "付款前我们应该核对价格。"],
+      ["A", "The total is less than twenty pounds.", "总计不到二十英镑。"],
+      ["B", "Great. We can stay within our budget.", "太好了。我们没有超出预算。"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 图书馆与课程作业",
+    "scene": "校园对话：借书、参考资料、作业截止日期",
+    "lines": [
+      ["A", "Hello. I am looking for a book about the environment.", "你好，我在找一本关于环境的书。"],
+      ["B", "You can find that subject on the second floor.", "您可以在二楼找到这个主题的书。"],
+      ["A", "Can I borrow two books today?", "我今天能借两本书吗？"],
+      ["B", "Yes. You can keep them for three weeks.", "可以。您可以借三周。"],
+      ["A", "I need them for a short research report.", "我要用它们写一份简短的研究报告。"],
+      ["B", "Do you know when your assignment is due?", "您知道作业什么时候截止吗？"],
+      ["A", "Next Friday. I want enough time to review my work.", "下周五。我想留足时间检查作业。"],
+      ["B", "Good idea. You can also use our online articles.", "好主意。您也可以使用我们的在线文章。"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 租房与社区",
+    "scene": "听力 Part 1：房租、交通与居住环境",
+    "lines": [
+      ["A", "I saw your advertisement for an apartment.", "我看到了您的公寓出租广告。"],
+      ["B", "Yes. It has one bedroom and a small kitchen.", "是的。公寓有一间卧室和一个小厨房。"],
+      ["A", "How much is the rent each month?", "每月租金是多少？"],
+      ["B", "It is six hundred pounds, not including electricity.", "六百英镑，不包括电费。"],
+      ["A", "Is the neighbourhood quiet and safe?", "这个街区安静安全吗？"],
+      ["B", "Yes. There is a park and a supermarket nearby.", "是的。附近有公园和超市。"],
+      ["A", "Can I visit the apartment this weekend?", "我这周末可以去看公寓吗？"],
+      ["B", "Certainly. Saturday morning would be fine.", "当然。周六上午可以。"]
+    ]
+  },
+  {
+    "title": "雅思4–5 · 报名英语课程",
+    "scene": "听力 Part 1：课程时间、报名和学习目标",
+    "lines": [
+      ["A", "Hello. I would like some information about your English course.", "您好，我想了解你们的英语课程。"],
+      ["B", "Of course. Are you looking for a morning or evening class?", "当然。您想上早班还是晚班？"],
+      ["A", "An evening class, because I work during the day.", "晚班，因为我白天工作。"],
+      ["B", "We have classes twice a week, on Tuesday and Thursday.", "我们每周上两次课，在周二和周四。"],
+      ["A", "Does the course include speaking practice?", "课程包括口语练习吗？"],
+      ["B", "Yes. Students discuss familiar topics in small groups.", "包括。学生们会分小组讨论熟悉的话题。"],
+      ["A", "Great. How can I apply for the course?", "太好了。我怎样报名？"],
+      ["B", "Please complete this form and pay the course fee.", "请填这张表并缴纳课程费用。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 1 · 家乡与居住环境",
+    "scene": "用熟悉词汇回答考官问题，每个回答两三句",
+    "lines": [
+      ["A", "Where is your hometown?", "你的家乡在哪里？"],
+      ["B", "It is a small city in the south of China.", "它是中国南部的一座小城市。"],
+      ["A", "What do you like most about living there?", "你最喜欢那里生活的哪一点？"],
+      ["B", "I like the local food and the friendly people. Life is quite convenient.", "我喜欢当地的食物和友好的人们。生活相当方便。"],
+      ["A", "Has your hometown changed in recent years?", "你的家乡近几年发生变化了吗？"],
+      ["B", "Yes. There are more buildings and better public transport now.", "是的。现在有更多建筑，公共交通也更好了。"],
+      ["A", "Would you like to live there in the future?", "你将来想住在那里吗？"],
+      ["B", "Probably. My family lives there, and I feel comfortable at home.", "很可能。我家人住在那里，我在家乡感觉很舒服。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 1 · 爱好与健康",
+    "scene": "以简短、自然的回答表达喜好和理由",
+    "lines": [
+      ["A", "What do you usually do in your free time?", "你空闲时通常做什么？"],
+      ["B", "I enjoy walking and watching films with my family.", "我喜欢和家人散步、看电影。"],
+      ["A", "Why do you like walking?", "你为什么喜欢散步？"],
+      ["B", "It is simple and free. It also helps me relax after work.", "这项活动简单又免费，也帮助我在工作后放松。"],
+      ["A", "Do you think exercise is important?", "你认为锻炼重要吗？"],
+      ["B", "Yes. Regular exercise is good for our physical and mental health.", "是的。规律锻炼有益于身心健康。"],
+      ["A", "Would you like to try a new sport?", "你想尝试一项新运动吗？"],
+      ["B", "I would like to learn swimming because it is useful and enjoyable.", "我想学游泳，因为它有用又有趣。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 1 · 工作和未来计划",
+    "scene": "介绍自己的工作、学习和未来目标",
+    "lines": [
+      ["A", "Do you work or are you a student?", "你在工作还是上学？"],
+      ["B", "I work full time, and I study English in the evening.", "我全职工作，晚上学习英语。"],
+      ["A", "What do you like about your job?", "你喜欢工作的哪些方面？"],
+      ["B", "I enjoy meeting customers and solving problems.", "我喜欢接待顾客和解决问题。"],
+      ["A", "Is your work sometimes difficult?", "你的工作有时候困难吗？"],
+      ["B", "Yes, especially when we have a busy schedule.", "是的，尤其是日程很忙的时候。"],
+      ["A", "What would you like to do in the future?", "你将来想做什么？"],
+      ["B", "I want to improve my English and have more career opportunities.", "我想提高英语水平，获得更多职业机会。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 2 · 一次愉快的旅行",
+    "scene": "模仿个人陈述：何时、何地、与谁、为什么难忘",
+    "lines": [
+      ["A", "Describe a journey you enjoyed. You have one minute to prepare.", "请描述一次愉快的旅行。你有一分钟准备时间。"],
+      ["B", "I would like to talk about a short trip I took with my family last year.", "我想谈谈去年和家人一起的一次短途旅行。"],
+      ["B", "We visited a small town near the sea. We travelled there by train.", "我们去了海边的一个小镇，乘火车到达。"],
+      ["B", "The journey was comfortable, and the weather was warm and sunny.", "路途很舒服，天气温暖晴朗。"],
+      ["B", "We stayed at a small hotel and tried some fresh local food.", "我们住在一家小酒店，品尝了新鲜的当地食物。"],
+      ["B", "In the afternoon, we walked along the beach and took photos.", "下午我们沿着海滩散步并拍照。"],
+      ["B", "I remember this trip because we spent time together without any stress.", "我记得这次旅行，因为我们在一起度过了没有压力的时光。"],
+      ["B", "I would love to visit that town again in the future.", "我希望将来再去那个小镇。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 3 · 科技与教育",
+    "scene": "尝试用简单的原因、例子和对比表达观点",
+    "lines": [
+      ["A", "Do you think technology has improved education?", "你认为科技改善了教育吗？"],
+      ["B", "Yes. Students can find information online and study at home.", "是的。学生可以在网上查资料，在家学习。"],
+      ["A", "What are the main advantages of online classes?", "网课的主要优点是什么？"],
+      ["B", "They are convenient and flexible. People can learn after work.", "它们方便又灵活，人们可以下班后学习。"],
+      ["A", "Are there any disadvantages?", "有缺点吗？"],
+      ["B", "Yes. Students may feel lonely, and the internet may be slow.", "有。学生可能感到孤独，网络也可能很慢。"],
+      ["A", "Should schools use more technology in the future?", "学校将来应该使用更多科技吗？"],
+      ["B", "I think so, but teachers are still important because they give support and feedback.", "我认为应该，但教师仍然重要，因为他们提供支持和反馈。"]
+    ]
+  },
+  {
+    "title": "雅思口语 Part 3 · 环境和交通",
+    "scene": "讨论问题、原因及可以采取的简单行动",
+    "lines": [
+      ["A", "What environmental problems are common in big cities?", "大城市有哪些常见环境问题？"],
+      ["B", "Traffic and air pollution are two major problems.", "交通拥堵和空气污染是两个主要问题。"],
+      ["A", "Why do many people still use cars?", "为什么很多人仍然开车？"],
+      ["B", "Cars are convenient, especially for families with young children.", "汽车很方便，尤其对于有小孩的家庭。"],
+      ["A", "How can people reduce pollution?", "人们怎样减少污染？"],
+      ["B", "They can use public transport, walk more, and recycle waste.", "他们可以使用公共交通、多走路、回收垃圾。"],
+      ["A", "Should the government improve bus services?", "政府应该改善公交服务吗？"],
+      ["B", "Yes. Better services may encourage people to drive less.", "应该。更好的服务可能鼓励人们少开车。"]
+    ]
+  },
+  {
+    "title": "雅思听力 Part 3 · 小组调查任务",
+    "scene": "课堂小组讨论：调查方法和研究结果",
+    "lines": [
+      ["A", "We need to prepare a short report about students' study habits.", "我们需要准备一份关于学生学习习惯的简短报告。"],
+      ["B", "We could use a questionnaire to collect information.", "我们可以用问卷收集信息。"],
+      ["A", "That sounds useful. How many students should we ask?", "听起来有用。我们应该问多少名学生？"],
+      ["B", "I suggest about thirty people from different classes.", "我建议问来自不同班级的大约三十人。"],
+      ["A", "What should our main question be?", "我们的主要问题应该是什么？"],
+      ["B", "We could ask how often they study online.", "可以问他们多久在线学习一次。"],
+      ["A", "Then we can compare the results and make a simple chart.", "然后我们可以比较结果并做一张简单图表。"],
+      ["B", "Good idea. Let us finish the survey before Friday.", "好主意。我们在周五前完成调查吧。"]
+    ]
+  }
+]

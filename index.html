@@ -443,7 +443,7 @@
           <button class="entry" id="entry-words" type="button">
             <span class="e-main">
               <h3>高频词</h3>
-              <p>619 个词 · 分 10 批：日常高频 + 雅思话题词 + 在线学习词，每个词带例句和小对话</p>
+              <p>1267 个基础与雅思 4–5 场景词 · 分 16 批，支持单词点读、场景例句与跟读对话</p>
             </span>
             <span class="e-go">进入 ›</span>
           </button>
@@ -460,7 +460,7 @@
       </section>
 
       <section id="flashcards">
-        <div class="sec-head"><h2>复习卡自测</h2><span class="tag">看中文，说英文 · 全部 619 个词</span></div>
+        <div class="sec-head"><h2>复习卡自测</h2><span class="tag">看中文，说英文 · 全部 1267 个词</span></div>
         <div class="fc-stage">
           <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="复习卡，点按翻开">
             <div class="fc-face fc-front">
@@ -480,7 +480,7 @@
         </div>
         <div class="fc-progress">
           <div class="bar"><i id="fc-bar"></i></div>
-          <p id="fc-status">已掌握 0 / 619</p>
+          <p id="fc-status">本轮自评认识 0 / 1267</p>
         </div>
       </section>
       </div>
@@ -491,7 +491,7 @@
           <h2>自然拼读</h2>
           <span class="tag">22 张规律卡 · 5 组</span>
         </div>
-        <p class="view-note">点任意一张卡片，进入全屏翻页：一张一张慢慢学，左右滑动换下一张。卡片里：发音读 3 遍 → 例词读 3 遍 → 句子。</p>
+        <p class="view-note">点任意一张卡片，进入全屏翻页：一张一张慢慢学，左右滑动换下一张。例词、句子和小对话都在同一个框里，点卡片空白处整卡顺序读：发音 3 遍 → 例词 3 遍 → 句子 → 小对话。</p>
         <div id="phonics-groups"></div>
         <div id="phonics-bank" hidden></div>
       </div>
@@ -500,9 +500,9 @@
         <div class="view-head">
           <button class="back-btn" type="button" data-back>← 返回</button>
           <h2>高频词</h2>
-          <span class="tag">619 个 · 分 10 批</span>
+          <span class="tag">1267 个 · 分 16 批</span>
         </div>
-        <p class="view-note">点任意一个词，进入全屏翻页：一批里的词一张一张过。每张卡有单词、例句，还有一段小对话，都在同一个框里。</p>
+        <p class="view-note">点任意一个词，进入全屏翻页：一批里的词一张一张过。每张卡的单词、例句和小对话都在同一个框里，点卡片空白处整卡顺序读：单词 → 例句 → 小对话。</p>
         <div class="words-globals">
           <button class="ctl" id="words-auto" type="button">▶ 自动播放全部</button>
           <button class="ctl" id="words-loop" type="button">循环读全部</button>
@@ -525,6 +525,7 @@
       </div>
     </div>
 
+    <script src="assets/ielts45.js?v=20261020-1"></script>
     <script>
       "use strict";
       var AUDIO = "assets/audio/";
@@ -591,7 +592,7 @@
           for (var i = 0; i < cbs.length; i++) cbs[i](buf);
         }
         if (!actx && !ensureCtx()) { done(null); return; }
-        fetch(AUDIO + id + ".mp3").then(function (r) {
+        fetch(audioUrl(id)).then(function (r) {
           if (!r.ok) throw new Error("bad response");
           return r.arrayBuffer();
         }).then(function (ab) {
@@ -617,6 +618,9 @@
         player.onerror = null;
         try { player.pause(); } catch (e) {}
       }
+      function audioUrl(id) {
+        return /^i45[wd]_/.test(id) ? AUDIO + "ielts45/" + id + ".m4a" : AUDIO + id + ".mp3";
+      }
       function playViaElement(id, finish) {
         var retried = false;
         player.onended = finish;
@@ -630,7 +634,7 @@
             if (p2 && p2.catch) p2.catch(function () { finish(); });
           } catch (e) { finish(); }
         };
-        player.src = AUDIO + id + ".mp3";
+        player.src = audioUrl(id);
         player.playbackRate = slow ? 0.72 : 1;
         var p = player.play();
         if (p && p.catch) p.catch(function () { player.onerror(); });
@@ -1108,9 +1112,31 @@
       /* ================= 新增对话：雅思口语 + 线上课堂 ================= */
       DIALOGUES.push({"title": "对话九 · 雅思口语 Part 1：自我介绍", "scene": "模拟考试开头：考官问姓名、家乡和学习", "lines": [["A", "Good morning. My name is Sarah. Can you tell me your full name, please?", "早上好。我叫莎拉。请告诉我你的全名。", "d9_1"], ["B", "Good morning. My name is Li Wei.", "早上好。我叫李伟。", "d9_2"], ["A", "Where are you from, Li Wei?", "李伟，你来自哪里？", "d9_3"], ["B", "I am from a small town in China. It is quiet and the people are friendly.", "我来自中国的一个小镇。那里很安静，人们很友好。", "d9_4"], ["A", "Do you work, or are you a student?", "你是工作还是上学？", "d9_5"], ["B", "I am a student now. I study English online with BYU-Pathway.", "我现在是学生。我在 BYU-Pathway 在线学习英语。", "d9_6"], ["A", "Why are you learning English?", "你为什么学英语？", "d9_7"], ["B", "Because I want a degree and a better job in the future.", "因为我想获得学位，将来找到更好的工作。", "d9_8"]]}, {"title": "对话十 · 雅思口语 Part 1：家乡与爱好", "scene": "考官问家乡、空闲时间和运动", "lines": [["A", "Let's talk about your hometown. What do you like about it?", "我们来谈谈你的家乡。你喜欢它的什么？", "d10_1"], ["B", "I like the fresh air and the quiet streets. It is a good place for children.", "我喜欢那里新鲜的空气和安静的街道。它很适合孩子生活。", "d10_2"], ["A", "What do you do in your free time?", "你空闲时间做什么？", "d10_3"], ["B", "I like walking in the park and reading books at home.", "我喜欢在公园散步，在家看书。", "d10_4"], ["A", "Do you like sports?", "你喜欢运动吗？", "d10_5"], ["B", "Yes, I go running in the morning. It keeps me healthy.", "喜欢，我早上跑步。它让我保持健康。", "d10_6"], ["A", "How often do you exercise?", "你多久锻炼一次？", "d10_7"], ["B", "I exercise four or five times a week.", "我每周锻炼四到五次。", "d10_8"]]}, {"title": "对话十一 · 雅思口语 Part 2：难忘的旅行", "scene": "一分钟准备，两分钟个人陈述：一次海滩旅行", "lines": [["A", "Now, please describe a trip you remember well. You have one minute to prepare.", "现在，请描述一次你记忆深刻的旅行。你有一分钟准备时间。", "d11_1"], ["B", "I would like to talk about a trip to the beach last summer. I went there with my family.", "我想谈谈去年夏天去海滩的一次旅行。我和家人一起去的。", "d11_2"], ["B", "We stayed in a small hotel near the sea. Every morning, we walked on the beach and took many photos.", "我们住在海边的一家小酒店。每天早上，我们在海滩散步，拍了很多照片。", "d11_3"], ["B", "The local food was delicious, and the people were very friendly. It was a cheap trip, but we were very happy.", "当地的食物很好吃，人们非常友好。这次旅行不贵，但我们非常开心。", "d11_4"], ["B", "I remember this trip because my family was together and relaxed. I want to go back next year.", "我记得这次旅行，因为全家在一起很放松。我想明年再去。", "d11_5"], ["A", "Thank you. Do you often travel with your family?", "谢谢。你经常和家人一起旅行吗？", "d11_6"], ["B", "Yes, we travel together once a year.", "是的，我们每年一起旅行一次。", "d11_7"]]}, {"title": "对话十二 · 雅思口语 Part 3：讨论科技与教育", "scene": "深入讨论：科技对教育的好处与问题", "lines": [["A", "Do you think technology is good for education?", "你认为科技对教育有好处吗？", "d12_1"], ["B", "Yes, I think so. Students can study online anywhere and anytime.", "是的，我认为有。学生可以在任何地方、任何时间在线学习。", "d12_2"], ["A", "What are the problems with online learning?", "在线学习有什么问题？", "d12_3"], ["B", "Sometimes the internet connection is slow, and students feel alone at home.", "有时网速很慢，学生在家会感到孤单。", "d12_4"], ["A", "How can teachers help online students?", "老师怎么帮助在线学生？", "d12_5"], ["B", "Teachers can give feedback quickly and hold group discussions online.", "老师可以快速给出反馈，并在线组织小组讨论。", "d12_6"], ["A", "Will online classes replace schools in the future?", "将来网课会取代学校吗？", "d12_7"], ["B", "I do not think so. Schools are important for friends and teamwork, but online learning will grow.", "我认为不会。学校对友谊和团队合作很重要，但在线学习会越来越多。", "d12_8"]]}, {"title": "对话十三 · 线上课堂：虚拟课堂自我介绍", "scene": "第一次 webinar，老师让大家介绍自己", "lines": [["A", "Welcome to our first webinar, everyone. Please introduce yourself.", "欢迎大家来到我们的第一次在线课堂。请做一下自我介绍。", "d13_1"], ["B", "Hello, teacher. My name is Li Wei, and I am from China.", "老师好。我叫李伟，来自中国。", "d13_2"], ["A", "Nice to meet you, Li Wei. Why did you join this program?", "很高兴认识你，李伟。你为什么参加这个项目？", "d13_3"], ["B", "I want to improve my English and get a degree.", "我想提高英语，并获得学位。", "d13_4"], ["A", "That is a great goal. Do you have any questions?", "这是个很好的目标。你有什么问题吗？", "d13_5"], ["B", "Yes. Where can I find the syllabus?", "有。教学大纲在哪里可以找到？", "d13_6"], ["A", "It is on the course page, under the first module.", "它在课程页面上，在第一个单元下面。", "d13_7"], ["B", "Thank you, teacher. I am happy to be here.", "谢谢老师。我很高兴来到这里。", "d13_8"]]}, {"title": "对话十四 · 线上课堂：向老师提问", "scene": "学生对作业说明有疑问，向老师提问", "lines": [["B", "Excuse me, teacher. Can I ask a question about the assignment?", "老师，打扰一下。我能问一个关于作业的问题吗？", "d14_1"], ["A", "Of course. What is your question?", "当然。你的问题是什么？", "d14_2"], ["B", "I do not understand the instructions on page two.", "我不理解第二页上的说明。", "d14_3"], ["A", "Which part is not clear?", "哪一部分不清楚？", "d14_4"], ["B", "Do we write three paragraphs or five paragraphs?", "我们写三段还是五段？", "d14_5"], ["A", "Three paragraphs. And remember, the deadline is Friday.", "三段。记住，截止日期是周五。", "d14_6"], ["B", "Thank you. Can I submit it on Thursday?", "谢谢。我可以周四提交吗？", "d14_7"], ["A", "Yes, early submission is always welcome.", "可以，提前提交总是好的。", "d14_8"]]}, {"title": "对话十五 · 线上课堂：小组讨论", "scene": "在 breakout room 里和搭档讨论健康习惯", "lines": [["A", "Hi, I am Li Wei. I am the group leader today.", "你好，我是李伟。我是今天的组长。", "d15_1"], ["B", "Hi, Li Wei. I am Anna. What is our topic?", "你好，李伟。我是安娜。我们的话题是什么？", "d15_2"], ["A", "We need to discuss healthy habits. What is your opinion?", "我们要讨论健康习惯。你的看法是什么？", "d15_3"], ["B", "I think daily exercise is the most important habit.", "我认为每天锻炼是最重要的习惯。", "d15_4"], ["A", "I agree. I also think a good diet is important.", "我同意。我还认为良好的饮食很重要。", "d15_5"], ["B", "Good point. I will write our ideas in the list.", "说得好。我把我们的想法写在清单上。", "d15_6"], ["A", "Thank you. It is your turn to present to the class.", "谢谢。轮到你向全班展示了。", "d15_7"], ["B", "OK, I am ready. Let us go back to the main room.", "好的，我准备好了。我们回主教室吧。", "d15_8"]]}, {"title": "对话十六 · 线上课堂：网络故障求助", "scene": "听不见声音、屏幕卡住，向老师求助", "lines": [["B", "Teacher, I am sorry, I cannot hear you.", "老师，对不起，我听不见您说话。", "d16_1"], ["A", "Can you hear me now, Li Wei?", "李伟，你现在能听见吗？", "d16_2"], ["B", "No, the sound stops and the screen freezes.", "不能，声音断了，屏幕也卡住了。", "d16_3"], ["A", "Your wifi signal may be weak. Please leave and join again.", "你的无线信号可能很弱。请退出再重新进入。", "d16_4"], ["B", "OK. I will try again.", "好的，我再试一次。", "d16_5"], ["A", "You are back. Can you hear me now?", "你回来了。现在能听见吗？", "d16_6"], ["B", "Yes! The sound is clear now. Thank you for your help.", "能了！现在声音很清楚。谢谢您的帮助。", "d16_7"], ["A", "No problem. If it happens again, write in the chat.", "没问题。如果再发生，就在聊天框里留言。", "d16_8"]]}, {"title": "对话十七 · 线上课堂：给老师写邮件", "scene": "请搭档检查一封写给老师的邮件（邮件正文逐句读）", "lines": [["A", "Can you check my email to the teacher, please?", "你能帮我检查一下给老师的邮件吗？", "d17_1"], ["B", "Sure. Read it to me.", "当然。读给我听。", "d17_2"], ["A", "Dear Teacher, I am sorry, but I cannot attend the webinar on Tuesday.", "亲爱的老师，对不起，我周二不能参加在线课堂。", "d17_3"], ["A", "My internet connection has a problem, and the repairman comes that day.", "我家的网络有问题，维修人员那天来。", "d17_4"], ["A", "Can I watch the recording and submit the assignment on Wednesday?", "我可以看录播，周三提交作业吗？", "d17_5"], ["A", "Thank you for your understanding. Sincerely, Li Wei.", "谢谢您的理解。此致，李伟。", "d17_6"], ["B", "It is clear and polite. Remember to attach your document.", "写得很清楚，也很有礼貌。别忘了附上你的文档。", "d17_7"], ["A", "Thank you. I will send it now.", "谢谢。我现在就发送。", "d17_8"]]}, {"title": "对话十八 · 线上课堂：时间管理", "scene": "和老师讨论一周学习计划和截止日期", "lines": [["A", "Li Wei, how is your study schedule this week?", "李伟，你这周的学习日程怎么样？", "d18_1"], ["B", "It is difficult. I have two assignments due on Friday.", "有点难。我有两份作业周五到期。", "d18_2"], ["A", "Make a plan. Which assignment is more important?", "做个计划。哪份作业更重要？", "d18_3"], ["B", "The essay is more important. It is longer.", "短文更重要，它更长。", "d18_4"], ["A", "Then start with the essay on Monday and Tuesday.", "那就周一和周二先写短文。", "d18_5"], ["B", "And I can do the quiz on Wednesday.", "然后我周三做测验。", "d18_6"], ["A", "Good. Study two hours daily, and mark everything on your calendar.", "很好。每天学习两小时，把所有事都标在日历上。", "d18_7"], ["B", "Thank you. With a plan, I feel less stress.", "谢谢。有了计划，我压力小多了。", "d18_8"]]});
 
-      /* ================= 卡片小对话块（翻页模式里挂在卡片下面） =================
-         对话有自己独立的整段读 / 循环×2，不并入卡片的整卡读和循环读；
-         句中的核心词仍可单独点读（markWords 在后面定义，函数声明会提升） */
+      /* ================= 雅思 4–5 主题词 + 生活和考试场景对话 ================= */
+      if (window.IELTS45) {
+        var supplement = window.IELTS45;
+        supplement.groups.forEach(function (group) {
+          group.words.forEach(function (word) {
+            WORD_AUDIO[word[0].toLowerCase()] = word[3];
+            ALL_WORDS.push(word);
+          });
+        });
+        Object.assign(WORD_SENTENCES, supplement.sentences);
+        Object.assign(WORD_DIALOGUES, supplement.wordDialogues);
+        for (var ext = 0; ext < supplement.groups.length; ext += 3) {
+          WORD_BATCHES.push({
+            name: "雅思 4–5 · 主题词 " + (Math.floor(ext / 3) + 1),
+            groups: supplement.groups.slice(ext, ext + 3)
+          });
+        }
+        supplement.dialogues.forEach(function (dialogue) { DIALOGUES.push(dialogue); });
+      }
+
+      /* ================= 卡片小对话块（翻页模式里放进卡片框内） =================
+         小对话和单词、例句同在一个卡片框里，并接在整卡顺序读的末尾
+         （单词 → 例句 → 小对话逐句）；对话自己仍保留整段读 / 循环×2，
+         只读对话部分；句中的核心词仍可单独点读
+         （markWords 在后面定义，函数声明会提升） */
       function buildCardDlg(lines) {
         if (!lines || !lines.length) return null;
         var box = document.createElement("div");
@@ -1138,7 +1164,13 @@
           bub.className = "bubble tap";
           bub.innerHTML = '<span class="en">' + markWords(ln[0]) + '</span><span class="zh">' + ln[1] + "</span>";
           bub.setAttribute("aria-label", ln[0]);
-          bub.addEventListener("click", function () { playClip(ln[2], bub); });
+          bub.addEventListener("click", function (e) {
+            /* 点中句中带点的核心词时交给 box 的处理器单独读那个词；
+               点气泡其他位置只读这一句，不要冒泡触发卡片的整卡顺序读 */
+            if (e.target.classList && e.target.classList.contains("bw")) return;
+            e.stopPropagation();
+            playClip(ln[2], bub);
+          });
           row.appendChild(av); row.appendChild(bub);
           box.appendChild(row);
           bubbles.push(bub);
@@ -1153,6 +1185,8 @@
         var ids = lines.map(function (l) { return l[2]; });
         wireToggle(bAll, "整段读", function () { playChain(ids, bubbles, 400); });
         wireToggle(bLoop, "循环×2", function () { playChain(ids, bubbles, 400, { times: 2 }); });
+        box._ids = ids;     /* 供卡片把小对话接进整卡顺序读 */
+        box._els = bubbles;
         return box;
       }
 
@@ -1228,6 +1262,14 @@
         wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(repIds, repEls, 260, { times: 2 }); });
         var pDlg = (PHONICS_DIALOGUES[gi] || [])[ci];
         card._dlgEl = pDlg ? buildCardDlg(pDlg) : null;
+        if (card._dlgEl) {
+          card._dlgInside = true;   /* 翻页时小对话放进卡片框里，和例词、句子同一个框（与单词卡一致） */
+          /* 整卡顺序读接上小对话：发音×3 → 例词×3 → 句子 → 小对话逐句 */
+          repIds.push.apply(repIds, card._dlgEl._ids);
+          repEls.push.apply(repEls, card._dlgEl._els);
+          card.setAttribute("aria-label", "拼读规律 " + c.pat + "，例词 " + c.w[0] + "。点按整卡顺序播放：发音三遍、例词三遍、句子、小对话");
+        }
+        card._playFull = playAll;
         return card;
       }
       /* 拼读视图：缩略卡片阵列，完整卡片放在卡库里，点缩略图把全部 22 张
@@ -1278,8 +1320,8 @@
       });
 
       /* ================= word bank （单词 + 例句卡） =================
-         高频词视图：5 批 × 4 组，视图里是缩略图阵列，完整卡片放在卡库里；
-         点任意一个词，把本批 60 张卡送进全屏翻页层并定位到点中的词 */
+         高频词视图：按批次分组显示缩略图，完整卡片放在卡库里；
+         点任意一个词，进入该批卡片的全屏翻页层 */
       function buildWordCard(w) {
         var s = WORD_SENTENCES[w[0].toLowerCase()];
         var card = document.createElement("div");
@@ -1290,7 +1332,7 @@
         card.innerHTML =
           '<div class="word-top"><span class="word-line" role="button" tabindex="0" aria-label="单词 ' + w[0] + '">' +
           '<span class="word-en">' + w[0] + '<span class="spk">' + SPK + '</span></span>' +
-          '<span class="word-ipa">/' + w[1] + '/</span>' +
+          '<span class="word-ipa">' + (w[1] ? '/' + w[1] + '/' : '点读发音') + '</span>' +
           '<span class="word-zh">' + w[2] + '</span></span>' +
           '<span class="card-actions">' +
           '<button type="button" class="mini-ctl act-all">整卡读</button>' +
@@ -1303,7 +1345,10 @@
         var cardIds = s ? [w[3], s[2]] : [w[3]];
         var cardEls = s ? [wordRow, sentRow] : [wordRow];
         w._unit = { ids: cardIds, els: cardEls };
-        function playAll() { playChain(cardIds, cardEls, 240); }
+        /* 整卡顺序读的序列：先单词 → 例句，下面有小对话时再把对话接上；
+           _unit 只含单词+例句，分组/全部连读的口径不变 */
+        var seqIds = cardIds, seqEls = cardEls;
+        function playAll() { playChain(seqIds, seqEls, 240); }
         card.addEventListener("click", playAll);
         card.addEventListener("keydown", function (e) {
           if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); playAll(); }
@@ -1318,11 +1363,17 @@
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); playClip(s[2], sentRow); }
           });
         }
-        wireToggle(card.querySelector(".act-all"), "整卡读", function () { playChain(cardIds, cardEls, 240); });
-        wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(cardIds, cardEls, 240, { times: 2 }); });
+        wireToggle(card.querySelector(".act-all"), "整卡读", function () { playChain(seqIds, seqEls, 240); });
+        wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(seqIds, seqEls, 240, { times: 2 }); });
         var wDlg = WORD_DIALOGUES[w[0].toLowerCase()];
         card._dlgEl = wDlg ? buildCardDlg(wDlg) : null;
         card._dlgInside = true;   /* 翻页时小对话放进卡片框里，和单词、例句同一个框 */
+        if (card._dlgEl) {
+          seqIds = cardIds.concat(card._dlgEl._ids);
+          seqEls = cardEls.concat(card._dlgEl._els);
+          card.setAttribute("aria-label", "单词 " + w[0] + "，" + w[2] + "。点按整卡顺序播放：单词、例句、小对话");
+        }
+        card._playFull = playAll;
         return card;
       }
       var wg = document.getElementById("word-groups");
@@ -1359,7 +1410,7 @@
             thumb.className = "thumb word-thumb tap";
             thumb.setAttribute("aria-label", "单词 " + w[0] + "，" + w[2] + "。点按进入翻页模式");
             thumb.innerHTML = '<span class="t-word">' + w[0] + '</span>' +
-              '<span class="t-ipa">/' + w[1] + '/</span><span class="t-zh">' + w[2] + "</span>";
+              '<span class="t-ipa">' + (w[1] ? '/' + w[1] + '/' : '点读发音') + '</span><span class="t-zh">' + w[2] + "</span>";
             (function (cardEl) {
               thumb.addEventListener("click", function () {
                 openPager("高频词 · " + batch.name, batchCards, batchCards.indexOf(cardEl));
@@ -1554,17 +1605,17 @@
           current = null;
           fcZh.textContent = "全部过关";
           fcEn.textContent = ALL_WORDS.length + " / " + ALL_WORDS.length;
-          fcIpa.textContent = "全部高频词你已经自测通过";
-          fcStatus.textContent = "已掌握 " + ALL_WORDS.length + " / " + ALL_WORDS.length + " · 点「还不熟」或「认识了」任意一个重新开始";
+          fcIpa.textContent = "本轮全部词卡已自评认识，仍需听说读写验证";
+          fcStatus.textContent = "本轮自评 " + ALL_WORDS.length + " / " + ALL_WORDS.length + " · 点「还不熟」或「认识了」任意一个重新开始";
           fcBar.style.width = "100%";
           return;
         }
         current = queue[0];
         fcZh.textContent = current[2];
         fcEn.textContent = current[0];
-        fcIpa.textContent = "/" + current[1] + "/";
+        fcIpa.textContent = current[1] ? "/" + current[1] + "/" : "点读发音";
         fcBar.style.width = (mastered / ALL_WORDS.length * 100) + "%";
-        fcStatus.textContent = "已掌握 " + mastered + " / " + ALL_WORDS.length + " · 牌堆还剩 " + queue.length + " 张";
+        fcStatus.textContent = "本轮自评认识 " + mastered + " / " + ALL_WORDS.length + " · 牌堆还剩 " + queue.length + " 张";
       }
       fcCard.addEventListener("click", function () {
         if (!current) return;
@@ -1614,6 +1665,10 @@
           var slide = document.createElement("div");
           slide.className = "pager-slide";
           slide.appendChild(card);
+          /* 点整页的空白处（卡片之外）＝整页顺序读当前这张卡 */
+          slide.addEventListener("click", function (e) {
+            if (e.target === slide && card._playFull) card._playFull();
+          });
           if (card._dlgEl) {
             if (card._dlgInside) card.appendChild(card._dlgEl);
             else slide.appendChild(card._dlgEl);
@@ -1760,7 +1815,7 @@
         backBtns[bi].addEventListener("click", function () { showView("home"); });
       }
 
-      /* ================= preload every audio file in the background ================= */
+      /* ================= lightweight warm-up, remaining audio loaded on demand ================= */
       var allIds = [];
       PHONICS.forEach(function (g) {
         g.cards.forEach(function (c) {
@@ -1781,7 +1836,7 @@
         g.forEach(function (cd) { cd.forEach(function (l) { allIds.push(l[2]); }); });
       });
       DRILLS.forEach(function (dr) { dr.options.forEach(function (op) { allIds.push(op[2]); }); });
-      warmUp(allIds);
+      warmUp(allIds.slice(0, 40));
     </script>
   </body>
 </html>

@@ -824,23 +824,59 @@
 .practice-stop::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E");}
 .practice-card-entry::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2213%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M4%207v12a2%202%200%200%200%202%202h12M10%208h7M10%2012h5%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%2213%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M4%207v12a2%202%200%200%200%202%202h12M10%208h7M10%2012h5%22%2F%3E%3C%2Fsvg%3E");}
 #pager-topic-once::before,#pager-topic-loop::before,#pager-topic-once.on::before,#pager-topic-loop.on::before{content:""!important;font-size:0!important;}
+
+      /* Clean learning pages: no redundant global header or long instructions. */
+      .sr-only {position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+        overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+      .view-head {margin:8px 0 10px!important;gap:0;}
+      #view-phonics .view-head,#view-words .view-head {justify-content:flex-start;}
+      .pager-head {gap:5px!important;padding-left:8px!important;padding-right:8px!important;}
+      .pager-head .pager-title {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;}
+      .pager-head .pager-count {flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;}
+      .pager-head .pager-speed {display:inline-flex;align-items:center;flex:none;padding:2px;
+        border:1px solid var(--line);background:var(--surface-2);border-radius:12px;gap:0;}
+      .pager-head .pager-speed button {font-size:11px;padding:6px 8px;min-height:38px;
+        border-radius:10px;color:var(--muted);white-space:nowrap;}
+      .pager-head .pager-speed button.on {background:var(--ios-card);color:var(--ink);
+        box-shadow:0 1px 4px rgba(0,0,0,.12);}
+      .pager-history {border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+        color:var(--ink);min-height:42px;padding:8px;font-size:12px;flex:none;cursor:pointer;}
+      .pager-history:active,.pager-speed button:active {transform:scale(.94);}
+      .card-dlg {display:block!important;}
+      .word-scene-extra {display:none!important;}
+      @media(max-width:390px) {
+        .pager-head {gap:4px!important;}
+        .pager-head .pager-title {font-size:12px!important;}
+        .pager-head .pager-count {font-size:10px!important;}
+        .pager-head .pager-speed button {padding:6px 5px;font-size:10px;}
+        .pager-head .pager-history {padding:7px 5px;font-size:11px;min-height:38px;}
+        .pager-head .theme-toggle {min-width:36px!important;width:36px!important;height:38px!important;min-height:38px!important;}
+        .pager-head .pager-close {min-width:36px!important;width:36px!important;}
+      }
+
+      .pager-history-panel[hidden]{display:none!important;}
+      .pager-history-panel {position:absolute;z-index:85;top:calc(55px + env(safe-area-inset-top));
+        right:8px;width:min(340px,calc(100% - 16px));max-height:45vh;overflow:auto;
+        padding:13px;border:1px solid var(--line);border-radius:16px;
+        background:var(--ios-card,var(--surface));box-shadow:var(--ios-elev,var(--shadow));
+        color:var(--ink);}
+      .pager-history-panel strong {font-size:14px;display:block;margin-bottom:9px;}
+      #pager-history-items {display:grid;gap:6px;}
+      #pager-history-items button {text-align:left;border:1px solid var(--line);
+        border-radius:11px;padding:11px;color:var(--ink);background:var(--surface-2);
+        font-size:12px;line-height:1.5;cursor:pointer;}
+      #pager-history-items button:active {background:var(--accent-soft);transform:scale(.985);}
+      #pager-history-items p {font-size:12px;color:var(--muted);}
     </style>
   </head>
   <body>
     <div class="wrap">
-      <header class="intro">
-        <h1>英语沟通过雅思</h1>
-        <p class="resume-note" id="resume-note" role="status" hidden>已恢复上次学习位置，按空格继续播放。</p>
-      </header>
+      <span id="resume-note" class="sr-only" role="status" hidden></span>
 
       <nav class="tabs" aria-label="本页导航">
         <button class="tab-btn" id="tab-phonics" type="button">自然拼读</button>
         <button class="tab-btn" id="tab-words" type="button">高频词</button>
         <button class="tab-btn" id="tab-flashcards" type="button">复习卡</button>
-        <div class="speed-toggle" role="group" aria-label="语速">
-          <button id="spd-normal" class="on" type="button">正常</button>
-          <button id="spd-slow" type="button">慢速</button>
-        </div>
         <button class="theme-toggle theme-tab" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
       </nav>
 
@@ -901,10 +937,7 @@
       <div class="view" id="view-phonics" hidden>
         <div class="view-head">
           <button class="back-btn" type="button" data-back>← 返回</button>
-          <h2>自然拼读</h2>
-          <span class="tag">22 张规律卡 · 5 组</span>
         </div>
-        <p class="view-note">点任意一张卡片，进入全屏翻页：一张一张慢慢学，左右滑动换下一张。例词、句子和小对话都在同一个框里，点卡片空白处整卡顺序读：发音 3 遍 → 例词 3 遍 → 句子 → 小对话。</p>
         <div id="phonics-groups"></div>
         <div id="phonics-bank" hidden></div>
       </div>
@@ -912,8 +945,6 @@
       <div class="view" id="view-words" hidden>
         <div class="view-head">
           <button class="back-btn" type="button" data-back>← 返回</button>
-          <h2>高频词</h2>
-          <span class="tag">1267 个 · 57 个主题</span>
         </div>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
           <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span></div>
@@ -933,8 +964,17 @@
       <div class="pager-head">
         <button type="button" class="pager-close" id="pager-close" aria-label="关闭卡片，返回主题" title="返回">‹</button>
         <span class="pager-title" id="pager-title"></span>
-        <button class="theme-toggle" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
         <span class="pager-count" id="pager-count"></span>
+        <div class="speed-toggle pager-speed" role="group" aria-label="卡片朗读速度">
+          <button id="spd-normal" class="on" type="button">正常</button>
+          <button id="spd-slow" type="button">慢速</button>
+        </div>
+        <button class="pager-history" type="button" id="pager-history" aria-expanded="false" aria-controls="pager-history-panel" title="最近学习记录">历史</button>
+        <button class="theme-toggle" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
+      </div>
+      <div class="pager-history-panel" id="pager-history-panel" hidden aria-label="最近学习记录">
+        <strong>最近学习</strong>
+        <div id="pager-history-items"></div>
       </div>
       <div class="pager-bar" aria-hidden="true"><i id="pager-bar-fill"></i></div>
       <div class="pager-view" id="pager-view"><div class="pager-track" id="pager-track"></div></div>
@@ -959,12 +999,27 @@
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
       var HISTORY_KEY = "english-pointread:last-place:v1";
       var lastPlace = null;
+      var STUDY_TRAIL_KEY = "english-pointread:recent-pages:v1";
+      var studyTrail = [];
+      try { studyTrail = JSON.parse(localStorage.getItem(STUDY_TRAIL_KEY) || "[]") || []; }
+      catch (e) { studyTrail = []; }
+      if (!Array.isArray(studyTrail)) studyTrail = [];
       var restoringPlace = false;
       try { lastPlace = JSON.parse(localStorage.getItem(HISTORY_KEY) || "null"); } catch (e) {}
       function rememberPlace(place) {
         if (restoringPlace || !place) return;
         lastPlace = place;
         try { localStorage.setItem(HISTORY_KEY, JSON.stringify(place)); } catch (e) {}
+        if ((place.kind === "pager" && place.key) ||
+            (place.kind === "pagerMode" && place.topic)) {
+          var fingerprint = JSON.stringify(place);
+          studyTrail = studyTrail.filter(function (entry) {
+            return JSON.stringify(entry) !== fingerprint;
+          });
+          studyTrail.unshift(Object.assign({}, place));
+          studyTrail.length = Math.min(studyTrail.length, 10);
+          try { localStorage.setItem(STUDY_TRAIL_KEY, JSON.stringify(studyTrail)); } catch (ignored) {}
+        }
         var resumed = document.getElementById("resume-note");
         if (resumed) resumed.hidden = true;
       }
@@ -2598,23 +2653,24 @@
           if (contextual) topic.sceneHolder.appendChild(contextual);
         }
         makeTopicPractice(topic);
-        /* Put the most useful longer scenario directly inside the FIRST
-           word card as an optional expansion; no separate dialogue screen. */
-        if (topic.dialogueIndexes.length && topic.cards.length) {
+        /* Each word card already has its short A/B conversation fully visible.
+           Only supply a complete theme scenario on the first card if that card
+           has no word-level dialogue; never append a second "小对话" or details. */
+        if (topic.dialogueIndexes.length && topic.cards.length && !topic.cards[0]._dlgEl) {
           var featured = DIALOGUES[topic.dialogueIndexes[0]];
-          var clips = featured.lines.slice(0, 4).map(function (ln) {
+          var clips = featured.lines.map(function (ln) {
             return [ln[1], ln[2], ln[3], ln[0]];
           });
           var extension = buildCardDlg(clips);
           if (extension) {
-            var expandable = document.createElement("details");
-            expandable.className = "word-scene-extra";
-            var summary = document.createElement("summary");
-            summary.textContent = "展开雅思/生活情景延伸对话 · " + featured.title;
-            expandable.appendChild(summary);
-            expandable.appendChild(extension);
-            expandable.addEventListener("click", function (event) { event.stopPropagation(); });
-            topic.cards[0].appendChild(expandable);
+            extension.classList.add("topic-first-dialogue");
+            topic.cards[0]._dlgEl = extension;
+            topic.cards[0]._dlgInside = true;
+            /* The regular pager relocation displays the entire conversation. */
+            var full = topic.cards[0]._fullIds || [];
+            var els = topic.cards[0]._fullEls || [];
+            full.push.apply(full, extension._ids);
+            els.push.apply(els, extension._els);
           }
         }
       });
@@ -3104,10 +3160,65 @@
         pagerState = null;
         pagerTrack.innerHTML = "";
         pagerEl.hidden = true;
+        pagerHistoryPanel.hidden = true;
+        pagerHistoryBtn.setAttribute("aria-expanded", "false");
         pagerModes.hidden = true;
         document.body.style.overflow = "";
         window.scrollTo(0, pagerScrollY);
       }
+      var pagerHistoryBtn = document.getElementById("pager-history");
+      var pagerHistoryPanel = document.getElementById("pager-history-panel");
+      var pagerHistoryItems = document.getElementById("pager-history-items");
+      function showRecentPages() {
+        pagerHistoryItems.textContent = "";
+        if (!studyTrail.length) {
+          var empty = document.createElement("p");
+          empty.textContent = "还没有学习记录";
+          pagerHistoryItems.appendChild(empty);
+        }
+        studyTrail.forEach(function (entry) {
+          var button = document.createElement("button");
+          button.type = "button";
+          if (entry.kind === "pagerMode") {
+            var topic = TOPIC_RECORDS.find(function (x) { return x.key === entry.topic; });
+            button.textContent = (topic ? topic.group.name : "主题学习") +
+              " · " + (entry.mode === "practice" ? "替换" : "词卡") +
+              " · 第 " + (((entry.mode === "practice" ? entry.option : entry.index) || 0) + 1) + " 页";
+          } else {
+            var card = WORD_CARD_BY_ID[entry.key] ||
+              ALL_PH_CARDS.find(function (c) { return c._resumeKey === entry.key; });
+            button.textContent = (card && card._topicName ? card._topicName : "自然拼读") + " · " +
+              (card && card.getAttribute("aria-label") ?
+                card.getAttribute("aria-label").split("。")[0] : "学习卡");
+          }
+          button.addEventListener("click", function (event) {
+            event.stopPropagation();
+            pagerHistoryPanel.hidden = true;
+            pagerHistoryBtn.setAttribute("aria-expanded", "false");
+            if (entry.kind === "pagerMode") {
+              var topic = TOPIC_RECORDS.find(function (x) { return x.key === entry.topic; });
+              if (topic) openTopicPager(topic, entry.mode === "practice" ? "practice" : "words",
+                entry.mode === "practice" ? entry.option : entry.index);
+            } else if (entry.section === "phonics") {
+              var idx = ALL_PH_CARDS.findIndex(function (c) { return c._resumeKey === entry.key; });
+              if (idx >= 0) openPager("自然拼读", ALL_PH_CARDS, idx);
+            } else {
+              var card = WORD_CARD_BY_ID[entry.key];
+              if (card && card._topicRecord) {
+                var idx = card._topicRecord.cards.indexOf(card);
+                openTopicPager(card._topicRecord, "words", Math.max(0, idx));
+              }
+            }
+          });
+          pagerHistoryItems.appendChild(button);
+        });
+      }
+      pagerHistoryBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        pagerHistoryPanel.hidden = !pagerHistoryPanel.hidden;
+        pagerHistoryBtn.setAttribute("aria-expanded", String(!pagerHistoryPanel.hidden));
+        if (!pagerHistoryPanel.hidden) showRecentPages();
+      });
       document.getElementById("pager-close").addEventListener("click", closePager);
       /* ---- 左右滑动翻页：按住拖动时卡片跟手移动，松手时拖过约
          五分之一屏就翻到相邻卡片，否则弹回原卡。手势先分方向：

@@ -54,10 +54,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android-app/build/outputs/apk/debug/android-app-debug.apk EnglishPointRead-v1.0.1-test.apk
+          cp android-app/build/outputs/apk/debug/android-app-debug.apk EnglishCommunicationIELTS-v1.0.2-test.apk
           gh release create "english-pointread-test-${GITHUB_RUN_NUMBER}" \
-            "EnglishPointRead-v1.0.1-test.apk" \
+            "EnglishCommunicationIELTS-v1.0.2-test.apk" \
             --target "${GITHUB_SHA}" \
-            --title "英语点读 Android 1.0.1 · 测试版 ${GITHUB_RUN_NUMBER}" \
-            --notes "独立英语点读 App 的 Android debug 测试安装包（CI 临时签名）；不是正式发布版。不得与银享惠应用混用。" \
+            --title "英语沟通过雅思 Android 1.0.2 · 测试版 ${GITHUB_RUN_NUMBER}" \
+            --notes "独立英语沟通过雅思 App 的 Android debug 测试安装包（CI 临时签名）；不是正式发布版。不得与银享惠应用混用。" \
             --prerelease

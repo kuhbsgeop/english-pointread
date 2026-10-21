@@ -1,8 +1,8 @@
-# 英语点读 Android App（独立项目）
+# 英语沟通过雅思 Android App（独立项目）
 
 本项目包名为 `com.liangziheikeji.englishpointread`，不与银享惠共用代码、应用标识、签名、权限、升级通道或发布目录。
 
-Android 1.0.1 起，APK 内置与源码分支对应的最新卡片 HTML（构建时复制 index.html），并以站点的 HTTPS 地址为资源基址加载现有词汇脚本和音频。这样在 Windows 站点尚未部署新版 HTML 时，也能先体验新的全屏界面；仍需联网加载音频和外部数据。\n\nAndroid WebView 的回退地址为 `https://www.liangziheikeji.com/english-pointread/` 作为学习主页。当前网页已有主题学习、点读、翻页、词句音频和浏览器本机复习进度；App 的 WebView 数据独立于浏览器和其他 App。网页更新后内容在线生效；需要离线音频时须另做缓存/资源打包与功能测试。
+Android 1.0.2 起，APK 内置与源码分支对应的最新卡片 HTML（构建时复制 index.html），并以站点的 HTTPS 地址为资源基址加载现有词汇脚本和音频。这样在 Windows 站点尚未部署新版 HTML 时，也能先体验新的全屏界面；仍需联网加载音频和外部数据。\n\nAndroid WebView 的回退地址为 `https://www.liangziheikeji.com/english-pointread/` 作为学习主页。当前网页已有主题学习、点读、翻页、词句音频和浏览器本机复习进度；App 的 WebView 数据独立于浏览器和其他 App。网页更新后内容在线生效；需要离线音频时须另做缓存/资源打包与功能测试。
 
 ## 测试构建
 

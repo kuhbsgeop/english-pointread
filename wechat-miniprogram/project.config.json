@@ -1,0 +1,13 @@
+{
+  "appid": "wxe4d3fc54862089bc",
+  "projectname": "英语沟通过雅思",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "compileHotReLoad": true
+  },
+  "libVersion": "3.10.0"
+}

@@ -39,7 +39,7 @@ def run():
                 page.evaluate("pagerState.idx")).locator(".word-card")
             first_word.locator(".word-study-toolbar button", has_text="盲听").click()
             assert first_word.evaluate("(el)=>el.classList.contains('blind-listening')")
-            first_word.locator(".word-study-toolbar button", has_text="显示英文").click()
+            first_word.locator(".word-study-toolbar button", has_text="显示").click()
             before = page.evaluate("playToken")
             page.locator("#pager").focus()
             page.keyboard.press("Space")

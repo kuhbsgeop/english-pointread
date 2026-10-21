@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/home/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "英语沟通过雅思",
+    "navigationBarBackgroundColor": "@navBgColor",
+    "navigationBarTextStyle": "@navText",
+    "backgroundColor": "@pageBg"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

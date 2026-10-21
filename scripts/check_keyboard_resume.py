@@ -54,7 +54,7 @@ def run():
             # the card dialogue clips, not the entire batch or global word list.
             page.locator("#entry-words").click()
             page.locator(".word-thumb").nth(619).click()
-            assert "家庭人物与个人信息" in page.locator("#pager-topic-count").inner_text()
+            assert "家庭人物与个人信息" in page.locator("#pager-topic-count").text_content()
             scope = page.evaluate("""() => {
               var card = pagerState.cards[pagerState.idx];
               return [card._topicCards.length, pagerState.cards.length,

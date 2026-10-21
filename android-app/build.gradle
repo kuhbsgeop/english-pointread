@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.liangziheikeji.englishpointread'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.liangziheikeji.englishpointread'
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName '1.0.3'
+    }
+    signingConfigs {
+        release {
+            def path = System.getenv('ENGLISH_RELEASE_KEYSTORE')
+            if (path) {
+                storeFile file(path)
+                storePassword System.getenv('ENGLISH_RELEASE_STORE_PASSWORD')
+                keyAlias System.getenv('ENGLISH_RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('ENGLISH_RELEASE_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv('ENGLISH_RELEASE_KEYSTORE')) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

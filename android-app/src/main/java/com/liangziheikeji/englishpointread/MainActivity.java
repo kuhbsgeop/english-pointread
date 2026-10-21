@@ -10,6 +10,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
 public final class MainActivity extends Activity {
     private static final String START_URL =
             "https://www.liangziheikeji.com/english-pointread/";
@@ -54,8 +58,23 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
-        if (savedInstanceState == null) webView.loadUrl(START_URL);
+        if (savedInstanceState == null) loadBundledPage();
         else webView.restoreState(savedInstanceState);
+    }
+
+    /** Bundle the updated card UI in the APK; fetch audio/data from the existing site. */
+    private void loadBundledPage() {
+        try (InputStream input = getAssets().open("index.html");
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
+            String html = output.toString("UTF-8");
+            webView.loadDataWithBaseURL(START_URL, html, "text/html", "UTF-8", START_URL);
+        } catch (IOException e) {
+            // If the bundled HTML is missing, preserve a working online fallback.
+            webView.loadUrl(START_URL);
+        }
     }
 
     @Override

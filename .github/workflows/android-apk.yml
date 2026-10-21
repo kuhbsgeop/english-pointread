@@ -6,6 +6,7 @@ on:
       - feature/mobile-immersive-pager-20261021
     paths:
       - 'android-app/**'
+      - 'index.html'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -14,6 +15,7 @@ on:
     branches: [main]
     paths:
       - 'android-app/**'
+      - 'index.html'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -39,6 +41,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Bundle updated card UI
+        run: |
+          mkdir -p android-app/src/main/assets
+          cp index.html android-app/src/main/assets/index.html
       - name: Build test APK
         run: gradle :android-app:assembleDebug --no-daemon
       # Actions artifact quota is full for this account; publish a private
@@ -48,10 +54,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android-app/build/outputs/apk/debug/android-app-debug.apk EnglishPointRead-v1.0.0-test.apk
+          cp android-app/build/outputs/apk/debug/android-app-debug.apk EnglishPointRead-v1.0.1-test.apk
           gh release create "english-pointread-test-${GITHUB_RUN_NUMBER}" \
-            "EnglishPointRead-v1.0.0-test.apk" \
+            "EnglishPointRead-v1.0.1-test.apk" \
             --target "${GITHUB_SHA}" \
-            --title "英语点读 Android 1.0.0 · 测试版 ${GITHUB_RUN_NUMBER}" \
+            --title "英语点读 Android 1.0.1 · 测试版 ${GITHUB_RUN_NUMBER}" \
             --notes "独立英语点读 App 的 Android debug 测试安装包（CI 临时签名）；不是正式发布版。不得与银享惠应用混用。" \
             --prerelease

@@ -1,0 +1,36 @@
+name: English Point Read Android APK
+on:
+  push:
+    branches:
+      - main
+      - feature/mobile-immersive-pager-20261021
+    paths:
+      - 'android-app/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build test APK
+        run: gradle :android-app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EnglishPointRead-debug-APK
+          path: android-app/build/outputs/apk/debug/android-app-debug.apk
+          retention-days: 14
+          if-no-files-found: error

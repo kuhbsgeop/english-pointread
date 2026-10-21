@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f5f7" />
     <link rel="icon" href="data:," />
     <title>英语沟通过雅思</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -541,6 +542,115 @@
         .pager-slide .practice-panel.pager-practice {width:100%;max-width:none;min-height:100%;margin:0;padding:14px;border:0;border-radius:0}
         .pager-slide .practice-panel.pager-practice .practice-controls .ctl {font-size:12px;min-height:40px;padding:6px 10px}
       }
+
+      /* Apple-inspired card reading, scoped to the English learning app. */
+      :root {
+        --ios-glass:rgba(255,255,255,.86);--ios-canvas:#f5f5f7;--ios-card:#fff;
+        --ios-elev:0 12px 44px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.035);
+        --ios-ring:rgba(255,255,255,.8);--ios-blue:#007aff;
+      }
+      @media (prefers-color-scheme:dark) {
+        :root[data-theme="auto"] {
+          --ios-glass:rgba(29,30,34,.88);--ios-canvas:#0b0d12;--ios-card:#1c1d21;
+          --ios-elev:0 14px 45px rgba(0,0,0,.3);--ios-ring:rgba(255,255,255,.09);--ios-blue:#69a9ff;
+          --bg:#0b0d12;--surface:#1c1d21;--surface-2:#2a2b31;--ink:#f5f5f7;--muted:#a3a4ae;
+          --line:#37383f;--accent:#61dca8;--accent-soft:#173b2e;--b-soft:#38251d;--amber-soft:#392c17;
+          --shadow:0 2px 12px rgba(0,0,0,.25);
+        }
+      }
+      :root[data-theme="dark"] {
+        color-scheme:dark;--ios-glass:rgba(29,30,34,.88);--ios-canvas:#0b0d12;--ios-card:#1c1d21;
+        --ios-elev:0 14px 45px rgba(0,0,0,.3);--ios-ring:rgba(255,255,255,.09);--ios-blue:#69a9ff;
+        --bg:#0b0d12;--surface:#1c1d21;--surface-2:#2a2b31;--ink:#f5f5f7;--muted:#a3a4ae;
+        --line:#37383f;--accent:#61dca8;--accent-soft:#173b2e;--b-soft:#38251d;--amber-soft:#392c17;
+        --shadow:0 2px 12px rgba(0,0,0,.25);
+      }
+      :root[data-theme="light"] {
+        color-scheme:light;--ios-glass:rgba(255,255,255,.86);--ios-canvas:#f5f5f7;--ios-card:#fff;
+        --ios-elev:0 12px 44px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.035);
+        --ios-ring:rgba(255,255,255,.8);--ios-blue:#007aff;
+        --bg:#f5f5f7;--surface:#fff;--surface-2:#f2f2f7;--ink:#1c1c1e;--muted:#67676f;
+        --line:#e5e5ea;--accent:#0e7a5f;--accent-soft:#e2f2ec;--b-soft:#fbeede;--amber-soft:#fdf0d5;
+        --shadow:0 2px 9px rgba(29,36,33,.06);
+      }
+      .pager {
+        background:var(--ios-canvas);
+        font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Noto Sans SC",sans-serif;
+      }
+      .pager-head {
+        background:var(--ios-glass)!important;
+        -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+        border-bottom:1px solid var(--ios-ring)!important;
+        padding-left:16px!important;padding-right:16px!important;
+        min-height:calc(54px + env(safe-area-inset-top));
+      }
+      .pager-head .pager-title {letter-spacing:-.025em;font-weight:650!important}
+      .pager-head .pager-close,.theme-toggle {
+        appearance:none;-webkit-appearance:none;border:0;background:var(--surface-2);color:var(--ink);
+        width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border-radius:14px;
+        font:600 24px/1 -apple-system,BlinkMacSystemFont,sans-serif;
+        display:inline-grid;place-items:center;cursor:pointer;
+        transition:transform .16s ease,background .2s ease;
+      }
+      .theme-toggle {font-size:20px}
+      .theme-tab {height:40px;min-height:40px;width:40px;min-width:40px;margin-left:auto;border:1px solid var(--line)}
+      .pager-head .pager-close:active,.theme-toggle:active,
+      .pager-tools button:active,.pager-slide button:active {transform:scale(.94)}
+      .pager-bar {height:3px;background:var(--surface-2)}
+      .pager-bar i {border-radius:0 3px 3px 0;background:var(--ios-blue)}
+      .pager-track {transition:transform .36s cubic-bezier(.2,.78,.2,1)}
+      .pager-tools {
+        background:var(--ios-glass);-webkit-backdrop-filter:saturate(180%) blur(20px);
+        backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--ios-ring);
+      }
+      .pager-tools .pager-mode-btn,.pager-tools .ctl {
+        background:var(--surface-2);color:var(--ink);border:1px solid var(--ios-ring);border-radius:13px;
+      }
+      .pager-tools .pager-mode-btn.on {background:var(--accent-soft);color:var(--accent)}
+      .pager-slide .ph-card,.pager-slide .word-card,.pager-slide .practice-panel.pager-practice {
+        background:var(--ios-card);color:var(--ink);border:1px solid var(--ios-ring);
+        border-radius:22px;box-shadow:var(--ios-elev);overflow:visible;
+      }
+      .pager-slide .ph-sym {letter-spacing:-.03em}
+      .pager-slide .ph-plays {
+        border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+        padding:10px 13px;border-radius:12px;min-height:44px;text-align:left;cursor:pointer;
+      }
+      .pager-slide .ph-plays.playing {background:var(--amber-soft);color:var(--ink)}
+      .pager-slide .word-line,.pager-slide .ph-wordline {border-radius:14px;background:var(--surface-2)}
+      .pager-slide .word-sent,.pager-slide .ph-sent {
+        background:var(--surface-2);border:1px solid var(--line);border-radius:16px;
+      }
+      .pager-slide .card-dlg {border-top:1px solid var(--line);margin-top:15px}
+      .pager-slide .card-dlg .bubble {border-radius:16px}
+      .pager-slide .mini-ctl,.pager-slide .ph-extra {border-radius:12px}
+      .pager-slide .hl,.pager-slide .focus-term,.pager-slide .swap-slot,.pager-slide .topic-lesson-slot {
+        background:var(--accent-soft)!important;color:var(--accent)!important;border-color:var(--accent)!important;
+      }
+      @media (max-width:640px) {
+        .pager-slide {padding:10px 10px 12px!important;min-height:0;overflow-y:auto}
+        .pager-slide .word-card,.pager-slide .ph-card {
+          margin:0 auto 3px;padding:14px 13px 18px;max-width:560px;
+          width:100%;min-height:calc(100% - 3px);
+          border:1px solid var(--ios-ring)!important;border-radius:22px!important;
+          box-shadow:var(--ios-elev)!important;
+        }
+        .pager-slide .practice-panel.pager-practice {
+          border:1px solid var(--ios-ring)!important;border-radius:22px!important;margin:0 auto;padding:15px;
+        }
+        .pager-head {gap:7px!important}
+        .pager-head .pager-title {font-size:15px!important}
+        .pager-head .pager-count {font-size:12px!important}
+        .pager-head .pager-close,.pager-head .theme-toggle {
+          width:40px;min-width:40px;height:40px;min-height:40px;
+        }
+        .pager-tools {min-height:57px;padding:6px 9px calc(6px + env(safe-area-inset-bottom))}
+        .pager-slide .word-en {font-size:clamp(27px,7vw,34px);letter-spacing:-.035em}
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .pager-track,.pager-tools button,.pager-head button {transition:none!important}
+      }
+
     </style>
   </head>
   <body>
@@ -559,6 +669,7 @@
           <button id="spd-normal" class="on" type="button">正常</button>
           <button id="spd-slow" type="button">慢速</button>
         </div>
+        <button class="theme-toggle theme-tab" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
       </nav>
 
       <div class="view" id="view-home">
@@ -651,6 +762,7 @@
       <div class="pager-head">
         <button type="button" class="pager-close" id="pager-close" aria-label="关闭卡片，返回主题" title="返回">‹</button>
         <span class="pager-title" id="pager-title"></span>
+        <button class="theme-toggle" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
         <span class="pager-count" id="pager-count"></span>
       </div>
       <div class="pager-bar" aria-hidden="true"><i id="pager-bar-fill"></i></div>
@@ -668,6 +780,7 @@
       </div>
     </div>
 
+    <p style="max-width:880px;margin:10px auto 28px;padding:0 16px;color:var(--muted);font-size:11px">/ɪ/ 示例发音：<a href="https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg" target="_blank" rel="noopener">Denelson83 / Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>；官方 MP3 转码，未改动原录音。</p>
     <script src="assets/ielts45.js?v=20261021-dialogues-2"></script>
     <script src="assets/topic_learning.js?v=20261021-topic-v1"></script>
     <script>
@@ -824,6 +937,7 @@
           } catch (e) { finish(); }
         };
         player.src = audioUrl(id);
+        player.volume = ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id] ? 0.86 : 1;
         player.playbackRate = slow ? 0.72 : 1;
         var p = player.play();
         if (p && p.catch) p.catch(function () { player.onerror(); });
@@ -842,7 +956,16 @@
           src.buffer = buf;
           src.playbackRate.value = slow ? 0.72 : 1;
           var gain = ctx.createGain();
-          gain.gain.value = 1;
+          var cleanAnswer = ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id];
+          var targetGain = cleanAnswer ? 0.86 : 1;
+          if (cleanAnswer) {
+            gain.gain.setValueAtTime(0, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(targetGain, ctx.currentTime + 0.022);
+            if (buf.duration > 0.15) {
+              gain.gain.setValueAtTime(targetGain, ctx.currentTime + Math.max(.023, (buf.duration - .05) / (slow ? .72 : 1)));
+              gain.gain.linearRampToValueAtTime(0.02, ctx.currentTime + buf.duration / (slow ? .72 : 1));
+            }
+          } else gain.gain.value = 1;
           src.connect(gain);
           gain.connect(masterGain);
           curSource = src;
@@ -975,6 +1098,36 @@
       spdN.addEventListener("click", function () { setSpeed(false); });
       spdS.addEventListener("click", function () { setSpeed(true); });
 
+      var THEME_KEY = "english_ielts_color_mode_v1";
+      var themeMode = "auto";
+      try { themeMode = localStorage.getItem(THEME_KEY) || "auto"; } catch (e) {}
+      if (["auto","light","dark"].indexOf(themeMode) === -1) themeMode = "auto";
+      function applyColorMode() {
+        document.documentElement.setAttribute("data-theme", themeMode);
+        var name = { auto: "跟随系统", light: "浅色", dark: "深色" }[themeMode];
+        var icon = { auto: "◐", light: "☀", dark: "☾" }[themeMode];
+        Array.prototype.forEach.call(document.querySelectorAll(".theme-toggle"), function(btn) {
+          btn.textContent = icon; btn.setAttribute("title", "外观：" + name);
+          btn.setAttribute("aria-label", "外观：" + name + "，点按切换模式");
+        });
+        var dark = themeMode === "dark" || (themeMode === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#0b0d12" : "#f5f5f7");
+      }
+      Array.prototype.forEach.call(document.querySelectorAll(".theme-toggle"), function(btn) {
+        btn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto";
+          try { localStorage.setItem(THEME_KEY, themeMode); } catch (ignored) {}
+          applyColorMode();
+        });
+      });
+      if (window.matchMedia) {
+        var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        if (systemDark.addEventListener) systemDark.addEventListener("change", applyColorMode);
+        else if (systemDark.addListener) systemDark.addListener(applyColorMode);
+      }
+      applyColorMode();
       var SPK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
       /* ================= data ================= */
@@ -1106,11 +1259,11 @@
             ex: [["pen", "钢笔", "x_pen", "e"], ["ten", "十", "x_ten", "e"]],
             s: ["The beds are big.", "床很大。", "d_beds"],
             tip: "e 的短音短促轻快：b-e-d 连起来就是 bed。" },
-          { pat: "i", note: "字母 i 的短音", snd: "ph_v2",
+          { pat: "i", note: "短元音 /ɪ/，不是单词 I /aɪ/", snd: "ph_short_i_verified",
             w: ["big", "大的", "w_big", "i"],
             ex: [["fish", "鱼", "x_fish", "i"], ["sit", "坐", "x_sit", "i"]],
             s: ["The fish is big.", "鱼很大。", "ps_fish"],
-            tip: "i 的短音像轻轻的“衣”，别拉长：b-i-g 连起来就是 big。" },
+            tip: "短 i 发 /ɪ/，比长 /iː/ 更短、更放松；与字母 I /aɪ/ 不同。点音标听单音，点 big 听整词。" },
           { pat: "o", note: "字母 o 的短音", snd: "ph_v6",
             w: ["job", "工作", "w_job", "o"],
             ex: [["hot", "热的", "w_hot", "o"]],
@@ -1437,13 +1590,21 @@
           '<button type="button" class="mini-ctl act-all">整卡读</button>' +
           '<button type="button" class="mini-ctl act-loop">循环×2</button>' +
           "</span></div>" +
-          '<div class="ph-plays"><span class="spk">' + SPK + "</span>" + c.note + "</div>" +
+          '<button type="button" class="ph-plays" aria-label="只听音标发音，不读单词"><span class="spk">' + SPK + "</span>" + c.note + "</button>" +
           '<div class="ph-wordline" role="button" tabindex="0" aria-label="例词 ' + c.w[0] + '">' +
           '<span class="ph-word">' + hlWord(c.w[0], c.w[3]) + '</span><span class="ph-zh">' + c.w[1] + "</span></div>" +
           (extras ? '<div class="ph-extras">' + extras + "</div>" : "") +
           '<span class="ph-sent" role="button" tabindex="0" aria-label="句子 ' + c.s[0] + '">' +
           '<span class="s-en">' + c.s[0] + '</span><span class="s-zh">' + c.s[1] + "</span></span>" +
           '<div class="ph-tip">' + c.tip + "</div>";
+        var phonemeBtn = card.querySelector(".ph-plays");
+        phonemeBtn.addEventListener("click", function (e) { e.stopPropagation(); playClip(c.snd, phonemeBtn); });
+        var phonemeGlyph = card.querySelector(".ph-sym");
+        phonemeGlyph.setAttribute("role", "button");
+        phonemeGlyph.tabIndex = 0;
+        phonemeGlyph.setAttribute("aria-label", "单独播放 " + c.pat + " 的音标发音");
+        phonemeGlyph.addEventListener("click", function (e) { e.stopPropagation(); playClip(c.snd, phonemeGlyph); });
+        phonemeGlyph.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); playClip(c.snd, phonemeGlyph); } });
         var wordRow = card.querySelector(".ph-wordline");
         var sentRow = card.querySelector(".ph-sent");
         /* 发音读 3 遍、例词读 3 遍，听清了再听句子 */

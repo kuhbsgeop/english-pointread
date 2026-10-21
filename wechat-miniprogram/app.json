@@ -4,10 +4,12 @@
   ],
   "window": {
     "navigationBarTitleText": "英语沟通过雅思",
-    "navigationBarBackgroundColor": "#0e7a5f",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#f4f2ec"
+    "navigationBarBackgroundColor": "@navBgColor",
+    "navigationBarTextStyle": "@navText",
+    "backgroundColor": "@pageBg"
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "darkmode": true,
+  "themeLocation": "theme.json"
 }

@@ -1,0 +1,12 @@
+{
+  "light": {
+    "navBgColor": "#f5f5f7",
+    "navText": "black",
+    "pageBg": "#f5f5f7"
+  },
+  "dark": {
+    "navBgColor": "#1c1c1e",
+    "navText": "white",
+    "pageBg": "#0b0d12"
+  }
+}

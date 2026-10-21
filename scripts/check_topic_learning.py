@@ -63,23 +63,21 @@ try:
         assert card.locator(".practice-learning-row").is_visible()
         assert "语法：" in card.locator(".practice-learning-row").inner_text()
         before = page.evaluate("pagerState.topic.practice.getIndex()")
-        card.locator(".practice-option").nth(1).click()
+        card.locator(".practice-option").nth(0).click()
         assert page.evaluate("pagerState.topic.practice.getIndex()") != before
         assert card.locator(".swap-slot").count() >= 1
-        card.get_by_role("button", name="听回答", exact=True).click()
         assert card.locator(".practice-turn.answer").is_visible()
-        card.get_by_role("button", name="还不熟 · 10分钟后练").click()
-        assert "稍后" in card.locator(".lesson-feedback").inner_text()
-        assert page.evaluate("Object.keys(recallProgress).length") >= 1
-        card.get_by_role("button", name="会了 · 间隔复习").click()
-        assert "1 天" in card.locator(".lesson-feedback").inner_text()
-        assert page.evaluate("Object.values(recallProgress).some(x => x.stage === 1)")
+        assert card.locator(".practice-controls button").count() == 5
+        assert card.locator(".practice-option").count() == 3
+        assert card.locator(".practice-card-entry").is_hidden()
+        before = page.evaluate("playToken")
+        card.locator(".practice-panel-head").click()
+        assert page.evaluate("playToken") > before
         before = page.evaluate("playToken")
         page.locator("#pager-topic-once").click()
         assert page.evaluate("playToken") > before
         page.locator("#pager-topic-once").click()
         page.reload(wait_until="domcontentloaded")
-        assert page.evaluate("Object.values(recallProgress).some(x => x.stage === 1)")
         assert not errors, errors[:6]
         browser.close()
 finally:
@@ -87,4 +85,4 @@ finally:
     server.server_close()
 
 print("PASS: 57 topic lessons, 342 audio clips, targeted conversations, highlighted swaps, "
-      "grammar explanations, active recall and persistent review")
+      "grammar explanations, directly visible answers, compact controls and sequential audio")

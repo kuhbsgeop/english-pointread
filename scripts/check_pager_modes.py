@@ -50,20 +50,22 @@ def run():
             assert page.evaluate("pagerState.mode") == "practice"
             assert page.evaluate("pagerState.cards.length") == 1
             assert page.locator("#pager .pager-practice").count() == 1
-            assert page.locator("#pager .practice-option").count() >= 9
+            assert page.locator("#pager .practice-option").count() == 3
             assert page.locator("#pager-topic-once").inner_text() == "▶ 自动问答"
-            assert page.locator("#pager-topic-loop").inner_text() == "↻ 循环问答"
+            assert page.locator("#pager-topic-loop").is_hidden()
             panel = page.locator("#pager .pager-practice")
-            assert panel.locator(".practice-turn.answer").is_hidden()
-            panel.locator("button", has_text="听回答").click()
             assert panel.locator(".practice-turn.answer").is_visible()
+            assert panel.locator(".practice-controls button").count() == 5
+            before = page.evaluate("playToken")
+            page.locator("#pager").focus()
+            page.keyboard.press("Space")
+            assert page.evaluate("playToken") > before
+            before = page.evaluate("playToken")
+            page.keyboard.press("Space")
+            assert page.evaluate("playToken") > before
             page.keyboard.press("ArrowRight")
             assert page.evaluate("pagerState.topic.practice.getIndex()") == 1
-            assert panel.locator(".practice-turn.answer").is_hidden()
-            page.locator("#pager-topic-loop").click()
-            assert page.locator("#pager-topic-loop").get_attribute("class").find("on") >= 0
-            page.locator("#pager-topic-loop").click()
-            assert "on" not in page.locator("#pager-topic-loop").get_attribute("class").split()
+            assert panel.locator(".practice-turn.answer").is_visible()
 
             # Refresh stays in the exact practice mode and question.
             assert page.evaluate("lastPlace.kind") == "pagerMode"
@@ -85,10 +87,10 @@ def run():
             assert page.evaluate("TOPIC_RECORDS.find(t=>t.key===%r).sceneHolder.children.length" % topic) > 0
 
             # Direct entry from theme sections (without a word card) is possible.
-            page.locator("#" + topic + " button", has_text="打开本主题词卡").click()
+            page.locator("#" + topic + " .word-thumb").first.click()
             assert page.evaluate("pagerState.mode") == "words"
             page.locator("#pager-close").click()
-            page.locator("#" + topic + " button", has_text="进入宽屏替换练习").click()
+            page.locator("#" + topic + " .practice-card-entry").click()
             assert page.evaluate("pagerState.mode") == "practice"
             page.locator("#pager-close").click()
 

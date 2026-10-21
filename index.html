@@ -712,12 +712,66 @@
         .practice-panel .practice-controls .ctl {flex:1 1 auto;min-width:0;padding:8px 9px}
         .practice-panel .practice-turn {padding:11px 12px}
       }
+
+      /* Minimal Apple-like bottom navigator. Content reserves space; immersive
+         reader sits above it and has its own non-overlapping controls. */
+      .wrap {padding-bottom:calc(94px + env(safe-area-inset-bottom));}
+      .intro {padding:12px 0 8px;text-align:center;}
+      .intro h1 {font-size:clamp(20px,4vw,25px);margin:0;letter-spacing:-.035em;}
+      .intro .resume-note {font-size:12px;}
+      nav.tabs {
+        position:fixed;top:auto;bottom:0;left:0;right:0;
+        z-index:45;margin:0;padding:8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+        background:var(--ios-glass,var(--surface));
+        -webkit-backdrop-filter:saturate(180%) blur(22px);
+        backdrop-filter:saturate(180%) blur(22px);
+        border-top:1px solid var(--line);border-bottom:0;
+        flex-wrap:nowrap;gap:5px;justify-content:center;box-shadow:0 -5px 24px rgba(0,0,0,.05);
+      }
+      nav.tabs .tab-btn {padding:9px 11px;border-radius:12px;min-height:42px;
+        flex:0 1 auto;font-size:12px;white-space:nowrap;}
+      nav.tabs .speed-toggle {margin-left:3px;flex-shrink:0;border-radius:12px;}
+      nav.tabs .speed-toggle button {padding:7px 8px;min-height:40px;font-size:11px;}
+      nav.tabs .theme-toggle {width:39px;min-width:39px;min-height:40px;height:40px;margin-left:1px;border-radius:12px;}
+      @media (max-width:375px) {
+        nav.tabs {gap:3px;padding-left:5px;padding-right:5px;}
+        nav.tabs .tab-btn {padding:8px 6px;font-size:11px;}
+        nav.tabs .speed-toggle button {padding:7px 5px;font-size:10px;}
+        nav.tabs .theme-toggle {width:35px;min-width:35px;}
+      }
+      #view-words .view-head {padding-top:6px;}
+      #view-words .view-head .tag {display:none;}
+      #view-words #topic-directory {margin:10px 0 18px;padding:12px;
+        background:var(--surface);border:1px solid var(--line);border-radius:19px;}
+      #view-words .topic-directory-heading {margin-bottom:8px;font-size:14px;}
+      #view-words .topic-search {width:100%;min-height:44px;border-radius:13px;}
+      #topic-directory-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;margin-top:10px;}
+      #topic-directory-list .topic-directory-batch {display:contents;}
+      #topic-directory-list .topic-directory-number {display:none;}
+      #topic-directory-list .topic-directory-items {display:contents;}
+      #topic-directory-list .topic-link {display:flex;align-items:center;justify-content:space-between;
+        gap:8px;text-align:left;width:100%;min-width:0;min-height:44px;padding:10px 12px;
+        border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+        color:var(--ink);font-size:13px;font-weight:600;line-height:1.35;}
+      #topic-directory-list .topic-link::after {content:"›";font-size:17px;color:var(--muted);flex-shrink:0;}
+      #topic-directory-list .topic-link:hover,#topic-directory-list .topic-link:focus-visible {
+        border-color:var(--accent);background:var(--accent-soft);}
+      #topic-directory-list .topic-link[hidden],
+      #topic-directory-list .topic-directory-batch[hidden],
+      #word-groups[hidden],#view-words .words-globals[hidden] {display:none!important;}
+      @media (max-width:345px) {
+        #topic-directory-list {grid-template-columns:minmax(0,1fr);}
+      }
+      .pager {z-index:70;}
+      .pager-head {min-height:54px;}
+      @media (prefers-reduced-motion:reduce) {
+        nav.tabs .tab-btn {transition:none;}
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header class="intro">
-        <span class="issue">第 1 期</span>
         <h1>英语沟通过雅思</h1>
         <p class="resume-note" id="resume-note" role="status" hidden>已恢复上次学习位置，按空格继续播放。</p>
       </header>
@@ -804,17 +858,16 @@
           <h2>高频词</h2>
           <span class="tag">1267 个 · 57 个主题</span>
         </div>
-        <p class="view-note">选一个主题，点词听音，直接看问答和替换表达；左右翻卡，点空白或按空格顺序朗读。</p>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
           <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span></div>
           <input class="topic-search" id="topic-search" type="search" placeholder="搜索主题、日常词或雅思单词" aria-label="搜索词汇主题">
           <div id="topic-directory-list"></div>
         </nav>
-        <div class="words-globals">
+        <div class="words-globals" hidden aria-hidden="true">
           <button class="ctl" id="words-auto" type="button">▶ 自动播放全部</button>
           <button class="ctl" id="words-loop" type="button">循环读全部</button>
         </div>
-        <div id="word-groups"></div>
+        <div id="word-groups" hidden aria-hidden="true"></div>
         <div id="words-bank" hidden></div>
       </div>
     </div>
@@ -1879,6 +1932,7 @@
         var directoryLabel = document.createElement("span");
         directoryLabel.className = "topic-directory-number";
         directoryLabel.textContent = String(batchIndex + 1).padStart(2, "0");
+        directoryLabel.hidden = true; // Directory keeps topic titles, not batch indices.
         directorySection.appendChild(directoryLabel);
         var directoryItems = document.createElement("div");
         directoryItems.className = "topic-directory-items";
@@ -1907,14 +1961,20 @@
           var directoryButton = document.createElement("button");
           directoryButton.type = "button";
           directoryButton.className = "topic-link";
-          directoryButton.textContent = g.name + " · " + g.words.length;
+          var shortTitle = g.name.replace(/^\s*(?:第[一二三四五六七八九十百\d]+[课组篇单元节章]?|\d+[.、：:）)\-])\s*/g, "").trim();
+          shortTitle = shortTitle.replace(/^(?:高频词(?:汇)?|主题|雅思|在线学习|核心动词|动作动词|日常名词)\s*[·:：—-]\s*/g, "").trim();
+          shortTitle = shortTitle.replace(/话题$/, "").trim();
+          directoryButton.textContent = shortTitle || g.name;
+          directoryButton.title = g.name + " · " + g.words.length + " 词";
+
           directoryButton._topicRecord = topicRecord;
           directoryButton.addEventListener("click", function () {
             showView("words");
-            topicSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
             var active = topicDirectoryList.querySelectorAll(".topic-link");
             for (var n = 0; n < active.length; n++) active[n].classList.remove("active");
             directoryButton.classList.add("active");
+            /* Enter learning immediately; last studied card is resumed on revisit. */
+            openTopicPager(topicRecord, "words");
           });
           directoryItems.appendChild(directoryButton);
           var grid = document.createElement("div");
@@ -1947,7 +2007,7 @@
               '<span class="t-ipa">' + (w[1] ? '/' + w[1] + '/' : '点读发音') + '</span><span class="t-zh">' + w[2] + "</span>";
             (function (cardEl) {
               thumb.addEventListener("click", function () {
-                openPager("高频词 · " + String(batchIndex + 1).padStart(2, "0"), batchCards, batchCards.indexOf(cardEl));
+                openTopicPager(topicRecord, "words", topicRecord.cards.indexOf(cardEl));
               });
             })(card);
             grid.appendChild(thumb);

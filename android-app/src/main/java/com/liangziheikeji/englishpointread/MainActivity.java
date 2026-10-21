@@ -18,6 +18,7 @@ public final class MainActivity extends Activity {
     private static final String START_URL =
             "https://www.liangziheikeji.com/english-pointread/";
     private WebView webView;
+    private UpdateManager updater;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +61,8 @@ public final class MainActivity extends Activity {
         });
         if (savedInstanceState == null) loadBundledPage();
         else webView.restoreState(savedInstanceState);
+        updater = new UpdateManager(this);
+        updater.check();
     }
 
     /** Bundle the updated card UI in the APK; fetch audio/data from the existing site. */
@@ -100,6 +103,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (updater != null) updater.stop();
         if (webView != null) {
             webView.stopLoading();
             webView.destroy();

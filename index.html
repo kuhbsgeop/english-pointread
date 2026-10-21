@@ -674,6 +674,37 @@
         border-radius:12px;font-size:12px;white-space:nowrap}
       .practice-panel .practice-controls .practice-auto-qa {background:var(--accent-soft);color:var(--accent)}
       .practice-panel .practice-status {font-size:11px;line-height:1.5;margin-top:9px}
+      .practice-panel-head .practice-page-tag {margin-left:auto;padding:6px 9px;
+        background:var(--accent-soft);color:var(--accent);border-radius:10px;
+        font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;}
+      .practice-mini-progress {height:3px;overflow:hidden;border-radius:3px;
+        background:var(--surface-2);margin:0 0 9px;}
+      .practice-mini-progress i {display:block;height:100%;background:var(--accent);
+        border-radius:3px;transition:width .26s ease;}
+      .practice-swap-in .practice-turn,.practice-swap-in .practice-learning-row,
+      .practice-swap-in .practice-option.on {
+        animation:practiceEnter .26s cubic-bezier(.18,.8,.25,1) both;
+      }
+      .practice-swap-in .practice-turn.answer {animation-delay:.03s;}
+      @keyframes practiceEnter {
+        from {opacity:.4;transform:translateX(16px) scale(.987)}
+        to {opacity:1;transform:translateX(0) scale(1)}
+      }
+      .practice-panel[data-turn-direction="prev"].practice-swap-in .practice-turn,
+      .practice-panel[data-turn-direction="prev"].practice-swap-in .practice-learning-row,
+      .practice-panel[data-turn-direction="prev"].practice-swap-in .practice-option.on {
+        animation-name:practiceEnterPrev;
+      }
+      @keyframes practiceEnterPrev {
+        from {opacity:.4;transform:translateX(-16px) scale(.987)}
+        to {opacity:1;transform:translateX(0) scale(1)}
+      }
+      @media (prefers-reduced-motion:reduce) {
+        .practice-swap-in .practice-turn,.practice-swap-in .practice-learning-row,
+        .practice-swap-in .practice-option.on {animation:none!important;}
+        .practice-mini-progress i {transition:none!important;}
+      }
+
       .practice-panel .practice-learning-row {border-radius:13px;line-height:1.6}
       .practice-panel .practice-zh {margin-top:3px}
       @media (max-width:640px) {
@@ -2162,43 +2193,55 @@
       });
       function makeTopicDeck(topic) {
         var deck = [], questionSeen = {};
+        var themeWords = {};
+        topic.group.words.forEach(function (word) {
+          themeWords[word[0].trim().toLowerCase()] = true;
+        });
         var lesson = window.TOPIC_LEARNING && window.TOPIC_LEARNING[TOPIC_RECORDS.indexOf(topic)];
         if (lesson && lesson.title === topic.group.name) {
-          lesson.choices.forEach(function (variant) {
-            deck.push({ q:variant.q, a:variant.a, label:variant.term + ' · ' + variant.zh,
+          /* Use the theme's pre-recorded, grammar-checked substitutions first.
+             Never replace text inside a template without matching the verb and audio. */
+          var choices = lesson.choices.slice().sort(function (a, b) {
+            return Number(!!themeWords[b.term.trim().toLowerCase()]) -
+              Number(!!themeWords[a.term.trim().toLowerCase()]);
+          });
+          choices.forEach(function (variant) {
+            var inTheme = !!themeWords[variant.term.trim().toLowerCase()];
+            deck.push({ q:variant.q, a:variant.a, label:variant.term + " · " + variant.zh,
               term:variant.term, termZh:variant.zh, grammar:lesson.grammar,
-              explain:lesson.explain, frame:lesson.qTemplate + ' / ' + lesson.aTemplate, variant:true });
+              explain:lesson.explain, frame:lesson.qTemplate + " / " + lesson.aTemplate,
+              source:inTheme ? "主题词替换" : "拓展替换", variant:true });
+            questionSeen[variant.q[0].toLowerCase().trim()] = true;
           });
         }
-        function add(q, a, label, term) {
+        function add(q, a, label, term, source) {
           if (!q || !a || !q[0] || !a[0] || !q[2] || !a[2]) return;
           var normalized = q[0].toLowerCase().trim();
           if (questionSeen[normalized]) return;
           questionSeen[normalized] = true;
-          deck.push({ q: q, a: a, label: label, term: term || "", variant:false });
+          deck.push({ q:q, a:a, label:label, term:term || "",
+            source:source || "真实场景", variant:false });
         }
+        /* Every theme word with an actual recorded Q/A gets a matching practice
+           entry; unlike blind string substitution, its sentence and tense are
+           already authored and can be played without invented audio. */
+        topic.group.words.forEach(function (word) {
+          var pair = WORD_DIALOGUES[word[0].toLowerCase()];
+          if (pair && pair.length >= 2)
+            add(pair[0], pair[1], word[0] + " · " + word[2], word[0], "主题词问答");
+        });
         topic.dialogueIndexes.forEach(function (di) {
           var d = DIALOGUES[di], picked = 0;
           for (var i = 0; i < d.lines.length - 1 && picked < 2; i += 2) {
             var first = d.lines[i], next = d.lines[i+1];
-            add([first[1],first[2],first[3]], [next[1],next[2],next[3]], "场景 " + (picked+1));
+            add([first[1],first[2],first[3]], [next[1],next[2],next[3]],
+              "场景 " + (picked+1), "", "真实场景");
             picked++;
           }
         });
-        /* 均匀抽取前、中、后不同的核心词，避免总练同几个开头词。 */
-        var len = topic.group.words.length, picks = 0;
-        for (var step = 0; step < 16 && picks < 9; step++) {
-          var idx = Math.min(len-1, Math.floor((step + 0.47) * len / 16));
-          var w = topic.group.words[idx];
-          var pair = WORD_DIALOGUES[w[0].toLowerCase()];
-          if (!pair || pair.length < 2) continue;
-          var before = deck.length;
-          add(pair[0], pair[1], w[0] + " · " + w[2], w[0]);
-          if (deck.length > before) picks++;
-        }
         return deck;
       }
-      function makeTopicPractice(topic) {
+            function makeTopicPractice(topic) {
         var deck = makeTopicDeck(topic);
         if (!deck.length) return;
         var box = document.createElement("div");
@@ -2219,8 +2262,18 @@
           openTopicPager(topic, "practice");
         });
         boxHead.appendChild(boxTitle);
+        var pageTag = document.createElement("span");
+        pageTag.className = "practice-page-tag";
+        pageTag.setAttribute("aria-live", "polite");
+        boxHead.appendChild(pageTag);
         boxHead.appendChild(openCard);
         box.appendChild(boxHead);
+        var progress = document.createElement("div");
+        progress.className = "practice-mini-progress";
+        progress.setAttribute("aria-hidden", "true");
+        var progressFill = document.createElement("i");
+        progress.appendChild(progressFill);
+        box.appendChild(progress);
         var variants = document.createElement("div");
         variants.className = "practice-options";
         var question = document.createElement("div");
@@ -2273,7 +2326,7 @@
             learning.hidden = false;
             learning.textContent = "";
             var label = document.createElement("strong");
-            label.textContent = "替换表达 · " + one.term + "（" + one.termZh + "）";
+            label.textContent = one.source + " · " + one.term + "（" + one.termZh + "）";
             var grammar = document.createElement("div");
             grammar.textContent = "语法：" + one.grammar + "。 " + one.explain;
             var frame = document.createElement("div");
@@ -2281,18 +2334,36 @@
             learning.appendChild(label); learning.appendChild(grammar); learning.appendChild(frame);
           } else {
             learning.hidden = !one.term;
-            learning.textContent = one.term ? "核心词：" + one.term : "";
+            learning.textContent = "";
+            if (one.term) {
+              var emphasis = document.createElement("strong");
+              emphasis.appendChild(document.createTextNode(one.source + "："));
+              var highlighted = document.createElement("span");
+              highlighted.className = "swap-slot";
+              highlighted.textContent = one.term;
+              emphasis.appendChild(highlighted);
+              learning.appendChild(emphasis);
+            }
           }
           recall.textContent = "";
           if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
             pagerCount.textContent = (cur + 1) + " / " + deck.length;
             pagerBarFill.style.width = (100 * (cur + 1) / deck.length) + "%";
           }
-          status.textContent = "第 " + (cur+1) + " / " + deck.length + " 组 · " + one.label + " · 点空白顺序听问答";
+          pageTag.textContent = (cur + 1) + " / " + deck.length;
+          progressFill.style.width = ((cur + 1) * 100 / deck.length) + "%";
+          status.textContent = one.source + " · " + one.label + " · 左右滑动换组，空白点读";
         }
         function select(i) {
+          var previous = cur;
           cur = (i + deck.length) % deck.length;
           render();
+          if (previous !== cur) {
+            box.dataset.turnDirection = i < previous ? "prev" : "next";
+            box.classList.remove("practice-swap-in");
+            box.getBoundingClientRect();
+            box.classList.add("practice-swap-in");
+          }
           if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
             rememberPlace({kind:"pagerMode",mode:"practice",topic:topic.key,index:0,option:cur});
           } else {
@@ -2930,27 +3001,32 @@
       function dragStart(e) {
         if (!pagerState) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, locked: false };
+        drag = { id:e.pointerId, x0:e.clientX, y0:e.clientY, dx:0, locked:false, startAt:Date.now() };
       }
       function dragMove(e) {
         if (!drag || e.pointerId !== drag.id || !pagerState) return;
         var dx = e.clientX - drag.x0;
         var dy = e.clientY - drag.y0;
         if (!drag.locked) {
-          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-          drag.locked = Math.abs(dx) > Math.abs(dy);
-          if (drag.locked) pagerTrack.classList.add("dragging");
+          if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+          drag.locked = Math.abs(dx) > Math.abs(dy) * 1.05;
+          if (drag.locked) {
+            pagerTrack.classList.add("dragging");
+            try { pagerView.setPointerCapture(e.pointerId); } catch (ignored) {}
+          }
         }
         if (!drag.locked) return;
-        var n = pagerState.cards.length;
-        var idx = pagerState.idx;
-        if ((idx === 0 && dx > 0) || (idx === n - 1 && dx < 0)) dx = dx * 0.35;
+        var practicing = pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice;
+        var n = practicing ? practicing.deck.length : pagerState.cards.length;
+        var idx = practicing ? practicing.getIndex() : pagerState.idx;
+        if (!practicing && ((idx === 0 && dx > 0) || (idx === n - 1 && dx < 0))) dx = dx * 0.35;
         drag.dx = dx;
         var w = pagerView.clientWidth || window.innerWidth;
         pagerTrack.style.transform = "translateX(" + (-idx * w + dx) + "px)";
       }
       function dragEnd(e) {
         if (!drag || (e && e.pointerId !== drag.id)) return;
+        var gesture = drag;
         var wasLocked = drag.locked;
         var dx = drag.dx;
         drag = null;
@@ -2958,8 +3034,12 @@
         if (!pagerState) return;
         if (wasLocked) {
           suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 160);
           var w = pagerView.clientWidth || window.innerWidth;
-          var th = Math.max(48, w * 0.18);
+          var th = Math.max(20, Math.min(30, w * .07));
+          var quickFlick = Math.abs(dx) >= 16 &&
+            Math.abs(dx) / Math.max(1, Date.now() - gesture.startAt) >= .27;
+          if (quickFlick) th = 16;
           if (pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice) {
             var practicing = pagerState.topic.practice;
             if (dx <= -th) practicing.select(practicing.getIndex() + 1, true);
@@ -2978,7 +3058,7 @@
       pagerView.addEventListener("pointerdown", dragStart);
       pagerView.addEventListener("pointermove", dragMove);
       pagerView.addEventListener("pointerup", dragEnd);
-      pagerView.addEventListener("pointercancel", dragEnd);
+      pagerView.addEventListener("pointercancel", function (e) { if (drag) drag.dx = 0; dragEnd(e); });
       /* 拖动松手后浏览器还会补发一次 click，吞掉它，免得误触卡片点读 */
       pagerView.addEventListener("click", function (e) {
         if (suppressClick) {

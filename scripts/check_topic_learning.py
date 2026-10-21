@@ -63,7 +63,7 @@ try:
         assert card.locator(".practice-learning-row").is_visible()
         assert "语法：" in card.locator(".practice-learning-row").inner_text()
         before = page.evaluate("pagerState.topic.practice.getIndex()")
-        card.locator(".practice-option").nth(0).click()
+        card.locator(".practice-option").nth(2).click()
         assert page.evaluate("pagerState.topic.practice.getIndex()") != before
         assert card.locator(".swap-slot").count() >= 1
         assert card.locator(".practice-turn.answer").is_visible()

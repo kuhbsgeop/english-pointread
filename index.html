@@ -867,6 +867,22 @@
         font-size:12px;line-height:1.5;cursor:pointer;}
       #pager-history-items button:active {background:var(--accent-soft);transform:scale(.985);}
       #pager-history-items p {font-size:12px;color:var(--muted);}
+      /* Bottom tabs: Home first; no display-mode control outside learning cards. */
+      nav.tabs {justify-content:space-evenly;gap:6px;}
+      nav.tabs .tab-btn {flex:1 1 0;max-width:190px;min-height:58px!important;}
+      .view#view-phonics,.view#view-words {padding-top:5px;}
+      .phoneme-audio-credit {font-size:11px;color:var(--muted);margin-top:10px;
+        border-top:1px solid var(--line);padding-top:7px;}
+      .phoneme-audio-credit summary {display:inline-grid;place-items:center;cursor:pointer;
+        width:26px;height:26px;border:1px solid var(--line);border-radius:9px;list-style:none;
+        background:var(--surface-2);color:var(--muted);font-size:14px;}
+      .phoneme-audio-credit summary::-webkit-details-marker {display:none;}
+      .phoneme-audio-credit[open] summary {margin-bottom:7px;background:var(--accent-soft);color:var(--accent);}
+      .phoneme-audio-credit a {color:var(--accent);}
+      @media (max-width:375px) {
+        nav.tabs .tab-btn {max-width:none;font-size:11px!important;}
+      }
+#tab-flashcards::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");}
     </style>
   </head>
   <body>
@@ -874,10 +890,9 @@
       <span id="resume-note" class="sr-only" role="status" hidden></span>
 
       <nav class="tabs" aria-label="本页导航">
+        <button class="tab-btn on" id="tab-flashcards" type="button" aria-label="首页" aria-current="page">首页</button>
         <button class="tab-btn" id="tab-phonics" type="button">自然拼读</button>
         <button class="tab-btn" id="tab-words" type="button">高频词</button>
-        <button class="tab-btn" id="tab-flashcards" type="button">复习卡</button>
-        <button class="theme-toggle theme-tab" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
       </nav>
 
       <div class="view" id="view-home">
@@ -935,17 +950,11 @@
       </div>
 
       <div class="view" id="view-phonics" hidden>
-        <div class="view-head">
-          <button class="back-btn" type="button" data-back>← 返回</button>
-        </div>
         <div id="phonics-groups"></div>
         <div id="phonics-bank" hidden></div>
       </div>
 
       <div class="view" id="view-words" hidden>
-        <div class="view-head">
-          <button class="back-btn" type="button" data-back>← 返回</button>
-        </div>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
           <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span></div>
           <input class="topic-search" id="topic-search" type="search" placeholder="搜索主题、日常词或雅思单词" aria-label="搜索词汇主题">
@@ -991,7 +1000,6 @@
       </div>
     </div>
 
-    <p style="max-width:880px;margin:10px auto 28px;padding:0 16px;color:var(--muted);font-size:11px">/ɪ/ 示例发音：<a href="https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg" target="_blank" rel="noopener">Denelson83 / Wikimedia Commons</a>，<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>；官方 MP3 转码，未改动原录音。</p>
     <script src="assets/ielts45.js?v=20261021-dialogues-2"></script>
     <script src="assets/topic_learning.js?v=20261021-topic-v1"></script>
     <script>
@@ -1874,6 +1882,35 @@
           repIds.push.apply(repIds, card._dlgEl._ids);
           repEls.push.apply(repEls, card._dlgEl._els);
           card.setAttribute("aria-label", "拼读规律 " + c.pat + "，例词 " + c.w[0] + "。点按整卡顺序播放：发音三遍、例词三遍、句子、小对话");
+        }
+        if (c.snd === "ph_short_i_verified") {
+          var credit = document.createElement("details");
+          credit.className = "phoneme-audio-credit";
+          var info = document.createElement("summary");
+          info.setAttribute("aria-label", "查看此音标录音的来源和授权");
+          info.title = "音标录音来源和授权";
+          info.textContent = "ⓘ";
+          credit.appendChild(info);
+          var author = document.createElement("span");
+          author.textContent = "音源 Denelson83 · ";
+          credit.appendChild(author);
+          var sourceLink = document.createElement("a");
+          sourceLink.href = "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg";
+          sourceLink.textContent = "Wikimedia Commons";
+          sourceLink.target = "_blank";
+          sourceLink.rel = "noopener";
+          credit.appendChild(sourceLink);
+          credit.appendChild(document.createTextNode(" · "));
+          var licenseLink = document.createElement("a");
+          licenseLink.href = "https://creativecommons.org/licenses/by-sa/3.0/";
+          licenseLink.textContent = "CC BY-SA 3.0";
+          licenseLink.target = "_blank";
+          licenseLink.rel = "noopener";
+          credit.appendChild(licenseLink);
+          credit.appendChild(document.createTextNode(" · 官方 MP3 转码，未改原录音"));
+          credit.addEventListener("click", function (e) { e.stopPropagation(); });
+          credit.addEventListener("keydown", function (e) { e.stopPropagation(); });
+          card.appendChild(credit);
         }
         card._playFull = playAll;
         card._fullIds = repIds;
@@ -3325,7 +3362,12 @@
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
         for (var k in tabBtns) {
-          if (tabBtns[k]) tabBtns[k].classList.toggle("on", k === name || k === anchorId);
+          if (tabBtns[k]) {
+            var selected = k === name || k === anchorId || (k === "flashcards" && name === "home");
+            tabBtns[k].classList.toggle("on", selected);
+            if (selected) tabBtns[k].setAttribute("aria-current", "page");
+            else tabBtns[k].removeAttribute("aria-current");
+          }
         }
         if (anchorId) {
           var t = document.getElementById(anchorId);

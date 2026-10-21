@@ -494,6 +494,53 @@
         .fc-zh { font-size: 30px; }
         .fc-en { font-size: 34px; }
       }
+
+      /* 沉浸式翻卡：仅留一行主题导航及一行简洁工具，卡片占余下全屏。 */
+      .pager-head {flex-wrap:nowrap;gap:9px}
+      .pager-head .pager-close {order:-1;width:44px;min-width:44px;height:44px;border-radius:12px;padding:0;font-size:30px;line-height:1}
+      .pager-head .pager-title {flex:1 1 auto;min-width:0}
+      .pager-head .pager-count {flex:0 0 auto;margin-left:auto;font-variant-numeric:tabular-nums}
+      .pager-tools {display:flex;justify-content:center;align-items:center;gap:12px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);flex:0 0 auto}
+      .pager-tools .pager-modes {display:flex;flex:0 0 auto;gap:4px;align-items:center;justify-content:center}
+      .pager-tools .pager-modes[hidden] {display:none}
+      .pager-tools .pager-topic-actions {order:initial;display:flex;flex:0 0 auto;flex-wrap:nowrap;margin:0;width:auto;gap:6px;justify-content:center}
+      .pager-tools .pager-topic-count {display:none}
+      .pager-tools .ctl {min-width:44px;min-height:42px;padding:5px 9px}
+      .pager-tools #pager-topic-once,.pager-tools #pager-topic-loop {font-size:0;width:46px;border-radius:12px;padding:0}
+      .pager-tools #pager-topic-once::before {content:"▶";font-size:18px}
+      .pager-tools #pager-topic-loop::before {content:"↻";font-size:24px}
+      .pager-tools #pager-topic-once.on::before,.pager-tools #pager-topic-loop.on::before {content:"■";font-size:16px}
+      .pager-slide .card-actions .act-all,.pager-slide .card-actions .act-loop,.pager-slide .card-dlg-head .card-actions .mini-ctl {font-size:0;min-width:38px;width:38px;min-height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+      .pager-slide .card-actions .act-all::before,.pager-slide .card-dlg-head .card-actions .mini-ctl:first-child::before {content:"▶";font-size:15px}
+      .pager-slide .card-actions .act-loop::before,.pager-slide .card-dlg-head .card-actions .mini-ctl:last-child::before {content:"↻";font-size:20px}
+      .pager-slide .card-actions .mini-ctl.on::before {content:"■"!important;font-size:15px!important}
+      @media (max-width:640px) {
+        .pager-head {padding:calc(4px + env(safe-area-inset-top)) 10px 4px;min-height:calc(52px + env(safe-area-inset-top))}
+        .pager-head .pager-title {flex-basis:0;font-size:15px;font-weight:800}
+        .pager-head .pager-count {font-size:13px}
+        .pager-tools {min-height:50px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+        .pager-tools .pager-mode-btn {display:inline-grid;place-items:center;min-width:42px;min-height:42px;padding:0;font-size:15px;border-radius:12px}
+        .pager-tools .pager-topic-actions {order:initial;width:auto;margin:0;gap:6px}
+        .pager-view {min-height:0}
+        .pager-slide {padding:0 0 6px;min-height:0;width:100%}
+        .pager-slide .word-card,.pager-slide .ph-card {flex:1 0 auto;width:100%;max-width:none;min-height:100%;margin:0;padding:12px 15px 18px;border:0;border-radius:0;box-shadow:none;transform:none}
+        .pager-slide .word-top {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px}
+        .pager-slide .word-top .word-line {min-width:0;grid-column:1;margin:0;padding:5px 0}
+        .pager-slide .word-top .card-actions {grid-column:2;align-self:start;flex-wrap:nowrap;gap:4px}
+        .pager-slide .word-en {font-size:clamp(24px,7vw,31px)}
+        .pager-slide .word-sent {margin:4px 0;padding:13px 12px;border-radius:14px}
+        .pager-slide .word-sent .s-en {font-size:20px;line-height:1.5}
+        .pager-slide .word-study-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 0}
+        .pager-slide .word-study-toolbar .mini-ctl {flex:1 1 0;min-width:0;min-height:40px;padding:6px 9px;font-size:13px}
+        .pager-slide .word-study-toolbar .study-feedback {flex:1 0 100%;min-height:0;font-size:12px}
+        .pager-slide .card-dlg {width:100%;max-width:none;margin:4px 0 0;padding-top:8px}
+        .pager-slide .card-dlg-head .cd-title {font-size:15px}
+        .pager-slide .card-dlg .line {margin:9px 0}
+        .pager-slide .card-dlg .bubble {max-width:88%;padding:9px 11px}
+        .pager-slide .card-dlg .bubble .en {font-size:18px}
+        .pager-slide .practice-panel.pager-practice {width:100%;max-width:none;min-height:100%;margin:0;padding:14px;border:0;border-radius:0}
+        .pager-slide .practice-panel.pager-practice .practice-controls .ctl {font-size:12px;min-height:40px;padding:6px 10px}
+      }
     </style>
   </head>
   <body>
@@ -600,25 +647,24 @@
       </div>
     </div>
 
-    <div class="pager" id="pager" hidden role="dialog" aria-modal="true" aria-label="卡片翻页模式">
+    <div class="pager" id="pager" hidden role="dialog" aria-modal="true" aria-label="全屏点读卡片">
       <div class="pager-head">
+        <button type="button" class="pager-close" id="pager-close" aria-label="关闭卡片，返回主题" title="返回">‹</button>
         <span class="pager-title" id="pager-title"></span>
-        <span class="pager-hint">左右滑动 / 方向键翻页 · 空格播放</span>
         <span class="pager-count" id="pager-count"></span>
-        <div class="pager-modes" id="pager-modes" role="group" aria-label="学习模式" hidden>
-          <button type="button" class="pager-mode-btn on" data-pager-mode="words">① 高频词</button>
-          <button type="button" class="pager-mode-btn" data-pager-mode="practice">② 自动替换练习</button>
-        </div>
-        <div class="pager-topic-actions" role="group" aria-label="当前主题连续点读">
-          <span class="pager-topic-count" id="pager-topic-count"></span>
-          <button class="ctl" type="button" id="pager-topic-once">▶ 整个主题读一遍</button>
-          <button class="ctl" type="button" id="pager-topic-loop">↻ 整个主题循环读</button>
-        </div>
-        <button type="button" class="pager-close" id="pager-close">关闭</button>
       </div>
-      <div class="pager-bar"><i id="pager-bar-fill"></i></div>
-      <div class="pager-view" id="pager-view">
-        <div class="pager-track" id="pager-track"></div>
+      <div class="pager-bar" aria-hidden="true"><i id="pager-bar-fill"></i></div>
+      <div class="pager-view" id="pager-view"><div class="pager-track" id="pager-track"></div></div>
+      <div class="pager-tools" id="pager-tools" role="toolbar" aria-label="点读工具">
+        <div class="pager-modes" id="pager-modes" role="group" aria-label="学习模式" hidden>
+          <button type="button" class="pager-mode-btn on" data-pager-mode="words" aria-label="高频词学习" title="高频词">词</button>
+          <button type="button" class="pager-mode-btn" data-pager-mode="practice" aria-label="自动替换练习" title="替换练习">练</button>
+        </div>
+        <div class="pager-topic-actions" role="group" aria-label="主题连续点读">
+          <span class="pager-topic-count" id="pager-topic-count" aria-hidden="true"></span>
+          <button class="ctl" type="button" id="pager-topic-once" title="连续播放本主题">▶ 整个主题读一遍</button>
+          <button class="ctl" type="button" id="pager-topic-loop" title="循环播放本主题">↻ 整个主题循环读</button>
+        </div>
       </div>
     </div>
 
@@ -1304,7 +1350,7 @@
         box.className = "card-dlg";
         var head = document.createElement("div");
         head.className = "card-dlg-head";
-        head.innerHTML = '<span class="cd-title">小对话 · 含核心词</span>';
+        head.innerHTML = '<span class="cd-title">小对话</span>';
         var acts = document.createElement("span");
         acts.className = "card-actions";
         var bAll = document.createElement("button");
@@ -1557,11 +1603,14 @@
         var listenBlind = document.createElement("button");
         listenBlind.type = "button";
         listenBlind.className = "mini-ctl";
-        listenBlind.textContent = "盲听 · 隐藏英文";
+        listenBlind.textContent = "盲听";
+        listenBlind.setAttribute("aria-label", "盲听，隐藏英文");
         listenBlind.addEventListener("click", function (e) {
           e.stopPropagation();
           var blind = card.classList.toggle("blind-listening");
-          listenBlind.textContent = blind ? "显示英文 · 核对" : "盲听 · 隐藏英文";
+          listenBlind.textContent = blind ? "显示" : "盲听";
+          listenBlind.setAttribute("aria-label", blind ? "显示英文，核对原句" : "盲听，隐藏英文");
+          listenBlind.setAttribute("aria-pressed", String(blind));
         });
         var wordFeedback = document.createElement("span");
         wordFeedback.className = "study-feedback";
@@ -1573,10 +1622,12 @@
             "已掌握 · " + result.hours / 24 + " 天后复习" : "需加强 · 约10分钟后再练";
         }
         var hard = document.createElement("button");
-        hard.className = "mini-ctl"; hard.type = "button"; hard.textContent = "再练一次";
+        hard.className = "mini-ctl"; hard.type = "button"; hard.textContent = "再练";
+        hard.setAttribute("aria-label", "这张卡还不熟，稍后再练");
         hard.addEventListener("click", function(e){e.stopPropagation();wordReview(false);});
         var known = document.createElement("button");
-        known.className = "mini-ctl"; known.type = "button"; known.textContent = "记住了";
+        known.className = "mini-ctl"; known.type = "button"; known.textContent = "记住";
+        known.setAttribute("aria-label", "记住了，加入间隔复习");
         known.addEventListener("click",function(e){e.stopPropagation();wordReview(true);});
         study.appendChild(listenBlind);
         study.appendChild(hard);
@@ -2628,7 +2679,7 @@
         });
         pagerState = state;
         pagerScrollY = window.scrollY || 0;
-        pagerTitle.textContent = title + " · 翻页模式";
+        pagerTitle.textContent = title;
         pagerEl.hidden = false;
         document.body.style.overflow = "hidden";
         setPagerModeUI();

@@ -651,6 +651,36 @@
         .pager-track,.pager-tools button,.pager-head button {transition:none!important}
       }
 
+
+      /* Compact iOS-like topic practice controls and one-tap flip entry. */
+      .practice-panel {background:var(--surface);border-radius:20px;padding:14px 16px;
+        box-shadow:var(--ios-elev,var(--shadow));}
+      .practice-panel-head {display:flex;align-items:center;justify-content:space-between;
+        gap:12px;margin-bottom:10px;min-height:42px;}
+      .practice-panel-head strong {font-size:16px;font-weight:700;letter-spacing:-.02em;}
+      .practice-card-entry {background:var(--accent-soft);color:var(--accent);
+        border:1px solid var(--line);border-radius:12px;min-height:40px;padding:8px 13px;white-space:nowrap;}
+      .pager .practice-card-entry {display:none}
+      .practice-panel .practice-options {margin:8px 0 12px;gap:7px}
+      .practice-panel .practice-option {border-radius:11px;padding:8px 11px;min-height:38px;
+        transition:background .15s ease,transform .15s ease;}
+      .practice-panel .practice-option:active {transform:scale(.96)}
+      .practice-panel .practice-turn {border-radius:14px;cursor:pointer;
+        background:var(--surface-2);padding:12px 13px;margin:8px 0;
+        font-size:clamp(17px,3vw,21px);}
+      .practice-panel .practice-turn.answer {border-left:3px solid var(--accent)}
+      .practice-panel .practice-controls {display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+      .practice-panel .practice-controls .ctl {min-height:40px;padding:7px 11px;
+        border-radius:12px;font-size:12px;white-space:nowrap}
+      .practice-panel .practice-controls .practice-auto-qa {background:var(--accent-soft);color:var(--accent)}
+      .practice-panel .practice-status {font-size:11px;line-height:1.5;margin-top:9px}
+      .practice-panel .practice-learning-row {border-radius:13px;line-height:1.6}
+      .practice-panel .practice-zh {margin-top:3px}
+      @media (max-width:640px) {
+        .practice-panel {padding:13px 12px;border-radius:20px;}
+        .practice-panel .practice-controls .ctl {flex:1 1 auto;min-width:0;padding:8px 9px}
+        .practice-panel .practice-turn {padding:11px 12px}
+      }
     </style>
   </head>
   <body>
@@ -743,7 +773,7 @@
           <h2>高频词</h2>
           <span class="tag">1267 个 · 57 个主题</span>
         </div>
-        <p class="view-note">按主题学习：在同一张词卡完成单词、例句与小对话；进入「自动替换」即可在一块宽敞的练习面板中换词、听问答、开口练习。重点词高亮；可盲听、标记错词并间隔复习。</p>
+        <p class="view-note">选一个主题，点词听音，直接看问答和替换表达；左右翻卡，点空白或按空格顺序朗读。</p>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
           <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span></div>
           <input class="topic-search" id="topic-search" type="search" placeholder="搜索主题、日常词或雅思单词" aria-label="搜索词汇主题">
@@ -940,7 +970,11 @@
         player.volume = ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id] ? 0.86 : 1;
         player.playbackRate = slow ? 0.72 : 1;
         var p = player.play();
-        if (p && p.catch) p.catch(function () { player.onerror(); });
+        if (p && p.catch) p.catch(function () {
+          /* Stop/replace can clear onerror before the play() promise settles. */
+          if (typeof player.onerror === "function") player.onerror();
+          else finish();
+        });
       }
       /* play one clip; onDone fires exactly once when it ends (or fails) */
       function playOne(id, onDone) {
@@ -1903,36 +1937,10 @@
           topicSection.appendChild(grid);
           var lesson = document.createElement("div");
           lesson.className = "topic-learning";
-          var sceneHeading = document.createElement("h4");
-          sceneHeading.textContent = "① 单词、例句、小对话在同一张卡";
-          lesson.appendChild(sceneHeading);
-          var sceneHelp = document.createElement("p");
-          sceneHelp.className = "lesson-sub";
-          sceneHelp.textContent = "打开任一词卡即可听单词、例句和 A/B 小对话；部分词卡还有可展开的雅思场景延伸对话。";
-          lesson.appendChild(sceneHelp);
-          var sceneOpen = document.createElement("button");
-          sceneOpen.type = "button";
-          sceneOpen.className = "mini-ctl";
-          sceneOpen.textContent = "打开本主题词卡 →";
-          sceneOpen.addEventListener("click", function () { openTopicPager(topicRecord, "words"); });
-          lesson.appendChild(sceneOpen);
           topicRecord.sceneHolder = document.createElement("div");
           topicRecord.sceneHolder.className = "topic-scene-grid";
           topicRecord.sceneHolder.hidden = true;
           lesson.appendChild(topicRecord.sceneHolder);
-          var practiceHeading = document.createElement("h4");
-          practiceHeading.textContent = "② 自动替换 · 主题练习";
-          lesson.appendChild(practiceHeading);
-          var practiceHelp = document.createElement("p");
-          practiceHelp.className = "lesson-sub";
-          practiceHelp.textContent = "同一主题换不同词、不同问法。听问题后先自己回答，再听示范；可自动换词和循环。";
-          lesson.appendChild(practiceHelp);
-          var practiceOpen = document.createElement("button");
-          practiceOpen.type = "button";
-          practiceOpen.className = "mini-ctl";
-          practiceOpen.textContent = "进入宽屏替换练习 →";
-          practiceOpen.addEventListener("click", function () { openTopicPager(topicRecord, "practice"); });
-          lesson.appendChild(practiceOpen);
           topicRecord.practiceHolder = document.createElement("div");
           lesson.appendChild(topicRecord.practiceHolder);
           topicSection.appendChild(lesson);
@@ -2196,6 +2204,23 @@
         var box = document.createElement("div");
         box.className = "practice-panel";
         box.dataset.topic = topic.key;
+        var boxHead = document.createElement("div");
+        boxHead.className = "practice-panel-head";
+        var boxTitle = document.createElement("strong");
+        boxTitle.textContent = "替换表达";
+        var openCard = document.createElement("button");
+        openCard.type = "button";
+        openCard.className = "mini-ctl practice-card-entry";
+        openCard.textContent = "▣ 翻卡";
+        openCard.title = "全屏学习，左右滑动切换";
+        openCard.setAttribute("aria-label", "进入全屏卡片练习");
+        openCard.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openTopicPager(topic, "practice");
+        });
+        boxHead.appendChild(boxTitle);
+        boxHead.appendChild(openCard);
+        box.appendChild(boxHead);
         var variants = document.createElement("div");
         variants.className = "practice-options";
         var question = document.createElement("div");
@@ -2211,16 +2236,8 @@
         var recall = document.createElement("div");
         recall.className = "lesson-feedback";
         recall.setAttribute("aria-live", "polite");
-        var extraOptions = document.createElement("details");
-        extraOptions.className = "practice-more-options";
-        var extraSummary = document.createElement("summary");
-        extraSummary.textContent = "更多情景问答";
-        extraOptions.appendChild(extraSummary);
-        var extraVariants = document.createElement("div");
-        extraVariants.className = "practice-options";
-        extraOptions.appendChild(extraVariants);
         var cur = 0;
-        function render(hideAnswer) {
+        function render() {
           var one = deck[cur];
           highlightTerm(question, one.q[0], one.term);
           var qzh = document.createElement("span");
@@ -2232,11 +2249,26 @@
           azh.className = "practice-zh";
           azh.textContent = one.a[1];
           answer.appendChild(azh);
-          answer.hidden = !!hideAnswer;
-          [variants, extraVariants].forEach(function (group) {
-            for (var j = 0; j < group.children.length; j++)
-              group.children[j].classList.toggle("on", Number(group.children[j].dataset.index) === cur);
-          });
+          answer.hidden = false;
+          /* At most three nearby substitutions; all groups remain reachable via arrows/swipes. */
+          variants.textContent = "";
+          for (var offset = -1; offset <= 1; offset++) {
+            (function (index) {
+              var which = (cur + index + deck.length) % deck.length;
+              var chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "practice-option";
+              chip.textContent = deck[which].label;
+              chip.classList.toggle("on", which === cur);
+              chip.addEventListener("click", function (e) {
+                e.stopPropagation();
+                stopPlayback();
+                select(which);
+                playClip(deck[which].q[2], question);
+              });
+              variants.appendChild(chip);
+            })(offset);
+          }
           if (one.variant) {
             learning.hidden = false;
             learning.textContent = "";
@@ -2256,33 +2288,16 @@
             pagerCount.textContent = (cur + 1) + " / " + deck.length;
             pagerBarFill.style.width = (100 * (cur + 1) / deck.length) + "%";
           }
-          status.textContent = "第 " + (cur+1) + " / " + deck.length + " 组 · " + one.label +
-            (hideAnswer ? " · 请先自己回答" : " · 可跟读并替换表达");
+          status.textContent = "第 " + (cur+1) + " / " + deck.length + " 组 · " + one.label + " · 点空白顺序听问答";
         }
-        function select(i, hideAnswer) {
+        function select(i) {
           cur = (i + deck.length) % deck.length;
-          render(hideAnswer);
+          render();
           if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
             rememberPlace({kind:"pagerMode",mode:"practice",topic:topic.key,index:0,option:cur});
           } else {
             rememberPlace({ kind: "topicPractice", topic: topic.key, option: cur });
           }
-        }
-        var displayCount = deck.length;
-        for (var ci = 0; ci < displayCount; ci++) {
-          (function (idx) {
-            var chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "practice-option";
-            chip.dataset.index = String(idx);
-            chip.textContent = deck[idx].label;
-            chip.addEventListener("click", function () {
-              stopPlayback();
-              select(idx, true);
-              playClip(deck[idx].q[2], question);
-            });
-            (idx < 3 ? variants : extraVariants).appendChild(chip);
-          })(ci);
         }
         function button(textValue, fn) {
           var btn = document.createElement("button");
@@ -2291,71 +2306,63 @@
           controls.appendChild(btn);
           return btn;
         }
-        button("上一组", function () { stopPlayback(); select(cur-1, true); playClip(deck[cur].q[2], question); });
-        button("下一组", function () { stopPlayback(); select(cur+1, true); playClip(deck[cur].q[2], question); });
-        button("听回答", function () { answer.hidden = false; playClip(deck[cur].a[2], answer); });
-        button("听问答", function () {
-          answer.hidden = true;
-          playChain([deck[cur].q[2],deck[cur].a[2]], [question,answer], 1500, {
-            onStep: function (i) { if (i === 1) answer.hidden = false; }
+        button("‹ 上一组", function (e) { stopPlayback(); select(cur-1); }).classList.add("practice-prev");
+        button("下一组 ›", function (e) { stopPlayback(); select(cur+1); }).classList.add("practice-next");
+        var currentAudioToken = -1;
+        var pairPlaying = false;
+        function playCurrentPair() {
+          pairPlaying = true;
+          playChain([deck[cur].q[2], deck[cur].a[2]], [question, answer], 950, {
+            onDone: function () { pairPlaying = false; }
           });
-        });
-        var repeatLabel = document.createElement("label");
-        var repeatBox = document.createElement("input");
-        repeatBox.type = "checkbox";
-        repeatLabel.appendChild(repeatBox);
-        repeatLabel.appendChild(document.createTextNode("自动循环"));
+          currentAudioToken = playToken;
+        }
+        function toggleCurrentPair() {
+          if (pairPlaying && currentAudioToken === playToken) {
+            stopPlayback();
+            pairPlaying = false;
+          } else {
+            playCurrentPair();
+          }
+        }
         function auto(replies, forcedLoop) {
           var ids = [], els = [], turns = [];
-          deck.forEach(function (one, i) {
-            ids.push(one.q[2]); els.push(question); turns.push([i,0]);
-            if (replies) { ids.push(one.a[2]); els.push(answer); turns.push([i,1]); }
-          });
-          playChain(ids, els, replies ? 1500 : 650, {
-            loop: typeof forcedLoop === "boolean" ? forcedLoop : repeatBox.checked,
-            onStep: function (i) {
-              var turn = turns[i];
-              select(turn[0], replies && turn[1] === 0);
-              if (turn[1] === 1) answer.hidden = false;
+          deck.forEach(function (one, index) {
+            ids.push(one.q[2]); els.push(question); turns.push(index);
+            if (replies) {
+              ids.push(one.a[2]); els.push(answer); turns.push(index);
             }
+          });
+          pairPlaying = false;
+          playChain(ids, els, replies ? 900 : 500, {
+            loop: forcedLoop === true,
+            onStep: function (i) { select(turns[i]); }
           });
         }
         var autoWords = document.createElement("button");
         autoWords.type = "button"; autoWords.className = "ctl practice-auto-words";
         controls.appendChild(autoWords);
-        wireToggle(autoWords, "▶ 自动换词", function () { auto(false); });
+        wireToggle(autoWords, "▶ 换词", function () { auto(false); });
         var autoQA = document.createElement("button");
         autoQA.type = "button"; autoQA.className = "ctl practice-auto-qa";
         controls.appendChild(autoQA);
-        wireToggle(autoQA, "▶ 自动问答", function () { auto(true); });
-        controls.appendChild(repeatLabel);
-        repeatBox.addEventListener("change", stopPlayback);
-        button("■ 停止", stopPlayback).classList.add("practice-stop");
-        button("还不熟 · 10分钟后练", function () {
-          saveRecall(topic, deck[cur], false);
-          recall.textContent = "已记录；可以先学习下一题，稍后回来复习。";
-        });
-        button("会了 · 间隔复习", function () {
-          var record = saveRecall(topic, deck[cur], true);
-          recall.textContent = "已安排约 " + (record.hours / 24) + " 天后复习。";
-        });
-        button("复习到期题", function () {
-          var due = duePracticeIndex(topic);
-          if (due >= 0) select(due, true);
-          else recall.textContent = "暂无到期题；继续学习新表达。";
+        wireToggle(autoQA, "▶ 问答", function () { auto(true); });
+        button("■ 停止", function () { pairPlaying = false; stopPlayback(); }).classList.add("practice-stop");
+        /* Clicking non-controls on the practice surface reads the visible Q/A in sequence. */
+        box.addEventListener("click", function (e) {
+          if (e.target.closest("button, input, select, textarea, a, label, summary, [role='button'], [contenteditable]")) return;
+          toggleCurrentPair();
         });
         box.appendChild(learning);
         box.appendChild(variants);
-        box.appendChild(extraOptions);
         box.appendChild(question);
         box.appendChild(answer);
         box.appendChild(controls);
         box.appendChild(status);
-        box.appendChild(recall);
         topic.practiceHolder.appendChild(box);
         topic.practice = {node:box,select:select,deck:deck,getIndex:function(){return cur;},
-          startAuto:function(loop){auto(true,loop);},play:function(){playClip(deck[cur].q[2],question);} };
-        render(true);
+          startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair};
+        render();
       }
       TOPIC_RECORDS.forEach(function (topic) {
         if (!topic.dialogueIndexes.length) {
@@ -2738,7 +2745,7 @@
           panel._topicRecord = topic;
           panel._topicName = topic.group.name;
           panel._topicCards = [panel];
-          panel._playFull = function () { topic.practice.startAuto(false); };
+          panel._playFull = function () { topic.practice.play(); };
           cards = [panel];
         } else return;
         if (!cards.length) return;
@@ -2758,6 +2765,7 @@
         var active = pagerState && pagerState.mode;
         var supported = !!(pagerState && pagerState.topic);
         pagerModes.hidden = !supported;
+        pagerTopicLoop.hidden = active === "practice";
         pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
           button.classList.toggle("on", button.dataset.pagerMode === active);
           button.setAttribute("aria-pressed", String(button.dataset.pagerMode === active));

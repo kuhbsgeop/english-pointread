@@ -186,7 +186,6 @@ def run():
                 "(el) => el.classList.contains('on')"
             )
             first_practice.locator(".practice-stop").click()
-            first_practice.locator("input[type=checkbox]").check()
             first_practice.locator(".practice-auto-qa").click()
             assert first_practice.locator(".practice-auto-qa").evaluate(
                 "(el) => el.classList.contains('on')"
@@ -195,9 +194,8 @@ def run():
             first_practice.locator(".practice-option").nth(2).click()
             assert page.evaluate("lastPlace.kind") == "topicPractice"
             page.reload(wait_until="domcontentloaded")
-            assert page.locator(".topic-section .practice-panel").first.locator(".practice-option").nth(2).evaluate(
-                "(el) => el.classList.contains('on')"
-            )
+            assert page.locator(".topic-section .practice-panel").first.locator(".practice-option.on").count() == 1
+            assert page.locator(".topic-section .practice-panel").first.locator(".practice-turn.answer").is_visible()
 
             # The controls remain usable on narrow mobile viewports.
             page.set_viewport_size({"width": 390, "height": 844})

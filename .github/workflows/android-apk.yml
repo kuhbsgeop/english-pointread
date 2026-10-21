@@ -47,17 +47,5 @@ jobs:
           cp index.html android-app/src/main/assets/index.html
       - name: Build test APK
         run: gradle :android-app:assembleDebug --no-daemon
-      # Actions artifact quota is full for this account; publish a private
-      # GitHub test prerelease instead. Production signing is a separate step.
-      - name: Publish test APK prerelease
-        if: ${{ github.event_name == 'push' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp android-app/build/outputs/apk/debug/android-app-debug.apk EnglishCommunicationIELTS-v1.0.2-test.apk
-          gh release create "english-pointread-test-${GITHUB_RUN_NUMBER}" \
-            "EnglishCommunicationIELTS-v1.0.2-test.apk" \
-            --target "${GITHUB_SHA}" \
-            --title "英语沟通过雅思 Android 1.0.2 · 测试版 ${GITHUB_RUN_NUMBER}" \
-            --notes "独立英语沟通过雅思 App 的 Android debug 测试安装包（CI 临时签名）；不是正式发布版。不得与银享惠应用混用。" \
-            --prerelease
+      # CI verifies the build only; do not publish ephemeral debug-signed APKs.
+      # Public OTA releases are signed locally with the independent retained key.

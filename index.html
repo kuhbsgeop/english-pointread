@@ -2651,56 +2651,60 @@
         }
       });
       function makeTopicDeck(topic) {
-        var deck = [], questionSeen = {};
-        var themeWords = {};
-        topic.group.words.forEach(function (word) {
-          themeWords[word[0].trim().toLowerCase()] = true;
-        });
+        var groups = [], wordPairs = [];
         var lesson = window.TOPIC_LEARNING && window.TOPIC_LEARNING[TOPIC_RECORDS.indexOf(topic)];
-        if (lesson && lesson.title === topic.group.name) {
-          /* Use the theme's pre-recorded, grammar-checked substitutions first.
-             Never replace text inside a template without matching the verb and audio. */
-          var choices = lesson.choices.slice().sort(function (a, b) {
-            return Number(!!themeWords[b.term.trim().toLowerCase()]) -
-              Number(!!themeWords[a.term.trim().toLowerCase()]);
-          });
-          choices.forEach(function (variant) {
-            var inTheme = !!themeWords[variant.term.trim().toLowerCase()];
-            deck.push({ q:variant.q, a:variant.a, label:variant.term + " · " + variant.zh,
-              term:variant.term, termZh:variant.zh, grammar:lesson.grammar,
-              explain:lesson.explain, frame:lesson.qTemplate + " / " + lesson.aTemplate,
-              source:inTheme ? "主题词替换" : "拓展替换", variant:true });
-            questionSeen[variant.q[0].toLowerCase().trim()] = true;
-          });
+        function valid(pair) {
+          return pair && pair.q && pair.a &&
+            pair.q[0] && pair.a[0] && pair.q[2] && pair.a[2];
         }
-        function add(q, a, label, term, source) {
-          if (!q || !a || !q[0] || !a[0] || !q[2] || !a[2]) return;
-          var normalized = q[0].toLowerCase().trim();
-          if (questionSeen[normalized]) return;
-          questionSeen[normalized] = true;
-          deck.push({ q:q, a:a, label:label, term:term || "",
-            source:source || "真实场景", variant:false });
+        if (lesson && lesson.title === topic.group.name && lesson.choices) {
+          var choices = lesson.choices.map(function (entry) {
+            return {q:entry.q, a:entry.a, term:entry.term, termZh:entry.zh,
+              label:entry.term + " · " + entry.zh, source:"主题句型",
+              grammar:lesson.grammar, explain:lesson.explain,
+              frame:lesson.qTemplate + " / " + lesson.aTemplate, variant:true};
+          }).filter(valid);
+          if (choices.length) groups.push({label:"主题句型", choices:choices});
         }
-        /* Every theme word with an actual recorded Q/A gets a matching practice
-           entry; unlike blind string substitution, its sentence and tense are
-           already authored and can be played without invented audio. */
+        function escapeTerm(text) {
+          return String(text).replace(/[|\\{}()[\]^$+*?.]/g, "\\$&");
+        }
+        function frameFor(text, term) {
+          var expression = new RegExp("\\b" + escapeTerm(term.trim()) + "\\b", "gi");
+          var normalized = String(text).toLowerCase().replace(expression, "{x}")
+            .replace(/[^a-z{} ]/g,"").replace(/\s+/g," ").trim();
+          return normalized.indexOf("{x}") >= 0 ? normalized : "";
+        }
         topic.group.words.forEach(function (word) {
-          var pair = WORD_DIALOGUES[word[0].toLowerCase()];
-          if (pair && pair.length >= 2)
-            add(pair[0], pair[1], word[0] + " · " + word[2], word[0], "主题词问答");
-        });
-        topic.dialogueIndexes.forEach(function (di) {
-          var d = DIALOGUES[di], picked = 0;
-          for (var i = 0; i < d.lines.length - 1 && picked < 2; i += 2) {
-            var first = d.lines[i], next = d.lines[i+1];
-            add([first[1],first[2],first[3]], [next[1],next[2],next[3]],
-              "场景 " + (picked+1), "", "真实场景");
-            picked++;
+          var term = word[0], pair = WORD_DIALOGUES[term.toLowerCase()];
+          if (!pair || pair.length < 2) return;
+          var entry = {q:pair[0],a:pair[1],term:term,termZh:word[2],
+            label:term + " · " + word[2],source:"主题词问答",variant:false};
+          if (!valid(entry)) return;
+          var questionFrame = frameFor(entry.q[0], term);
+          var answerFrame = frameFor(entry.a[0], term);
+          if (questionFrame && answerFrame) {
+            entry.frame = questionFrame + " / " + answerFrame;
+            wordPairs.push(entry);
           }
         });
-        return deck;
+        var buckets = {};
+        wordPairs.forEach(function (entry) {
+          if (!buckets[entry.frame]) buckets[entry.frame] = [];
+          if (!buckets[entry.frame].some(function (x) {return x.term === entry.term;}))
+            buckets[entry.frame].push(entry);
+        });
+        Object.keys(buckets).forEach(function (key) {
+          var choices = buckets[key];
+          /* Only pre-recorded questions with the SAME verified Q/A skeleton
+             qualify as substitutions; no fabricated text or audio. */
+          if (choices.length >= 2) {
+            groups.push({label:"常用词联动", choices:choices, frame:key});
+          }
+        });
+        return groups;
       }
-            function makeTopicPractice(topic) {
+      function makeTopicPractice(topic) {
         var deck = makeTopicDeck(topic);
         if (!deck.length) return;
         var box = document.createElement("div");

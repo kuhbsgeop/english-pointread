@@ -1,4 +1,4 @@
-# 英语沟通过雅思：主题词合集与单卡替换（待生产发布）
+# 英语沟通过雅思：主题词合集与单卡替换（H5/Android 已发布，微信开发版已上传）
 
 ## 开发范围
 - 高频词首页为主题目录；进入主题先显示该主题**全部词汇列表**，包含重点语法与实际词汇 IPA 发音提示、顺序读与循环读按钮。
@@ -14,9 +14,8 @@
 - 新增 `.github/workflows/english-topic-ui.yml` 在 PR 和 main 更新时自动运行浏览器测试；现有安卓 Debug CI 只用于编译验证，**不作为正式签名版发布**。
 - 浏览器自动化与编译状态以 GitHub Actions 中最近一次同 commit 的成功结果为准；仍需真机测试 iOS/安卓与微信小程序。
 
-## 发布状态（2026-10-22）
-**这次新功能尚未部署到 Windows、正式签名 Android OTA 和微信审核版。**
-- 现有 Windows H5 仍使用前一版 `https://www.liangziheikeji.com/english-pointread/?v=20261022-home-nav-109`。
-- 现有安卓正式签名 APK/OTA 是 **1.0.9，versionCode 10**，包名 `com.liangziheikeji.englishpointread`。
-- 独立微信小程序 AppID `wxe4d3fc54862089bc`，最后确认上传的开发版是 `20261022.4`，并未提交正式审核。
-- 当前 Mac/Windows Runner 远程通道不可用。待通道恢复后必须：从最新 main 将 HTML 备份并同步到 Windows；使用独立项目原 keystore 正式签名编译 Android 新 versionCode（预期 11），核对与 1.0.9 的证书指纹一致，APK 先在 Windows 公网可访问且 SHA256 匹配后才能原子更新 OTA `latest.json`；使用目标 AppID 重新上传微信开发版并生成新预览码。绝对不使用银享惠签名或小程序。
+## 发布状态（2026-10-22，三端同步）
+- **H5 已部署并验证**：`https://www.liangziheikeji.com/english-pointread/?v=20261022-topic-110`；HTML SHA-256 `96568a991f0a859dcc7ae8bd7b2f77c0bf5db519f5da8700584406e6f4e99af4`，公网与本地完全相符。旧版备份为 `index.html.bak-topic-20261022`。
+- **Android 正式签名 1.0.10/versionCode 11 已发布并开启 OTA**：APK `https://www.liangziheikeji.com/english-pointread/app/EnglishCommunicationIELTS-1.0.10.apk`，SHA-256 `0b4937a4c4d6b19b96a2609b34ff1c6447bcecf8fedff9c9a5901714cfbfe605`。发布证书指纹与 1.0.9 完全一致；APK 内嵌 HTML 与线上 H5 相同；公网下载完整性、HTTP 200、MIME 正确；`latest.json` 已原子更新为 versionCode 11；旧 OTA 已备份为 `latest.json.bak-1.0.9-before-1.0.10`，旧 APK 保留。
+- **独立微信小程序开发版 20261022.5 上传成功**：AppID `wxe4d3fc54862089bc`，两个 WebView 入口使用 `?v=20261022-topic-110`，开发者工具 `✔ upload` 和 `✔ preview`。公网预览二维码：`https://www.liangziheikeji.com/english-pointread/app/WechatIELTS-20261022-5-preview.jpg`，图片 SHA-256 `de99fd216cf10eccd30d2e037b0ec2bf08f857445cdbdc4fc75952fad5c1b227`。
+- **仍需微信公众平台手动提交正式审核、审核通过再发布**；开发版上传不代表正式小程序用户已经更新。Android 真机覆盖升级、微信真机测试也尚未执行。银享惠系统未改动。

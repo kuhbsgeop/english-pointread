@@ -2319,67 +2319,70 @@
          rank each authentic scene by overlap with this theme AND novelty vs
          small dialogues on word cards. No synthesized or missing audio IDs. */
       function renderTopicTransferScene(topic) {
-        var holder = document.getElementById("topic-detail-scene-body");
-        var region = document.getElementById("topic-detail-scene");
-        var tag = document.getElementById("topic-scene-tag");
-        holder.textContent = "";
-        var familiar = {};
-        topic.group.words.forEach(function (w) { familiar[w[0].toLowerCase()] = true; });
-        var smallLines = {};
-        topic.group.words.forEach(function (w) {
-          var pair = WORD_DIALOGUES[w[0].toLowerCase()];
-          if (pair) pair.forEach(function (ln) {
-            smallLines[ln[0].toLowerCase().replace(/[^a-z ]/g,"").trim()] = true;
+        var holder=document.getElementById("topic-detail-scene-body");
+        var region=document.getElementById("topic-detail-scene");
+        var tag=document.getElementById("topic-scene-tag");
+        holder.textContent="";
+        var ownWords={}, miniDialogues={};
+        topic.group.words.forEach(function (word) {
+          ownWords[word[0].toLowerCase()]=true;
+          var pair=WORD_DIALOGUES[word[0].toLowerCase()];
+          if (pair) pair.forEach(function (line) {
+            miniDialogues[String(line[0]||"").toLowerCase().replace(/[^a-z ]/g,"").trim()]=true;
           });
         });
-        var records = [];
-        DIALOGUES.forEach(function (scene, index) {
-          var actual = (scene.lines || []).filter(function (ln) { return ln[1] && ln[2] && ln[3]; });
-          if (actual.length < 4) return;
-          var novel = actual.filter(function (ln) {
-            return !smallLines[ln[1].toLowerCase().replace(/[^a-z ]/g,"").trim()];
+        var scenes=[];
+        DIALOGUES.forEach(function (scene,index) {
+          var turns=[];
+          for (var i=0;i+1<(scene.lines||[]).length;i+=2) {
+            var a=scene.lines[i],b=scene.lines[i+1];
+            /* The pair must have both A and B responses with real audio IDs.
+               Never skip only one side of a conversation turn. */
+            if (!a[1]||!a[2]||!a[3]||!b[1]||!b[2]||!b[3]) continue;
+            var normalizedA=a[1].toLowerCase().replace(/[^a-z ]/g,"").trim();
+            var normalizedB=b[1].toLowerCase().replace(/[^a-z ]/g,"").trim();
+            if (miniDialogues[normalizedA] || miniDialogues[normalizedB]) continue;
+            turns.push([a,b]);
+          }
+          if (turns.length<2) return;
+          var covered={}, sentenceCount=0;
+          turns.forEach(function (pair) {
+            pair.forEach(function (line) {
+              sentenceCount++;
+              line[1].toLowerCase().split(/[^a-z]+/).forEach(function (word) {
+                if (word.length>2) covered[word]=true;
+              });
+            });
           });
-          if (novel.length < 4) return;
-          var terms = {};
-          actual.forEach(function (ln) {
-            ln[1].toLowerCase().split(/[^a-z]+/).forEach(function (part) { if (part.length > 2) terms[part] = true; });
-          });
-          var overlap = Object.keys(familiar).filter(function (word) { return terms[word]; }).length;
-          var diversity = Object.keys(terms).filter(function (word) { return !familiar[word]; }).length;
-          records.push({scene:scene,index:index,overlap:overlap,diversity:diversity,novel:novel});
+          var overlap=Object.keys(ownWords).filter(function (term) {return covered[term];}).length;
+          var transfer=Object.keys(covered).filter(function (term) {return !ownWords[term];}).length;
+          scenes.push({scene:scene,index:index,pairs:turns,overlap:overlap,transfer:transfer});
         });
-        if (!records.length) { region.hidden = true; return; }
-        var indexInTopics = TOPIC_RECORDS.indexOf(topic);
-        records.sort(function (a,b) {
-          var scoreA = a.overlap * 3 + Math.min(a.diversity,12);
-          var scoreB = b.overlap * 3 + Math.min(b.diversity,12);
-          if (scoreA !== scoreB) return scoreB - scoreA;
-          return ((a.index + indexInTopics) % records.length) -
-                 ((b.index + indexInTopics) % records.length);
+        if (!scenes.length) {region.hidden=true;return;}
+        var topicIndex=Math.max(0,TOPIC_RECORDS.indexOf(topic));
+        scenes.sort(function (a,b) {
+          var scoreA=a.overlap*6+Math.min(a.transfer,12);
+          var scoreB=b.overlap*6+Math.min(b.transfer,12);
+          if (scoreA!==scoreB) return scoreB-scoreA;
+          /* When topics have similar relevance, vary the scene by topic. */
+          return ((a.index-topicIndex+scenes.length*10)%scenes.length)-
+                 ((b.index-topicIndex+scenes.length*10)%scenes.length);
         });
-        var chosen = records[0];
-        var dialog = chosen.novel.slice(0, 6).map(function (line) {
-          return [line[1], line[2], line[3], line[0]];
+        var chosen=scenes[0], lines=[];
+        chosen.pairs.slice(0,3).forEach(function (pair) {
+          pair.forEach(function (line) {lines.push([line[1],line[2],line[3],line[0]]);});
         });
-        /* Preserve complete A/B turns; if the filter leaves an odd line,
-           use the full original recorded scene instead of an incomplete reply. */
-        if (dialog.length % 2) {
-          dialog = chosen.scene.lines.slice(0, 6).map(function (ln) {
-            return [ln[1],ln[2],ln[3],ln[0]];
-          });
-        }
-        region.hidden = false;
-        tag.textContent = chosen.scene.scene || chosen.scene.title || "生活场景";
-        var node = buildCardDlg(dialog);
-        if (node) {
-          node.querySelector(".cd-title").textContent = "日常高频对话";
-          holder.appendChild(node);
-        }
-        var note = document.createElement("p");
-        note.className = "topic-scene-transfer";
-        note.textContent = "跨主题迁移：" + chosen.diversity +
-          " 个不同的高频表达词；点击句子听原录音。";
+        var dlg=buildCardDlg(lines);
+        if (!dlg) {region.hidden=true;return;}
+        var heading=dlg.querySelector(".cd-title");
+        if (heading) heading.textContent="日常高频对话";
+        tag.textContent=chosen.scene.scene||chosen.scene.title||"生活场景";
+        holder.appendChild(dlg);
+        var note=document.createElement("p");
+        note.className="topic-scene-transfer";
+        note.textContent="结合本主题的词，再听其他常用表达。";
         holder.appendChild(note);
+        region.hidden=false;
       }
       function openTopicCollection(topic) {
         if (!topic) return;

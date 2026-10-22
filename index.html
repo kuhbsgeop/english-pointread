@@ -921,6 +921,22 @@
       .topic-link.has-visited .topic-visited-label{color:var(--accent);}
       @media(max-width:345px){.topic-words-grid{grid-template-columns:minmax(0,1fr);}}
       @media(prefers-reduced-motion:reduce){.topic-detail-actions .ctl{transition:none;}}
+
+      .topic-detail-scene{margin:16px 0 8px;padding:14px;border-radius:18px;
+        border:1px solid var(--line);background:var(--surface);}
+      .topic-detail-scene[hidden]{display:none!important;}
+      .topic-scene-head{display:flex;align-items:center;justify-content:space-between;
+        gap:8px;flex-wrap:wrap;}
+      .topic-scene-head h3{margin:0;font-size:16px;letter-spacing:-.02em;}
+      .topic-scene-head span{font-size:11px;color:var(--muted);font-weight:500;}
+      .topic-scene-purpose,.topic-scene-transfer{color:var(--muted);
+        font-size:12px;line-height:1.5;margin:8px 0 10px;}
+      .topic-detail-scene .card-dlg{margin:0;}
+      .topic-detail-scene .card-dlg .card-actions{margin-left:auto;}
+      .topic-words-grid .word-thumb.word-visited .word-visited-mark{
+        width:18px;height:18px;border-radius:50%;background:var(--accent-soft);
+        text-align:center;line-height:18px;font-size:11px;}
+      .word-card .word-study-toolbar{display:none!important;}
     </style>
   </head>
   <body>
@@ -1012,6 +1028,11 @@
             <button id="topic-detail-loop" class="ctl" type="button">↻ 循环读</button>
           </div>
           <div id="topic-detail-words" class="topic-words-grid" aria-label="本主题全部单词"></div>
+          <section id="topic-detail-scene" class="topic-detail-scene" aria-label="综合情景对话">
+            <div class="topic-scene-head"><h3>综合情景 · 学以致用</h3><span id="topic-scene-tag"></span></div>
+            <p class="topic-scene-purpose">结合本主题与其他高频词，练习真实交流；不重复词卡小对话。</p>
+            <div id="topic-detail-scene-body"></div>
+          </section>
         </section>
         <div class="words-globals" hidden aria-hidden="true">
           <button class="ctl" id="words-auto" type="button">▶ 自动播放全部</button>
@@ -2079,42 +2100,8 @@
           seqEls = cardEls.concat(card._dlgEl._els);
           card.setAttribute("aria-label", "单词 " + w[0] + "，" + w[2] + "。点按整卡顺序播放：单词、例句、小对话");
         }
-        var study = document.createElement("div");
-        study.className = "word-study-toolbar";
-        var listenBlind = document.createElement("button");
-        listenBlind.type = "button";
-        listenBlind.className = "mini-ctl";
-        listenBlind.textContent = "盲听";
-        listenBlind.setAttribute("aria-label", "盲听，隐藏英文");
-        listenBlind.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var blind = card.classList.toggle("blind-listening");
-          listenBlind.textContent = blind ? "显示" : "盲听";
-          listenBlind.setAttribute("aria-label", blind ? "显示英文，核对原句" : "盲听，隐藏英文");
-          listenBlind.setAttribute("aria-pressed", String(blind));
-        });
-        var wordFeedback = document.createElement("span");
-        wordFeedback.className = "study-feedback";
-        function wordReview(remembered) {
-          var topic = card._topicRecord;
-          if (!topic) return;
-          var result = saveRecall(topic, {q:["","",w[3]]}, remembered);
-          wordFeedback.textContent = remembered ?
-            "已掌握 · " + result.hours / 24 + " 天后复习" : "需加强 · 约10分钟后再练";
-        }
-        var hard = document.createElement("button");
-        hard.className = "mini-ctl"; hard.type = "button"; hard.textContent = "再练";
-        hard.setAttribute("aria-label", "这张卡还不熟，稍后再练");
-        hard.addEventListener("click", function(e){e.stopPropagation();wordReview(false);});
-        var known = document.createElement("button");
-        known.className = "mini-ctl"; known.type = "button"; known.textContent = "记住";
-        known.setAttribute("aria-label", "记住了，加入间隔复习");
-        known.addEventListener("click",function(e){e.stopPropagation();wordReview(true);});
-        study.appendChild(listenBlind);
-        study.appendChild(hard);
-        study.appendChild(known);
-        study.appendChild(wordFeedback);
-        card.appendChild(study);
+        /* Lean word cards: viewing a page marks it as seen automatically.
+           No blind-listening, 'retry' or 'remembered' grading buttons. */
         card._playFull = playAll;
         card._fullIds = seqIds;
         card._fullEls = seqEls;
@@ -2300,6 +2287,100 @@
           updateTopicVisitStatus(topicRecord);
         });
       });
+      /* Pronunciation micro-tips are derived from existing word IPA only. They
+         are labels, never simulated single-phoneme audio or a new lesson unit. */
+      var TOPIC_PHONEME_HINTS = [["iː","长 /iː/，注意音长"],["ɪ","短 /ɪ/，与 /iː/ 区分"],["e","短 /e/，如 bed"],["æ","/æ/ 嘴张得更大"],["ʌ","短 /ʌ/，如 cup"],["ɑː","长 /ɑː/，嘴张开"],["ɒ","英式短 /ɒ/，双唇略圆"],["ɔː","长 /ɔː/，双唇收圆"],["ʊ","短 /ʊ/，如 good"],["uː","长 /uː/，如 food"],["ə","/ə/：非重读音节的弱读音"],["ɜː","长 /ɜː/，如 work"],["eɪ","/eɪ/ 双元音"],["aɪ","/aɪ/ 双元音"],["ɔɪ","/ɔɪ/ 双元音"],["əʊ","/əʊ/，英式 go"],["aʊ","/aʊ/ 双元音"],["ɪə","/ɪə/ 双元音"],["eə","/eə/ 双元音"],["ʊə","/ʊə/ 双元音，随口音变化"],["p","/p/ 清辅音，注意词尾"],["b","/b/ 浊辅音，声带振动"],["t","/t/ 清辅音，注意词尾"],["d","/d/ 浊辅音，注意词尾"],["k","/k/ 清辅音，后舌发音"],["ɡ","/ɡ/ 浊辅音，后舌发音"],["f","/f/ 上齿触下唇"],["v","/v/ 上齿触下唇并振动"],["θ","/θ/ think 的清咬舌音"],["ð","/ð/ this 的浊咬舌音"],["s","/s/ 清辅音"],["z","/z/ 浊辅音"],["ʃ","/ʃ/ she 的声音"],["ʒ","/ʒ/ vision 中的声音"],["h","/h/ 轻送气"],["tʃ","/tʃ/ chair 的辅音"],["dʒ","/dʒ/ job 的辅音"],["m","/m/ 双唇闭合鼻音"],["n","/n/ 舌尖抵上齿龈的鼻音"],["ŋ","/ŋ/ sing 的词尾鼻音"],["l","/l/ 注意词首词尾区别"],["r","/r/ 注意英美口音差异"],["j","/j/ yes 的开头音"],["w","/w/ 先圆唇再过渡"]];
+      function describeTopicPronunciation(words) {
+        var seen = {}, result = [];
+        var sorted = TOPIC_PHONEME_HINTS.slice().sort(function (a,b) { return b[0].length - a[0].length; });
+        words.forEach(function (word) {
+          var ipa = String(word[1] || "");
+          if (!ipa) return;
+          for (var i = 0; i < sorted.length; i++) {
+            var symbol = sorted[i][0];
+            if (ipa.indexOf(symbol) === -1 || seen[symbol]) continue;
+            seen[symbol] = true;
+            /* Accent IPA is kept visible next to the actual recorded word;
+               selecting an IPA hint never misplays the word as an isolated phoneme. */
+            result.push(sorted[i][1] + "（" + word[0] + " /" + ipa + "/）");
+            if (result.length >= 2) break;
+          }
+        });
+        var stress = words.find(function (word) { return /[ˈˌ]/.test(String(word[1] || "")); });
+        if (stress) {
+          result.push("重音：/" + stress[1] + "/ 中 ˈ 表示主重音（" + stress[0] + "）");
+        }
+        var weak = words.find(function (word) { return /ə/.test(String(word[1] || "")); });
+        if (weak) result.push("弱读：留意 " + weak[0] + " 中的 /ə/，在短句里练节奏");
+        return result.slice(0, 3).join("；");
+      }
+
+      /* Reuse complete prerecorded A/B exchanges, not stitched-together lines:
+         rank each authentic scene by overlap with this theme AND novelty vs
+         small dialogues on word cards. No synthesized or missing audio IDs. */
+      function renderTopicTransferScene(topic) {
+        var holder = document.getElementById("topic-detail-scene-body");
+        var region = document.getElementById("topic-detail-scene");
+        var tag = document.getElementById("topic-scene-tag");
+        holder.textContent = "";
+        var familiar = {};
+        topic.group.words.forEach(function (w) { familiar[w[0].toLowerCase()] = true; });
+        var smallLines = {};
+        topic.group.words.forEach(function (w) {
+          var pair = WORD_DIALOGUES[w[0].toLowerCase()];
+          if (pair) pair.forEach(function (ln) {
+            smallLines[ln[0].toLowerCase().replace(/[^a-z ]/g,"").trim()] = true;
+          });
+        });
+        var records = [];
+        DIALOGUES.forEach(function (scene, index) {
+          var actual = (scene.lines || []).filter(function (ln) { return ln[1] && ln[2] && ln[3]; });
+          if (actual.length < 4) return;
+          var novel = actual.filter(function (ln) {
+            return !smallLines[ln[1].toLowerCase().replace(/[^a-z ]/g,"").trim()];
+          });
+          if (novel.length < 4) return;
+          var terms = {};
+          actual.forEach(function (ln) {
+            ln[1].toLowerCase().split(/[^a-z]+/).forEach(function (part) { if (part.length > 2) terms[part] = true; });
+          });
+          var overlap = Object.keys(familiar).filter(function (word) { return terms[word]; }).length;
+          var diversity = Object.keys(terms).filter(function (word) { return !familiar[word]; }).length;
+          records.push({scene:scene,index:index,overlap:overlap,diversity:diversity,novel:novel});
+        });
+        if (!records.length) { region.hidden = true; return; }
+        var indexInTopics = TOPIC_RECORDS.indexOf(topic);
+        records.sort(function (a,b) {
+          var scoreA = a.overlap * 3 + Math.min(a.diversity,12);
+          var scoreB = b.overlap * 3 + Math.min(b.diversity,12);
+          if (scoreA !== scoreB) return scoreB - scoreA;
+          return ((a.index + indexInTopics) % records.length) -
+                 ((b.index + indexInTopics) % records.length);
+        });
+        var chosen = records[0];
+        var dialog = chosen.novel.slice(0, 6).map(function (line) {
+          return [line[1], line[2], line[3], line[0]];
+        });
+        /* Preserve complete A/B turns; if the filter leaves an odd line,
+           use the full original recorded scene instead of an incomplete reply. */
+        if (dialog.length % 2) {
+          dialog = chosen.scene.lines.slice(0, 6).map(function (ln) {
+            return [ln[1],ln[2],ln[3],ln[0]];
+          });
+        }
+        region.hidden = false;
+        tag.textContent = chosen.scene.scene || chosen.scene.title || "生活场景";
+        var node = buildCardDlg(dialog);
+        if (node) {
+          node.querySelector(".cd-title").textContent = "日常高频对话";
+          holder.appendChild(node);
+        }
+        var note = document.createElement("p");
+        note.className = "topic-scene-transfer";
+        note.textContent = "跨主题迁移：" + chosen.diversity +
+          " 个不同的高频表达词；点击句子听原录音。";
+        holder.appendChild(note);
+      }
       function openTopicCollection(topic) {
         if (!topic) return;
         stopPlayback();
@@ -2321,6 +2402,7 @@
         if (pronunciationFocus) points.push("发音：" + pronunciationFocus);
         topicDetailKnowledge.textContent = points.join(" · ");
         topicDetailKnowledge.hidden = !points.length;
+        renderTopicTransferScene(topic);
         window.scrollTo(0, 0);
       }
       function closeTopicCollection() {

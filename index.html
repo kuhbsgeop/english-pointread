@@ -2429,6 +2429,15 @@
             marks.push(topic.wordThumbnails[i]);
           });
         });
+        /* After the topic words and their individual dialogues, continue with
+           the distinct complete A/B conversation shown below the collection. */
+        var scene = document.querySelector("#topic-detail-scene-body .card-dlg");
+        if (scene && scene._ids && scene._els) {
+          scene._ids.forEach(function (id, index) {
+            ids.push(id);
+            marks.push(scene._els[index]);
+          });
+        }
         if (!ids.length) return;
         playChain(ids, marks, 330, {loop:loop, scroll:true,
           onStep:function (index) {

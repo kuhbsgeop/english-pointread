@@ -883,6 +883,60 @@
         nav.tabs .tab-btn {max-width:none;font-size:11px!important;}
       }
 #tab-flashcards::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");}
+
+      /* Two-level word navigation: compact 57-topic directory -> full word collection. */
+      #topic-directory[hidden],#topic-detail[hidden]{display:none!important;}
+      .topic-detail{padding:8px 2px calc(80px + env(safe-area-inset-bottom));}
+      .topic-detail-head{display:flex;align-items:flex-start;gap:10px;margin:3px 0 13px;}
+      .topic-detail-head .mini-ctl{flex:none;min-height:44px;border-radius:13px;padding:8px 12px;}
+      .topic-detail-titles{min-width:0;flex:1;}
+      .topic-detail-titles h2{font-size:clamp(18px,4vw,23px);margin:0 0 5px;letter-spacing:-.025em;}
+      .topic-detail-titles p{margin:0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
+      .topic-detail-knowledge{border:1px solid var(--line);background:var(--surface-2);
+        padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.6;margin:9px 0;}
+      .topic-detail-actions{display:flex;gap:8px;margin:12px 0 16px;}
+      .topic-detail-actions .ctl{flex:1 1 0;min-height:44px;border-radius:13px;
+        display:inline-flex;align-items:center;justify-content:center;gap:6px;
+        transition:transform .14s ease,background .14s ease;}
+      .topic-detail-actions .ctl:active{transform:scale(.96);}
+      .topic-words-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      .topic-words-grid .word-thumb{position:relative;min-width:0;width:100%;height:auto;
+        min-height:88px;display:flex;flex-direction:column;align-items:flex-start;
+        justify-content:center;padding:12px 14px;border:1px solid var(--line);
+        border-radius:15px;background:var(--surface);text-align:left;}
+      .topic-words-grid .word-thumb .t-word{font-weight:730;font-size:17px;}
+      .topic-words-grid .word-thumb .t-ipa,.topic-words-grid .word-thumb .t-zh{font-size:12px;}
+      .topic-words-grid .word-thumb.word-visited{border-color:var(--accent);
+        background:var(--accent-soft);}
+      .word-visited-mark{position:absolute;right:9px;top:7px;font-size:15px;line-height:1;
+        color:var(--accent);font-weight:800;}
+      #topic-directory-list .topic-link{position:relative;display:flex;flex-direction:column;
+        align-items:flex-start;justify-content:center;padding-right:24px;}
+      #topic-directory-list .topic-link::after{position:absolute;right:9px;top:50%;
+        transform:translateY(-50%);}
+      #topic-directory-list .topic-link.has-visited{border-color:var(--accent);}
+      #topic-directory-list .topic-link.fully-visited{background:var(--accent-soft);}
+      .topic-visited-label{display:block;font-size:10px;font-weight:500;margin-top:3px;
+        color:var(--muted);font-variant-numeric:tabular-nums;}
+      .topic-link.has-visited .topic-visited-label{color:var(--accent);}
+      @media(max-width:345px){.topic-words-grid{grid-template-columns:minmax(0,1fr);}}
+      @media(prefers-reduced-motion:reduce){.topic-detail-actions .ctl{transition:none;}}
+
+      .topic-detail-scene{margin:16px 0 8px;padding:14px;border-radius:18px;
+        border:1px solid var(--line);background:var(--surface);}
+      .topic-detail-scene[hidden]{display:none!important;}
+      .topic-scene-head{display:flex;align-items:center;justify-content:space-between;
+        gap:8px;flex-wrap:wrap;}
+      .topic-scene-head h3{margin:0;font-size:16px;letter-spacing:-.02em;}
+      .topic-scene-head span{font-size:11px;color:var(--muted);font-weight:500;}
+      .topic-scene-purpose,.topic-scene-transfer{color:var(--muted);
+        font-size:12px;line-height:1.5;margin:8px 0 10px;}
+      .topic-detail-scene .card-dlg{margin:0;}
+      .topic-detail-scene .card-dlg .card-actions{margin-left:auto;}
+      .topic-words-grid .word-thumb.word-visited .word-visited-mark{
+        width:18px;height:18px;border-radius:50%;background:var(--accent-soft);
+        text-align:center;line-height:18px;font-size:11px;}
+      .word-card .word-study-toolbar{display:none!important;}
     </style>
   </head>
   <body>
@@ -960,6 +1014,26 @@
           <input class="topic-search" id="topic-search" type="search" placeholder="搜索主题、日常词或雅思单词" aria-label="搜索词汇主题">
           <div id="topic-directory-list"></div>
         </nav>
+        <section id="topic-detail" class="topic-detail" hidden aria-label="本主题全部单词">
+          <header class="topic-detail-head">
+            <button id="topic-detail-back" class="mini-ctl" type="button" aria-label="返回主题目录">‹ 目录</button>
+            <div class="topic-detail-titles">
+              <h2 id="topic-detail-title"></h2>
+              <p id="topic-detail-progress" role="status"></p>
+            </div>
+          </header>
+          <p id="topic-detail-knowledge" class="topic-detail-knowledge"></p>
+          <div class="topic-detail-actions" aria-label="当前主题朗读">
+            <button id="topic-detail-once" class="ctl" type="button">▶ 顺序读</button>
+            <button id="topic-detail-loop" class="ctl" type="button">↻ 循环读</button>
+          </div>
+          <div id="topic-detail-words" class="topic-words-grid" aria-label="本主题全部单词"></div>
+          <section id="topic-detail-scene" class="topic-detail-scene" aria-label="综合情景对话">
+            <div class="topic-scene-head"><h3>综合情景 · 学以致用</h3><span id="topic-scene-tag"></span></div>
+            <p class="topic-scene-purpose">结合本主题与其他高频词，练习真实交流；不重复词卡小对话。</p>
+            <div id="topic-detail-scene-body"></div>
+          </section>
+        </section>
         <div class="words-globals" hidden aria-hidden="true">
           <button class="ctl" id="words-auto" type="button">▶ 自动播放全部</button>
           <button class="ctl" id="words-loop" type="button">循环读全部</button>
@@ -2026,42 +2100,8 @@
           seqEls = cardEls.concat(card._dlgEl._els);
           card.setAttribute("aria-label", "单词 " + w[0] + "，" + w[2] + "。点按整卡顺序播放：单词、例句、小对话");
         }
-        var study = document.createElement("div");
-        study.className = "word-study-toolbar";
-        var listenBlind = document.createElement("button");
-        listenBlind.type = "button";
-        listenBlind.className = "mini-ctl";
-        listenBlind.textContent = "盲听";
-        listenBlind.setAttribute("aria-label", "盲听，隐藏英文");
-        listenBlind.addEventListener("click", function (e) {
-          e.stopPropagation();
-          var blind = card.classList.toggle("blind-listening");
-          listenBlind.textContent = blind ? "显示" : "盲听";
-          listenBlind.setAttribute("aria-label", blind ? "显示英文，核对原句" : "盲听，隐藏英文");
-          listenBlind.setAttribute("aria-pressed", String(blind));
-        });
-        var wordFeedback = document.createElement("span");
-        wordFeedback.className = "study-feedback";
-        function wordReview(remembered) {
-          var topic = card._topicRecord;
-          if (!topic) return;
-          var result = saveRecall(topic, {q:["","",w[3]]}, remembered);
-          wordFeedback.textContent = remembered ?
-            "已掌握 · " + result.hours / 24 + " 天后复习" : "需加强 · 约10分钟后再练";
-        }
-        var hard = document.createElement("button");
-        hard.className = "mini-ctl"; hard.type = "button"; hard.textContent = "再练";
-        hard.setAttribute("aria-label", "这张卡还不熟，稍后再练");
-        hard.addEventListener("click", function(e){e.stopPropagation();wordReview(false);});
-        var known = document.createElement("button");
-        known.className = "mini-ctl"; known.type = "button"; known.textContent = "记住";
-        known.setAttribute("aria-label", "记住了，加入间隔复习");
-        known.addEventListener("click",function(e){e.stopPropagation();wordReview(true);});
-        study.appendChild(listenBlind);
-        study.appendChild(hard);
-        study.appendChild(known);
-        study.appendChild(wordFeedback);
-        card.appendChild(study);
+        /* Lean word cards: viewing a page marks it as seen automatically.
+           No blind-listening, 'retry' or 'remembered' grading buttons. */
         card._playFull = playAll;
         card._fullIds = seqIds;
         card._fullEls = seqEls;
@@ -2074,6 +2114,51 @@
       var WORD_SEQ_ELS = [];
       var TOPIC_RECORDS = [];
       var topicDirectoryList = document.getElementById("topic-directory-list");
+      var topicDirectory = document.getElementById("topic-directory");
+      var topicDetail = document.getElementById("topic-detail");
+      var topicDetailTitle = document.getElementById("topic-detail-title");
+      var topicDetailProgress = document.getElementById("topic-detail-progress");
+      var topicDetailKnowledge = document.getElementById("topic-detail-knowledge");
+      var topicDetailWords = document.getElementById("topic-detail-words");
+      var activeCollectionTopic = null;
+      var WORD_VISITED_KEY = "english-pointread:visited-words:v1";
+      var visitedWords = {};
+      try {
+        visitedWords = JSON.parse(localStorage.getItem(WORD_VISITED_KEY) || "{}") || {};
+      } catch (e) { visitedWords = {}; }
+      if (!visitedWords || typeof visitedWords !== "object" || Array.isArray(visitedWords)) visitedWords = {};
+      function updateTopicVisitStatus(topic) {
+        var seen = 0;
+        topic.group.words.forEach(function (word) {
+          if (visitedWords[word[3]]) seen++;
+        });
+        var total = topic.group.words.length;
+        if (topic._visitedLabel) topic._visitedLabel.textContent =
+          seen ? seen + "/" + total + " 已浏览" : "未开始";
+        if (topic.directoryButton) {
+          topic.directoryButton.classList.toggle("has-visited", seen > 0);
+          topic.directoryButton.classList.toggle("fully-visited", seen === total);
+          topic.directoryButton.setAttribute("aria-label", topic._shortTitle +
+            "，" + total + " 个单词，已浏览 " + seen + " 个");
+        }
+        (topic.wordThumbnails || []).forEach(function (thumb) {
+          var seenWord = !!visitedWords[thumb._wordId];
+          thumb.classList.toggle("word-visited", seenWord);
+          thumb.setAttribute("data-visited", seenWord ? "true" : "false");
+          if (thumb._visitedDot) thumb._visitedDot.textContent = seenWord ? "✓" : "";
+        });
+        if (activeCollectionTopic === topic && !topicDetail.hidden) {
+          topicDetailProgress.textContent = "已浏览 " + seen + " / " + total + " 个词";
+        }
+      }
+      function markWordVisited(card) {
+        if (!card || !card._topicRecord || !card._resumeKey) return;
+        if (!visitedWords[card._resumeKey]) {
+          visitedWords[card._resumeKey] = Date.now();
+          try { localStorage.setItem(WORD_VISITED_KEY, JSON.stringify(visitedWords)); } catch (e) {}
+        }
+        updateTopicVisitStatus(card._topicRecord);
+      }
       WORD_BATCHES.forEach(function (batch, batchIndex) {
         var batchCards = [];
         var directorySection = document.createElement("div");
@@ -2104,7 +2189,7 @@
           topicSection.id = "topic-" + batchIndex + "-" + groupIndex;
           var topicRecord = {
             section: topicSection, group: g, batchIndex: batchIndex, groupIndex: groupIndex,
-            key: topicSection.id, cards: [], dialogueIndexes: []
+            key: topicSection.id, cards: [], wordThumbnails: [], dialogueIndexes: []
           };
           TOPIC_RECORDS.push(topicRecord);
           var directoryButton = document.createElement("button");
@@ -2115,6 +2200,12 @@
           shortTitle = shortTitle.replace(/话题$/, "").trim();
           directoryButton.textContent = shortTitle || g.name;
           directoryButton.title = g.name + " · " + g.words.length + " 词";
+          topicRecord._shortTitle = shortTitle || g.name;
+          topicRecord.directoryButton = directoryButton;
+          var visitedLabel = document.createElement("small");
+          visitedLabel.className = "topic-visited-label";
+          directoryButton.appendChild(visitedLabel);
+          topicRecord._visitedLabel = visitedLabel;
 
           directoryButton._topicRecord = topicRecord;
           directoryButton.addEventListener("click", function () {
@@ -2122,8 +2213,8 @@
             var active = topicDirectoryList.querySelectorAll(".topic-link");
             for (var n = 0; n < active.length; n++) active[n].classList.remove("active");
             directoryButton.classList.add("active");
-            /* Enter learning immediately; last studied card is resumed on revisit. */
-            openTopicPager(topicRecord, "words");
+            /* Show the complete topic word collection before entering a word card. */
+            openTopicCollection(topicRecord);
           });
           directoryItems.appendChild(directoryButton);
           var grid = document.createElement("div");
@@ -2151,9 +2242,16 @@
             var thumb = document.createElement("button");
             thumb.type = "button";
             thumb.className = "thumb word-thumb tap";
+            thumb._wordId = w[3];
             thumb.setAttribute("aria-label", "单词 " + w[0] + "，" + w[2] + "。点按进入翻页模式");
             thumb.innerHTML = '<span class="t-word">' + w[0] + '</span>' +
               '<span class="t-ipa">' + (w[1] ? '/' + w[1] + '/' : '点读发音') + '</span><span class="t-zh">' + w[2] + "</span>";
+            var viewedMark = document.createElement("span");
+            viewedMark.className = "word-visited-mark";
+            viewedMark.setAttribute("aria-hidden", "true");
+            thumb.appendChild(viewedMark);
+            thumb._visitedDot = viewedMark;
+            topicRecord.wordThumbnails.push(thumb);
             (function (cardEl) {
               thumb.addEventListener("click", function () {
                 openTopicPager(topicRecord, "words", topicRecord.cards.indexOf(cardEl));
@@ -2186,8 +2284,163 @@
           topicSection.appendChild(lesson);
           wg.appendChild(topicSection);
           wireToggle(bLoop, "循环读", function () { playChain(gIds, gEls, 350, { loop: true }); });
+          updateTopicVisitStatus(topicRecord);
         });
       });
+      /* Pronunciation micro-tips are derived from existing word IPA only. They
+         are labels, never simulated single-phoneme audio or a new lesson unit. */
+      var TOPIC_PHONEME_HINTS = [["iː","长 /iː/，注意音长"],["ɪ","短 /ɪ/，与 /iː/ 区分"],["e","短 /e/，如 bed"],["æ","/æ/ 嘴张得更大"],["ʌ","短 /ʌ/，如 cup"],["ɑː","长 /ɑː/，嘴张开"],["ɒ","英式短 /ɒ/，双唇略圆"],["ɔː","长 /ɔː/，双唇收圆"],["ʊ","短 /ʊ/，如 good"],["uː","长 /uː/，如 food"],["ə","/ə/：非重读音节的弱读音"],["ɜː","长 /ɜː/，如 work"],["eɪ","/eɪ/ 双元音"],["aɪ","/aɪ/ 双元音"],["ɔɪ","/ɔɪ/ 双元音"],["əʊ","/əʊ/，英式 go"],["aʊ","/aʊ/ 双元音"],["ɪə","/ɪə/ 双元音"],["eə","/eə/ 双元音"],["ʊə","/ʊə/ 双元音，随口音变化"],["p","/p/ 清辅音，注意词尾"],["b","/b/ 浊辅音，声带振动"],["t","/t/ 清辅音，注意词尾"],["d","/d/ 浊辅音，注意词尾"],["k","/k/ 清辅音，后舌发音"],["ɡ","/ɡ/ 浊辅音，后舌发音"],["f","/f/ 上齿触下唇"],["v","/v/ 上齿触下唇并振动"],["θ","/θ/ think 的清咬舌音"],["ð","/ð/ this 的浊咬舌音"],["s","/s/ 清辅音"],["z","/z/ 浊辅音"],["ʃ","/ʃ/ she 的声音"],["ʒ","/ʒ/ vision 中的声音"],["h","/h/ 轻送气"],["tʃ","/tʃ/ chair 的辅音"],["dʒ","/dʒ/ job 的辅音"],["m","/m/ 双唇闭合鼻音"],["n","/n/ 舌尖抵上齿龈的鼻音"],["ŋ","/ŋ/ sing 的词尾鼻音"],["l","/l/ 注意词首词尾区别"],["r","/r/ 注意英美口音差异"],["j","/j/ yes 的开头音"],["w","/w/ 先圆唇再过渡"]];
+      function describeTopicPronunciation(words) {
+        var seen = {}, result = [];
+        var sorted = TOPIC_PHONEME_HINTS.slice().sort(function (a,b) { return b[0].length - a[0].length; });
+        words.forEach(function (word) {
+          var ipa = String(word[1] || "");
+          if (!ipa) return;
+          for (var i = 0; i < sorted.length; i++) {
+            var symbol = sorted[i][0];
+            if (ipa.indexOf(symbol) === -1 || seen[symbol]) continue;
+            seen[symbol] = true;
+            /* Accent IPA is kept visible next to the actual recorded word;
+               selecting an IPA hint never misplays the word as an isolated phoneme. */
+            result.push(sorted[i][1] + "（" + word[0] + " /" + ipa + "/）");
+            if (result.length >= 2) break;
+          }
+        });
+        var stress = words.find(function (word) { return /[ˈˌ]/.test(String(word[1] || "")); });
+        if (stress) {
+          result.push("重音：/" + stress[1] + "/ 中 ˈ 表示主重音（" + stress[0] + "）");
+        }
+        var weak = words.find(function (word) { return /ə/.test(String(word[1] || "")); });
+        if (weak) result.push("弱读：留意 " + weak[0] + " 中的 /ə/，在短句里练节奏");
+        return result.slice(0, 3).join("；");
+      }
+
+      /* Reuse complete prerecorded A/B exchanges, not stitched-together lines:
+         rank each authentic scene by overlap with this theme AND novelty vs
+         small dialogues on word cards. No synthesized or missing audio IDs. */
+      function renderTopicTransferScene(topic) {
+        var holder=document.getElementById("topic-detail-scene-body");
+        var region=document.getElementById("topic-detail-scene");
+        var tag=document.getElementById("topic-scene-tag");
+        holder.textContent="";
+        var ownWords={}, miniDialogues={};
+        topic.group.words.forEach(function (word) {
+          ownWords[word[0].toLowerCase()]=true;
+          var pair=WORD_DIALOGUES[word[0].toLowerCase()];
+          if (pair) pair.forEach(function (line) {
+            miniDialogues[String(line[0]||"").toLowerCase().replace(/[^a-z ]/g,"").trim()]=true;
+          });
+        });
+        var scenes=[];
+        DIALOGUES.forEach(function (scene,index) {
+          var turns=[];
+          for (var i=0;i+1<(scene.lines||[]).length;i+=2) {
+            var a=scene.lines[i],b=scene.lines[i+1];
+            /* The pair must have both A and B responses with real audio IDs.
+               Never skip only one side of a conversation turn. */
+            if (!a[1]||!a[2]||!a[3]||!b[1]||!b[2]||!b[3]) continue;
+            var normalizedA=a[1].toLowerCase().replace(/[^a-z ]/g,"").trim();
+            var normalizedB=b[1].toLowerCase().replace(/[^a-z ]/g,"").trim();
+            if (miniDialogues[normalizedA] || miniDialogues[normalizedB]) continue;
+            turns.push([a,b]);
+          }
+          if (turns.length<2) return;
+          var covered={}, sentenceCount=0;
+          turns.forEach(function (pair) {
+            pair.forEach(function (line) {
+              sentenceCount++;
+              line[1].toLowerCase().split(/[^a-z]+/).forEach(function (word) {
+                if (word.length>2) covered[word]=true;
+              });
+            });
+          });
+          var overlap=Object.keys(ownWords).filter(function (term) {return covered[term];}).length;
+          var transfer=Object.keys(covered).filter(function (term) {return !ownWords[term];}).length;
+          scenes.push({scene:scene,index:index,pairs:turns,overlap:overlap,transfer:transfer});
+        });
+        if (!scenes.length) {region.hidden=true;return;}
+        var topicIndex=Math.max(0,TOPIC_RECORDS.indexOf(topic));
+        scenes.sort(function (a,b) {
+          var scoreA=a.overlap*6+Math.min(a.transfer,12);
+          var scoreB=b.overlap*6+Math.min(b.transfer,12);
+          if (scoreA!==scoreB) return scoreB-scoreA;
+          /* When topics have similar relevance, vary the scene by topic. */
+          return ((a.index-topicIndex+scenes.length*10)%scenes.length)-
+                 ((b.index-topicIndex+scenes.length*10)%scenes.length);
+        });
+        var chosen=scenes[0], lines=[];
+        chosen.pairs.slice(0,3).forEach(function (pair) {
+          pair.forEach(function (line) {lines.push([line[1],line[2],line[3],line[0]]);});
+        });
+        var dlg=buildCardDlg(lines);
+        if (!dlg) {region.hidden=true;return;}
+        var heading=dlg.querySelector(".cd-title");
+        if (heading) heading.textContent="日常高频对话";
+        tag.textContent=chosen.scene.scene||chosen.scene.title||"生活场景";
+        holder.appendChild(dlg);
+        var note=document.createElement("p");
+        note.className="topic-scene-transfer";
+        note.textContent="结合本主题的词，再听其他常用表达。";
+        holder.appendChild(note);
+        region.hidden=false;
+      }
+      function openTopicCollection(topic) {
+        if (!topic) return;
+        stopPlayback();
+        activeCollectionTopic = topic;
+        topicDirectory.hidden = true;
+        topicDetail.hidden = false;
+        topicDetailTitle.textContent = topic._shortTitle || topic.group.name;
+        topicDetailWords.textContent = "";
+        topic.wordThumbnails.forEach(function (thumb) {
+          topicDetailWords.appendChild(thumb);
+        });
+        updateTopicVisitStatus(topic);
+        var pronunciationFocus = describeTopicPronunciation(topic.group.words);
+        var lesson = window.TOPIC_LEARNING && window.TOPIC_LEARNING[TOPIC_RECORDS.indexOf(topic)];
+        var points = [];
+        if (lesson && lesson.title === topic.group.name && lesson.grammar) {
+          points.push("表达：" + lesson.grammar);
+        }
+        if (pronunciationFocus) points.push("发音：" + pronunciationFocus);
+        topicDetailKnowledge.textContent = points.join(" · ");
+        topicDetailKnowledge.hidden = !points.length;
+        renderTopicTransferScene(topic);
+        window.scrollTo(0, 0);
+      }
+      function closeTopicCollection() {
+        stopPlayback();
+        activeCollectionTopic = null;
+        topicDetail.hidden = true;
+        topicDirectory.hidden = false;
+        topicDetailWords.textContent = "";
+        window.scrollTo(0, 0);
+        var search = document.getElementById("topic-search");
+        if (search) search.focus({ preventScroll: true });
+      }
+      document.getElementById("topic-detail-back").addEventListener("click", closeTopicCollection);
+      function readTopicCollection(loop) {
+        if (!activeCollectionTopic) return;
+        var topic = activeCollectionTopic;
+        var ids = [], marks = [];
+        topic.cards.forEach(function (card, i) {
+          (card._fullIds || []).forEach(function (id) {
+            ids.push(id);
+            marks.push(topic.wordThumbnails[i]);
+          });
+        });
+        if (!ids.length) return;
+        playChain(ids, marks, 330, {loop:loop, scroll:true,
+          onStep:function (index) {
+            var thumb = marks[index];
+            if (thumb) {
+              thumb.scrollIntoView({block:"nearest", behavior:reduceMotion ? "auto" : "smooth"});
+            }
+          }
+        });
+      }
+      wireToggle(document.getElementById("topic-detail-once"), "▶ 顺序读", function () { readTopicCollection(false); });
+      wireToggle(document.getElementById("topic-detail-loop"), "↻ 循环读", function () { readTopicCollection(true); });
       document.getElementById("topic-directory-count").textContent = TOPIC_RECORDS.length + " 个主题 · " + ALL_WORDS.length + " 词";
       document.getElementById("topic-search").addEventListener("input", function () {
         var term = this.value.trim().toLocaleLowerCase();
@@ -2401,104 +2654,108 @@
         }
       });
       function makeTopicDeck(topic) {
-        var deck = [], questionSeen = {};
-        var themeWords = {};
-        topic.group.words.forEach(function (word) {
-          themeWords[word[0].trim().toLowerCase()] = true;
-        });
+        var groups = [], wordPairs = [];
         var lesson = window.TOPIC_LEARNING && window.TOPIC_LEARNING[TOPIC_RECORDS.indexOf(topic)];
-        if (lesson && lesson.title === topic.group.name) {
-          /* Use the theme's pre-recorded, grammar-checked substitutions first.
-             Never replace text inside a template without matching the verb and audio. */
-          var choices = lesson.choices.slice().sort(function (a, b) {
-            return Number(!!themeWords[b.term.trim().toLowerCase()]) -
-              Number(!!themeWords[a.term.trim().toLowerCase()]);
-          });
-          choices.forEach(function (variant) {
-            var inTheme = !!themeWords[variant.term.trim().toLowerCase()];
-            deck.push({ q:variant.q, a:variant.a, label:variant.term + " · " + variant.zh,
-              term:variant.term, termZh:variant.zh, grammar:lesson.grammar,
-              explain:lesson.explain, frame:lesson.qTemplate + " / " + lesson.aTemplate,
-              source:inTheme ? "主题词替换" : "拓展替换", variant:true });
-            questionSeen[variant.q[0].toLowerCase().trim()] = true;
-          });
+        function valid(pair) {
+          return pair && pair.q && pair.a &&
+            pair.q[0] && pair.a[0] && pair.q[2] && pair.a[2];
         }
-        function add(q, a, label, term, source) {
-          if (!q || !a || !q[0] || !a[0] || !q[2] || !a[2]) return;
-          var normalized = q[0].toLowerCase().trim();
-          if (questionSeen[normalized]) return;
-          questionSeen[normalized] = true;
-          deck.push({ q:q, a:a, label:label, term:term || "",
-            source:source || "真实场景", variant:false });
+        if (lesson && lesson.title === topic.group.name && lesson.choices) {
+          var choices = lesson.choices.map(function (entry) {
+            return {q:entry.q, a:entry.a, term:entry.term, termZh:entry.zh,
+              label:entry.term + " · " + entry.zh, source:"主题句型",
+              grammar:lesson.grammar, explain:lesson.explain,
+              frame:lesson.qTemplate + " / " + lesson.aTemplate, variant:true};
+          }).filter(valid);
+          if (choices.length) groups.push({label:"主题句型", choices:choices});
         }
-        /* Every theme word with an actual recorded Q/A gets a matching practice
-           entry; unlike blind string substitution, its sentence and tense are
-           already authored and can be played without invented audio. */
+        function escapeTerm(text) {
+          return String(text).replace(/[|\\{}()[\]^$+*?.]/g, "\\$&");
+        }
+        function frameFor(text, term) {
+          var expression = new RegExp("\\b" + escapeTerm(term.trim()) + "\\b", "gi");
+          var normalized = String(text).toLowerCase().replace(expression, "{x}")
+            .replace(/[^a-z{} ]/g,"").replace(/\s+/g," ").trim();
+          return normalized.indexOf("{x}") >= 0 ? normalized : "";
+        }
         topic.group.words.forEach(function (word) {
-          var pair = WORD_DIALOGUES[word[0].toLowerCase()];
-          if (pair && pair.length >= 2)
-            add(pair[0], pair[1], word[0] + " · " + word[2], word[0], "主题词问答");
-        });
-        topic.dialogueIndexes.forEach(function (di) {
-          var d = DIALOGUES[di], picked = 0;
-          for (var i = 0; i < d.lines.length - 1 && picked < 2; i += 2) {
-            var first = d.lines[i], next = d.lines[i+1];
-            add([first[1],first[2],first[3]], [next[1],next[2],next[3]],
-              "场景 " + (picked+1), "", "真实场景");
-            picked++;
+          var term = word[0], pair = WORD_DIALOGUES[term.toLowerCase()];
+          if (!pair || pair.length < 2) return;
+          var entry = {q:pair[0],a:pair[1],term:term,termZh:word[2],
+            label:term + " · " + word[2],source:"主题词问答",variant:false};
+          if (!valid(entry)) return;
+          var questionFrame = frameFor(entry.q[0], term);
+          var answerFrame = frameFor(entry.a[0], term);
+          if (questionFrame && answerFrame) {
+            entry.frame = questionFrame + " / " + answerFrame;
+            wordPairs.push(entry);
           }
         });
-        return deck;
+        var buckets = {};
+        wordPairs.forEach(function (entry) {
+          if (!buckets[entry.frame]) buckets[entry.frame] = [];
+          if (!buckets[entry.frame].some(function (x) {return x.term === entry.term;}))
+            buckets[entry.frame].push(entry);
+        });
+        Object.keys(buckets).forEach(function (key) {
+          var choices = buckets[key];
+          /* Only pre-recorded questions with the SAME verified Q/A skeleton
+             qualify as substitutions; no fabricated text or audio. */
+          if (choices.length >= 2) {
+            groups.push({label:"常用词联动", choices:choices, frame:key});
+          }
+        });
+        return groups;
       }
-            function makeTopicPractice(topic) {
+      function makeTopicPractice(topic) {
         var deck = makeTopicDeck(topic);
         if (!deck.length) return;
         var box = document.createElement("div");
         box.className = "practice-panel";
         box.dataset.topic = topic.key;
-        var boxHead = document.createElement("div");
-        boxHead.className = "practice-panel-head";
-        var boxTitle = document.createElement("strong");
-        boxTitle.textContent = "替换表达";
+        var head = document.createElement("div");
+        head.className = "practice-panel-head";
+        var title = document.createElement("strong");
+        title.textContent = "替换表达";
+        var pageTag = document.createElement("span");
+        pageTag.className = "practice-page-tag";
+        pageTag.setAttribute("aria-live", "polite");
         var openCard = document.createElement("button");
         openCard.type = "button";
         openCard.className = "mini-ctl practice-card-entry";
         openCard.textContent = "▣ 翻卡";
-        openCard.title = "全屏学习，左右滑动切换";
-        openCard.setAttribute("aria-label", "进入全屏卡片练习");
-        openCard.addEventListener("click", function (e) {
-          e.stopPropagation();
+        openCard.title = "进入卡片练习";
+        openCard.addEventListener("click", function (event) {
+          event.stopPropagation();
           openTopicPager(topic, "practice");
         });
-        boxHead.appendChild(boxTitle);
-        var pageTag = document.createElement("span");
-        pageTag.className = "practice-page-tag";
-        pageTag.setAttribute("aria-live", "polite");
-        boxHead.appendChild(pageTag);
-        boxHead.appendChild(openCard);
-        box.appendChild(boxHead);
+        head.appendChild(title);
+        head.appendChild(pageTag);
+        head.appendChild(openCard);
+        box.appendChild(head);
         var progress = document.createElement("div");
         progress.className = "practice-mini-progress";
         progress.setAttribute("aria-hidden", "true");
         var progressFill = document.createElement("i");
         progress.appendChild(progressFill);
         box.appendChild(progress);
+        var learning = document.createElement("div");
+        learning.className = "practice-learning-row";
         var variants = document.createElement("div");
         variants.className = "practice-options";
+        variants.setAttribute("aria-label", "在当前句型中切换替换词");
         var question = document.createElement("div");
         question.className = "practice-turn";
         var answer = document.createElement("div");
         answer.className = "practice-turn answer";
         var controls = document.createElement("div");
         controls.className = "practice-controls";
-        var learning = document.createElement("div");
-        learning.className = "practice-learning-row";
-        var recall = document.createElement("div");
-        recall.className = "lesson-feedback";
-        recall.setAttribute("aria-live", "polite");
-        var cur = 0;
+        var cur = 0, chosen = 0;
+        var currentAudioToken = -1, pairPlaying = false;
+        function currentGroup() { return deck[cur]; }
+        function currentChoice() { return currentGroup().choices[chosen]; }
         function render() {
-          var one = deck[cur];
+          var group = currentGroup(), one = currentChoice();
           highlightTerm(question, one.q[0], one.term);
           var qzh = document.createElement("span");
           qzh.className = "practice-zh";
@@ -2510,124 +2767,111 @@
           azh.textContent = one.a[1];
           answer.appendChild(azh);
           answer.hidden = false;
-          /* At most three nearby substitutions; all groups remain reachable via arrows/swipes. */
+          /* The three or more verified substitutions live in ONE learning card.
+             Switching a chip updates the displayed Q/A AND the recorded IDs. */
           variants.textContent = "";
-          for (var offset = -1; offset <= 1; offset++) {
-            (function (index) {
-              var which = (cur + index + deck.length) % deck.length;
-              var chip = document.createElement("button");
-              chip.type = "button";
-              chip.className = "practice-option";
-              chip.textContent = deck[which].label;
-              chip.classList.toggle("on", which === cur);
-              chip.addEventListener("click", function (e) {
-                e.stopPropagation();
-                stopPlayback();
-                select(which);
-                playClip(deck[which].q[2], question);
-              });
-              variants.appendChild(chip);
-            })(offset);
-          }
+          group.choices.forEach(function (option, index) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "practice-option";
+            chip.textContent = option.label;
+            chip.classList.toggle("on", index === chosen);
+            chip.setAttribute("aria-pressed", String(index === chosen));
+            chip.addEventListener("click", function (event) {
+              event.stopPropagation();
+              stopPlayback();
+              pairPlaying = false;
+              chosen = index;
+              render();
+              playCurrentPair();
+            });
+            variants.appendChild(chip);
+          });
+          learning.textContent = "";
           if (one.variant) {
-            learning.hidden = false;
-            learning.textContent = "";
             var label = document.createElement("strong");
-            label.textContent = one.source + " · " + one.term + "（" + one.termZh + "）";
+            label.textContent = group.label;
             var grammar = document.createElement("div");
             grammar.textContent = "语法：" + one.grammar + "。 " + one.explain;
             var frame = document.createElement("div");
             frame.textContent = "句型：" + one.frame.replace(/\{x\}/g, "【替换位】");
-            learning.appendChild(label); learning.appendChild(grammar); learning.appendChild(frame);
+            learning.appendChild(label);
+            learning.appendChild(grammar);
+            learning.appendChild(frame);
           } else {
-            learning.hidden = !one.term;
-            learning.textContent = "";
-            if (one.term) {
-              var emphasis = document.createElement("strong");
-              emphasis.appendChild(document.createTextNode(one.source + "："));
-              var highlighted = document.createElement("span");
-              highlighted.className = "swap-slot";
-              highlighted.textContent = one.term;
-              emphasis.appendChild(highlighted);
-              learning.appendChild(emphasis);
-            }
-          }
-          recall.textContent = "";
-          if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
-            pagerCount.textContent = (cur + 1) + " / " + deck.length;
-            pagerBarFill.style.width = (100 * (cur + 1) / deck.length) + "%";
+            var label = document.createElement("strong");
+            label.textContent = group.label + " · " + one.term;
+            learning.appendChild(label);
           }
           pageTag.textContent = (cur + 1) + " / " + deck.length;
-          progressFill.style.width = ((cur + 1) * 100 / deck.length) + "%";
+          progressFill.style.width = (100 * (cur + 1) / deck.length) + "%";
+          if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
+            pagerCount.textContent = pageTag.textContent;
+            pagerBarFill.style.width = progressFill.style.width;
+          }
         }
-        function select(i) {
+        function select(index) {
           var previous = cur;
-          cur = (i + deck.length) % deck.length;
+          cur = (index + deck.length) % deck.length;
+          chosen = 0;
+          pairPlaying = false;
           render();
           if (previous !== cur) {
-            box.dataset.turnDirection = i < previous ? "prev" : "next";
+            box.dataset.turnDirection = index < previous ? "prev" : "next";
             box.classList.remove("practice-swap-in");
             box.getBoundingClientRect();
             box.classList.add("practice-swap-in");
           }
           if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
             rememberPlace({kind:"pagerMode",mode:"practice",topic:topic.key,index:0,option:cur});
-          } else {
-            rememberPlace({ kind: "topicPractice", topic: topic.key, option: cur });
           }
         }
-        function button(textValue, fn) {
-          var btn = document.createElement("button");
-          btn.type = "button"; btn.className = "ctl";
-          btn.textContent = textValue; btn.addEventListener("click", fn);
-          controls.appendChild(btn);
-          return btn;
-        }
-        button("‹ 上一组", function (e) { stopPlayback(); select(cur-1); }).classList.add("practice-prev");
-        button("下一组 ›", function (e) { stopPlayback(); select(cur+1); }).classList.add("practice-next");
-        var currentAudioToken = -1;
-        var pairPlaying = false;
         function playCurrentPair() {
+          var one = currentChoice();
+          if (!one || !one.q[2] || !one.a[2]) return;
           pairPlaying = true;
-          playChain([deck[cur].q[2], deck[cur].a[2]], [question, answer], 950, {
-            onDone: function () { pairPlaying = false; }
+          playChain([one.q[2],one.a[2]],[question,answer],950,{
+            onDone:function () { pairPlaying = false; }
           });
           currentAudioToken = playToken;
         }
         function toggleCurrentPair() {
           if (pairPlaying && currentAudioToken === playToken) {
-            stopPlayback();
             pairPlaying = false;
-          } else {
-            playCurrentPair();
-          }
+            stopPlayback();
+          } else playCurrentPair();
         }
-        function auto(replies, forcedLoop) {
-          var ids = [], els = [], turns = [];
-          deck.forEach(function (one, index) {
-            ids.push(one.q[2]); els.push(question); turns.push(index);
+        function auto(replies, looping) {
+          var ids=[],targets=[],indices=[];
+          currentGroup().choices.forEach(function (one,i) {
+            ids.push(one.q[2]);targets.push(question);indices.push(i);
             if (replies) {
-              ids.push(one.a[2]); els.push(answer); turns.push(index);
+              ids.push(one.a[2]);targets.push(answer);indices.push(i);
             }
           });
           pairPlaying = false;
-          playChain(ids, els, replies ? 900 : 500, {
-            loop: forcedLoop === true,
-            onStep: function (i) { select(turns[i]); }
+          playChain(ids,targets,replies?850:480,{
+            loop:looping===true,
+            onStep:function (step) {
+              chosen=indices[step];
+              render();
+            }
           });
         }
-        var autoWords = document.createElement("button");
-        autoWords.type = "button"; autoWords.className = "ctl practice-auto-words";
-        controls.appendChild(autoWords);
-        wireToggle(autoWords, "▶ 换词", function () { auto(false); });
-        var autoQA = document.createElement("button");
-        autoQA.type = "button"; autoQA.className = "ctl practice-auto-qa";
-        controls.appendChild(autoQA);
-        wireToggle(autoQA, "▶ 问答", function () { auto(true); });
-        button("■ 停止", function () { pairPlaying = false; stopPlayback(); }).classList.add("practice-stop");
-        /* Clicking non-controls on the practice surface reads the visible Q/A in sequence. */
-        box.addEventListener("click", function (e) {
-          if (e.target.closest("button, input, select, textarea, a, label, summary, [role='button'], [contenteditable]")) return;
+        function button(label, fn, cls) {
+          var btn=document.createElement("button");
+          btn.type="button";
+          btn.className="ctl "+cls;
+          btn.textContent=label;
+          btn.addEventListener("click",function (e) {e.stopPropagation();fn();});
+          controls.appendChild(btn);
+          return btn;
+        }
+        var wordsButton=button("▶ 换词",function () { auto(false,false); },"practice-auto-words");
+        var qaButton=button("▶ 问答",function () { auto(true,false); },"practice-auto-qa");
+        var stopButton=button("■ 停止",function () { pairPlaying=false;stopPlayback(); },"practice-stop");
+        box.addEventListener("click",function (event) {
+          if (event.target.closest("button,input,select,textarea,a,label,summary,[role='button'],[contenteditable]")) return;
           toggleCurrentPair();
         });
         box.appendChild(learning);
@@ -2636,8 +2880,12 @@
         box.appendChild(answer);
         box.appendChild(controls);
         topic.practiceHolder.appendChild(box);
-        topic.practice = {node:box,select:select,deck:deck,getIndex:function(){return cur;},
-          startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair};
+        topic.practice={
+          node:box,deck:deck,select:select,getIndex:function(){return cur;},
+          startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair,
+          getChoice:function(){return currentChoice();},
+          getChoiceIndex:function(){return chosen;}
+        };
         render();
       }
       TOPIC_RECORDS.forEach(function (topic) {
@@ -3154,6 +3402,7 @@
           if (pagerState.mode === "words" && currentCard && currentCard._resumeKey) {
             topicWordHistory[pagerState.topic.key] = currentCard._resumeKey;
             try { localStorage.setItem(TOPIC_WORD_HISTORY_KEY, JSON.stringify(topicWordHistory)); } catch (e) {}
+            markWordVisited(currentCard);
           }
         }
         pagerTrack.style.transform = "translateX(" + (-idx * 100) + "%)";
@@ -3357,6 +3606,7 @@
         viewHome.hidden = name !== "home";
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
+        if (name !== "words" && activeCollectionTopic) closeTopicCollection();
         for (var k in tabBtns) {
           if (tabBtns[k]) {
             var selected = k === name || k === anchorId || (k === "flashcards" && name === "home");

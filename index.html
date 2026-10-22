@@ -2491,8 +2491,6 @@
         answer.className = "practice-turn answer";
         var controls = document.createElement("div");
         controls.className = "practice-controls";
-        var status = document.createElement("p");
-        status.className = "practice-status";
         var learning = document.createElement("div");
         learning.className = "practice-learning-row";
         var recall = document.createElement("div");
@@ -2561,7 +2559,6 @@
           }
           pageTag.textContent = (cur + 1) + " / " + deck.length;
           progressFill.style.width = ((cur + 1) * 100 / deck.length) + "%";
-          status.textContent = one.source + " · " + one.label + " · 左右滑动换组，空白点读";
         }
         function select(i) {
           var previous = cur;
@@ -2638,7 +2635,6 @@
         box.appendChild(question);
         box.appendChild(answer);
         box.appendChild(controls);
-        box.appendChild(status);
         topic.practiceHolder.appendChild(box);
         topic.practice = {node:box,select:select,deck:deck,getIndex:function(){return cur;},
           startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair};

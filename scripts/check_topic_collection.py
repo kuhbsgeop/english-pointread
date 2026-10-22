@@ -59,7 +59,7 @@ try:
                     '#topic-detail-scene-body .card-dlg')._ids
             })""")
             assert spoken["sceneIds"] and spoken["ids"][-len(spoken["sceneIds"]):] == spoken["sceneIds"]
-            page.evaluate("playChain = window.__previousPlayChain")
+            page.evaluate("() => { playChain = window.__previousPlayChain; }")
             thumbnails.first.click()
             assert page.evaluate("pagerState.mode") == "words"
             assert page.locator("#pager .word-study-toolbar").count() == 0

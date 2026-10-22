@@ -2710,49 +2710,49 @@
         var box = document.createElement("div");
         box.className = "practice-panel";
         box.dataset.topic = topic.key;
-        var boxHead = document.createElement("div");
-        boxHead.className = "practice-panel-head";
-        var boxTitle = document.createElement("strong");
-        boxTitle.textContent = "替换表达";
+        var head = document.createElement("div");
+        head.className = "practice-panel-head";
+        var title = document.createElement("strong");
+        title.textContent = "替换表达";
+        var pageTag = document.createElement("span");
+        pageTag.className = "practice-page-tag";
+        pageTag.setAttribute("aria-live", "polite");
         var openCard = document.createElement("button");
         openCard.type = "button";
         openCard.className = "mini-ctl practice-card-entry";
         openCard.textContent = "▣ 翻卡";
-        openCard.title = "全屏学习，左右滑动切换";
-        openCard.setAttribute("aria-label", "进入全屏卡片练习");
-        openCard.addEventListener("click", function (e) {
-          e.stopPropagation();
+        openCard.title = "进入卡片练习";
+        openCard.addEventListener("click", function (event) {
+          event.stopPropagation();
           openTopicPager(topic, "practice");
         });
-        boxHead.appendChild(boxTitle);
-        var pageTag = document.createElement("span");
-        pageTag.className = "practice-page-tag";
-        pageTag.setAttribute("aria-live", "polite");
-        boxHead.appendChild(pageTag);
-        boxHead.appendChild(openCard);
-        box.appendChild(boxHead);
+        head.appendChild(title);
+        head.appendChild(pageTag);
+        head.appendChild(openCard);
+        box.appendChild(head);
         var progress = document.createElement("div");
         progress.className = "practice-mini-progress";
         progress.setAttribute("aria-hidden", "true");
         var progressFill = document.createElement("i");
         progress.appendChild(progressFill);
         box.appendChild(progress);
+        var learning = document.createElement("div");
+        learning.className = "practice-learning-row";
         var variants = document.createElement("div");
         variants.className = "practice-options";
+        variants.setAttribute("aria-label", "在当前句型中切换替换词");
         var question = document.createElement("div");
         question.className = "practice-turn";
         var answer = document.createElement("div");
         answer.className = "practice-turn answer";
         var controls = document.createElement("div");
         controls.className = "practice-controls";
-        var learning = document.createElement("div");
-        learning.className = "practice-learning-row";
-        var recall = document.createElement("div");
-        recall.className = "lesson-feedback";
-        recall.setAttribute("aria-live", "polite");
-        var cur = 0;
+        var cur = 0, chosen = 0;
+        var currentAudioToken = -1, pairPlaying = false;
+        function currentGroup() { return deck[cur]; }
+        function currentChoice() { return currentGroup().choices[chosen]; }
         function render() {
-          var one = deck[cur];
+          var group = currentGroup(), one = currentChoice();
           highlightTerm(question, one.q[0], one.term);
           var qzh = document.createElement("span");
           qzh.className = "practice-zh";
@@ -2764,124 +2764,111 @@
           azh.textContent = one.a[1];
           answer.appendChild(azh);
           answer.hidden = false;
-          /* At most three nearby substitutions; all groups remain reachable via arrows/swipes. */
+          /* The three or more verified substitutions live in ONE learning card.
+             Switching a chip updates the displayed Q/A AND the recorded IDs. */
           variants.textContent = "";
-          for (var offset = -1; offset <= 1; offset++) {
-            (function (index) {
-              var which = (cur + index + deck.length) % deck.length;
-              var chip = document.createElement("button");
-              chip.type = "button";
-              chip.className = "practice-option";
-              chip.textContent = deck[which].label;
-              chip.classList.toggle("on", which === cur);
-              chip.addEventListener("click", function (e) {
-                e.stopPropagation();
-                stopPlayback();
-                select(which);
-                playClip(deck[which].q[2], question);
-              });
-              variants.appendChild(chip);
-            })(offset);
-          }
+          group.choices.forEach(function (option, index) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "practice-option";
+            chip.textContent = option.label;
+            chip.classList.toggle("on", index === chosen);
+            chip.setAttribute("aria-pressed", String(index === chosen));
+            chip.addEventListener("click", function (event) {
+              event.stopPropagation();
+              stopPlayback();
+              pairPlaying = false;
+              chosen = index;
+              render();
+              playCurrentPair();
+            });
+            variants.appendChild(chip);
+          });
+          learning.textContent = "";
           if (one.variant) {
-            learning.hidden = false;
-            learning.textContent = "";
             var label = document.createElement("strong");
-            label.textContent = one.source + " · " + one.term + "（" + one.termZh + "）";
+            label.textContent = group.label;
             var grammar = document.createElement("div");
             grammar.textContent = "语法：" + one.grammar + "。 " + one.explain;
             var frame = document.createElement("div");
             frame.textContent = "句型：" + one.frame.replace(/\{x\}/g, "【替换位】");
-            learning.appendChild(label); learning.appendChild(grammar); learning.appendChild(frame);
+            learning.appendChild(label);
+            learning.appendChild(grammar);
+            learning.appendChild(frame);
           } else {
-            learning.hidden = !one.term;
-            learning.textContent = "";
-            if (one.term) {
-              var emphasis = document.createElement("strong");
-              emphasis.appendChild(document.createTextNode(one.source + "："));
-              var highlighted = document.createElement("span");
-              highlighted.className = "swap-slot";
-              highlighted.textContent = one.term;
-              emphasis.appendChild(highlighted);
-              learning.appendChild(emphasis);
-            }
-          }
-          recall.textContent = "";
-          if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
-            pagerCount.textContent = (cur + 1) + " / " + deck.length;
-            pagerBarFill.style.width = (100 * (cur + 1) / deck.length) + "%";
+            var label = document.createElement("strong");
+            label.textContent = group.label + " · " + one.term;
+            learning.appendChild(label);
           }
           pageTag.textContent = (cur + 1) + " / " + deck.length;
-          progressFill.style.width = ((cur + 1) * 100 / deck.length) + "%";
+          progressFill.style.width = (100 * (cur + 1) / deck.length) + "%";
+          if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
+            pagerCount.textContent = pageTag.textContent;
+            pagerBarFill.style.width = progressFill.style.width;
+          }
         }
-        function select(i) {
+        function select(index) {
           var previous = cur;
-          cur = (i + deck.length) % deck.length;
+          cur = (index + deck.length) % deck.length;
+          chosen = 0;
+          pairPlaying = false;
           render();
           if (previous !== cur) {
-            box.dataset.turnDirection = i < previous ? "prev" : "next";
+            box.dataset.turnDirection = index < previous ? "prev" : "next";
             box.classList.remove("practice-swap-in");
             box.getBoundingClientRect();
             box.classList.add("practice-swap-in");
           }
           if (pagerState && pagerState.mode === "practice" && pagerState.topic === topic) {
             rememberPlace({kind:"pagerMode",mode:"practice",topic:topic.key,index:0,option:cur});
-          } else {
-            rememberPlace({ kind: "topicPractice", topic: topic.key, option: cur });
           }
         }
-        function button(textValue, fn) {
-          var btn = document.createElement("button");
-          btn.type = "button"; btn.className = "ctl";
-          btn.textContent = textValue; btn.addEventListener("click", fn);
-          controls.appendChild(btn);
-          return btn;
-        }
-        button("‹ 上一组", function (e) { stopPlayback(); select(cur-1); }).classList.add("practice-prev");
-        button("下一组 ›", function (e) { stopPlayback(); select(cur+1); }).classList.add("practice-next");
-        var currentAudioToken = -1;
-        var pairPlaying = false;
         function playCurrentPair() {
+          var one = currentChoice();
+          if (!one || !one.q[2] || !one.a[2]) return;
           pairPlaying = true;
-          playChain([deck[cur].q[2], deck[cur].a[2]], [question, answer], 950, {
-            onDone: function () { pairPlaying = false; }
+          playChain([one.q[2],one.a[2]],[question,answer],950,{
+            onDone:function () { pairPlaying = false; }
           });
           currentAudioToken = playToken;
         }
         function toggleCurrentPair() {
           if (pairPlaying && currentAudioToken === playToken) {
-            stopPlayback();
             pairPlaying = false;
-          } else {
-            playCurrentPair();
-          }
+            stopPlayback();
+          } else playCurrentPair();
         }
-        function auto(replies, forcedLoop) {
-          var ids = [], els = [], turns = [];
-          deck.forEach(function (one, index) {
-            ids.push(one.q[2]); els.push(question); turns.push(index);
+        function auto(replies, looping) {
+          var ids=[],targets=[],indices=[];
+          currentGroup().choices.forEach(function (one,i) {
+            ids.push(one.q[2]);targets.push(question);indices.push(i);
             if (replies) {
-              ids.push(one.a[2]); els.push(answer); turns.push(index);
+              ids.push(one.a[2]);targets.push(answer);indices.push(i);
             }
           });
           pairPlaying = false;
-          playChain(ids, els, replies ? 900 : 500, {
-            loop: forcedLoop === true,
-            onStep: function (i) { select(turns[i]); }
+          playChain(ids,targets,replies?850:480,{
+            loop:looping===true,
+            onStep:function (step) {
+              chosen=indices[step];
+              render();
+            }
           });
         }
-        var autoWords = document.createElement("button");
-        autoWords.type = "button"; autoWords.className = "ctl practice-auto-words";
-        controls.appendChild(autoWords);
-        wireToggle(autoWords, "▶ 换词", function () { auto(false); });
-        var autoQA = document.createElement("button");
-        autoQA.type = "button"; autoQA.className = "ctl practice-auto-qa";
-        controls.appendChild(autoQA);
-        wireToggle(autoQA, "▶ 问答", function () { auto(true); });
-        button("■ 停止", function () { pairPlaying = false; stopPlayback(); }).classList.add("practice-stop");
-        /* Clicking non-controls on the practice surface reads the visible Q/A in sequence. */
-        box.addEventListener("click", function (e) {
-          if (e.target.closest("button, input, select, textarea, a, label, summary, [role='button'], [contenteditable]")) return;
+        function button(label, fn, cls) {
+          var btn=document.createElement("button");
+          btn.type="button";
+          btn.className="ctl "+cls;
+          btn.textContent=label;
+          btn.addEventListener("click",function (e) {e.stopPropagation();fn();});
+          controls.appendChild(btn);
+          return btn;
+        }
+        var wordsButton=button("▶ 换词",function () { auto(false,false); },"practice-auto-words");
+        var qaButton=button("▶ 问答",function () { auto(true,false); },"practice-auto-qa");
+        var stopButton=button("■ 停止",function () { pairPlaying=false;stopPlayback(); },"practice-stop");
+        box.addEventListener("click",function (event) {
+          if (event.target.closest("button,input,select,textarea,a,label,summary,[role='button'],[contenteditable]")) return;
           toggleCurrentPair();
         });
         box.appendChild(learning);
@@ -2890,8 +2877,12 @@
         box.appendChild(answer);
         box.appendChild(controls);
         topic.practiceHolder.appendChild(box);
-        topic.practice = {node:box,select:select,deck:deck,getIndex:function(){return cur;},
-          startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair};
+        topic.practice={
+          node:box,deck:deck,select:select,getIndex:function(){return cur;},
+          startAuto:function(loop){auto(true,loop);},play:toggleCurrentPair,
+          getChoice:function(){return currentChoice();},
+          getChoiceIndex:function(){return chosen;}
+        };
         render();
       }
       TOPIC_RECORDS.forEach(function (topic) {

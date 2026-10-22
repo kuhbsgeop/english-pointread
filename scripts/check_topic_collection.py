@@ -14,7 +14,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=True)
-        for width in (375, 768):
+        for width in (320, 390, 768):
             page = browser.new_page(viewport={"width": width, "height": 844})
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -33,9 +33,33 @@ try:
             assert page.locator("#topic-detail-knowledge").is_visible()
             assert page.locator("#topic-detail-once").is_visible()
             assert page.locator("#topic-detail-loop").is_visible()
+            integrity = page.evaluate("""() => ({
+                hints: TOPIC_PHONEME_HINTS.length,
+                allWords: TOPIC_RECORDS.every(t =>
+                    t.wordThumbnails.length === t.group.words.length),
+                allSwapGroups: TOPIC_RECORDS.every(t => t.practice &&
+                    t.practice.deck.every(g => g.choices.length >= 2 &&
+                        g.choices.every(c => c.q[2] && c.a[2])))
+            })""")
+            assert integrity == {"hints":44,"allWords":True,"allSwapGroups":True},integrity
             scene = page.locator("#topic-detail-scene")
             assert scene.is_visible()
             assert scene.locator(".card-dlg .bubble").count() >= 4
+            # The topic sequential player must finish with the different
+            # original-recording scene shown below the word list.
+            page.evaluate("""() => {
+                window.__previousPlayChain = playChain;
+                window.__seqIds = [];
+                playChain = (ids) => { window.__seqIds = ids.slice(); };
+            }""")
+            page.locator("#topic-detail-once").click()
+            spoken = page.evaluate("""() => ({
+                ids:window.__seqIds,
+                sceneIds:document.querySelector(
+                    '#topic-detail-scene-body .card-dlg')._ids
+            })""")
+            assert spoken["sceneIds"] and spoken["ids"][-len(spoken["sceneIds"]):] == spoken["sceneIds"]
+            page.evaluate("playChain = window.__previousPlayChain")
             thumbnails.first.click()
             assert page.evaluate("pagerState.mode") == "words"
             assert page.locator("#pager .word-study-toolbar").count() == 0

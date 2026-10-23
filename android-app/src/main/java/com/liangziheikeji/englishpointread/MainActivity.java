@@ -20,6 +20,8 @@ public final class MainActivity extends Activity {
             "https://www.liangziheikeji.com/english-pointread/";
     private WebView webView;
     private UpdateManager updater;
+    private AudioDownloadManager audioDownloads;
+    private android.widget.Button downloadButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,7 +29,11 @@ public final class MainActivity extends Activity {
         webView = new WebView(this);
         webView.setBackgroundColor(0xfff4f2ec);
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
-        setContentView(webView);
+        audioDownloads = new AudioDownloadManager(this);
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.addView(webView, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        setContentView(root);
+        addDownloadControl(root);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -72,6 +78,53 @@ public final class MainActivity extends Activity {
         updater.check();
     }
 
+    private void addDownloadControl(android.widget.FrameLayout root) {
+        if (audioDownloads.installed()) return;
+        downloadButton = new android.widget.Button(this);
+        downloadButton.setText("↓ 离线音频");
+        downloadButton.setAllCaps(false);
+        downloadButton.setTextSize(12);
+        downloadButton.setMinHeight(0);
+        downloadButton.setMinimumHeight(0);
+        downloadButton.setPadding(8, 0, 8, 0);
+        downloadButton.setAlpha(0.93f);
+        int dp = (int) getResources().getDisplayMetrics().density;
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+                40 * dp, android.view.Gravity.TOP | android.view.Gravity.END);
+        lp.topMargin = 51 * dp;
+        lp.rightMargin = 8 * dp;
+        root.addView(downloadButton, lp);
+        downloadButton.setOnClickListener(view -> new android.app.AlertDialog.Builder(this)
+                .setTitle("下载离线音频")
+                .setMessage("App 已是轻量安装版。可以联网直接点读并自动缓存播放过的声音。"
+                        + "也可以一次下载约 100 MB 的全部音频，之后不联网也能学习。"
+                        + "请确保手机有约 220 MB 空余空间，建议使用 Wi-Fi。")
+                .setNegativeButton("稍后", null)
+                .setPositiveButton("下载全部", (dialog, which) -> {
+                    downloadButton.setEnabled(false);
+                    downloadButton.setText("音频 0%");
+                    audioDownloads.downloadAll(new AudioDownloadManager.Listener() {
+                        @Override public void progress(int percent) {
+                            if (downloadButton != null) downloadButton.setText("音频 " + percent + "%");
+                        }
+                        @Override public void complete() {
+                            if (downloadButton != null) downloadButton.setVisibility(android.view.View.GONE);
+                            android.widget.Toast.makeText(MainActivity.this,
+                                    "全部音频已下载，可断网学习", android.widget.Toast.LENGTH_LONG).show();
+                        }
+                        @Override public void failed(String reason) {
+                            if (downloadButton != null) {
+                                downloadButton.setEnabled(true);
+                                downloadButton.setText("↓ 重试音频");
+                            }
+                            android.widget.Toast.makeText(MainActivity.this,
+                                    "音频下载未完成：" + reason, android.widget.Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }).show());
+    }
+
     /** Load the bundled learning UI with an HTTPS base; all local assets are intercepted above. */
     private void loadBundledPage() {
         try (InputStream input = getAssets().open("index.html");
@@ -89,10 +142,9 @@ public final class MainActivity extends Activity {
 
 
     /**
-     * Serve the bundled vocabulary scripts and audio from the APK while keeping
-     * the app's original HTTPS origin. This preserves localStorage and lets
-     * fetch(), Web Audio and the HTMLAudioElement work with no connection.
-     * A missing packaged file returns 404 rather than silently using network.
+     * Keep the HTTPS origin to preserve localStorage. Vocabulary scripts come
+     * from the APK; audio uses downloaded private files or is fetched once and
+     * cached on demand. No 100MB audio bundle inside the APK.
      */
     private WebResourceResponse bundledLearningAsset(WebResourceRequest request) {
         Uri uri = request.getUrl();
@@ -113,7 +165,19 @@ public final class MainActivity extends Activity {
                 : relative.endsWith(".js") ? "application/javascript" : null;
         if (mime == null || (audio && !(relative.endsWith(".mp3")
                 || relative.endsWith(".m4a")))) return missingAsset();
-        try (InputStream in = getAssets().open("assets/" + relative)) {
+        InputStream input;
+        try {
+            if (audio) {
+                java.io.File clip = audioDownloads.resolveClip(relative);
+                if (clip == null) return missingAsset();
+                input = new java.io.FileInputStream(clip);
+            } else {
+                input = getAssets().open("assets/" + relative);
+            }
+        } catch (IOException e) {
+            return missingAsset();
+        }
+        try (InputStream in = input) {
             // Individual clips are small; a bounded byte array also permits
             // byte-range responses for WebView media fallback playback.
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();

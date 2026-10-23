@@ -8,7 +8,7 @@ on:
       - 'android-app/**'
       - 'index.html'
       - 'assets/**'
-      - 'scripts/check_android_offline_apk.py'
+      - 'scripts/check_android_download_apk.py'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -19,7 +19,7 @@ on:
       - 'android-app/**'
       - 'index.html'
       - 'assets/**'
-      - 'scripts/check_android_offline_apk.py'
+      - 'scripts/check_android_download_apk.py'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -54,7 +54,7 @@ jobs:
           test "$(find assets/audio -type f \( -name '*.mp3' -o -name '*.m4a' \) | wc -l)" -ge 6200
       - name: Build test APK
         run: gradle :android-app:assembleDebug --no-daemon
-      - name: Verify complete offline audio and learning data
-        run: python3 scripts/check_android_offline_apk.py android-app/build/outputs/apk/debug/android-app-debug.apk
+      - name: Verify lightweight APK and bundled vocabulary scripts
+        run: python3 scripts/check_android_download_apk.py android-app/build/outputs/apk/debug/android-app-debug.apk
       # CI verifies the build only; do not publish ephemeral debug-signed APKs.
       # Public OTA releases are signed locally with the independent retained key.

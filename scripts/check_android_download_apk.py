@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Ensure the Android APK stays small and uses separately downloaded audio."""
+from pathlib import Path
+from zipfile import ZipFile
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+apk = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "android-app/build/outputs/apk/release/android-app-release.apk"
+if not apk.is_absolute():
+    apk = (Path.cwd() / apk).resolve()
+expected = {
+    "assets/index.html": ROOT / "index.html",
+    "assets/assets/ielts45.js": ROOT / "assets/ielts45.js",
+    "assets/assets/topic_learning.js": ROOT / "assets/topic_learning.js",
+}
+with ZipFile(apk) as z:
+    have = {n for n in z.namelist() if n.startswith("assets/")}
+    assert have == set(expected), (sorted(have - set(expected))[:5], sorted(set(expected) - have))
+    for name, file in expected.items():
+        assert z.read(name) == file.read_bytes(), f"Bundled file differs: {name}"
+    assert z.testzip() is None
+assert apk.stat().st_size < 5_000_000, f"APK unexpectedly includes audio: {apk.stat().st_size} bytes"
+print(f"PASS lightweight APK {apk.stat().st_size:,} bytes, complete HTML/JS, no bundled audio")

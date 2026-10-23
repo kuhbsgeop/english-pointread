@@ -1870,6 +1870,53 @@
         return box;
       }
 
+      /* Curated phonetic sound recordings. Each sound is separate from the
+         example-word audio; the example word retains its original recording. */
+      var IPA_SOUND_REPLACEMENTS = {
+        ph_v4: "ipa_ae", ph_v3: "ipa_eh", ph_v6: "ipa_short_o",
+        ph_v10: "ipa_uh", ph_c13: "ipa_sh", ph_c15: "ipa_ch",
+        ph_c10: "ipa_th_voiced", ph_c23: "ipa_wh", ph_c19: "ipa_ng",
+        ph_v13: "ipa_ei", ph_v1: "ipa_long_ee", ph_v17: "ipa_oh",
+        ph_v9: "ipa_long_oo", ph_v14: "ipa_ai", ph_v11: "ipa_er",
+        ph_v16: "ipa_au",
+        ph_v5: "ipa_ar", ph_v7: "ipa_or"
+      };
+      var IPA_BY_PATTERN = {
+        "a": "æ", "e": "ɛ", "i": "ɪ", "o": "ɒ", "u": "ʌ",
+        "sh": "ʃ", "ch": "tʃ", "th": "ð", "wh": "w", "ng": "ŋ",
+        "ai·ay": "eɪ", "ee·ea": "iː", "oa·ow": "oʊ", "oo": "uː",
+        "ou·ow": "aʊ", "a_e": "eɪ", "i_e": "aɪ", "o_e": "oʊ",
+        "u_e": "uː", "ar": "ɑː", "or": "ɔː", "er·ir·ur": "ɜː"
+      };
+      /* Audio files on Commons retain attribution and source-license links. */
+      var IPA_SOUND_SOURCES = {
+        ipa_ae: "Near-open_front_unrounded_vowel.ogg",
+        ipa_eh: "Open-mid_front_unrounded_vowel.ogg",
+        ipa_short_o: "Open_back_rounded_vowel.ogg",
+        ipa_uh: "Open-mid_back_unrounded_vowel.ogg",
+        ipa_sh: "Voiceless_palato-alveolar_sibilant.ogg",
+        ipa_ch: "Voiceless_palato-alveolar_affricate.ogg",
+        ipa_th_voiced: "Voiced_dental_fricative.ogg",
+        ipa_wh: "Voiced_labio-velar_approximant.ogg",
+        ipa_ng: "Velar_nasal.ogg",
+        ipa_ei: "En-us-A.ogg",
+        ipa_long_ee: "Close_front_unrounded_vowel.ogg",
+        ipa_oh: "En-us-O.ogg",
+        ipa_long_oo: "Close_back_rounded_vowel.ogg",
+        ipa_ai: "En-us-I.ogg",
+        ipa_er: "Open-mid_central_unrounded_vowel.ogg",
+        ipa_ar: "Open_back_unrounded_vowel.ogg",
+        ipa_or: "Open-mid_back_rounded_vowel.ogg",
+        ipa_au: "En-us-ow.ogg",
+        ph_short_i_verified: "Near-close_near-front_unrounded_vowel.ogg"
+      };
+      PHONICS.forEach(function (group) {
+        group.cards.forEach(function (card) {
+          card.snd = IPA_SOUND_REPLACEMENTS[card.snd] || card.snd;
+          card.ipa = IPA_BY_PATTERN[card.pat] || card.pat;
+        });
+      });
+
       /* ================= phonics cards （自然拼读卡） ================= */
       function hlWord(word, hl) {
         if (!hl) return word;
@@ -1890,7 +1937,7 @@
         card.className = "ph-card tap";
         card.setAttribute("role", "button");
         card.tabIndex = 0;
-        card.setAttribute("aria-label", "拼读规律 " + c.pat + "，例词 " + c.w[0] + "。点按依次播放：发音三遍、例词三遍、句子");
+        card.setAttribute("aria-label", "拼读规律 " + c.pat + "，音标 /" + c.ipa + "/；点上方音标只听音素，点下方例词只听单词");
         var extras = "";
         c.ex.forEach(function (e) {
           extras += '<button type="button" class="ph-extra" data-a="' + e[2] + '" aria-label="单词 ' + e[0] + '">' +
@@ -1902,7 +1949,7 @@
           '<button type="button" class="mini-ctl act-all">整卡读</button>' +
           '<button type="button" class="mini-ctl act-loop">循环×2</button>' +
           "</span></div>" +
-          '<button type="button" class="ph-plays" aria-label="只听音标发音，不读单词"><span class="spk">' + SPK + "</span>" + c.note + "</button>" +
+          '<button type="button" class="ph-plays" aria-label="只听音标 /' + c.ipa + '/，不读例词"><span class="spk">' + SPK + "</span>" + '<strong>/' + c.ipa + '/</strong> · ' + c.note + "</button>" +
           '<div class="ph-wordline" role="button" tabindex="0" aria-label="例词 ' + c.w[0] + '">' +
           '<span class="ph-word">' + hlWord(c.w[0], c.w[3]) + '</span><span class="ph-zh">' + c.w[1] + "</span></div>" +
           (extras ? '<div class="ph-extras">' + extras + "</div>" : "") +
@@ -1914,7 +1961,7 @@
         var phonemeGlyph = card.querySelector(".ph-sym");
         phonemeGlyph.setAttribute("role", "button");
         phonemeGlyph.tabIndex = 0;
-        phonemeGlyph.setAttribute("aria-label", "单独播放 " + c.pat + " 的音标发音");
+        phonemeGlyph.setAttribute("aria-label", "单独播放音标 /" + c.ipa + "/，不读例词");
         phonemeGlyph.addEventListener("click", function (e) { e.stopPropagation(); playClip(c.snd, phonemeGlyph); });
         phonemeGlyph.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); playClip(c.snd, phonemeGlyph); } });
         var wordRow = card.querySelector(".ph-wordline");
@@ -1924,9 +1971,9 @@
         var repEls = [card, card, card, wordRow, wordRow, wordRow, sentRow];
         function playAll() { playChain(repIds, repEls, 260); }
         function playWord3() { playChain([c.w[2], c.w[2], c.w[2]], [wordRow, wordRow, wordRow], 260); }
-        card.addEventListener("click", playAll);
+        card.addEventListener("click", function () { playClip(c.snd, card); });
         card.addEventListener("keydown", function (e) {
-          if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); playAll(); }
+          if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); playClip(c.snd, card); }
         });
         wordRow.addEventListener("click", function (e) { e.stopPropagation(); playWord3(); });
         wordRow.addEventListener("keydown", function (e) {
@@ -1955,32 +2002,24 @@
           /* 整卡顺序读接上小对话：发音×3 → 例词×3 → 句子 → 小对话逐句 */
           repIds.push.apply(repIds, card._dlgEl._ids);
           repEls.push.apply(repEls, card._dlgEl._els);
-          card.setAttribute("aria-label", "拼读规律 " + c.pat + "，例词 " + c.w[0] + "。点按整卡顺序播放：发音三遍、例词三遍、句子、小对话");
+          card.setAttribute("aria-label", "拼读规律 " + c.pat + "，音标 /" + c.ipa + "/；上方点读音素、例词独立点读，整卡读按钮朗读完整内容");
         }
-        if (c.snd === "ph_short_i_verified") {
+        if (IPA_SOUND_SOURCES[c.snd]) {
           var credit = document.createElement("details");
           credit.className = "phoneme-audio-credit";
           var info = document.createElement("summary");
-          info.setAttribute("aria-label", "查看此音标录音的来源和授权");
-          info.title = "音标录音来源和授权";
+          info.setAttribute("aria-label", "查看音标 /" + c.ipa + "/ 录音来源及授权");
+          info.title = "此音素录音来源和授权";
           info.textContent = "ⓘ";
           credit.appendChild(info);
-          var author = document.createElement("span");
-          author.textContent = "音源 Denelson83 · ";
-          credit.appendChild(author);
+          credit.appendChild(document.createTextNode("音源 · "));
           var sourceLink = document.createElement("a");
-          sourceLink.href = "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg";
-          sourceLink.textContent = "Wikimedia Commons";
+          sourceLink.href = "https://commons.wikimedia.org/wiki/File:" +
+            encodeURIComponent(IPA_SOUND_SOURCES[c.snd]);
+          sourceLink.textContent = "Wikimedia Commons · 作者与许可";
           sourceLink.target = "_blank";
           sourceLink.rel = "noopener";
           credit.appendChild(sourceLink);
-          credit.appendChild(document.createTextNode(" · "));
-          var licenseLink = document.createElement("a");
-          licenseLink.href = "https://creativecommons.org/licenses/by-sa/3.0/";
-          licenseLink.textContent = "CC BY-SA 3.0";
-          licenseLink.target = "_blank";
-          licenseLink.rel = "noopener";
-          credit.appendChild(licenseLink);
           credit.appendChild(document.createTextNode(" · 官方 MP3 转码，未改原录音"));
           credit.addEventListener("click", function (e) { e.stopPropagation(); });
           credit.addEventListener("keydown", function (e) { e.stopPropagation(); });

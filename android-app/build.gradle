@@ -1,6 +1,24 @@
 plugins {
     id 'com.android.application'
 }
+
+/* Always bundle the exact same HTML, vocabulary data and complete audio pack.
+   This replaces manual copying and prevents old web assets in release APKs. */
+def offlineAssetDir = layout.buildDirectory.dir('generated/offline-assets')
+tasks.register('syncOfflineLearningAssets', Sync) {
+    from(rootProject.file('index.html'))
+    from(rootProject.file('assets')) { into 'assets' }
+    into offlineAssetDir
+}
+android.sourceSets.main.assets.setSrcDirs([offlineAssetDir.get().asFile])
+tasks.configureEach {
+    // Android lint model and resource merge consume the generated asset directory.
+    // Explicit dependencies avoid Gradle 8 implicit dependency errors.
+    if (name != 'syncOfflineLearningAssets' &&
+            (name.contains('Release') || name.contains('Debug') || name.toLowerCase().contains('lint'))) {
+        dependsOn tasks.named('syncOfflineLearningAssets')
+    }
+}
 android {
     namespace 'com.liangziheikeji.englishpointread'
     compileSdk 34
@@ -9,8 +27,8 @@ android {
         applicationId 'com.liangziheikeji.englishpointread'
         minSdk 24
         targetSdk 34
-        versionCode 11
-        versionName '1.0.10'
+        versionCode 12
+        versionName '1.0.11'
     }
     signingConfigs {
         release {

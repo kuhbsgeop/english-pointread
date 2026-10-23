@@ -7,6 +7,8 @@ on:
     paths:
       - 'android-app/**'
       - 'index.html'
+      - 'assets/**'
+      - 'scripts/check_android_offline_apk.py'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -16,6 +18,8 @@ on:
     paths:
       - 'android-app/**'
       - 'index.html'
+      - 'assets/**'
+      - 'scripts/check_android_offline_apk.py'
       - 'build.gradle'
       - 'settings.gradle'
       - 'gradle.properties'
@@ -41,11 +45,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Bundle updated card UI
+      - name: Check complete offline resource sources
         run: |
-          mkdir -p android-app/src/main/assets
-          cp index.html android-app/src/main/assets/index.html
+          test -f index.html
+          test -f assets/ielts45.js
+          test -f assets/topic_learning.js
+          test -f assets/audio/ph_short_i_verified.mp3
+          test "$(find assets/audio -type f \( -name '*.mp3' -o -name '*.m4a' \) | wc -l)" -ge 6200
       - name: Build test APK
         run: gradle :android-app:assembleDebug --no-daemon
+      - name: Verify complete offline audio and learning data
+        run: python3 scripts/check_android_offline_apk.py android-app/build/outputs/apk/debug/android-app-debug.apk
       # CI verifies the build only; do not publish ephemeral debug-signed APKs.
       # Public OTA releases are signed locally with the independent retained key.

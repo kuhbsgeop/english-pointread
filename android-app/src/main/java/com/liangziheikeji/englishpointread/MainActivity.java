@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -41,6 +42,11 @@ public final class MainActivity extends Activity {
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                return bundledLearningAsset(request);
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return false;
                 Uri uri = request.getUrl();
@@ -59,13 +65,14 @@ public final class MainActivity extends Activity {
                 return true;
             }
         });
-        if (savedInstanceState == null) loadBundledPage();
-        else webView.restoreState(savedInstanceState);
+        // Always restore from the offline APK after Activity recreation;
+        // the study position and visited words persist in localStorage.
+        loadBundledPage();
         updater = new UpdateManager(this);
         updater.check();
     }
 
-    /** Bundle the updated card UI in the APK; fetch audio/data from the existing site. */
+    /** Load the bundled learning UI with an HTTPS base; all local assets are intercepted above. */
     private void loadBundledPage() {
         try (InputStream input = getAssets().open("index.html");
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
@@ -78,6 +85,83 @@ public final class MainActivity extends Activity {
             // If the bundled HTML is missing, preserve a working online fallback.
             webView.loadUrl(START_URL);
         }
+    }
+
+
+    /**
+     * Serve the bundled vocabulary scripts and audio from the APK while keeping
+     * the app's original HTTPS origin. This preserves localStorage and lets
+     * fetch(), Web Audio and the HTMLAudioElement work with no connection.
+     * A missing packaged file returns 404 rather than silently using network.
+     */
+    private WebResourceResponse bundledLearningAsset(WebResourceRequest request) {
+        Uri uri = request.getUrl();
+        if (!"https".equalsIgnoreCase(uri.getScheme())
+                || !"www.liangziheikeji.com".equalsIgnoreCase(uri.getHost())
+                || uri.getPort() != -1) return null;
+        final String prefix = "/english-pointread/assets/";
+        String path = uri.getPath();
+        if (path == null || !path.startsWith(prefix)) return null;
+        String relative = path.substring(prefix.length());
+        boolean audio = relative.startsWith("audio/");
+        if (!audio && !"ielts45.js".equals(relative)
+                && !"topic_learning.js".equals(relative)) return null;
+        if (relative.contains("..") || relative.contains("\\")
+                || relative.startsWith("/") || relative.contains("//")) return missingAsset();
+        String mime = relative.endsWith(".mp3") ? "audio/mpeg"
+                : relative.endsWith(".m4a") ? "audio/mp4"
+                : relative.endsWith(".js") ? "application/javascript" : null;
+        if (mime == null || (audio && !(relative.endsWith(".mp3")
+                || relative.endsWith(".m4a")))) return missingAsset();
+        try (InputStream in = getAssets().open("assets/" + relative)) {
+            // Individual clips are small; a bounded byte array also permits
+            // byte-range responses for WebView media fallback playback.
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = in.read(buffer)) != -1) {
+                if (bytes.size() + count > 4 * 1024 * 1024) return missingAsset();
+                bytes.write(buffer, 0, count);
+            }
+            byte[] data = bytes.toByteArray();
+            java.util.Map<String, String> headers = new java.util.HashMap<>();
+            headers.put("Accept-Ranges", "bytes");
+            headers.put("Cache-Control", "public, max-age=86400");
+            headers.put("Content-Type", mime);
+            headers.put("Content-Length", String.valueOf(data.length));
+            String range = null;
+            for (java.util.Map.Entry<String, String> h : request.getRequestHeaders().entrySet()) {
+                if ("range".equalsIgnoreCase(h.getKey())) { range = h.getValue(); break; }
+            }
+            if (range != null && range.matches("bytes=[0-9]+-[0-9]*") && data.length > 0) {
+                String[] bounds = range.substring(6).split("-", -1);
+                long start = Long.parseLong(bounds[0]);
+                long end = bounds[1].isEmpty() ? data.length - 1 :
+                        Math.min(Long.parseLong(bounds[1]), data.length - 1);
+                if (start >= data.length || start > end) {
+                    headers.put("Content-Range", "bytes */" + data.length);
+                    headers.put("Content-Length", "0");
+                    return new WebResourceResponse(mime, null, 416, "Range Not Satisfiable",
+                            headers, new java.io.ByteArrayInputStream(new byte[0]));
+                }
+                int from = (int) start, length = (int) (end - start + 1);
+                headers.put("Content-Range", "bytes " + start + "-" + end + "/" + data.length);
+                headers.put("Content-Length", String.valueOf(length));
+                return new WebResourceResponse(mime, null, 206, "Partial Content", headers,
+                        new java.io.ByteArrayInputStream(data, from, length));
+            }
+            return new WebResourceResponse(mime, null, 200, "OK", headers,
+                    new java.io.ByteArrayInputStream(data));
+        } catch (IOException | NumberFormatException e) {
+            return missingAsset();
+        }
+    }
+
+    private static WebResourceResponse missingAsset() {
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        headers.put("Cache-Control", "no-store");
+        return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found",
+                headers, new java.io.ByteArrayInputStream(new byte[0]));
     }
 
     @Override

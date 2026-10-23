@@ -7,6 +7,7 @@ on:
       - index.html
       - assets/topic_learning.js
       - scripts/check_topic_collection.py
+      - scripts/check_phonics_click_audio.py
       - scripts/check_inline_js.py
       - .github/workflows/english-topic-ui.yml
   push:
@@ -14,6 +15,7 @@ on:
     paths:
       - index.html
       - scripts/check_topic_collection.py
+      - scripts/check_phonics_click_audio.py
       - scripts/check_inline_js.py
       - .github/workflows/english-topic-ui.yml
 
@@ -37,3 +39,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test high-frequency word collection and grouped substitutions
         run: python scripts/check_topic_collection.py
+      - name: Check IPA sound versus sample-word click behavior
+        run: python scripts/check_phonics_click_audio.py

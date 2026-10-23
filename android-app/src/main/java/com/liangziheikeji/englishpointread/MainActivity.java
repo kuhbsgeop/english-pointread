@@ -33,7 +33,8 @@ public final class MainActivity extends Activity {
         android.widget.FrameLayout root = new android.widget.FrameLayout(this);
         root.addView(webView, new android.widget.FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
-        addDownloadControl(root);
+        // Offline full-pack button intentionally hidden; normal audio is downloaded
+        // and cached automatically during listening.
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

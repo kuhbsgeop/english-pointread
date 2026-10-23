@@ -1,0 +1,240 @@
+{
+  "description": "Phonics audio attribution and reproducible extraction ledger. Check source pages for original provenance.",
+  "verified_metadata_date": "2026-10-23",
+  "recordings": [
+    {
+      "id": "ipa_ae",
+      "file": "ipa_ae.mp3",
+      "source_title": "Near-open_front_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "c73e4517a671457265d3041707f9f0013e3ab3b27a684189d1558b94aa41fc61",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_eh",
+      "file": "ipa_eh.mp3",
+      "source_title": "Open-mid_front_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg",
+      "author": "Terfili (recording description); Denelson83 (legacy attribution)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "85e9ba9c8bbd507dbfcccacd99203b45018231c0472a4cdd842d575ccf415a04",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_short_o",
+      "file": "ipa_short_o.mp3",
+      "source_title": "Open_back_rounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open_back_rounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "11f174a4587d4c4a377e2875cf1459d09196d1287a760cf7cef99698d884a6d2",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_uh",
+      "file": "ipa_uh.mp3",
+      "source_title": "Open-mid_back_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "d0b8905e371d7cf9949e7d8a2accb6a8fdd725ce5d84a5a6df078a23d09aa245",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_sh_isolated",
+      "file": "ipa_sh_isolated.mp3",
+      "source_title": "Voiceless_palato-alveolar_sibilant.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_sibilant.ogg",
+      "author": "Peter Isotalo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "1e36f195611081395968972de99077a8fdf315ac5a13d41ac0cb24c7232b0d1d",
+      "changes": "Extracted first consonant before following /a/; 5 ms edge fades, 150 ms trailing silence, MP3 encoding. No pitch or speed change.",
+      "source_mp3_sha256": "98a63452390b1b4bc0779247eadb8cd9f28cf72d3c1e78cc6c95f8d4f0fe8925",
+      "extraction_seconds": [
+        0.17,
+        0.43
+      ]
+    },
+    {
+      "id": "ipa_ch_isolated",
+      "file": "ipa_ch_isolated.mp3",
+      "source_title": "Voiceless_palato-alveolar_affricate.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_affricate.ogg",
+      "author": "Peter Isotalo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "864a6936f6f49533c7bd088b3e25c5746d344de9f0b5d0dc4c8238bc1fa56746",
+      "changes": "Extracted first consonant before following /a/; 5 ms edge fades, 150 ms trailing silence, MP3 encoding. No pitch or speed change.",
+      "source_mp3_sha256": "71a5420aba9acabf55b085923ed33d21d3ed65752660eddc08441158f90930dd",
+      "extraction_seconds": [
+        0.17,
+        0.3
+      ]
+    },
+    {
+      "id": "ipa_th_voiced_isolated",
+      "file": "ipa_th_voiced_isolated.mp3",
+      "source_title": "Voiced_dental_fricative.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg",
+      "author": "Peter Isotalo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "cc36e2ae3a6ffc8f78df80ab56436906281e732a71aacb0350ef1f5fc17f67e4",
+      "changes": "Extracted first consonant before following /a/; 5 ms edge fades, 150 ms trailing silence, MP3 encoding. No pitch or speed change.",
+      "source_mp3_sha256": "a6ad10137537f6c2537a8a5a9fac0b006fe0f97f9d1ca5c65ecff2c636a5e2b3",
+      "extraction_seconds": [
+        0.23,
+        0.41
+      ]
+    },
+    {
+      "id": "ipa_wh_isolated",
+      "file": "ipa_wh_isolated.mp3",
+      "source_title": "Voiced_labio-velar_approximant.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg",
+      "author": "Peter Isotalo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "1c05e5b46c736137d351cd66959851b130405d7dd8f351bc51dd525a25896d09",
+      "changes": "Extracted first consonant before following /a/; 5 ms edge fades, 150 ms trailing silence, MP3 encoding. No pitch or speed change.",
+      "source_mp3_sha256": "81ce5d93b08e06ecd728d19f3f907424f3b15989b3e744c9b9b821c4b4e0a8eb",
+      "extraction_seconds": [
+        0.025,
+        0.165
+      ]
+    },
+    {
+      "id": "ipa_ng_isolated",
+      "file": "ipa_ng_isolated.mp3",
+      "source_title": "Velar_nasal.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Velar_nasal.ogg",
+      "author": "Peter Isotalo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "9954f2f41f59316b2922b65307a5d4145053beaeb7cbbe7e9264ce9c0236a0b3",
+      "changes": "Extracted first consonant before following /a/; 5 ms edge fades, 150 ms trailing silence, MP3 encoding. No pitch or speed change.",
+      "source_mp3_sha256": "e925f2127bb699bb411031c58464eecbe1939c77f6fa49f39fb7d6e184a039a1",
+      "extraction_seconds": [
+        0.19,
+        0.37
+      ]
+    },
+    {
+      "id": "ipa_ei",
+      "file": "ipa_ei.mp3",
+      "source_title": "En-us-A.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:En-us-A.ogg",
+      "author": "Wiktionary contributor; see source file history",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:En-us-A.ogg",
+      "sha256": "c68c19c8b9a3fb6e062b65855c2d6098601595be83a9a351fb5e2071c8e23d57",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_long_ee",
+      "file": "ipa_long_ee.mp3",
+      "source_title": "Close_front_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Close_front_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "c4d22442a2a2051a102dbbde9f11964d97cc57de7a4ae84d5e70074f550707ff",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_oh",
+      "file": "ipa_oh.mp3",
+      "source_title": "En-us-O.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:En-us-O.ogg",
+      "author": "DroEsperanto",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:En-us-O.ogg",
+      "sha256": "f90ed54ba4ee82400b5fd94fc088005923b09c1b07f52b07398024b877b3a919",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_long_oo",
+      "file": "ipa_long_oo.mp3",
+      "source_title": "Close_back_rounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Close_back_rounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "c2fdbef736243e6598b5d902c4d9ddee3c6334d59c3a49d6aa36ba406aad4445",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_ai",
+      "file": "ipa_ai.mp3",
+      "source_title": "En-us-I.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:En-us-I.ogg",
+      "author": "Wiktionary contributor; see source file history",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:En-us-I.ogg",
+      "sha256": "fbed594687c0689cc9e2b646db9287bae5919d2ca1953f3ffa52189ad85b4987",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_er",
+      "file": "ipa_er.mp3",
+      "source_title": "Open-mid_central_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open-mid_central_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "0b1f8b35c5825dbb39efbf71356eaa5349257be7bc7210bae9c77fc731b28a49",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_ar",
+      "file": "ipa_ar.mp3",
+      "source_title": "Open_back_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "9990687084a2dc1bc717e940a89c8f9312005a13fabbb6cf24468a775117c891",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_or",
+      "file": "ipa_or.mp3",
+      "source_title": "Open-mid_back_rounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Open-mid_back_rounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "8b49b71059560be42248d1d7a0725c818284212e199a4c47d5124a634da39844",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ipa_au",
+      "file": "ipa_au.mp3",
+      "source_title": "En-us-ow.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:En-us-ow.ogg",
+      "author": "Dvortygirl",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "db90aafb981fc46c98fd3a79ba9641193a5d3f78ae098bce06ffdd6ec3b42990",
+      "changes": "Official MP3 transcode, reused without edits."
+    },
+    {
+      "id": "ph_short_i_verified",
+      "file": "ph_short_i_verified.mp3",
+      "source_title": "Near-close_near-front_unrounded_vowel.ogg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg",
+      "author": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sha256": "d19f46e9051dd670cced87f78d69c86a602e71fdc7c35d9151926c659babcc00",
+      "changes": "Official MP3 transcode, reused without edits."
+    }
+  ]
+}

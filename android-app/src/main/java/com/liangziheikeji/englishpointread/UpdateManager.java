@@ -113,12 +113,24 @@ final class UpdateManager {
                     new Thread(() -> verifyAndInstall(manager, id, expectedSha256), "english-ota-verify").start();
                 }
             };
-            // System broadcast is exempt from app-to-app receiver export flags.
-            activity.registerReceiver(receiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+            IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            // DownloadManager runs outside our UID. Keep accepting its system
+            // broadcast; the receiver still checks our download ID and SHA-256.
+            if (Build.VERSION.SDK_INT >= 33) {
+                activity.registerReceiver(receiver, filter, Context.RECEIVER_EXPORTED);
+            } else {
+                registerLegacyDownloadReceiver(filter);
+            }
             Toast.makeText(activity, "正在下载更新包", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Toast.makeText(activity, "更新下载失败，请稍后重试", Toast.LENGTH_LONG).show();
         }
+    }
+
+    // Only called on API 24–32, before explicit export flags were introduced.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private void registerLegacyDownloadReceiver(IntentFilter filter) {
+        activity.registerReceiver(receiver, filter);
     }
 
     private void verifyAndInstall(DownloadManager manager, long id, String expectedSha256) {

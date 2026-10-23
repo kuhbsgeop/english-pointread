@@ -13,7 +13,11 @@ Thread(target=server.serve_forever, daemon=True).start()
 
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+        options = {"headless": True}
+        chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+        if chrome.exists():
+            options["executable_path"] = str(chrome)
+        browser = pw.chromium.launch(**options)
         for width in (320, 390, 768):
             page = browser.new_page(viewport={"width": width, "height": 844})
             errors = []

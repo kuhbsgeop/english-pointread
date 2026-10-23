@@ -18,4 +18,6 @@ Desktop.ini
 *.log
 node_modules/
 __pycache__/
+.gradle/
+android-app/build/
 

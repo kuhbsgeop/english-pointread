@@ -1602,7 +1602,7 @@
             w: ["this", "这个", "w_this", "th"],
             ex: [["they", "他们", "w_they", "th"], ["think", "想", "x_think", "th"]],
             s: ["This is my car.", "这是我的车。", "ps_this"],
-            tip: "th 要把舌尖放到上下牙之间轻轻送气，this、the、they 都是它。" },
+            tip: "本卡示范 this、the、they 的浊音 /ð/，舌尖轻触牙齿并振动声带；think 的 th 是另一种清音 /θ/。" },
           { pat: "wh", note: "疑问词多以它开头", snd: "ph_c23",
             w: ["what", "什么", "w_what", "wh"],
             ex: [["where", "哪里", "w_where", "wh"], ["when", "什么时候", "pw_when", "wh"]],
@@ -1657,11 +1657,11 @@
             ex: [["home", "家", "pw_home", "o_e"], ["phone", "电话", "pw_phone", "o_e"]],
             s: ["My phone is at home.", "我的电话在家里。", "ps_home"],
             tip: "对比 hop 和 home：无声 e 让 o 读成字母音，从“额”滑到“乌”。" },
-          { pat: "u_e", note: "e 不出声，u 读字母音", snd: "ph_v9",
+          { pat: "u_e", note: "可读 /uː/ 或 /juː/，此处示范 /uː/", snd: "ph_v9",
             w: ["tube", "管子", "pw_tube", "u_e"],
             ex: [["use", "使用", "pw_use", "u_e"]],
             s: ["The tube is new.", "管子是新的。", "ps_tube"],
-            tip: "tube 是修车常用词（管子、内胎），就是这个规律：t-u_e 连起来读。" }
+            tip: "tube 是管子、内胎；美式英语常读 /tuːb/。u_e 也可读 /juː/，如 use /juːz/，请与示范的 /uː/ 区分。" }
         ]},
         { name: "r 控制元音 · 元音加 r 一起读", cards: [
           { pat: "ar", note: "a 和 r 一起读长音", snd: "ph_v5",
@@ -1874,8 +1874,8 @@
          example-word audio; the example word retains its original recording. */
       var IPA_SOUND_REPLACEMENTS = {
         ph_v4: "ipa_ae", ph_v3: "ipa_eh", ph_v6: "ipa_short_o",
-        ph_v10: "ipa_uh", ph_c13: "ipa_sh", ph_c15: "ipa_ch",
-        ph_c10: "ipa_th_voiced", ph_c23: "ipa_wh", ph_c19: "ipa_ng",
+        ph_v10: "ipa_uh", ph_c13: "ipa_sh_isolated", ph_c15: "ipa_ch_isolated",
+        ph_c10: "ipa_th_voiced_isolated", ph_c23: "ipa_wh_isolated", ph_c19: "ipa_ng_isolated",
         ph_v13: "ipa_ei", ph_v1: "ipa_long_ee", ph_v17: "ipa_oh",
         ph_v9: "ipa_long_oo", ph_v14: "ipa_ai", ph_v11: "ipa_er",
         ph_v16: "ipa_au",
@@ -1888,17 +1888,17 @@
         "ou·ow": "aʊ", "a_e": "eɪ", "i_e": "aɪ", "o_e": "oʊ",
         "u_e": "uː", "ar": "ɑː", "or": "ɔː", "er·ir·ur": "ɜː"
       };
-      /* Audio files on Commons retain attribution and source-license links. */
+      /* Attribution, licenses and extraction ranges: assets/audio/phonics-sources.json. */
       var IPA_SOUND_SOURCES = {
         ipa_ae: "Near-open_front_unrounded_vowel.ogg",
         ipa_eh: "Open-mid_front_unrounded_vowel.ogg",
         ipa_short_o: "Open_back_rounded_vowel.ogg",
         ipa_uh: "Open-mid_back_unrounded_vowel.ogg",
-        ipa_sh: "Voiceless_palato-alveolar_sibilant.ogg",
-        ipa_ch: "Voiceless_palato-alveolar_affricate.ogg",
-        ipa_th_voiced: "Voiced_dental_fricative.ogg",
-        ipa_wh: "Voiced_labio-velar_approximant.ogg",
-        ipa_ng: "Velar_nasal.ogg",
+        ipa_sh_isolated: "Voiceless_palato-alveolar_sibilant.ogg",
+        ipa_ch_isolated: "Voiceless_palato-alveolar_affricate.ogg",
+        ipa_th_voiced_isolated: "Voiced_dental_fricative.ogg",
+        ipa_wh_isolated: "Voiced_labio-velar_approximant.ogg",
+        ipa_ng_isolated: "Velar_nasal.ogg",
         ipa_ei: "En-us-A.ogg",
         ipa_long_ee: "Close_front_unrounded_vowel.ogg",
         ipa_oh: "En-us-O.ogg",
@@ -2012,7 +2012,12 @@
           info.title = "此音素录音来源和授权";
           info.textContent = "ⓘ";
           credit.appendChild(info);
-          credit.appendChild(document.createTextNode("音源 · "));
+          var author = /^ipa_(sh|ch|th_voiced|wh|ng)_isolated$/.test(c.snd) ? "Peter Isotalo" :
+            c.snd === "ipa_eh" ? "Terfili / Denelson83" :
+            c.snd === "ipa_au" ? "Dvortygirl" :
+            c.snd === "ipa_oh" ? "DroEsperanto" :
+            /^(ipa_ei|ipa_ai)$/.test(c.snd) ? "Wiktionary contributors" : "Denelson83";
+          credit.appendChild(document.createTextNode(author + " · "));
           var sourceLink = document.createElement("a");
           sourceLink.href = "https://commons.wikimedia.org/wiki/File:" +
             encodeURIComponent(IPA_SOUND_SOURCES[c.snd]);
@@ -2020,7 +2025,15 @@
           sourceLink.target = "_blank";
           sourceLink.rel = "noopener";
           credit.appendChild(sourceLink);
-          credit.appendChild(document.createTextNode(" · 官方 MP3 转码，未改原录音"));
+          var edited = /_isolated$/.test(c.snd);
+          credit.appendChild(document.createTextNode(edited ? " · 已截取独立辅音并淡入淡出" : " · 官方 MP3 转码，未改原录音"));
+          var attribution = document.createElement("a");
+          var publicDomain = /^(ipa_ei|ipa_ai|ipa_oh)$/.test(c.snd);
+          attribution.href = publicDomain ? sourceLink.href : "https://creativecommons.org/licenses/by-sa/3.0/";
+          attribution.textContent = publicDomain ? " · 公有领域" : " · CC BY-SA 3.0";
+          attribution.target = "_blank";
+          attribution.rel = "noopener";
+          credit.appendChild(attribution);
           credit.addEventListener("click", function (e) { e.stopPropagation(); });
           credit.addEventListener("keydown", function (e) { e.stopPropagation(); });
           card.appendChild(credit);

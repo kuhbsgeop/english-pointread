@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         assert page.locator('#tab-phonics').get_attribute('aria-current')=='page'
         page.locator('.ph-thumb').nth(2).click()
         assert page.locator('#pager .theme-toggle').is_visible()
-        license_info=page.locator('#pager .phoneme-audio-credit')
+        license_info=page.locator('#pager .pager-slide').nth(2).locator('.phoneme-audio-credit')
         assert license_info.count()==1
         license_info.locator('summary').click()
         assert license_info.locator('a').count()==2

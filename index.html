@@ -1126,6 +1126,10 @@
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
       var HISTORY_KEY = "english-pointread:last-place:v1";
+      /* Open on the home screen rather than restoring a card or scroll position.
+         Reading history and saved learning progress are preserved. */
+      try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; }
+      catch (ignored) {}
       var lastPlace = null;
       var STUDY_TRAIL_KEY = "english-pointread:recent-pages:v1";
       var studyTrail = [];
@@ -3989,7 +3993,12 @@
         }
         if (handled) e.preventDefault();
       });
-      resumeLearningPlace();
+      /* A fresh launch (Android WebView, WeChat web-view, or H5) shows Home.
+         Users can return to saved cards deliberately through the history UI. */
+      showView("home");
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) showView("home");
+      });
 
       /* ================= lightweight warm-up, remaining audio loaded on demand ================= */
       var allIds = [];

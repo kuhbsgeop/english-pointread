@@ -68,7 +68,7 @@ final class UpdateManager {
                     activity.runOnUiThread(() -> {
                         if (!activity.isFinishing()) new AlertDialog.Builder(activity)
                                 .setTitle("发现新版本 " + name)
-                                .setMessage("英语沟通过雅思有新版本，是否下载并安装？安装需要您在系统界面确认。")
+                                .setMessage("英说点读有新版本，是否下载并安装？安装需要您在系统界面确认。")
                                 .setNegativeButton("下次再说", null)
                                 .setPositiveButton("更新", (dialog, which) -> download(uri, hash))
                                 .show();
@@ -92,12 +92,14 @@ final class UpdateManager {
         } catch (Exception ignored) { return 0; }
     }
 
+    // Android 12 and older must use the legacy two-argument receiver overload.
+    @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
     private void download(Uri url, String expectedSha256) {
         try {
             DownloadManager manager = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
             if (manager == null) return;
             DownloadManager.Request request = new DownloadManager.Request(url);
-            request.setTitle("英语沟通过雅思更新");
+            request.setTitle("英说点读更新");
             request.setDescription("下载完成后请确认安装");
             request.setMimeType("application/vnd.android.package-archive");
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
@@ -113,8 +115,15 @@ final class UpdateManager {
                     new Thread(() -> verifyAndInstall(manager, id, expectedSha256), "english-ota-verify").start();
                 }
             };
-            // System broadcast is exempt from app-to-app receiver export flags.
-            activity.registerReceiver(receiver, new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE));
+            // DownloadManager may send this callback from a privileged process.
+            // On Android 13+ declare the exported state explicitly. The callback
+            // still verifies the unique download ID and the APK SHA-256 before install.
+            IntentFilter completed = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                activity.registerReceiver(receiver, completed, Context.RECEIVER_EXPORTED);
+            } else {
+                activity.registerReceiver(receiver, completed);
+            }
             Toast.makeText(activity, "正在下载更新包", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Toast.makeText(activity, "更新下载失败，请稍后重试", Toast.LENGTH_LONG).show();

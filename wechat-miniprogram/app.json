@@ -4,7 +4,7 @@
     "pages/home/index"
   ],
   "window": {
-    "navigationBarTitleText": "英语沟通过雅思",
+    "navigationBarTitleText": "英说点读",
     "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTextStyle": "@navText",
     "backgroundColor": "@pageBg"

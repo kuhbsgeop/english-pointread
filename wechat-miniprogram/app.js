@@ -1,1 +1,1 @@
-App({ onLaunch() { wx.setNavigationBarTitle({ title: '英语沟通过雅思' }); } });
+App({ onLaunch() { wx.setNavigationBarTitle({ title: '英说点读' }); } });

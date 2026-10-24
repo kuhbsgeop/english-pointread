@@ -2,11 +2,11 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f5f7" />
     <link rel="icon" href="data:," />
-    <title>英语沟通过雅思</title>
+    <title>英说点读</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -937,6 +937,61 @@
         width:18px;height:18px;border-radius:50%;background:var(--accent-soft);
         text-align:center;line-height:18px;font-size:11px;}
       .word-card .word-study-toolbar{display:none!important;}
+      /* Mobile learner: one global loop in the header; retain hidden legacy controls for playback state. */
+      .pager-head .pager-speed,.pager-head .pager-history,.pager-history-panel,
+      .pager-tools .pager-topic-actions {display:none!important;}
+      .pager-head .pager-header-loop{display:inline-grid;place-items:center;flex:none;
+        width:40px;height:40px;min-width:40px;min-height:40px;padding:0;
+        border:1px solid var(--ios-ring);border-radius:12px;background:var(--surface-2);
+        color:var(--ink);font-size:0!important;cursor:pointer;}
+      .pager-header-loop::before{content:"↻";font-size:25px;line-height:1;}
+      .pager-header-loop.on::before{content:"■";font-size:17px;}
+      .pager-head .theme-toggle{order:1;flex:none;}
+      .pager-head .pager-header-loop{order:2;}
+      .pager-head{flex-wrap:nowrap!important;gap:6px!important;}
+      .pager-head .pager-title{flex:1 1 auto;min-width:0!important;}
+      .pager-head .pager-count{margin-left:0;}
+      .pager-tools:has(.pager-modes[hidden]){display:none!important;}
+      .pager-tools{padding:3px 8px calc(3px + env(safe-area-inset-bottom))!important;min-height:0!important;}
+      .pager-slide{overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;}
+      .pager-view{min-height:0;touch-action:pan-y;}
+      @media(max-width:640px){
+        .pager-head{min-height:calc(48px + env(safe-area-inset-top))!important;
+          padding-top:calc(3px + env(safe-area-inset-top))!important;padding-bottom:3px!important;}
+        .pager-head .pager-close,.pager-head .theme-toggle,.pager-head .pager-header-loop{
+          width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;}
+        .pager-slide{padding:5px 6px calc(6px + env(safe-area-inset-bottom))!important;}
+        .pager-slide .word-card,.pager-slide .ph-card{padding:9px 10px 10px!important;
+          min-height:0!important;flex:0 0 auto!important;}
+        .pager-slide .card-dlg{margin-top:6px!important;padding-top:6px!important;}
+        .pager-slide .card-dlg .line{margin:5px 0!important;}
+        .pager-slide .word-sent,.pager-slide .ph-sent{padding:8px 10px!important;margin:5px 0!important;}
+      }
+      @media(max-height:740px){
+        .pager-slide .ph-card,.pager-slide .word-card{padding-top:7px!important;padding-bottom:7px!important;}
+        .pager-slide .card-dlg .line{margin:4px 0!important;}
+        .pager-slide .ph-plays{padding:6px 9px!important;min-height:34px!important;}
+      }
+
+      /* Focused learning controls and personal favorites */
+      .phoneme-audio-credit{display:none!important}
+      .pager-head .pager-header-loop{display:none!important}
+      .pager-slide .ph-card,.pager-slide .word-card{position:relative}
+      .pager-slide .pager-header-loop.card-first-loop{display:grid!important;position:absolute;top:8px;right:56px;z-index:5;width:38px!important;max-width:38px!important;min-width:38px!important;height:38px!important;max-height:38px!important;min-height:38px!important;overflow:hidden!important;white-space:nowrap!important;line-height:0!important;letter-spacing:0!important;padding:0!important;border:2px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-size:0!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important}
+      .pager-slide .pager-header-loop.card-first-loop::before{content:"↻"!important;font:800 30px/1 sans-serif!important;mask:none!important;-webkit-mask:none!important;background:none!important;width:auto!important;height:auto!important}
+      .pager-slide .pager-header-loop.card-first-loop.on::before{content:"■"!important;font-size:18px!important}
+      .favorite-star{position:absolute;top:8px;right:9px;z-index:6;width:39px;height:39px;display:grid;place-items:center;font:normal 29px/1 sans-serif;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+      .favorite-star.active{color:#f0ac1d;background:var(--amber-soft)}
+      .practice-panel{position:relative}
+      .practice-panel>.favorite-star{top:6px;right:8px}
+      #favorites-list{display:grid;gap:8px;margin:12px}
+      #favorites-list button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:14px;text-align:left;border-radius:12px}
+      #entry-favorites .e-go{color:#f0ac1d}
+      #pager-topic-loop.card-first-loop::before,#pager-topic-loop.card-first-loop.on::before{content:none!important;display:none!important}
+      #pager-topic-loop.card-first-loop svg{display:block!important;visibility:visible!important;opacity:1!important;stroke:#39e7b0!important;fill:none!important;width:26px!important;height:26px!important}
+      #pager-topic-loop.card-first-loop.on svg{fill:#39e7b0!important;stroke:none!important}
+      #pager-topic-loop.card-first-loop svg{display:block!important;width:27px;height:27px;stroke:currentColor;flex:none}
+      .card-dlg-head .card-actions{display:none!important}
     </style>
   </head>
   <body>
@@ -951,20 +1006,7 @@
 
       <div class="view" id="view-home">
         <div class="entries">
-          <button class="entry" id="entry-phonics" type="button">
-            <span class="e-main">
-              <h3>自然拼读</h3>
-              <p>22 张规律卡 · 短元音、字母组合、长音、无声 e、r 控制元音</p>
-            </span>
-            <span class="e-go">进入 ›</span>
-          </button>
-          <button class="entry" id="entry-words" type="button">
-            <span class="e-main">
-              <h3>高频词</h3>
-              <p>1267 个基础与雅思 4–5 场景词 · 57 个主题直接展开，支持单词点读、例句与情景问答</p>
-            </span>
-            <span class="e-go">进入 ›</span>
-          </button>
+          <button class="entry" id="entry-favorites" type="button"><span class="e-main"><h3>★ 收藏复习</h3><p>收藏的自然拼读、高频词和替换表达</p></span><span class="e-go">进入 ›</span></button>
         </div>
 
       <section id="dialogues" hidden>
@@ -1003,6 +1045,10 @@
       </section>
       </div>
 
+      <div class="view" id="view-favorites" hidden>
+        <div class="view-head"><button type="button" class="mini-ctl" data-back>‹ 返回</button><h2>★ 收藏复习</h2></div>
+        <div id="favorites-list"></div>
+      </div>
       <div class="view" id="view-phonics" hidden>
         <div id="phonics-groups"></div>
         <div id="phonics-bank" hidden></div>
@@ -1054,6 +1100,7 @@
         </div>
         <button class="pager-history" type="button" id="pager-history" aria-expanded="false" aria-controls="pager-history-panel" title="最近学习记录">历史</button>
         <button class="theme-toggle" type="button" aria-label="外观模式：跟随系统" title="外观：跟随系统">◐</button>
+        <button class="ctl pager-header-loop" type="button" id="pager-topic-loop" aria-label="整个主题循环读"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7V3l-4 4 4 4V7a8 8 0 0 0-14-4"/><path d="M4 17v4l4-4-4-4v4a8 8 0 0 0 14 4"/></svg></button>
       </div>
       <div class="pager-history-panel" id="pager-history-panel" hidden aria-label="最近学习记录">
         <strong>最近学习</strong>
@@ -1069,7 +1116,6 @@
         <div class="pager-topic-actions" role="group" aria-label="主题连续点读">
           <span class="pager-topic-count" id="pager-topic-count" aria-hidden="true"></span>
           <button class="ctl" type="button" id="pager-topic-once" title="连续播放本主题">▶ 整个主题读一遍</button>
-          <button class="ctl" type="button" id="pager-topic-loop" title="循环播放本主题">↻ 整个主题循环读</button>
         </div>
       </div>
     </div>
@@ -1144,6 +1190,9 @@
       var curSourceGuard = null;
       var player = new Audio();
       player.preload = "auto";
+      player.setAttribute("playsinline", "");
+      player.setAttribute("webkit-playsinline", "");
+      var inWeChat = /MicroMessenger/i.test(navigator.userAgent);
       if (navigator.audioSession) { try { navigator.audioSession.type = "playback"; } catch (e) {} }
       function ensureCtx() {
         if (!AC) return null;
@@ -1172,6 +1221,12 @@
       }
       document.addEventListener("pointerdown", unlockAudio);
       document.addEventListener("touchend", unlockAudio);
+      /* WebView playback unlock on the Weixin bridge event. */
+      document.addEventListener("WeixinJSBridgeReady", function () {
+        if (!inWeChat) return;
+        try { WeixinJSBridge.invoke("getNetworkType", {}, unlockAudio); }
+        catch (e) { unlockAudio(); }
+      }, false);
       function loadBuffer(id, cb) {
         if (buffers[id]) { cb(buffers[id]); return; }
         if (fetching[id]) { fetching[id].push(cb); return; }
@@ -1261,6 +1316,22 @@
         function finish() { if (!finished) { finished = true; onDone(); } }
         var ctx = ensureCtx();
         if (!ctx) { playViaElement(id, finish); return; }
+        /* WeChat may create WebAudio but keep it suspended: buffer starts
+           without any audible output. Prefer the media-element path then. */
+        if (inWeChat && ctx.state !== "running") {
+          var resumed = ctx.resume();
+          if (resumed && resumed.then) {
+            resumed.then(function () {
+              if (my !== playToken) return;
+              if (ctx.state !== "running") playViaElement(id, finish);
+              else playDecoded();
+            }).catch(function () { if (my === playToken) playViaElement(id, finish); });
+            return;
+          }
+          playViaElement(id, finish); return;
+        }
+        playDecoded();
+        function playDecoded() {
         loadBuffer(id, function (buf) {
           if (my !== playToken) return; /* a newer tap took over */
           if (!buf) { playViaElement(id, finish); return; }
@@ -1295,6 +1366,7 @@
           };
           try { src.start(0); } catch (e) { clearTimeout(guard); finish(); }
         });
+        }
       }
       function playClip(id, el) {
         var my = ++playToken;
@@ -1314,14 +1386,23 @@
          label; the button that started an autoplay arms itself after ---- */
       var autoBtns = [];
       var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      function regAuto(btn, idleLabel) { btn._idleLabel = idleLabel; autoBtns.push(btn); }
+      function regAuto(btn, idleLabel) {
+        btn._idleLabel = idleLabel;
+        if (btn.id === "pager-topic-loop") btn._loopIcon = btn.innerHTML;
+        autoBtns.push(btn);
+      }
       function resetAutoBtns() {
         for (var i = 0; i < autoBtns.length; i++) {
-          autoBtns[i].textContent = autoBtns[i]._idleLabel;
+          if (autoBtns[i]._loopIcon) autoBtns[i].innerHTML = autoBtns[i]._loopIcon;
+          else autoBtns[i].textContent = autoBtns[i]._idleLabel;
           autoBtns[i].classList.remove("on");
         }
       }
-      function armAuto(btn) { btn.textContent = "■ 停止"; btn.classList.add("on"); }
+      function armAuto(btn) {
+        if (btn._loopIcon) btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+        else btn.textContent = "■ 停止";
+        btn.classList.add("on");
+      }
       function stopPlayback() { playToken++; halt(); clearMarks(); resetAutoBtns(); }
       /* toggle-style play button: tap to start (becomes ■ 停止), tap again to stop */
       function wireToggle(btn, idleLabel, startFn) {
@@ -1378,7 +1459,7 @@
             if (advanced || my !== playToken) return;
             advanced = true;
             idx = cur + 1;
-            setTimeout(step, gapMs);
+            setTimeout(step, opts.gapAfter ? opts.gapAfter(cur) : gapMs);
           }
           playOne(ids[cur], advance);
         }
@@ -1804,6 +1885,33 @@
         if (pair && pair.length >= 2) ANSWER_AUDIO_IDS[pair[1][2]] = true;
       });
 
+      var FAVORITES_KEY = "english-pointread:favorites:v1";
+      var favoriteIds = {};
+      var favoriteCards = {};
+      try { favoriteIds = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "{}") || {}; } catch(e) {}
+      function installStar(card, id, title) {
+        if (!card || card.querySelector(":scope > .favorite-star")) return;
+        favoriteCards[id] = {card:card,title:title};
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "favorite-star";
+        btn.setAttribute("aria-label", "收藏 " + title);
+        btn.title = "加入收藏复习";
+        function refresh() {
+          btn.textContent = favoriteIds[id] ? "★" : "☆";
+          btn.classList.toggle("active", !!favoriteIds[id]);
+          btn.setAttribute("aria-pressed", String(!!favoriteIds[id]));
+        }
+        btn.addEventListener("click", function(e) {
+          e.preventDefault(); e.stopPropagation();
+          if (favoriteIds[id]) delete favoriteIds[id];
+          else favoriteIds[id] = true;
+          try {localStorage.setItem(FAVORITES_KEY,JSON.stringify(favoriteIds));}catch(e){}
+          refresh();
+        });
+        card.appendChild(btn);
+        refresh();
+      }
       /* ================= 卡片小对话块（翻页模式里放进卡片框内） =================
          小对话和单词、例句同在一个卡片框里，并接在整卡顺序读的末尾
          （单词 → 例句 → 小对话逐句）；对话自己仍保留整段读 / 循环×2，
@@ -1816,14 +1924,7 @@
         var head = document.createElement("div");
         head.className = "card-dlg-head";
         head.innerHTML = '<span class="cd-title">小对话</span>';
-        var acts = document.createElement("span");
-        acts.className = "card-actions";
-        var bAll = document.createElement("button");
-        bAll.type = "button"; bAll.className = "mini-ctl"; bAll.textContent = "整段读";
-        var bLoop = document.createElement("button");
-        bLoop.type = "button"; bLoop.className = "mini-ctl"; bLoop.textContent = "循环×2";
-        acts.appendChild(bAll); acts.appendChild(bLoop);
-        head.appendChild(acts);
+        head.title = "点击空白处朗读整个对话";
         box.appendChild(head);
         var bubbles = [];
         lines.forEach(function (ln, i) {
@@ -1863,8 +1964,11 @@
           }
         });
         var ids = lines.map(function (l) { return l[2]; });
-        wireToggle(bAll, "整段读", function () { playChain(ids, bubbles, 400); });
-        wireToggle(bLoop, "循环×2", function () { playChain(ids, bubbles, 400, { times: 2 }); });
+        box.addEventListener("click", function(e) {
+          if (e.target.closest("button,.bw")) return;
+          e.stopPropagation();
+          playChain(ids,bubbles,400);
+        });
         box._ids = ids;     /* 供卡片把小对话接进整卡顺序读 */
         box._els = bubbles;
         return box;
@@ -2004,27 +2108,7 @@
           repEls.push.apply(repEls, card._dlgEl._els);
           card.setAttribute("aria-label", "拼读规律 " + c.pat + "，音标 /" + c.ipa + "/；上方点读音素、例词独立点读，整卡读按钮朗读完整内容");
         }
-        if (IPA_SOUND_SOURCES[c.snd]) {
-          var credit = document.createElement("details");
-          credit.className = "phoneme-audio-credit";
-          var info = document.createElement("summary");
-          info.setAttribute("aria-label", "查看音标 /" + c.ipa + "/ 录音来源及授权");
-          info.title = "此音素录音来源和授权";
-          info.textContent = "ⓘ";
-          credit.appendChild(info);
-          credit.appendChild(document.createTextNode("音源 · "));
-          var sourceLink = document.createElement("a");
-          sourceLink.href = "https://commons.wikimedia.org/wiki/File:" +
-            encodeURIComponent(IPA_SOUND_SOURCES[c.snd]);
-          sourceLink.textContent = "Wikimedia Commons · 作者与许可";
-          sourceLink.target = "_blank";
-          sourceLink.rel = "noopener";
-          credit.appendChild(sourceLink);
-          credit.appendChild(document.createTextNode(" · 官方 MP3 转码，未改原录音"));
-          credit.addEventListener("click", function (e) { e.stopPropagation(); });
-          credit.addEventListener("keydown", function (e) { e.stopPropagation(); });
-          card.appendChild(credit);
-        }
+        installStar(card, "ph:" + gi + ":" + ci, "自然拼读 " + c.pat);
         card._playFull = playAll;
         card._fullIds = repIds;
         card._fullEls = repEls;
@@ -2114,7 +2198,17 @@
         /* 整卡顺序读的序列：先单词 → 例句，下面有小对话时再把对话接上；
            _unit 只含单词+例句，分组/全部连读的口径不变 */
         var seqIds = cardIds, seqEls = cardEls;
-        function playAll() { playChain(seqIds, seqEls, 240); }
+        function playAll() {
+          var full = card._fullIds || seqIds, els = card._fullEls || seqEls;
+          var dialogueSections = Array.from(card.querySelectorAll(".card-dlg"));
+          var breaks = [];
+          var offset = cardIds.length;
+          dialogueSections.forEach(function(d, i) {
+            if (i > 0) breaks.push(offset - 1);
+            offset += d._ids ? d._ids.length : 0;
+          });
+          playChain(full, els, 240, {gapAfter:function(i){ return breaks.indexOf(i) >= 0 ? 2000 : 240; }});
+        }
         card.addEventListener("click", playAll);
         card.addEventListener("keydown", function (e) {
           if (e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); playAll(); }
@@ -2132,6 +2226,7 @@
         wireToggle(card.querySelector(".act-all"), "整卡读", function () { playChain(seqIds, seqEls, 240); });
         wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(seqIds, seqEls, 240, { times: 2 }); });
         var wDlg = WORD_DIALOGUES[w[0].toLowerCase()];
+        card._dialogLines = wDlg || null;
         card._dlgEl = wDlg ? buildCardDlg(wDlg, w[0]) : null;
         card._dlgInside = true;   /* 翻页时小对话放进卡片框里，和单词、例句同一个框 */
         if (card._dlgEl) {
@@ -2141,6 +2236,7 @@
         }
         /* Lean word cards: viewing a page marks it as seen automatically.
            No blind-listening, 'retry' or 'remembered' grading buttons. */
+        installStar(card, "word:" + w[3], "高频词 " + w[0]);
         card._playFull = playAll;
         card._fullIds = seqIds;
         card._fullEls = seqEls;
@@ -2761,6 +2857,7 @@
         var box = document.createElement("div");
         box.className = "practice-panel";
         box.dataset.topic = topic.key;
+        installStar(box, "practice:" + topic.key, "替换表达 " + topic.group.name);
         var head = document.createElement("div");
         head.className = "practice-panel-head";
         var title = document.createElement("strong");
@@ -2981,6 +3078,32 @@
           var contextual = buildCardDlg(exchange);
           if (contextual) topic.sceneHolder.appendChild(contextual);
         }
+        /* A second, recorded review conversation revisits an earlier important
+           word in the SAME theme, keeping a mix of new and familiar language.
+           No synthetic/unrecorded audio is introduced. */
+        topic.cards.forEach(function (card, index) {
+          if (!card._dlgEl) return;
+          /* The first two pages preview later theme vocabulary. Thereafter
+             revive something encountered two pages ago, without duplicates. */
+          var candidates = index < 2 ? topic.cards.slice(2) :
+            topic.cards.slice(0,index).reverse();
+          var earlier = candidates.find(function(other){
+            return other !== card && other._dialogLines && other._dialogLines.length >= 2 &&
+              other._dialogLines[0][2] !== card._dialogLines[0][2];
+          });
+          if (!earlier) return;
+          var review = buildCardDlg(earlier._dialogLines);
+          if (!review) return;
+          review.classList.add("review-dialogue");
+          review.querySelector(".cd-title").textContent = index < 2 ? "情景拓展 · 本主题重点" : "情景复习 · 已学重点";
+          card.appendChild(review);
+          /* 情景拓展在小对话上方展示，整卡/整主题自动读也必须按同一顺序。
+             卡片原音频序列是“词 → 例句 → 小对话”，将拓展插入小对话之前。 */
+          var miniCount = card._dlgEl && card._dlgEl._ids ? card._dlgEl._ids.length : 0;
+          var beforeMini = Math.max(0, card._fullIds.length - miniCount);
+          card._fullIds.splice.apply(card._fullIds, [beforeMini, 0].concat(review._ids));
+          card._fullEls.splice.apply(card._fullEls, [beforeMini, 0].concat(review._els));
+        });
         makeTopicPractice(topic);
         /* Each word card already has its short A/B conversation fully visible.
            Only supply a complete theme scenario on the first card if that card
@@ -3336,9 +3459,9 @@
       }
       function setPagerModeUI() {
         var active = pagerState && pagerState.mode;
-        var supported = !!(pagerState && pagerState.topic);
+        var supported = !!(pagerState && pagerState.topic && active !== "favorites");
         pagerModes.hidden = !supported;
-        pagerTopicLoop.hidden = active === "practice";
+        pagerTopicLoop.hidden = true;
         pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
           button.classList.toggle("on", button.dataset.pagerMode === active);
           button.setAttribute("aria-pressed", String(button.dataset.pagerMode === active));
@@ -3346,7 +3469,7 @@
         var readLabel = active === "practice" ? "▶ 自动问答" : "▶ 整个主题读一遍";
         var loopLabel = active === "practice" ? "↻ 循环问答" : "↻ 整个主题循环读";
         pagerTopicOnce._idleLabel = readLabel;
-        pagerTopicLoop._idleLabel = loopLabel;
+        pagerTopicLoop._idleLabel = "";
         resetAutoBtns();
       }
       pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
@@ -3364,9 +3487,16 @@
         }
         var selected = pagerState.cards[pagerState.idx];
         var topicCards = selected._topicCards || [selected];
-        var ids = [], els = [], cardIndexes = [];
+        var ids = [], els = [], cardIndexes = [], dialogueBreaks = [];
         topicCards.forEach(function (card) {
           var cardIndex = pagerState.cards.indexOf(card);
+          var startOffset = ids.length;
+          var dialogueSections = Array.from(card.querySelectorAll(".card-dlg"));
+          var sectionOffset = (card._fullIds || []).length - dialogueSections.reduce(function(n,d){return n+(d._ids || []).length;},0);
+          dialogueSections.forEach(function(d, j){
+            if (j > 0) dialogueBreaks.push(startOffset + sectionOffset - 1);
+            sectionOffset += (d._ids || []).length;
+          });
           (card._fullIds || []).forEach(function (id, i) {
             ids.push(id);
             els.push(card._fullEls[i]);
@@ -3377,6 +3507,7 @@
         var lastShown = -1;
         playChain(ids, els, 280, {
           loop: repeat,
+          gapAfter: function(i) { return dialogueBreaks.indexOf(i) >= 0 ? 2000 : 280; },
           onStep: function (i) {
             var cardIndex = cardIndexes[i];
             if (cardIndex !== lastShown && cardIndex >= 0) {
@@ -3432,11 +3563,25 @@
       function pagerGo(i, silent, keepPlaying) {
         if (!pagerState) return;
         var n = pagerState.cards.length;
-        var idx = Math.max(0, Math.min(n - 1, i));
+        var idx = ((i % n) + n) % n;
         if (!silent && idx === pagerState.idx) return;
         pagerState.idx = idx;
         if (!keepPlaying) stopPlayback();
         var currentCard = pagerState.cards[idx];
+        var headerLoop = document.getElementById("pager-topic-loop");
+        if (headerLoop) {
+          headerLoop.classList.remove("card-first-loop");
+          headerLoop.hidden = true;
+          /* The loop is only on the first phonics card or first word card of a topic. */
+          var firstTopicWord = pagerState.mode === "words" && currentCard._topicRecord &&
+            currentCard._topicRecord.cards[0] === currentCard;
+          var firstPhonics = pagerState.mode === "phonics" && idx === 0;
+          if (firstTopicWord || firstPhonics) {
+            currentCard.appendChild(headerLoop);
+            headerLoop.classList.add("card-first-loop");
+            headerLoop.hidden = false;
+          }
+        }
         if (pagerState.mode === "words" && currentCard && currentCard._topicRecord &&
             pagerState.topic !== currentCard._topicRecord) {
           pagerState.topic = currentCard._topicRecord;
@@ -3481,6 +3626,12 @@
       function closePager() {
         if (!pagerState) { pagerEl.hidden = true; return; }
         stopPlayback();
+        var loopBtn = document.getElementById("pager-topic-loop");
+        if (loopBtn) {
+          loopBtn.classList.remove("card-first-loop");
+          loopBtn.hidden = true;
+          document.querySelector("#pager .pager-head").appendChild(loopBtn);
+        }
         pagerState.cards.forEach(function (card, i) {
           if (card._dlgEl && card._dlgEl.parentNode === card) card.removeChild(card._dlgEl);
           card.classList.remove("pager-practice");
@@ -3577,7 +3728,7 @@
         var practicing = pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice;
         var n = practicing ? practicing.deck.length : pagerState.cards.length;
         var idx = practicing ? practicing.getIndex() : pagerState.idx;
-        if (!practicing && ((idx === 0 && dx > 0) || (idx === n - 1 && dx < 0))) dx = dx * 0.35;
+        if (!practicing && n <= 1) dx = dx * 0.35;
         drag.dx = dx;
         var w = pagerView.clientWidth || window.innerWidth;
         pagerTrack.style.transform = "translateX(" + (-idx * w + dx) + "px)";
@@ -3607,8 +3758,8 @@
           }
           var n = pagerState.cards.length;
           var target = pagerState.idx;
-          if (dx <= -th) target = Math.min(n - 1, target + 1);
-          else if (dx >= th) target = Math.max(0, target - 1);
+          if (dx <= -th) target = (target + 1) % n;
+          else if (dx >= th) target = (target + n - 1) % n;
           if (target !== pagerState.idx) pagerGo(target);
           else pagerTrack.style.transform = "translateX(" + (-pagerState.idx * 100) + "%)";
         }
@@ -3638,6 +3789,25 @@
       });
 
       /* ================= 视图切换（首页 / 自然拼读页 / 高频词页） ================= */
+      var viewFavorites = document.getElementById("view-favorites");
+      function renderFavorites() {
+        var list = document.getElementById("favorites-list");
+        list.textContent = "";
+        var saved = Object.keys(favoriteIds).filter(function(id) { return !!favoriteCards[id]; });
+        saved.forEach(function(id) {
+          var item = favoriteCards[id];
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = "★ " + item.title + "  ›";
+          b.addEventListener("click", function() {
+            /* A dedicated swipe deck: never insert unstarred topic cards. */
+            var cards = saved.map(function(key) { return favoriteCards[key].card; });
+            openPager("★ 收藏复习", cards, saved.indexOf(id), "favorites", null);
+          });
+          list.appendChild(b);
+        });
+        if (!list.children.length) list.textContent = "还没有收藏，点击卡片上的 ☆ 即可加入复习。";
+      }
+      document.getElementById("entry-favorites").addEventListener("click",function(){ renderFavorites();showView("favorites"); });
       var viewHome = document.getElementById("view-home");
       var viewPhonics = document.getElementById("view-phonics");
       var viewWords = document.getElementById("view-words");
@@ -3652,6 +3822,7 @@
         stopPlayback();
         activeAnchor = anchorId || "";
         viewHome.hidden = name !== "home";
+        viewFavorites.hidden = name !== "favorites";
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();
@@ -3680,8 +3851,6 @@
       tabBtns.phonics.addEventListener("click", function () { showView("phonics"); });
       tabBtns.words.addEventListener("click", function () { showView("words"); });
       tabBtns.flashcards.addEventListener("click", function () { showView("home", "flashcards"); });
-      document.getElementById("entry-phonics").addEventListener("click", function () { showView("phonics"); });
-      document.getElementById("entry-words").addEventListener("click", function () { showView("words"); });
       var backBtns = document.querySelectorAll("[data-back]");
       for (var bi = 0; bi < backBtns.length; bi++) {
         backBtns[bi].addEventListener("click", function () { showView("home"); });

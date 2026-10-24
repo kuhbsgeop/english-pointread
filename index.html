@@ -388,6 +388,27 @@
         box-shadow: var(--shadow); padding: 18px 16px; cursor: pointer; color: var(--ink);
       }
       .entry:active { transform: scale(0.99); }
+      .pattern-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 17px;}
+      .pattern-controls button,.pattern-filter button,.pattern-row,.pattern-review{
+        font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:11px;padding:9px 12px;cursor:pointer;}
+      .pattern-controls button:active,.pattern-filter button:active,.pattern-row:active{transform:scale(.98);}
+      .pattern-filter{display:flex;gap:8px;overflow-x:auto;padding:4px 0 11px;scrollbar-width:thin;}
+      .pattern-filter button{white-space:nowrap;flex:none;font-size:12px;}
+      .pattern-filter button.on,.pattern-row.on{background:var(--accent-soft);border-color:var(--accent);}
+      .pattern-list{display:grid;gap:12px;padding-bottom:25px;}
+      .pattern-card{border:1px solid var(--line);border-radius:16px;padding:16px 14px;background:var(--surface);}
+      .pattern-card h3{font-size:17px;line-height:1.4;margin:0 0 5px;color:var(--ink);}
+      .pattern-card h3 small{font-size:12px;color:var(--muted);font-weight:500;margin-right:8px;}
+      .pattern-card .pattern-meaning,.pattern-card .pattern-grammar{font-size:13px;color:var(--muted);margin:3px 0 10px;line-height:1.55;}
+      .pattern-card .pattern-grammar{margin:9px 0 0;}
+      .pattern-row{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 13px;line-height:1.5;}
+      .pattern-row .en{display:block;font-size:16px;font-weight:650;}
+      .pattern-row .zh{display:block;color:var(--muted);font-size:12px;}
+      .pattern-row .focus-term{color:var(--accent);font-weight:850;background:var(--accent-soft);border-radius:4px;padding:0 2px;}
+      .pattern-review{font-size:12px;margin-top:6px;min-height:39px;}
+      .pattern-progress{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px;}
+      #view-patterns .view-head{padding-top:8px;}
       .entry .e-main { flex: 1 1 auto; min-width: 0; }
       .entry h3 { margin: 0; font-size: 20px; font-weight: 800; }
       .entry p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -1002,10 +1023,12 @@
         <button class="tab-btn on" id="tab-flashcards" type="button" aria-label="首页" aria-current="page">首页</button>
         <button class="tab-btn" id="tab-phonics" type="button">自然拼读</button>
         <button class="tab-btn" id="tab-words" type="button">高频词</button>
+        <button class="tab-btn" id="tab-patterns" type="button">高频句型</button>
       </nav>
 
       <div class="view" id="view-home">
         <div class="entries">
+          <button class="entry" id="entry-patterns" type="button"><span class="e-main"><h3>▶ 高频句型</h3><p>50 个常用句型 · 150 句替换练习 · 日常交流与雅思</p></span><span class="e-go">进入 ›</span></button>
           <button class="entry" id="entry-favorites" type="button"><span class="e-main"><h3>★ 收藏复习</h3><p>收藏的自然拼读、高频词和替换表达</p></span><span class="e-go">进入 ›</span></button>
         </div>
 
@@ -1048,6 +1071,18 @@
       <div class="view" id="view-favorites" hidden>
         <div class="view-head"><button type="button" class="mini-ctl" data-back>‹ 返回</button><h2>★ 收藏复习</h2></div>
         <div id="favorites-list"></div>
+      </div>
+      <div class="view" id="view-patterns" hidden>
+        <div class="view-head"><h2>高频句型 · 开口就能用</h2><span class="tag">日常口语 + 雅思 5–6 分</span></div>
+        <p class="view-note">先听一个完整句子，再用高亮词替换语境。不同句型分散练习，学过的句子隔天复现。</p>
+        <div id="pattern-filters" class="pattern-filter" aria-label="句型主题分类"></div>
+        <div class="pattern-controls">
+          <button type="button" id="pattern-play-core">▶ 听本组原句</button>
+          <button type="button" id="pattern-play-all">▶ 本组替换跟读</button>
+          <button type="button" id="pattern-stop">■ 停止</button>
+        </div>
+        <div class="pattern-progress" id="pattern-progress" role="status"></div>
+        <div id="pattern-list" class="pattern-list"></div>
       </div>
       <div class="view" id="view-phonics" hidden>
         <div id="phonics-groups"></div>
@@ -1122,6 +1157,7 @@
 
     <script src="assets/ielts45.js?v=20261021-dialogues-2"></script>
     <script src="assets/topic_learning.js?v=20261021-topic-v1"></script>
+    <script src="assets/sentence_patterns.js?v=20261025-patterns-1"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -1284,6 +1320,8 @@
         try { player.pause(); } catch (e) {}
       }
       function audioUrl(id) {
+        if (/^up_(?:he|she|man|woman)_2$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a";
+        if (/^sp\d{2}_[0-2]$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a";
         if (/^tpl_\d{2}_\d_[qa]$/.test(id)) return AUDIO + "topic_learning/" + id + ".m4a";
         if (ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id]) {
           return AUDIO + "answers/" + id + ".m4a?v=20261021-clean-1";
@@ -1638,7 +1676,7 @@
 
       /* ================= 卡片小对话（翻页模式里每张卡下面一段） =================
       /* 每段两句问答，含考试核心词与常用词；音频单独成段，不并入卡片整卡读/循环读 */
-      var WORD_DIALOGUES = {"i": [["Are you a mechanic?", "你是汽修工吗？", "cwd_i_1"], ["Yes, I am a mechanic.", "是的，我是汽修工。", "cwd_i_2"]], "you": [["How are you today?", "你今天怎么样？", "cwd_you_1"], ["I am good, thank you.", "我很好，谢谢。", "cwd_you_2"]], "he": [["Who is he?", "他是谁？", "cwd_he_1"], ["He is my friend.", "他是我的朋友。", "cwd_he_2"]], "she": [["Who is she?", "她是谁？", "cwd_she_1"], ["She is my friend.", "她是我的朋友。", "cwd_she_2"]], "it": [["What is it?", "它是什么？", "cwd_it_1"], ["It is my new car.", "它是我的新车。", "cwd_it_2"]], "we": [["Where do we go today?", "我们今天去哪里？", "cwd_we_1"], ["We go to work.", "我们去上班。", "cwd_we_2"]], "they": [["Where are they?", "他们在哪里？", "cwd_they_1"], ["They are at work.", "他们在上班。", "cwd_they_2"]], "my": [["This is my house.", "这是我的房子。", "cwd_my_1"], ["Your house is big!", "你的房子真大！", "cwd_my_2"]], "this": [["What is this?", "这是什么？", "cwd_this_1"], ["This is my car.", "这是我的车。", "cwd_this_2"]], "here": [["Where is my car?", "我的车在哪里？", "cwd_here_1"], ["Your car is here.", "你的车在这里。", "cwd_here_2"]], "there": [["Where is the shop?", "商店在哪里？", "cwd_there_1"], ["The shop is over there.", "商店在那边。", "cwd_there_2"]], "what": [["What do you want?", "你想要什么？", "cwd_what_1"], ["I want some water.", "我想要一些水。", "cwd_what_2"]], "where": [["Where are you?", "你在哪里？", "cwd_where_1"], ["I am here, at work.", "我在这里，在上班。", "cwd_where_2"]], "how": [["How is your day?", "你今天过得怎么样？", "cwd_how_1"], ["I am very happy today.", "我今天很开心。", "cwd_how_2"]], "is": [["Is this your car?", "这是你的车吗？", "cwd_is_1"], ["Yes, it is my car.", "是的，它是我的车。", "cwd_is_2"]], "have": [["Do you have a car?", "你有车吗？", "cwd_have_1"], ["Yes, I have a new car.", "有，我有一辆新车。", "cwd_have_2"]], "do": [["What do you do?", "你是做什么工作的？", "cwd_do_1"], ["I fix cars. I am a mechanic.", "我修车，我是汽修工。", "cwd_do_2"]], "go": [["Where do you go today?", "你今天去哪里？", "cwd_go_1"], ["I go to work.", "我去上班。", "cwd_go_2"]], "come": [["Please come here.", "请到这里来。", "cwd_come_1"], ["OK, I come now.", "好的，我现在就来。", "cwd_come_2"]], "get": [["Can you get the water?", "你能把水拿来吗？", "cwd_get_1"], ["Yes, I can get it.", "好的，我能拿来。", "cwd_get_2"]], "make": [["What do you make?", "你做什么吃的？", "cwd_make_1"], ["I make food at home.", "我在家里做饭。", "cwd_make_2"]], "see": [["Can you see my car?", "你能看见我的车吗？", "cwd_see_1"], ["Yes, I can see it.", "能，我能看见。", "cwd_see_2"]], "know": [["Do you know this man?", "你认识这个人吗？", "cwd_know_1"], ["Yes, I know him.", "认识，我认识他。", "cwd_know_2"]], "want": [["What do you want?", "你想要什么？", "cwd_want_1"], ["I want a new car.", "我想要一辆新车。", "cwd_want_2"]], "like": [["Do you like your job?", "你喜欢你的工作吗？", "cwd_like_1"], ["Yes, I like it very much.", "喜欢，我非常喜欢。", "cwd_like_2"]], "need": [["What do you need?", "你需要什么？", "cwd_need_1"], ["I need water, please.", "我需要水，谢谢。", "cwd_need_2"]], "work": [["Where do you work?", "你在哪里工作？", "cwd_work_1"], ["I work in a car shop.", "我在一家汽车修理店工作。", "cwd_work_2"]], "live": [["Where do you live?", "你住在哪里？", "cwd_live_1"], ["I live in a small house.", "我住在一间小房子里。", "cwd_live_2"]], "eat": [["What do you eat today?", "你今天吃什么？", "cwd_eat_1"], ["I eat rice and chicken.", "我吃米饭和鸡肉。", "cwd_eat_2"]], "drink": [["What do you drink?", "你喝什么？", "cwd_drink_1"], ["I drink water.", "我喝水。", "cwd_drink_2"]], "buy": [["What do you want to buy?", "你想买什么？", "cwd_buy_1"], ["I want to buy a car.", "我想买一辆车。", "cwd_buy_2"]], "help": [["Can you help me, please?", "你能帮帮我吗？", "cwd_help_1"], ["Yes, I can help you.", "好的，我能帮你。", "cwd_help_2"]], "say": [["Please say hello to him.", "请向他问声好。", "cwd_say_1"], ["Hello! How are you?", "你好！你怎么样？", "cwd_say_2"]], "fix": [["Can you fix my car?", "你能修我的车吗？", "cwd_fix_1"], ["Yes, I can fix it today.", "能，我今天就能修好。", "cwd_fix_2"]], "man": [["Who is this man?", "这个男人是谁？", "cwd_man_1"], ["He is my good friend.", "他是我的好朋友。", "cwd_man_2"]], "woman": [["Who is this woman?", "这位女士是谁？", "cwd_woman_1"], ["She is my friend.", "她是我的朋友。", "cwd_woman_2"]], "people": [["Are many people here today?", "今天这里人多吗？", "cwd_people_1"], ["Yes, many people are here.", "是的，这里有很多人。", "cwd_people_2"]], "time": [["What time is it?", "现在几点了？", "cwd_time_1"], ["It is time to go to work.", "到上班时间了。", "cwd_time_2"]], "day": [["Is today a good day?", "今天是个好日子吗？", "cwd_day_1"], ["Yes, today is a very good day.", "是的，今天是个非常好的日子。", "cwd_day_2"]], "water": [["Is the water hot?", "水烫吗？", "cwd_water_1"], ["No, the water is cold.", "不烫，水是凉的。", "cwd_water_2"]], "food": [["Do you like this food?", "你喜欢这种食物吗？", "cwd_food_1"], ["Yes, the food is very good.", "喜欢，食物很好吃。", "cwd_food_2"]], "car": [["Is this your car?", "这是你的车吗？", "cwd_car_1"], ["Yes, this is my new car.", "是的，这是我的新车。", "cwd_car_2"]], "house": [["Is your house big?", "你的房子大吗？", "cwd_house_1"], ["No, my house is small.", "不大，我的房子很小。", "cwd_house_2"]], "job": [["Is your job good?", "你的工作好吗？", "cwd_job_1"], ["Yes, my job is very good.", "是的，我的工作非常好。", "cwd_job_2"]], "money": [["Do you have money?", "你有钱吗？", "cwd_money_1"], ["Yes, I have money for food.", "有，我有买食物的钱。", "cwd_money_2"]], "friend": [["Is he your friend?", "他是你的朋友吗？", "cwd_friend_1"], ["Yes, he is my good friend.", "是的，他是我的好朋友。", "cwd_friend_2"]], "good": [["Is this car good?", "这辆车好吗？", "cwd_good_1"], ["Yes, it is a very good car.", "好，这是一辆非常好的车。", "cwd_good_2"]], "big": [["Is the car big?", "这辆车大吗？", "cwd_big_1"], ["Yes, the car is very big.", "大，这辆车非常大。", "cwd_big_2"]], "small": [["Is your car small?", "你的车小吗？", "cwd_small_1"], ["Yes, my car is small.", "是的，我的车很小。", "cwd_small_2"]], "hot": [["Is it hot today?", "今天热吗？", "cwd_hot_1"], ["Yes, today is very hot.", "热，今天非常热。", "cwd_hot_2"]], "cold": [["Is it cold today?", "今天冷吗？", "cwd_cold_1"], ["Yes, today is very cold.", "冷，今天非常冷。", "cwd_cold_2"]], "new": [["Is your car new?", "你的车是新的吗？", "cwd_new_1"], ["Yes, my car is new.", "是的，我的车是新的。", "cwd_new_2"]], "happy": [["Are you happy today?", "你今天开心吗？", "cwd_happy_1"], ["Yes, I am very happy.", "开心，我非常开心。", "cwd_happy_2"]], "now": [["Where are you now?", "你现在在哪里？", "cwd_now_1"], ["I am at work now.", "我现在在上班。", "cwd_now_2"]], "today": [["Do you work today?", "你今天上班吗？", "cwd_today_1"], ["Yes, I work today.", "上班，我今天上班。", "cwd_today_2"]], "very": [["Is she very happy?", "她非常开心吗？", "cwd_very_1"], ["Yes, she is very happy today.", "是的，她今天非常开心。", "cwd_very_2"]], "hello": [["Hello! How are you?", "你好！你怎么样？", "cwd_hello_1"], ["Hello! I am good, thank you.", "你好！我很好，谢谢。", "cwd_hello_2"]], "please": [["Some water, please.", "请给我一些水。", "cwd_please_1"], ["Here you are.", "给你。", "cwd_please_2"]], "sorry": [["Where is the bank?", "银行在哪里？", "cwd_sorry_1"], ["Sorry, I don't know.", "对不起，我不知道。", "cwd_sorry_2"]], "yes": [["Are you a mechanic?", "你是汽修工吗？", "cwd_yes_1"], ["Yes, I am.", "是的，我是。", "cwd_yes_2"]]};
+      var WORD_DIALOGUES = {"i": [["Are you a mechanic?", "你是汽修工吗？", "cwd_i_1"], ["Yes, I am a mechanic.", "是的，我是汽修工。", "cwd_i_2"]], "you": [["How are you today?", "你今天怎么样？", "cwd_you_1"], ["I am good, thank you.", "我很好，谢谢。", "cwd_you_2"]], "he": [["Who is he?", "他是谁？", "cwd_he_1"], ["He is my colleague.", "他是我的同事。", "up_he_2"]], "she": [["Who is she?", "她是谁？", "cwd_she_1"], ["She is a doctor.", "她是一名医生。", "up_she_2"]], "it": [["What is it?", "它是什么？", "cwd_it_1"], ["It is my new car.", "它是我的新车。", "cwd_it_2"]], "we": [["Where do we go today?", "我们今天去哪里？", "cwd_we_1"], ["We go to work.", "我们去上班。", "cwd_we_2"]], "they": [["Where are they?", "他们在哪里？", "cwd_they_1"], ["They are at work.", "他们在上班。", "cwd_they_2"]], "my": [["This is my house.", "这是我的房子。", "cwd_my_1"], ["Your house is big!", "你的房子真大！", "cwd_my_2"]], "this": [["What is this?", "这是什么？", "cwd_this_1"], ["This is my car.", "这是我的车。", "cwd_this_2"]], "here": [["Where is my car?", "我的车在哪里？", "cwd_here_1"], ["Your car is here.", "你的车在这里。", "cwd_here_2"]], "there": [["Where is the shop?", "商店在哪里？", "cwd_there_1"], ["The shop is over there.", "商店在那边。", "cwd_there_2"]], "what": [["What do you want?", "你想要什么？", "cwd_what_1"], ["I want some water.", "我想要一些水。", "cwd_what_2"]], "where": [["Where are you?", "你在哪里？", "cwd_where_1"], ["I am here, at work.", "我在这里，在上班。", "cwd_where_2"]], "how": [["How is your day?", "你今天过得怎么样？", "cwd_how_1"], ["I am very happy today.", "我今天很开心。", "cwd_how_2"]], "is": [["Is this your car?", "这是你的车吗？", "cwd_is_1"], ["Yes, it is my car.", "是的，它是我的车。", "cwd_is_2"]], "have": [["Do you have a car?", "你有车吗？", "cwd_have_1"], ["Yes, I have a new car.", "有，我有一辆新车。", "cwd_have_2"]], "do": [["What do you do?", "你是做什么工作的？", "cwd_do_1"], ["I fix cars. I am a mechanic.", "我修车，我是汽修工。", "cwd_do_2"]], "go": [["Where do you go today?", "你今天去哪里？", "cwd_go_1"], ["I go to work.", "我去上班。", "cwd_go_2"]], "come": [["Please come here.", "请到这里来。", "cwd_come_1"], ["OK, I come now.", "好的，我现在就来。", "cwd_come_2"]], "get": [["Can you get the water?", "你能把水拿来吗？", "cwd_get_1"], ["Yes, I can get it.", "好的，我能拿来。", "cwd_get_2"]], "make": [["What do you make?", "你做什么吃的？", "cwd_make_1"], ["I make food at home.", "我在家里做饭。", "cwd_make_2"]], "see": [["Can you see my car?", "你能看见我的车吗？", "cwd_see_1"], ["Yes, I can see it.", "能，我能看见。", "cwd_see_2"]], "know": [["Do you know this man?", "你认识这个人吗？", "cwd_know_1"], ["Yes, I know him.", "认识，我认识他。", "cwd_know_2"]], "want": [["What do you want?", "你想要什么？", "cwd_want_1"], ["I want a new car.", "我想要一辆新车。", "cwd_want_2"]], "like": [["Do you like your job?", "你喜欢你的工作吗？", "cwd_like_1"], ["Yes, I like it very much.", "喜欢，我非常喜欢。", "cwd_like_2"]], "need": [["What do you need?", "你需要什么？", "cwd_need_1"], ["I need water, please.", "我需要水，谢谢。", "cwd_need_2"]], "work": [["Where do you work?", "你在哪里工作？", "cwd_work_1"], ["I work in a car shop.", "我在一家汽车修理店工作。", "cwd_work_2"]], "live": [["Where do you live?", "你住在哪里？", "cwd_live_1"], ["I live in a small house.", "我住在一间小房子里。", "cwd_live_2"]], "eat": [["What do you eat today?", "你今天吃什么？", "cwd_eat_1"], ["I eat rice and chicken.", "我吃米饭和鸡肉。", "cwd_eat_2"]], "drink": [["What do you drink?", "你喝什么？", "cwd_drink_1"], ["I drink water.", "我喝水。", "cwd_drink_2"]], "buy": [["What do you want to buy?", "你想买什么？", "cwd_buy_1"], ["I want to buy a car.", "我想买一辆车。", "cwd_buy_2"]], "help": [["Can you help me, please?", "你能帮帮我吗？", "cwd_help_1"], ["Yes, I can help you.", "好的，我能帮你。", "cwd_help_2"]], "say": [["Please say hello to him.", "请向他问声好。", "cwd_say_1"], ["Hello! How are you?", "你好！你怎么样？", "cwd_say_2"]], "fix": [["Can you fix my car?", "你能修我的车吗？", "cwd_fix_1"], ["Yes, I can fix it today.", "能，我今天就能修好。", "cwd_fix_2"]], "man": [["Who is this man?", "这个男人是谁？", "cwd_man_1"], ["He is our manager.", "他是我们的经理。", "up_man_2"]], "woman": [["Who is this woman?", "这位女士是谁？", "cwd_woman_1"], ["She is the shop owner.", "她是这家店的店主。", "up_woman_2"]], "people": [["Are many people here today?", "今天这里人多吗？", "cwd_people_1"], ["Yes, many people are here.", "是的，这里有很多人。", "cwd_people_2"]], "time": [["What time is it?", "现在几点了？", "cwd_time_1"], ["It is time to go to work.", "到上班时间了。", "cwd_time_2"]], "day": [["Is today a good day?", "今天是个好日子吗？", "cwd_day_1"], ["Yes, today is a very good day.", "是的，今天是个非常好的日子。", "cwd_day_2"]], "water": [["Is the water hot?", "水烫吗？", "cwd_water_1"], ["No, the water is cold.", "不烫，水是凉的。", "cwd_water_2"]], "food": [["Do you like this food?", "你喜欢这种食物吗？", "cwd_food_1"], ["Yes, the food is very good.", "喜欢，食物很好吃。", "cwd_food_2"]], "car": [["Is this your car?", "这是你的车吗？", "cwd_car_1"], ["Yes, this is my new car.", "是的，这是我的新车。", "cwd_car_2"]], "house": [["Is your house big?", "你的房子大吗？", "cwd_house_1"], ["No, my house is small.", "不大，我的房子很小。", "cwd_house_2"]], "job": [["Is your job good?", "你的工作好吗？", "cwd_job_1"], ["Yes, my job is very good.", "是的，我的工作非常好。", "cwd_job_2"]], "money": [["Do you have money?", "你有钱吗？", "cwd_money_1"], ["Yes, I have money for food.", "有，我有买食物的钱。", "cwd_money_2"]], "friend": [["Is he your friend?", "他是你的朋友吗？", "cwd_friend_1"], ["Yes, he is my good friend.", "是的，他是我的好朋友。", "cwd_friend_2"]], "good": [["Is this car good?", "这辆车好吗？", "cwd_good_1"], ["Yes, it is a very good car.", "好，这是一辆非常好的车。", "cwd_good_2"]], "big": [["Is the car big?", "这辆车大吗？", "cwd_big_1"], ["Yes, the car is very big.", "大，这辆车非常大。", "cwd_big_2"]], "small": [["Is your car small?", "你的车小吗？", "cwd_small_1"], ["Yes, my car is small.", "是的，我的车很小。", "cwd_small_2"]], "hot": [["Is it hot today?", "今天热吗？", "cwd_hot_1"], ["Yes, today is very hot.", "热，今天非常热。", "cwd_hot_2"]], "cold": [["Is it cold today?", "今天冷吗？", "cwd_cold_1"], ["Yes, today is very cold.", "冷，今天非常冷。", "cwd_cold_2"]], "new": [["Is your car new?", "你的车是新的吗？", "cwd_new_1"], ["Yes, my car is new.", "是的，我的车是新的。", "cwd_new_2"]], "happy": [["Are you happy today?", "你今天开心吗？", "cwd_happy_1"], ["Yes, I am very happy.", "开心，我非常开心。", "cwd_happy_2"]], "now": [["Where are you now?", "你现在在哪里？", "cwd_now_1"], ["I am at work now.", "我现在在上班。", "cwd_now_2"]], "today": [["Do you work today?", "你今天上班吗？", "cwd_today_1"], ["Yes, I work today.", "上班，我今天上班。", "cwd_today_2"]], "very": [["Is she very happy?", "她非常开心吗？", "cwd_very_1"], ["Yes, she is very happy today.", "是的，她今天非常开心。", "cwd_very_2"]], "hello": [["Hello! How are you?", "你好！你怎么样？", "cwd_hello_1"], ["Hello! I am good, thank you.", "你好！我很好，谢谢。", "cwd_hello_2"]], "please": [["Some water, please.", "请给我一些水。", "cwd_please_1"], ["Here you are.", "给你。", "cwd_please_2"]], "sorry": [["Where is the bank?", "银行在哪里？", "cwd_sorry_1"], ["Sorry, I don't know.", "对不起，我不知道。", "cwd_sorry_2"]], "yes": [["Are you a mechanic?", "你是汽修工吗？", "cwd_yes_1"], ["Yes, I am.", "是的，我是。", "cwd_yes_2"]]};
       var PHONICS_DIALOGUES = [[[["Is the cat big?", "猫大吗？", "cpd_0_0_1"], ["No, the cat is small.", "不大，猫很小。", "cpd_0_0_2"]], [["Is the bed big?", "床大吗？", "cpd_0_1_1"], ["Yes, the bed is big.", "大，床很大。", "cpd_0_1_2"]], [["Is the fish big?", "鱼大吗？", "cpd_0_2_1"], ["Yes, the fish is very big.", "大，鱼非常大。", "cpd_0_2_2"]], [["Is this your job?", "这是你的工作吗？", "cpd_0_3_1"], ["Yes, I like my job.", "是的，我喜欢我的工作。", "cpd_0_3_2"]], [["A cup of coffee, please.", "请给我一杯咖啡。", "cpd_0_4_1"], ["Here you are.", "给你。", "cpd_0_4_2"]]], [[["Where is the fish shop?", "卖鱼的商店在哪里？", "cpd_1_0_1"], ["The shop is over there.", "商店在那边。", "cpd_1_0_2"]], [["Is the chicken on the chair?", "鸡在椅子上吗？", "cpd_1_1_1"], ["Yes, it is on the chair.", "是的，它在椅子上。", "cpd_1_1_2"]], [["What is this?", "这是什么？", "cpd_1_2_1"], ["This is my new car.", "这是我的新车。", "cpd_1_2_2"]], [["What is your name?", "你叫什么名字？", "cpd_1_3_1"], ["My name is Li Wei.", "我叫李伟。", "cpd_1_3_2"]], [["Can you sing?", "你会唱歌吗？", "cpd_1_4_1"], ["Yes, I can sing a song.", "会，我会唱一首歌。", "cpd_1_4_2"]]], [[["Is today a good day?", "今天是个好日子吗？", "cpd_2_0_1"], ["Yes, today is a good day.", "是的，今天是个好日子。", "cpd_2_0_2"]], [["Can you see the tree?", "你能看见那棵树吗？", "cpd_2_1_1"], ["Yes, I can see it.", "能，我能看见。", "cpd_2_1_2"]], [["Is the boat on the water?", "船在水上吗？", "cpd_2_2_1"], ["Yes, the boat is big.", "是的，船很大。", "cpd_2_2_2"]], [["Do you like the food?", "你喜欢这食物吗？", "cpd_2_3_1"], ["Yes, the food is good.", "喜欢，食物很好。", "cpd_2_3_2"]], [["How are you now?", "你现在怎么样？", "cpd_2_4_1"], ["I am good now, thank you.", "我现在很好，谢谢。", "cpd_2_4_2"]]], [[["Can you make a cake?", "你会做蛋糕吗？", "cpd_3_0_1"], ["Yes, I can make it.", "会，我会做。", "cpd_3_0_2"]], [["Do you like your bike?", "你喜欢你的自行车吗？", "cpd_3_1_1"], ["Yes, I like it very much.", "喜欢，我非常喜欢。", "cpd_3_1_2"]], [["Is your phone at home?", "你的电话在家里吗？", "cpd_3_2_1"], ["Yes, it is at home.", "是的，它在家里。", "cpd_3_2_2"]], [["Is the tube new?", "管子是新的吗？", "cpd_3_3_1"], ["Yes, the tube is new.", "是的，管子是新的。", "cpd_3_3_2"]]], [[["Is your car new?", "你的车是新的吗？", "cpd_4_0_1"], ["Yes, my car is new and big.", "是的，我的车又新又大。", "cpd_4_0_2"]], [["Do you need more time?", "你需要更多时间吗？", "cpd_4_1_1"], ["Yes, I need more time for work.", "是的，我需要更多时间工作。", "cpd_4_1_2"]], [["Can you see the bird?", "你能看见那只鸟吗？", "cpd_4_2_1"], ["Yes, the bird is small.", "能，鸟很小。", "cpd_4_2_2"]]]];
 
       /* ================= 自然拼读数据 =================
@@ -3073,7 +3111,7 @@
           if (el._ids && el._ids[0]) usedPairs[el._ids[0]] = true;
         });
         var wordCount = topic.group.words.length;
-        for (var candidate = 0; candidate < 12 && Object.keys(usedPairs).length < 7; candidate++) {
+        for (var candidate = 0; candidate < 12 && Object.keys(usedPairs).length < 4; candidate++) {
           var offset = Math.min(wordCount-1, Math.floor(((candidate * 5) % 12 + 0.5) * wordCount / 12));
           var unit = topic.group.words[offset];
           var exchange = unit && WORD_DIALOGUES[unit[0].toLowerCase()];
@@ -3082,24 +3120,40 @@
           var contextual = buildCardDlg(exchange);
           if (contextual) topic.sceneHolder.appendChild(contextual);
         }
-        /* A second, recorded review conversation revisits an earlier important
-           word in the SAME theme, keeping a mix of new and familiar language.
-           No synthetic/unrecorded audio is introduced. */
+        /* Don't replay the same neighbour's dialogue on every card. One
+           preview on the first card, then a different recorded review about
+           five cards later. Same-day adjacent repetition crowds out novelty. */
+        var chosenReviewIds = Object.create(null);
+        function reviewContent(card) {
+          return (card._dialogLines || []).map(function (line) {
+            return String(line[0] || "");
+          }).join(" ").toLowerCase();
+        }
         topic.cards.forEach(function (card, index) {
-          if (!card._dlgEl) return;
-          /* The first two pages preview later theme vocabulary. Thereafter
-             revive something encountered two pages ago, without duplicates. */
-          var candidates = index < 2 ? topic.cards.slice(2) :
-            topic.cards.slice(0,index).reverse();
-          var earlier = candidates.find(function(other){
+          if (!card._dlgEl || (index !== 0 && index % 5 !== 0)) return;
+          var candidates = index === 0 ? topic.cards.slice(4) :
+            topic.cards.slice(Math.max(0,index-9),Math.max(0,index-3));
+          var nearby = topic.cards.slice(Math.max(0,index-2), Math.min(topic.cards.length,index+3));
+          var nearbyText = nearby.map(reviewContent).join(" ");
+          var scored = candidates.filter(function(other) {
             return other !== card && other._dialogLines && other._dialogLines.length >= 2 &&
+              !chosenReviewIds[other._dialogLines[0][2]] &&
               other._dialogLines[0][2] !== card._dialogLines[0][2];
-          });
+          }).map(function(other) {
+            var text=reviewContent(other);
+            var phrases=(other._dialogLines || []).map(function(line){return String(line[0]||"").toLowerCase();});
+            var verbatim=phrases.some(function(phrase){ return nearbyText.indexOf(phrase)>=0; });
+            var friendRepeated=/\bfriends?\b/.test(text) && /\bfriends?\b/.test(nearbyText);
+            return {card:other,penalty:(verbatim?100:0)+(friendRepeated?30:0)};
+          }).sort(function(a,b){return a.penalty-b.penalty;});
+          var earlier = scored.length && scored[0].penalty < 30 ? scored[0].card : null;
           if (!earlier) return;
+          chosenReviewIds[earlier._dialogLines[0][2]]=true;
           var review = buildCardDlg(earlier._dialogLines);
           if (!review) return;
           review.classList.add("review-dialogue");
-          review.querySelector(".cd-title").textContent = index < 2 ? "情景拓展 · 本主题重点" : "情景复习 · 已学重点";
+          review.dataset.sourceId = earlier._dialogLines[0][2];
+          review.querySelector(".cd-title").textContent = index === 0 ? "情景拓展 · 换个场景" : "情景复习 · 间隔回顾";
           card.appendChild(review);
           /* 情景拓展在小对话上方展示，整卡/整主题自动读也必须按同一顺序。
              卡片原音频序列是“词 → 例句 → 小对话”，将拓展插入小对话之前。 */
@@ -3815,10 +3869,12 @@
       var viewHome = document.getElementById("view-home");
       var viewPhonics = document.getElementById("view-phonics");
       var viewWords = document.getElementById("view-words");
+      var viewPatterns = document.getElementById("view-patterns");
       var activeAnchor = "";
       var tabBtns = {
         phonics: document.getElementById("tab-phonics"),
         words: document.getElementById("tab-words"),
+        patterns: document.getElementById("tab-patterns"),
         flashcards: document.getElementById("tab-flashcards")
       };
       function showView(name, anchorId) {
@@ -3829,6 +3885,7 @@
         viewFavorites.hidden = name !== "favorites";
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
+        viewPatterns.hidden = name !== "patterns";
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();
         for (var k in tabBtns) {
           if (tabBtns[k]) {
@@ -3846,7 +3903,7 @@
         }
         /* 切换栏目后将焦点放回内容区，空格可直接点读而非再次触发导航按钮。 */
         var focusArea = anchorId ? document.getElementById(anchorId) :
-          (name === "words" ? viewWords : name === "phonics" ? viewPhonics : viewHome);
+          (name === "words" ? viewWords : name === "phonics" ? viewPhonics : name === "patterns" ? viewPatterns : viewHome);
         if (focusArea) {
           focusArea.tabIndex = -1;
           try { focusArea.focus({ preventScroll: true }); } catch (e) { focusArea.focus(); }
@@ -3854,11 +3911,127 @@
       }
       tabBtns.phonics.addEventListener("click", function () { showView("phonics"); });
       tabBtns.words.addEventListener("click", function () { showView("words"); });
+      tabBtns.patterns.addEventListener("click", function () { showView("patterns"); });
+      document.getElementById("entry-patterns").addEventListener("click", function () { showView("patterns"); });
       tabBtns.flashcards.addEventListener("click", function () { showView("home", "flashcards"); });
       var backBtns = document.querySelectorAll("[data-back]");
       for (var bi = 0; bi < backBtns.length; bi++) {
         backBtns[bi].addEventListener("click", function () { showView("home"); });
       }
+
+      /* Fifty short, original sentence frameworks. Three prerecorded spoken
+         examples each, followed by spaced (not immediate) voluntary review. */
+      var PATTERN_GROUPS = window.SENTENCE_PATTERNS ? window.SENTENCE_PATTERNS.groups : [];
+      var patternGroupIndex = 0;
+      var patternReviewKey = "english-pointread:pattern-review:v1";
+      var patternReview = {};
+      try { patternReview = JSON.parse(localStorage.getItem(patternReviewKey) || "{}") || {}; }
+      catch (ignored) { patternReview = {}; }
+      var patternFilters = document.getElementById("pattern-filters");
+      var patternList = document.getElementById("pattern-list");
+      var patternProgress = document.getElementById("pattern-progress");
+      function patternSaveReview() {
+        try { localStorage.setItem(patternReviewKey, JSON.stringify(patternReview)); }
+        catch (ignored) {}
+      }
+      function patternEnglishRow(pattern, choiceIndex) {
+        var choice = pattern.choices[choiceIndex], pieces = pattern.en.split("{x}");
+        var row = document.createElement("button");
+        row.type = "button"; row.className = "pattern-row";
+        row.dataset.audioId = pattern.id + "_" + choiceIndex;
+        var en = document.createElement("span"); en.className = "en";
+        en.appendChild(document.createTextNode(pieces[0] || ""));
+        var focus = document.createElement("span"); focus.className = "focus-term";
+        focus.textContent = choice[0]; en.appendChild(focus);
+        en.appendChild(document.createTextNode(pieces[1] || ""));
+        var zh = document.createElement("span"); zh.className = "zh";
+        zh.textContent = pattern.zh.replace("{x}", choice[1]);
+        row.appendChild(en); row.appendChild(zh);
+        row.setAttribute("aria-label", en.textContent + "。 " + zh.textContent + "，点击播放");
+        row.addEventListener("click", function () { playClip(row.dataset.audioId, row); });
+        return row;
+      }
+      function renderPatternGroup() {
+        var group = PATTERN_GROUPS[patternGroupIndex];
+        if (!group) return;
+        stopPlayback();
+        patternList.textContent = "";
+        Array.from(patternFilters.children).forEach(function (button, index) {
+          button.classList.toggle("on", index === patternGroupIndex);
+          button.setAttribute("aria-pressed", String(index === patternGroupIndex));
+        });
+        var mastered = 0, due = 0;
+        group.patterns.forEach(function (pattern, index) {
+          var card = document.createElement("section"); card.className = "pattern-card";
+          card.dataset.patternId = pattern.id;
+          var h = document.createElement("h3"), n = document.createElement("small");
+          n.textContent = String(patternGroupIndex*10 + index+1).padStart(2,"0");
+          h.appendChild(n);
+          h.appendChild(document.createTextNode(pattern.en.replace("{x}", "…")));
+          var grammar = document.createElement("p"); grammar.className = "pattern-grammar";
+          grammar.textContent = "用法：" + pattern.grammar;
+          card.appendChild(h);
+          pattern.choices.forEach(function (unused, choiceIndex) {
+            card.appendChild(patternEnglishRow(pattern, choiceIndex));
+          });
+          card.appendChild(grammar);
+          var progressButton = document.createElement("button");
+          progressButton.type = "button"; progressButton.className = "pattern-review";
+          function refreshReview() {
+            var state = patternReview[pattern.id];
+            progressButton.textContent = state && state.stage > 0 ?
+              "✓ 已练习 · 下次复习：" + new Date(state.due).toLocaleDateString() : "✓ 今天练过了";
+          }
+          refreshReview();
+          progressButton.addEventListener("click", function () {
+            var old = patternReview[pattern.id] || {stage:0};
+            var days = [1,3,7,14,30][Math.min(old.stage,4)];
+            patternReview[pattern.id] = {stage:Math.min(old.stage+1,5),due:Date.now()+days*86400000};
+            patternSaveReview(); refreshReview(); updatePatternProgress();
+          });
+          card.appendChild(progressButton);
+          patternList.appendChild(card);
+          var state = patternReview[pattern.id];
+          if (state && state.stage > 0) mastered++;
+          if (state && state.stage > 0 && state.due <= Date.now()) due++;
+        });
+        patternProgress.textContent = "本组 " + group.patterns.length + " 个句型 · 已练习 " +
+          mastered + " · 到期复习 " + due + "（按 1、3、7、14、30 天逐步间隔）";
+      }
+      function updatePatternProgress() {
+        var group = PATTERN_GROUPS[patternGroupIndex];
+        if (!group) return;
+        var done=0, due=0;
+        group.patterns.forEach(function (pattern) {
+          var state=patternReview[pattern.id];
+          if (state && state.stage > 0) { done++; if (state.due <= Date.now()) due++; }
+        });
+        patternProgress.textContent = "本组 " + group.patterns.length + " 个句型 · 已练习 " +
+          done + " · 到期复习 " + due + "（按 1、3、7、14、30 天逐步间隔）";
+      }
+      PATTERN_GROUPS.forEach(function (group, index) {
+        var button=document.createElement("button");
+        button.type="button"; button.textContent=group.name;
+        button.addEventListener("click", function () { patternGroupIndex=index; renderPatternGroup(); });
+        patternFilters.appendChild(button);
+      });
+      renderPatternGroup();
+      function playPatternGroup(allVariations) {
+        var ids=[], els=[];
+        Array.from(patternList.querySelectorAll(".pattern-card")).forEach(function (card) {
+          var rows=card.querySelectorAll(".pattern-row");
+          Array.from(rows).forEach(function (row,index) {
+            if (allVariations || index === 0) { ids.push(row.dataset.audioId); els.push(row); }
+          });
+        });
+        if (!ids.length) return;
+        playChain(ids,els,950,{scroll:true,gapAfter:function (index) {
+          return allVariations && (index+1)%3 === 0 ? 1800 : 850;
+        }});
+      }
+      document.getElementById("pattern-play-core").addEventListener("click", function () { playPatternGroup(false); });
+      document.getElementById("pattern-play-all").addEventListener("click", function () { playPatternGroup(true); });
+      document.getElementById("pattern-stop").addEventListener("click", stopPlayback);
 
       /* 页面重开时恢复上次学到的具体卡片/句子，不未经用户操作自动发声。 */
       function resumeLearningPlace() {

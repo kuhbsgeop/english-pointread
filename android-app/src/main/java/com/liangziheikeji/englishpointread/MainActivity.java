@@ -158,7 +158,8 @@ public final class MainActivity extends Activity {
         String relative = path.substring(prefix.length());
         boolean audio = relative.startsWith("audio/");
         if (!audio && !"ielts45.js".equals(relative)
-                && !"topic_learning.js".equals(relative)) return null;
+                && !"topic_learning.js".equals(relative)
+                && !"sentence_patterns.js".equals(relative)) return null;
         if (relative.contains("..") || relative.contains("\\")
                 || relative.startsWith("/") || relative.contains("//")) return missingAsset();
         String mime = relative.endsWith(".mp3") ? "audio/mpeg"

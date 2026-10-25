@@ -1276,7 +1276,12 @@
             masterGain.connect(actx.destination);
           } catch (e) { actx = null; }
         }
-        if (actx && actx.state === "suspended") { try { actx.resume(); } catch (e) {} }
+        if (actx && actx.state === "suspended") {
+          try {
+            var resumePromise = actx.resume();
+            if (resumePromise && resumePromise.catch) resumePromise.catch(function () {});
+          } catch (e) {}
+        }
         return actx;
       }
       /* unlock on the first touch anywhere: chained clips fire from
@@ -1304,20 +1309,28 @@
         if (buffers[id]) { cb(buffers[id]); return; }
         if (fetching[id]) { fetching[id].push(cb); return; }
         fetching[id] = [cb];
+        var settled = false;
+        var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var watchdog = setTimeout(function () {
+          if (controller) controller.abort();
+          done(null);
+        }, 6500);
         function done(buf) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(watchdog);
           var cbs = fetching[id] || [];
           delete fetching[id];
           if (buf) buffers[id] = buf;
           for (var i = 0; i < cbs.length; i++) cbs[i](buf);
         }
         if (!actx && !ensureCtx()) { done(null); return; }
-        fetch(audioUrl(id)).then(function (r) {
+        fetch(audioUrl(id), controller ? {signal:controller.signal} : {}).then(function (r) {
           if (!r.ok) throw new Error("bad response");
           return r.arrayBuffer();
         }).then(function (ab) {
-          var settled = false;
-          function ok(buf) { if (!settled) { settled = true; done(buf); } }
-          function bad() { if (!settled) { settled = true; done(null); } }
+          function ok(buf) { done(buf); }
+          function bad() { done(null); }
           try {
             var p = actx.decodeAudioData(ab, ok, bad);
             if (p && p.catch) p.catch(bad);
@@ -1348,8 +1361,12 @@
           curGain = null;
         }
         if (curSourceGuard) { clearTimeout(curSourceGuard); curSourceGuard = null; }
+        if (player._clearGuard) { player._clearGuard(); player._clearGuard = null; }
         player.onended = null;
         player.onerror = null;
+        player.onplaying = null;
+        player.onwaiting = null;
+        player.onstalled = null;
         try { player.pause(); } catch (e) {}
       }
       function audioUrl(id) {
@@ -1361,28 +1378,73 @@
         }
         return /^i45[wd]_/.test(id) ? AUDIO + "ielts45/" + id + ".m4a" : AUDIO + id + ".mp3";
       }
-      function playViaElement(id, finish) {
+      function reportAudioFailure() {
+        var notice = document.getElementById("audio-playback-notice");
+        if (!notice) {
+          notice = document.createElement("div");
+          notice.id = "audio-playback-notice";
+          notice.setAttribute("role", "status");
+          notice.style.cssText = "position:fixed;z-index:10001;left:16px;right:16px;bottom:80px;" +
+            "padding:12px 16px;border-radius:12px;background:#333;color:white;" +
+            "text-align:center;font-size:14px;pointer-events:none";
+          document.body.appendChild(notice);
+        }
+        notice.textContent = "音频播放失败，请点击卡片重试，并检查网络和媒体音量";
+        notice.hidden = false;
+        clearTimeout(notice._hideTimer);
+        notice._hideTimer = setTimeout(function () { notice.hidden = true; }, 4500);
+      }
+      function playViaElement(id, finish, token) {
         var retried = false;
-        player.onended = finish;
+        var timeout = null;
+        var completed = false;
+        var attempt = 0;
+        function clearTimeoutGuard() { if (timeout) { clearTimeout(timeout); timeout = null; } }
+        function complete() {
+          if (completed) return;
+          completed = true;
+          clearTimeoutGuard();
+          if (token === playToken) finish();
+        }
+        function fail() {
+          if (completed || token !== playToken) return;
+          if (!retried) {
+            retried = true;
+            startAttempt(true);
+            return;
+          }
+          completed = true;
+          clearTimeoutGuard();
+          stopPlayback();
+          reportAudioFailure();
+        }
+        player.onended = complete;
         player.onerror = function () {
-          if (retried) { finish(); return; }
-          retried = true;
-          /* some mobile webviews drop the first play(): reload, retry once */
-          try {
-            player.load();
-            var p2 = player.play();
-            if (p2 && p2.catch) p2.catch(function () { finish(); });
-          } catch (e) { finish(); }
+          fail();
         };
+        function armStallWatchdog() {
+          clearTimeoutGuard();
+          timeout = setTimeout(fail, 8000);
+        }
+        player.onwaiting = armStallWatchdog;
+        player.onstalled = armStallWatchdog;
+        player.onplaying = clearTimeoutGuard;
+        player._clearGuard = clearTimeoutGuard;
         player.src = audioUrl(id);
         player.volume = ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id] ? 0.86 : 1;
         player.playbackRate = slow ? 0.72 : 1;
-        var p = player.play();
-        if (p && p.catch) p.catch(function () {
-          /* Stop/replace can clear onerror before the play() promise settles. */
-          if (typeof player.onerror === "function") player.onerror();
-          else finish();
-        });
+        function startAttempt(reload) {
+          var thisAttempt = ++attempt;
+          armStallWatchdog();
+          try {
+            if (reload) player.load();
+            var promise = player.play();
+            if (promise && promise.catch) promise.catch(function () {
+              if (thisAttempt === attempt && token === playToken) fail();
+            });
+          } catch (e) { if (thisAttempt === attempt) fail(); }
+        }
+        startAttempt(false);
       }
       /* play one clip; onDone fires exactly once when it ends (or fails) */
       function playOne(id, onDone) {
@@ -1390,26 +1452,37 @@
         var finished = false;
         function finish() { if (!finished) { finished = true; onDone(); } }
         var ctx = ensureCtx();
-        if (!ctx) { playViaElement(id, finish); return; }
-        /* WeChat may create WebAudio but keep it suspended: buffer starts
-           without any audible output. Prefer the media-element path then. */
-        if (inWeChat && ctx.state !== "running") {
-          var resumed = ctx.resume();
-          if (resumed && resumed.then) {
-            resumed.then(function () {
-              if (my !== playToken) return;
-              if (ctx.state !== "running") playViaElement(id, finish);
-              else playDecoded();
-            }).catch(function () { if (my === playToken) playViaElement(id, finish); });
-            return;
+        if (!ctx) { playViaElement(id, finish, my); return; }
+        /* Suspended AudioContexts can occur in ALL mobile browsers, not
+           only WeChat. Never start a buffer before the context is running:
+           it looks 'playing' but produces no sound. Bound the resume
+           attempt so a never-settling promise cannot freeze the chain. */
+        if (ctx.state !== "running") {
+          var started = false;
+          var resumeWatchdog = setTimeout(function () { startAfterResume(); }, 900);
+          function startAfterResume() {
+            if (started || my !== playToken) return;
+            started = true;
+            clearTimeout(resumeWatchdog);
+            if (ctx.state === "running") playDecoded();
+            else playViaElement(id, finish, my);
           }
-          playViaElement(id, finish); return;
+          try {
+            var resumed = ctx.resume();
+            if (resumed && resumed.then) resumed.then(startAfterResume, startAfterResume);
+            else startAfterResume();
+          } catch (e) { startAfterResume(); }
+          return;
         }
         playDecoded();
         function playDecoded() {
         loadBuffer(id, function (buf) {
           if (my !== playToken) return; /* a newer tap took over */
-          if (!buf) { playViaElement(id, finish); return; }
+          if (!buf) { playViaElement(id, finish, my); return; }
+          if (ctx.state !== "running") {
+            playViaElement(id, finish, my);
+            return;
+          }
           var src = ctx.createBufferSource();
           src.buffer = buf;
           src.playbackRate.value = slow ? 0.72 : 1;
@@ -1439,7 +1512,11 @@
             }
             finish();
           };
-          try { src.start(0); } catch (e) { clearTimeout(guard); finish(); }
+          try { src.start(0); } catch (e) {
+            clearTimeout(guard);
+            curSource=null; curGain=null; curSourceGuard=null;
+            playViaElement(id, finish, my);
+          }
         });
         }
       }

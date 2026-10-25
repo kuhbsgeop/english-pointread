@@ -1033,6 +1033,7 @@
       .pager-head .pager-header-loop{display:none!important}
       .pager-slide .ph-card,.pager-slide .word-card{position:relative}
       .pager-slide .pager-header-loop.card-first-loop{display:grid!important;position:absolute;top:8px;right:56px;z-index:5;width:38px!important;max-width:38px!important;min-width:38px!important;height:38px!important;max-height:38px!important;min-height:38px!important;overflow:hidden!important;white-space:nowrap!important;line-height:0!important;letter-spacing:0!important;padding:0!important;border:2px solid var(--accent);border-radius:12px;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-size:0!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important}
+      .pager-slide .word-card:has(> .pager-header-loop.card-first-loop)>.word-top{padding-top:44px;}
       .pager-slide .pager-header-loop.card-first-loop::before{content:"↻"!important;font:800 30px/1 sans-serif!important;mask:none!important;-webkit-mask:none!important;background:none!important;width:auto!important;height:auto!important}
       .pager-slide .pager-header-loop.card-first-loop.on::before{content:"■"!important;font-size:18px!important}
       .favorite-star{position:absolute;top:8px;right:9px;z-index:6;width:39px;height:39px;display:grid;place-items:center;font:normal 29px/1 sans-serif;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;cursor:pointer}
@@ -2279,7 +2280,7 @@
         /* 整卡顺序读的序列：先单词 → 例句，下面有小对话时再把对话接上；
            _unit 只含单词+例句，分组/全部连读的口径不变 */
         var seqIds = cardIds, seqEls = cardEls;
-        function playAll() {
+        function playAll(times) {
           var full = card._fullIds || seqIds, els = card._fullEls || seqEls;
           var dialogueSections = Array.from(card.querySelectorAll(".card-dlg"));
           var breaks = [];
@@ -2288,7 +2289,10 @@
             if (i > 0) breaks.push(offset - 1);
             offset += d._ids ? d._ids.length : 0;
           });
-          playChain(full, els, 240, {gapAfter:function(i){ return breaks.indexOf(i) >= 0 ? 2000 : 240; }});
+          playChain(full, els, 240, {
+            times: Number.isInteger(times) ? times : 1,
+            gapAfter:function(i){ return breaks.indexOf(i) >= 0 ? 2000 : 240; }
+          });
         }
         card.addEventListener("click", playAll);
         card.addEventListener("keydown", function (e) {
@@ -2304,8 +2308,8 @@
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); playClip(s[2], sentRow); }
           });
         }
-        wireToggle(card.querySelector(".act-all"), "整卡读", function () { playChain(seqIds, seqEls, 240); });
-        wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(seqIds, seqEls, 240, { times: 2 }); });
+        wireToggle(card.querySelector(".act-all"), "整卡读", function () { playAll(); });
+        wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playAll(2); });
         var wDlg = WORD_DIALOGUES[w[0].toLowerCase()];
         card._dialogLines = wDlg || null;
         card._dlgEl = wDlg ? buildCardDlg(wDlg, w[0]) : null;
@@ -2985,68 +2989,9 @@
           var contextual = buildCardDlg(exchange);
           if (contextual) topic.sceneHolder.appendChild(contextual);
         }
-        /* Don't replay the same neighbour's dialogue on every card. One
-           preview on the first card, then a different recorded review about
-           five cards later. Same-day adjacent repetition crowds out novelty. */
-        var chosenReviewIds = Object.create(null);
-        function reviewContent(card) {
-          return (card._dialogLines || []).map(function (line) {
-            return String(line[0] || "");
-          }).join(" ").toLowerCase();
-        }
-        topic.cards.forEach(function (card, index) {
-          if (!card._dlgEl || (index !== 0 && index % 5 !== 0)) return;
-          var candidates = index === 0 ? topic.cards.slice(4) :
-            topic.cards.slice(Math.max(0,index-9),Math.max(0,index-3));
-          var nearby = topic.cards.slice(Math.max(0,index-2), Math.min(topic.cards.length,index+3));
-          var nearbyText = nearby.map(reviewContent).join(" ");
-          var scored = candidates.filter(function(other) {
-            return other !== card && other._dialogLines && other._dialogLines.length >= 2 &&
-              !chosenReviewIds[other._dialogLines[0][2]] &&
-              other._dialogLines[0][2] !== card._dialogLines[0][2];
-          }).map(function(other) {
-            var text=reviewContent(other);
-            var phrases=(other._dialogLines || []).map(function(line){return String(line[0]||"").toLowerCase();});
-            var verbatim=phrases.some(function(phrase){ return nearbyText.indexOf(phrase)>=0; });
-            var friendRepeated=/\bfriends?\b/.test(text) && /\bfriends?\b/.test(nearbyText);
-            return {card:other,penalty:(verbatim?100:0)+(friendRepeated?30:0)};
-          }).sort(function(a,b){return a.penalty-b.penalty;});
-          var earlier = scored.length && scored[0].penalty < 30 ? scored[0].card : null;
-          if (!earlier) return;
-          chosenReviewIds[earlier._dialogLines[0][2]]=true;
-          var review = buildCardDlg(earlier._dialogLines);
-          if (!review) return;
-          review.classList.add("review-dialogue");
-          review.dataset.sourceId = earlier._dialogLines[0][2];
-          review.querySelector(".cd-title").textContent = index === 0 ? "情景拓展 · 换个场景" : "情景复习 · 间隔回顾";
-          card.appendChild(review);
-          /* 情景拓展在小对话上方展示，整卡/整主题自动读也必须按同一顺序。
-             卡片原音频序列是“词 → 例句 → 小对话”，将拓展插入小对话之前。 */
-          var miniCount = card._dlgEl && card._dlgEl._ids ? card._dlgEl._ids.length : 0;
-          var beforeMini = Math.max(0, card._fullIds.length - miniCount);
-          card._fullIds.splice.apply(card._fullIds, [beforeMini, 0].concat(review._ids));
-          card._fullEls.splice.apply(card._fullEls, [beforeMini, 0].concat(review._els));
-        });
-        /* Each word card already has its short A/B conversation fully visible.
-           Only supply a complete theme scenario on the first card if that card
-           has no word-level dialogue; never append a second "小对话" or details. */
-        if (topic.dialogueIndexes.length && topic.cards.length && !topic.cards[0]._dlgEl) {
-          var featured = DIALOGUES[topic.dialogueIndexes[0]];
-          var clips = featured.lines.map(function (ln) {
-            return [ln[1], ln[2], ln[3], ln[0]];
-          });
-          var extension = buildCardDlg(clips);
-          if (extension) {
-            extension.classList.add("topic-first-dialogue");
-            topic.cards[0]._dlgEl = extension;
-            topic.cards[0]._dlgInside = true;
-            /* The regular pager relocation displays the entire conversation. */
-            var full = topic.cards[0]._fullIds || [];
-            var els = topic.cards[0]._fullEls || [];
-            full.push.apply(full, extension._ids);
-            els.push.apply(els, extension._els);
-          }
-        }
+        /* The original word dialogue is already its own short A/B scenario.
+           Additional context is selected lazily for EACH opened card, below,
+           so opening the app does not create 1,267 extra DOM conversations. */
       });
 
       /* ================= flashcards ================= */
@@ -3253,6 +3198,60 @@
       }
       wireToggle(pagerTopicOnce, "▶ 整个主题读一遍", function () { playEntireTopic(false); });
       wireToggle(pagerTopicLoop, "↻ 整个主题循环读", function () { playEntireTopic(true); });
+      function ensureWordScene(card) {
+        /* Every word gets a different recorded A/B exchange from the SAME
+           theme, spaced half a theme apart. The shifted mapping is a bijection:
+           consecutive cards never replay the same scene; a source dialogue
+           returns only after >= 6 other words. The player uses existing audio
+           IDs, with no new/unsynchronised generated speech. */
+        if (!card || !card.classList.contains("word-card") || card._scenePrepared) return;
+        var topic=card._topicRecord;
+        var words=topic && topic.cards;
+        var index=words ? words.indexOf(card) : -1;
+        if (index < 0 || words.length < 2) return;
+        if (!topic._scenePartners) {
+          var assigned=[], used=Object.create(null);
+          words.forEach(function(sourceCard,i) {
+            var own=sourceCard._dialogLines && sourceCard._dialogLines[0][2];
+            var opposite=(i+Math.floor(words.length/2))%words.length;
+            var recent=assigned.slice(-6).map(function(c){
+              return c && c._dialogLines && c._dialogLines[0][2];
+            });
+            var best=null, bestScore=Infinity;
+            words.forEach(function(candidate,j) {
+              var lines=candidate._dialogLines;
+              if (j===i || !lines || lines.length<2 || lines[0][2]===own) return;
+              var distance=Math.min(Math.abs(i-j),words.length-Math.abs(i-j));
+              if (distance<Math.min(6,Math.floor(words.length/2))) return;
+              var id=lines[0][2];
+              var deviation=Math.min(Math.abs(j-opposite),words.length-Math.abs(j-opposite));
+              var score=(recent.indexOf(id)>=0?10000:0)+
+                (used[id]?1000:0)+deviation;
+              if (score<bestScore) {best=candidate;bestScore=score;}
+            });
+            assigned.push(best);
+            if (best) used[best._dialogLines[0][2]]=true;
+          });
+          topic._scenePartners=assigned;
+        }
+        var partner=topic._scenePartners[index];
+        if (!partner || !partner._dialogLines || partner._dialogLines.length < 2 ||
+            !card._dialogLines || card._dialogLines.length < 2 ||
+            partner._dialogLines[0][2] === card._dialogLines[0][2]) return;
+        var scene=buildCardDlg(partner._dialogLines);
+        if (!scene || !scene._ids || scene._ids.length < 2) return;
+        scene.classList.add("review-dialogue");
+        scene.dataset.sourceId=partner._dialogLines[0][2];
+        scene.dataset.sourceWord=partner._resumeKey;
+        var title=scene.querySelector(".cd-title");
+        if (title) title.textContent="情景拓展 · 同主题新场景";
+        card.insertBefore(scene,card._recallPanel||null);
+        var miniCount=card._dlgEl && card._dlgEl._ids ? card._dlgEl._ids.length : 0;
+        var beforeMini=Math.max(0,card._fullIds.length-miniCount);
+        card._fullIds.splice.apply(card._fullIds,[beforeMini,0].concat(scene._ids));
+        card._fullEls.splice.apply(card._fullEls,[beforeMini,0].concat(scene._els));
+        card._scenePrepared=true;
+      }
       function openPager(title, cards, startIdx, mode, topic) {
         if (pagerState) closePager();
         pagerTrack.innerHTML = "";
@@ -3261,6 +3260,7 @@
           mode: mode || (first && first._topicRecord ? "words" : "phonics"),
           topic: topic || (first && first._topicRecord) || null };
         state.cards.forEach(function (card) {
+          ensureWordScene(card);
           var ph = document.createElement("span");
           ph.style.display = "none";
           card.parentNode.insertBefore(ph, card);

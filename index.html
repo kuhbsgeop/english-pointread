@@ -420,6 +420,14 @@
       .pager-slide .pattern-card .pattern-row{background:var(--surface-2);margin:12px 0;padding:14px;}
       .pager-slide .pattern-card .pattern-grammar{font-size:12px;}
       .pager-slide .pattern-row .focus-term{color:#145b3b;background:#b7f4cb;padding:1px 4px;border-radius:5px;}
+      /* The fourth navigation item must have a real mask, not the square
+         painted by the generic pseudo-element's background-color. */
+      #tab-patterns::before {
+        -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 0 1 10.5 5H13a7 7 0 0 1 7 6.5Z'/%3E%3Cpath d='M8 11h8M8 14h5'/%3E%3C/svg%3E");
+        mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 0 1 10.5 5H13a7 7 0 0 1 7 6.5Z'/%3E%3Cpath d='M8 11h8M8 14h5'/%3E%3C/svg%3E");
+      }
+      .pager-slide .pattern-card{padding-top:58px;}
+      .pager-slide .pattern-card .pattern-row{margin:10px 0;}
       .entry .e-main { flex: 1 1 auto; min-width: 0; }
       .entry h3 { margin: 0; font-size: 20px; font-weight: 800; }
       .entry p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -1163,7 +1171,7 @@
 
     <script src="assets/ielts45.js?v=20261021-dialogues-2"></script>
     <script src="assets/topic_learning.js?v=20261021-topic-v1"></script>
-    <script src="assets/sentence_patterns.js?v=20261025-patterns-1"></script>
+    <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -1327,7 +1335,7 @@
       }
       function audioUrl(id) {
         if (/^up_(?:he|she|man|woman)_2$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a";
-        if (/^sp\d{2}_[0-2]$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a";
+        if (/^sp\d{2}_[0-2]$/.test(id)) return AUDIO + "sentence_patterns_v2/" + id + ".m4a";
         if (/^tpl_\d{2}_\d_[qa]$/.test(id)) return AUDIO + "topic_learning/" + id + ".m4a";
         if (ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id]) {
           return AUDIO + "answers/" + id + ".m4a?v=20261021-clean-1";
@@ -3620,9 +3628,13 @@
           var slide = document.createElement("div");
           slide.className = "pager-slide";
           slide.appendChild(card);
-          /* 点整页的空白处（卡片之外）＝整页顺序读当前这张卡 */
+          /* 点整页任意非交互空白（包括卡片内部）＝整卡顺序读。
+             句子、收藏、循环按钮按各自的点击事件运行。 */
           slide.addEventListener("click", function (e) {
-            if (e.target === slide && card._playFull) card._playFull();
+            if (!card._playFull) return;
+            var target=e.target;
+            if (target.closest && target.closest("button,a,input,textarea,select,[role=button]")) return;
+            if (target===slide || card.contains(target)) card._playFull();
           });
           if (card._dlgEl) {
             if (card._dlgInside) card.appendChild(card._dlgEl);
@@ -3990,16 +4002,10 @@
           var card = document.createElement("section");
           card.className = "pattern-card";
           card.dataset.patternId = pattern.id;
-          var h = document.createElement("h3"), n=document.createElement("small");
-          n.textContent = String(gi*10+index+1).padStart(2,"0");
-          h.appendChild(n);
-          h.appendChild(document.createTextNode(pattern.en.replace("{x}","…")));
-          card.appendChild(h);
+          card.setAttribute("aria-label", "句型 " + (gi*10+index+1) +
+            "，点击空白处依次朗读本卡三个句子");
           var rows = pattern.choices.map(function(choice,i) {return patternEnglishRow(pattern,i);});
           rows.forEach(function(row){card.appendChild(row);});
-          var grammar=document.createElement("p"); grammar.className="pattern-grammar";
-          grammar.textContent=pattern.grammar;
-          card.appendChild(grammar);
           card._fullIds=rows.map(function(row){return row.dataset.audioId;});
           card._fullEls=rows;
           card._playFull=function() {

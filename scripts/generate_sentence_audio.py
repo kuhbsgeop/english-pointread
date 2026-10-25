@@ -12,8 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets" / "sentence_patterns.js"
-OUTPUT = ROOT / "assets" / "audio" / "sentence_patterns"
-TMP = ROOT / "build" / "sentence-audio-tmp"
+# Never overwrite the v1 clips: old Android installs can have these cached.
+OUTPUT = ROOT / "assets" / "audio" / "sentence_patterns_v2"
+TMP = ROOT / "build" / "sentence-audio-v2-tmp"
 OVERRIDES = {
     "up_he_2": "He is my colleague.",
     "up_she_2": "She is a doctor.",

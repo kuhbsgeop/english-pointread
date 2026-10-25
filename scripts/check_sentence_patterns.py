@@ -42,7 +42,13 @@ def main():
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
             page.locator("#entry-patterns").click()
             assert page.locator("#view-patterns").is_visible()
+            icon = page.locator("#tab-patterns").evaluate(
+                "(el) => getComputedStyle(el,'::before').webkitMaskImage"
+            )
+            assert icon not in ("none", "", None), "bottom nav must show chat-line icon, not solid square"
             assert page.locator("#pattern-directory-list .pattern-topic-entry").count() == 5
+            assert page.locator(".pattern-topic-entry").nth(3).inner_text().startswith("个人经历")
+            assert page.locator(".pattern-topic-entry").nth(4).inner_text().startswith("观点表达")
             assert page.locator(".pattern-card:visible").count() == 0
             assert page.locator("#pager").is_hidden()
             page.locator(".pattern-topic-entry").first.click()
@@ -51,15 +57,17 @@ def main():
             assert page.locator(".pager-slide .pattern-row").count() == 30
             first = page.locator(".pager-slide").first
             assert first.locator(".pattern-row").count() == 3
-            assert "Could you help me with this form?" in first.locator(".pattern-row").first.inner_text()
-            assert first.locator(".focus-term").first.inner_text() == "this form"
+            assert "Could you help me with my visa application?" in first.locator(".pattern-row").first.inner_text()
+            assert first.locator(".focus-term").first.inner_text() == "my visa application"
+            assert first.locator("h3").count() == 0
+            assert first.locator(".pattern-grammar").count() == 0
             assert first.locator(".favorite-star").is_visible()
             assert first.locator("#pager-topic-loop").is_visible()
             assert page.locator(".pattern-review").count() == 0
             assert page.locator("#pattern-progress").count() == 0
             with page.expect_request(lambda request: request.url.endswith("/sp00_0.m4a"), timeout=10000):
                 first.locator(".pattern-row").first.click()
-            assert page.evaluate("audioUrl('sp00_0')").endswith("/sentence_patterns/sp00_0.m4a")
+            assert page.evaluate("audioUrl('sp00_0')").endswith("/sentence_patterns_v2/sp00_0.m4a")
             first.locator(".favorite-star").click()
             assert page.evaluate("JSON.parse(localStorage.getItem('english-pointread:favorites:v1'))['pattern:sp00']") is True
 
@@ -73,7 +81,7 @@ def main():
                   loop:!!options.loop};
               };
             }""")
-            page.evaluate("PATTERN_TOPICS[0].cards[0]._playFull()")
+            first.locator(".pattern-card").click(position={"x":18,"y":32})
             probe=page.evaluate("window._patternAudioProbe")
             assert probe["gap"]==2000 and len(probe["ids"])==3, probe
             first.locator("#pager-topic-loop").click()
@@ -94,7 +102,7 @@ def main():
             assert page.locator("#pattern-directory-list .pattern-topic-entry").count() == 5
             page.locator(".pattern-topic-entry").nth(4).click()
             assert page.locator(".pager-slide").count()==10
-            assert "I'd like to talk about" in page.locator(".pager-slide .pattern-card h3").first.inner_text()
+            assert "I'd like to talk about" in page.locator(".pager-slide .pattern-card .pattern-row").first.inner_text()
             result=page.evaluate("""() => {
                const topic=TOPIC_RECORDS[0];
                const occurrences=topic.cards.map((c,i)=>c.querySelector('.review-dialogue')?i:null).filter(i=>i!==null);

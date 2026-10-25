@@ -1,7 +1,7 @@
 /* Original ESL/IETLS 5–6 dialogue patterns: independent of video content. */
 window.SENTENCE_PATTERNS = {
-  "version": "20261025.1",
-  "description": "原创日常与雅思5–6分高频句型，50种表达结构，150个替换后的可朗读句子。",
+  "version": "20261025.2",
+  "description": "原创日常高频 + 雅思口语5–6级表达，50句型/150个真实高频替换句；所有音频与例句对应。",
   "groups": [
     {
       "name": "礼貌请求与回应",
@@ -13,16 +13,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "你能帮我处理{x}吗？",
           "choices": [
             [
-              "this form",
-              "这张表格"
+              "my visa application",
+              "我的签证申请"
             ],
             [
-              "my booking",
-              "我的预订"
+              "the hotel reservation",
+              "酒店预订"
             ],
             [
-              "the directions",
-              "路线"
+              "my interview preparation",
+              "面试准备"
             ]
           ],
           "grammar": "Could you + 动词：礼貌提出请求"
@@ -33,16 +33,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "你介意{x}吗？",
           "choices": [
             [
-              "opening the window",
-              "开一下窗"
+              "checking the address",
+              "核对一下地址"
             ],
             [
               "speaking more slowly",
               "说慢一点"
             ],
             [
-              "waiting a minute",
-              "等一分钟"
+              "explaining that again",
+              "再解释一遍"
             ]
           ],
           "grammar": "Would you mind + -ing"
@@ -53,16 +53,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我想{x}，谢谢。",
           "choices": [
             [
-              "order a coffee",
-              "点一杯咖啡"
+              "order takeaway",
+              "点外卖"
             ],
             [
-              "book a table",
-              "订一张桌子"
+              "book a doctor's appointment",
+              "预约医生"
             ],
             [
-              "make an appointment",
-              "预约"
+              "change my seat",
+              "换个座位"
             ]
           ],
           "grammar": "I'd like to + 动词，比 I want 更礼貌"
@@ -77,12 +77,12 @@ window.SENTENCE_PATTERNS = {
               "刷卡付款"
             ],
             [
-              "sit down",
-              "坐下"
+              "use the Wi-Fi",
+              "使用无线网络"
             ],
             [
-              "charge my phone",
-              "给手机充电"
+              "leave my bag",
+              "把包放这里"
             ]
           ],
           "grammar": "Can I + 原形动词：询问许可"
@@ -93,16 +93,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我正在找{x}。",
           "choices": [
             [
-              "the station",
-              "车站"
+              "the nearest bus stop",
+              "最近的公交站"
             ],
             [
-              "a pharmacy",
-              "药店"
+              "a quiet place to study",
+              "安静学习的地方"
             ],
             [
-              "a quiet place",
-              "安静的地方"
+              "the information desk",
+              "咨询台"
             ]
           ],
           "grammar": "be looking for：寻找"
@@ -113,16 +113,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "你能告诉我{x}吗？",
           "choices": [
             [
-              "where the exit is",
-              "出口在哪里"
+              "which platform to use",
+              "该用哪个站台"
             ],
             [
-              "when it starts",
-              "它什么时候开始"
+              "when registration closes",
+              "报名何时截止"
             ],
             [
-              "how much it costs",
-              "它多少钱"
+              "why the payment failed",
+              "付款为什么失败"
             ]
           ],
           "grammar": "间接疑问句使用陈述语序"
@@ -133,16 +133,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我需要在中午前{x}。",
           "choices": [
             [
-              "send this email",
-              "发这封邮件"
+              "submit my assignment",
+              "提交作业"
             ],
             [
-              "finish my homework",
-              "完成作业"
+              "reply to the customer",
+              "回复客户"
             ],
             [
-              "catch the train",
-              "赶上火车"
+              "catch the early train",
+              "赶上早班火车"
             ]
           ],
           "grammar": "need to + 动词"
@@ -153,16 +153,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "可以{x}吗？",
           "choices": [
             [
-              "change the date",
-              "改日期"
+              "reschedule my appointment",
+              "重新安排预约"
             ],
             [
               "get a refund",
-              "退款"
+              "申请退款"
             ],
             [
-              "join online",
-              "在线参加"
+              "attend the meeting online",
+              "线上参加会议"
             ]
           ],
           "grammar": "Is it possible to：委婉请求"
@@ -173,16 +173,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "让我先{x}。",
           "choices": [
             [
-              "check the details",
-              "核对细节"
+              "confirm the booking",
+              "确认预订"
             ],
             [
-              "ask the manager",
-              "问一下经理"
+              "check the price",
+              "核对价格"
             ],
             [
-              "think about it",
-              "考虑一下"
+              "compare the options",
+              "比较选项"
             ]
           ],
           "grammar": "Let me + 原形动词"
@@ -193,16 +193,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "谢谢你{x}。",
           "choices": [
             [
-              "your help",
-              "你的帮助"
+              "your detailed explanation",
+              "你的详细解释"
             ],
             [
-              "letting me know",
-              "告诉我"
+              "letting me know in advance",
+              "提前告知"
             ],
             [
-              "your patience",
-              "耐心等待"
+              "your quick response",
+              "及时回复"
             ]
           ],
           "grammar": "for + 名词或 -ing"
@@ -219,16 +219,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我怎么去{x}？",
           "choices": [
             [
-              "the airport",
-              "机场"
-            ],
-            [
               "the city centre",
               "市中心"
             ],
             [
-              "the museum",
-              "博物馆"
+              "the train station",
+              "火车站"
+            ],
+            [
+              "the nearest hospital",
+              "最近的医院"
             ]
           ],
           "grammar": "How do I get to：问路线"
@@ -239,16 +239,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "哪里能找到{x}？",
           "choices": [
             [
-              "a taxi",
-              "出租车"
+              "an ATM",
+              "自动取款机"
             ],
             [
-              "the timetable",
-              "时刻表"
+              "the departure gate",
+              "登机口"
             ],
             [
               "the customer service desk",
-              "客服台"
+              "客服柜台"
             ]
           ],
           "grammar": "Where can I find：问地点"
@@ -259,16 +259,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "{x}需要多久？",
           "choices": [
             [
-              "get there",
-              "到那里"
+              "reach the airport",
+              "到机场"
             ],
             [
-              "finish this task",
-              "完成这项任务"
+              "complete the online form",
+              "填完网上表格"
             ],
             [
-              "learn the basics",
-              "学会基础"
+              "prepare for the speaking test",
+              "准备口语考试"
             ]
           ],
           "grammar": "How long：询问耗时"
@@ -279,15 +279,15 @@ window.SENTENCE_PATTERNS = {
           "zh": "{x}多少钱？",
           "choices": [
             [
-              "this ticket",
-              "这张票"
+              "a return ticket",
+              "一张往返票"
             ],
             [
-              "the delivery",
-              "配送"
+              "home delivery",
+              "送货上门服务"
             ],
             [
-              "a monthly pass",
+              "a monthly transport pass",
               "月票"
             ]
           ],
@@ -299,16 +299,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "你们还有{x}吗？",
           "choices": [
             [
-              "a smaller size",
-              "小一号"
+              "a vegetarian meal",
+              "素食餐"
             ],
             [
-              "a room tonight",
-              "今晚的房间"
+              "a room for tonight",
+              "今晚的客房"
             ],
             [
-              "a vegetarian option",
-              "素食选择"
+              "an earlier appointment",
+              "更早的预约时间"
             ]
           ],
           "grammar": "available：是否有货/空位"
@@ -319,16 +319,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "{x}是什么意思？",
           "choices": [
             [
-              "this word",
-              "这个词"
-            ],
-            [
-              "that sign",
-              "那个标志"
-            ],
-            [
               "this instruction",
               "这条说明"
+            ],
+            [
+              "a refundable ticket",
+              "可退款车票"
+            ],
+            [
+              "sustainable development",
+              "可持续发展"
             ]
           ],
           "grammar": "What does ... mean：澄清含义"
@@ -339,16 +339,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "请再说一遍{x}好吗？",
           "choices": [
             [
-              "the address",
-              "地址"
+              "the postcode",
+              "邮政编码"
             ],
             [
-              "the question",
-              "问题"
+              "the last question",
+              "最后一个问题"
             ],
             [
-              "the last sentence",
-              "最后一句"
+              "the meeting time",
+              "开会时间"
             ]
           ],
           "grammar": "repeat：请求重复"
@@ -359,16 +359,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "{x}和另一个有什么区别？",
           "choices": [
             [
-              "this plan",
-              "这个方案"
+              "this membership plan",
+              "这个会员计划"
             ],
             [
-              "this size",
-              "这个尺寸"
+              "this course level",
+              "这个课程级别"
             ],
             [
-              "the basic course",
-              "基础课程"
+              "this payment method",
+              "这种付款方式"
             ]
           ],
           "grammar": "difference between A and B"
@@ -379,16 +379,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我不确定{x}。",
           "choices": [
             [
-              "the shop is open",
-              "商店是否营业"
+              "the bus is running",
+              "公交是否运行"
             ],
             [
-              "this is correct",
-              "这是否正确"
+              "the information is accurate",
+              "信息是否准确"
             ],
             [
-              "I have enough time",
-              "时间够不够"
+              "the deadline has changed",
+              "截止日期是否有变"
             ]
           ],
           "grammar": "whether：表示是否"
@@ -400,15 +400,15 @@ window.SENTENCE_PATTERNS = {
           "choices": [
             [
               "a local restaurant",
-              "一家当地餐馆"
+              "本地餐馆"
             ],
             [
-              "an easier way",
-              "一个简单办法"
+              "an affordable hotel",
+              "价格实惠的酒店"
             ],
             [
-              "a good book",
-              "一本好书"
+              "a beginner-friendly course",
+              "适合初学者的课程"
             ]
           ],
           "grammar": "recommend + 名词"
@@ -425,16 +425,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我计划这周末{x}。",
           "choices": [
             [
-              "visit my parents",
-              "看望父母"
+              "visit my grandparents",
+              "看望祖父母"
             ],
             [
-              "study at home",
-              "在家学习"
+              "volunteer at a local event",
+              "参加本地志愿活动"
             ],
             [
-              "take a short trip",
-              "短途旅行"
+              "explore a nearby town",
+              "探索附近城镇"
             ]
           ],
           "grammar": "be planning to：近期计划"
@@ -445,16 +445,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我通常下班后{x}。",
           "choices": [
             [
-              "cook dinner",
-              "做晚饭"
+              "cook a simple meal",
+              "做简单的饭"
             ],
             [
               "go for a walk",
-              "散步"
+              "去散步"
             ],
             [
-              "listen to podcasts",
-              "听播客"
+              "review new vocabulary",
+              "复习新词汇"
             ]
           ],
           "grammar": "usually：一般现在时的习惯"
@@ -465,16 +465,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我一直在努力{x}。",
           "choices": [
             [
-              "improve my English",
-              "提高英语"
+              "improve my pronunciation",
+              "改善发音"
             ],
             [
-              "sleep earlier",
-              "早点睡"
+              "manage my time better",
+              "更好地管理时间"
             ],
             [
-              "save more money",
-              "多存钱"
+              "reduce my screen time",
+              "减少屏幕使用时间"
             ]
           ],
           "grammar": "have been trying to：持续尝试"
@@ -485,16 +485,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我以前常{x}，现在不了。",
           "choices": [
             [
-              "live near here",
-              "住在附近"
+              "live in a small town",
+              "住在小城镇"
             ],
             [
-              "drive to work",
-              "开车上班"
+              "take the bus to work",
+              "坐公交上班"
             ],
             [
-              "eat out often",
-              "经常外食"
+              "eat out every Friday",
+              "每周五外出就餐"
             ]
           ],
           "grammar": "used to：过去习惯"
@@ -509,12 +509,12 @@ window.SENTENCE_PATTERNS = {
               "给你回电话"
             ],
             [
-              "review my notes",
-              "复习笔记"
+              "finish the report",
+              "完成报告"
             ],
             [
-              "visit the park",
-              "去公园"
+              "join the discussion",
+              "加入讨论"
             ]
           ],
           "grammar": "If + 一般现在时，主句 will"
@@ -525,16 +525,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "今天我宁愿{x}。",
           "choices": [
             [
-              "stay at home",
-              "待在家"
+              "stay home and rest",
+              "在家休息"
             ],
             [
-              "take the bus",
-              "坐公交"
+              "take public transport",
+              "坐公共交通"
             ],
             [
-              "do it tomorrow",
-              "明天再做"
+              "study at the library",
+              "在图书馆学习"
             ]
           ],
           "grammar": "would rather + 原形动词"
@@ -545,12 +545,12 @@ window.SENTENCE_PATTERNS = {
           "zh": "主要问题是{x}。",
           "choices": [
             [
-              "the cost",
-              "成本"
+              "the rising cost of living",
+              "不断上涨的生活成本"
             ],
             [
-              "the lack of time",
-              "时间不足"
+              "a shortage of affordable housing",
+              "经济适用住房不足"
             ],
             [
               "poor communication",
@@ -566,15 +566,15 @@ window.SENTENCE_PATTERNS = {
           "choices": [
             [
               "the flexible schedule",
-              "时间灵活"
+              "灵活的时间安排"
             ],
             [
-              "the friendly staff",
-              "员工友善"
+              "the supportive team",
+              "互相支持的团队"
             ],
             [
-              "the easy access",
-              "交通便利"
+              "the chance to learn new skills",
+              "学习新技能的机会"
             ]
           ],
           "grammar": "One good thing is：表达优点"
@@ -585,16 +585,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我有点担心{x}。",
           "choices": [
             [
-              "the deadline",
-              "截止时间"
+              "the final exam",
+              "期末考试"
             ],
             [
-              "the weather",
-              "天气"
+              "a delayed flight",
+              "航班延误"
             ],
             [
-              "my exam result",
-              "考试结果"
+              "my job interview",
+              "工作面试"
             ]
           ],
           "grammar": "be worried about + 名词"
@@ -605,16 +605,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "{x}很重要。",
           "choices": [
             [
-              "practice regularly",
-              "定期练习"
+              "stay physically active",
+              "保持身体活跃"
             ],
             [
-              "get enough rest",
-              "充分休息"
+              "respect different cultures",
+              "尊重不同文化"
             ],
             [
-              "listen carefully",
-              "认真听"
+              "practice speaking regularly",
+              "规律练习口语"
             ]
           ],
           "grammar": "It is + 形容词 + to：表达价值"
@@ -622,7 +622,7 @@ window.SENTENCE_PATTERNS = {
       ]
     },
     {
-      "name": "雅思口语 Part 1：个人经历",
+      "name": "个人经历",
       "id": "g3",
       "patterns": [
         {
@@ -631,16 +631,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "空闲时我喜欢{x}。",
           "choices": [
             [
-              "reading novels",
-              "读小说"
+              "reading short stories",
+              "阅读短篇故事"
             ],
             [
-              "cycling",
-              "骑车"
+              "hiking in nature",
+              "在自然中徒步"
             ],
             [
-              "cooking",
-              "做饭"
+              "learning new recipes",
+              "学习新菜谱"
             ]
           ],
           "grammar": "enjoy + -ing，描述爱好"
@@ -655,12 +655,12 @@ window.SENTENCE_PATTERNS = {
               "公共交通"
             ],
             [
-              "online classes",
-              "网课"
+              "online banking",
+              "网上银行"
             ],
             [
-              "shopping locally",
-              "在附近购物"
+              "studying at home",
+              "在家学习"
             ]
           ],
           "grammar": "prefer + 名词/-ing + because"
@@ -675,12 +675,12 @@ window.SENTENCE_PATTERNS = {
               "学英语"
             ],
             [
-              "working here",
-              "在这里工作"
+              "playing badminton",
+              "打羽毛球"
             ],
             [
-              "playing tennis",
-              "打网球"
+              "working part-time",
+              "兼职工作"
             ]
           ],
           "grammar": "started + -ing：过去时间"
@@ -691,16 +691,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我经常花时间{x}。",
           "choices": [
             [
-              "walking outdoors",
-              "户外步行"
+              "exploring local parks",
+              "逛本地公园"
             ],
             [
-              "talking with family",
-              "和家人聊天"
+              "keeping a personal journal",
+              "写个人日记"
             ],
             [
-              "reading the news",
-              "看新闻"
+              "watching documentaries",
+              "看纪录片"
             ]
           ],
           "grammar": "spend time + -ing"
@@ -711,16 +711,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我会说我的家乡{x}。",
           "choices": [
             [
-              "peaceful",
-              "很宁静"
+              "peaceful and welcoming",
+              "宁静又热情"
             ],
             [
-              "crowded but lively",
-              "拥挤但热闹"
+              "busy but convenient",
+              "繁忙但便利"
             ],
             [
-              "modern and diverse",
-              "现代又多元"
+              "modern and culturally diverse",
+              "现代且文化多元"
             ]
           ],
           "grammar": "describe ... as：描述特征"
@@ -731,16 +731,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我喜欢住处的一点是{x}。",
           "choices": [
             [
-              "the green spaces",
-              "绿地多"
+              "the affordable food",
+              "实惠的食物"
             ],
             [
-              "the transport links",
-              "交通方便"
+              "the excellent transport links",
+              "便利的交通网络"
             ],
             [
-              "the local markets",
-              "本地市场"
+              "the strong sense of community",
+              "浓厚的社区归属感"
             ]
           ],
           "grammar": "One thing I like about：具体展开"
@@ -752,15 +752,15 @@ window.SENTENCE_PATTERNS = {
           "choices": [
             [
               "I used to",
-              "以前"
+              "我以前"
             ],
             [
-              "I'd like to",
+              "I would like to",
               "我希望"
             ],
             [
-              "my colleagues do",
-              "同事们"
+              "people in my family do",
+              "我的家人"
             ]
           ],
           "grammar": "as ... as：频率比较"
@@ -771,16 +771,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "这取决于{x}。",
           "choices": [
             [
-              "the weather",
-              "天气"
+              "my work schedule",
+              "我的工作日程"
             ],
             [
-              "my schedule",
-              "日程"
+              "the travel budget",
+              "旅行预算"
             ],
             [
-              "the distance",
-              "距离"
+              "the level of difficulty",
+              "难度"
             ]
           ],
           "grammar": "It depends on：避免绝对化"
@@ -791,16 +791,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我上次做这件事是在{x}。",
           "choices": [
             [
-              "last Saturday",
-              "上周六"
+              "last weekend",
+              "上周末"
             ],
             [
-              "during my holiday",
-              "假期期间"
+              "during the summer holiday",
+              "暑假期间"
             ],
             [
-              "a few months ago",
-              "几个月前"
+              "when I started university",
+              "刚上大学时"
             ]
           ],
           "grammar": "the last time + 过去时间"
@@ -811,16 +811,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我希望在{x}方面进步。",
           "choices": [
             [
-              "speaking English",
-              "英语口语"
+              "speaking confidently",
+              "自信地表达"
             ],
             [
-              "time management",
-              "时间管理"
+              "managing stress",
+              "管理压力"
             ],
             [
-              "public speaking",
-              "公开演讲"
+              "organising my ideas",
+              "组织想法"
             ]
           ],
           "grammar": "get better at + -ing"
@@ -828,7 +828,7 @@ window.SENTENCE_PATTERNS = {
       ]
     },
     {
-      "name": "雅思口语 Part 2/3：阐述观点",
+      "name": "观点表达",
       "id": "g4",
       "patterns": [
         {
@@ -837,16 +837,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我想谈谈{x}。",
           "choices": [
             [
-              "a memorable trip",
-              "一次难忘旅行"
+              "an unforgettable journey",
+              "一段难忘的旅程"
             ],
             [
-              "a helpful teacher",
-              "一位帮助过我的老师"
+              "a teacher who inspired me",
+              "一位启发过我的老师"
             ],
             [
-              "a useful skill",
-              "一项实用技能"
+              "a skill I learned recently",
+              "一项最近学会的技能"
             ]
           ],
           "grammar": "Part 2：自然开场"
@@ -857,16 +857,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "其中一个原因是{x}。",
           "choices": [
             [
-              "it saves time",
-              "它节省时间"
+              "it makes daily life easier",
+              "它让日常生活更轻松"
             ],
             [
-              "it builds confidence",
-              "它建立自信"
+              "it improves mental well-being",
+              "它有益心理健康"
             ],
             [
-              "it reduces stress",
-              "它减轻压力"
+              "it creates more job opportunities",
+              "它创造更多工作机会"
             ]
           ],
           "grammar": "reason is that + 从句"
@@ -877,16 +877,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "例如，{x}。",
           "choices": [
             [
-              "students can learn online",
-              "学生能线上学习"
+              "students can access online resources",
+              "学生能获取线上资源"
             ],
             [
-              "families can cook together",
-              "家人可以一起做饭"
+              "families can spend quality time together",
+              "家人能够高质量地相处"
             ],
             [
-              "cities can add bike lanes",
-              "城市可以增设自行车道"
+              "cities can improve cycling routes",
+              "城市可以改善自行车道"
             ]
           ],
           "grammar": "用一个具体例子支持观点"
@@ -897,16 +897,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "在我看来，{x}。",
           "choices": [
             [
-              "health comes first",
-              "健康最重要"
+              "education should be accessible",
+              "教育应当普及"
             ],
             [
-              "education should be practical",
-              "教育应当实用"
+              "public health deserves more attention",
+              "公共健康值得更多关注"
             ],
             [
-              "public transport is essential",
-              "公共交通非常重要"
+              "green spaces benefit communities",
+              "绿地有益社区"
             ]
           ],
           "grammar": "观点表达，语气比 I think 稍正式"
@@ -917,16 +917,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "另一方面，{x}。",
           "choices": [
             [
-              "it can be expensive",
-              "它可能很贵"
+              "it may increase living costs",
+              "它可能增加生活成本"
             ],
             [
-              "some people disagree",
-              "有些人不同意"
+              "not everyone has internet access",
+              "并非人人都有网络"
             ],
             [
-              "it takes extra time",
-              "它需要更多时间"
+              "it can reduce face-to-face interaction",
+              "它可能减少面对面交流"
             ]
           ],
           "grammar": "对比另一面"
@@ -937,16 +937,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "与过去相比，{x}。",
           "choices": [
             [
-              "life is more convenient",
-              "生活更便利"
+              "communication is much faster",
+              "交流速度快得多"
             ],
             [
-              "people travel more often",
-              "人们旅行更频繁"
+              "people have more career options",
+              "人们有更多职业选择"
             ],
             [
-              "information spreads faster",
-              "信息传播更快"
+              "environmental awareness has grown",
+              "环保意识提高了"
             ]
           ],
           "grammar": "Compared with：比较变化"
@@ -957,16 +957,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "最大的优点是{x}。",
           "choices": [
             [
-              "greater flexibility",
-              "灵活性更高"
+              "greater flexibility at work",
+              "工作更灵活"
             ],
             [
-              "lower costs",
-              "费用更低"
+              "access to better education",
+              "能获得更好的教育"
             ],
             [
-              "better access to information",
-              "更容易获取信息"
+              "lower transport costs",
+              "交通成本更低"
             ]
           ],
           "grammar": "advantage：突出核心优势"
@@ -977,16 +977,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "可能的缺点是{x}。",
           "choices": [
             [
-              "the lack of privacy",
-              "缺乏隐私"
+              "the loss of personal privacy",
+              "个人隐私受到侵蚀"
             ],
             [
-              "a higher price",
-              "价格较高"
+              "an increase in waste",
+              "垃圾增加"
             ],
             [
-              "less face-to-face contact",
-              "面对面交流更少"
+              "unequal access to technology",
+              "获取科技的机会不平等"
             ]
           ],
           "grammar": "drawback：客观说明不足"
@@ -997,16 +997,16 @@ window.SENTENCE_PATTERNS = {
           "zh": "我认为这可能导致{x}。",
           "choices": [
             [
-              "better results",
-              "更好的结果"
+              "healthier daily habits",
+              "更健康的日常习惯"
             ],
             [
-              "more traffic",
-              "更多交通拥堵"
+              "a stronger local economy",
+              "更强的地方经济"
             ],
             [
-              "healthier habits",
-              "更健康的习惯"
+              "better academic performance",
+              "更好的学业表现"
             ]
           ],
           "grammar": "could lead to：推测结果"
@@ -1021,12 +1021,12 @@ window.SENTENCE_PATTERNS = {
               "利大于弊"
             ],
             [
-              "balance is important",
-              "平衡很重要"
+              "a balanced approach is best",
+              "平衡的方法最好"
             ],
             [
-              "the change is positive",
-              "改变是积极的"
+              "long-term planning is essential",
+              "长期规划很重要"
             ]
           ],
           "grammar": "Overall：总结观点"

@@ -83,21 +83,21 @@ def main():
             first=page.locator(".pager-slide").first
             page.evaluate("TOPIC_RECORDS[0].cards[0].click()")
             probe=page.evaluate("window._sceneProbe.at(-1)")
-            assert len(probe["ids"])>=6 and probe["afterScene"]==2000,probe
+            assert len(probe["ids"])>=6 and probe["afterScene"]==1500,probe
             first.locator(".act-all").evaluate("(el)=>el.click()")
             probe=page.evaluate("window._sceneProbe.at(-1)")
-            assert len(probe["ids"])>=6 and probe["afterScene"]==2000,probe
+            assert len(probe["ids"])>=6 and probe["afterScene"]==1500,probe
             first.locator(".act-loop").evaluate("(el)=>el.click()")
             probe=page.evaluate("window._sceneProbe.at(-1)")
             assert len(probe["ids"])>=6 and probe["times"]==2,probe
             page.evaluate("playEntireTopic(false)")
             probe=page.evaluate("window._sceneProbe.at(-1)")
-            assert len(probe["ids"])>=14*6 and probe["afterScene"]==2000,probe
+            assert len(probe["ids"])>=14*6 and probe["afterScene"]==1500,probe
             assert page.locator(".word-recall").count()==0
             assert not errors,errors
             context.close();browser.close()
             print("PASS 57 topics, 1,267 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")
-            print("PASS every card displays its scene, blank/full/loop and topic chain all include scene audio, 2s dialogue boundary")
+            print("PASS every card displays its scene, blank/full/loop and topic chain all include scene audio, 1.5s dialogue boundary")
     finally:
         server.shutdown();server.server_close()
 

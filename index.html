@@ -1638,6 +1638,20 @@
         }
         step();
       }
+      /* A/B turns within the same conversation need breathing room; moving
+         from one complete conversation box to the next needs a longer pause.
+         Use each audio element's actual enclosing box rather than DOM order:
+         the scene is inserted before the mini-dialogue in the audio queue. */
+      function dialogueGapBetween(current, next, normalGap) {
+        var first = current && current.closest && current.closest(".card-dlg");
+        var second = next && next.closest && next.closest(".card-dlg");
+        if (first && second) return first === second ? 1000 : 1500;
+        return normalGap;
+      }
+      function dialogueGapAt(els, index, normalGap) {
+        return index + 1 < els.length ?
+          dialogueGapBetween(els[index], els[index+1], normalGap) : normalGap;
+      }
       /* pre-decode every clip in the background so taps play instantly */
       function warmUp(ids) {
         if (!AC) return;
@@ -2152,7 +2166,7 @@
         box.addEventListener("click", function(e) {
           if (e.target.closest("button,.bw")) return;
           e.stopPropagation();
-          playChain(ids,bubbles,400);
+          playChain(ids,bubbles,1000);
         });
         box._ids = ids;     /* 供卡片把小对话接进整卡顺序读 */
         box._els = bubbles;
@@ -2258,7 +2272,11 @@
         /* 发音读 3 遍、例词读 3 遍，听清了再听句子 */
         var repIds = [c.snd, c.snd, c.snd, c.w[2], c.w[2], c.w[2], c.s[2]];
         var repEls = [card, card, card, wordRow, wordRow, wordRow, sentRow];
-        function playAll() { playChain(repIds, repEls, 260); }
+        function playAll() {
+          playChain(repIds, repEls, 260, {
+            gapAfter:function(i){return dialogueGapAt(repEls,i,260);}
+          });
+        }
         function playWord3() { playChain([c.w[2], c.w[2], c.w[2]], [wordRow, wordRow, wordRow], 260); }
         card.addEventListener("click", function (e) {
           if (e.target.closest("button,a,input,textarea,select,[role=button]") !== card &&
@@ -2289,8 +2307,12 @@
           })(chips[i]);
         }
         c._unit = { ids: [c.snd, c.w[2], c.s[2]], els: [card, wordRow, sentRow] };
-        wireToggle(card.querySelector(".act-all"), "整卡读", function () { playChain(repIds, repEls, 260); });
-        wireToggle(card.querySelector(".act-loop"), "循环×2", function () { playChain(repIds, repEls, 260, { times: 2 }); });
+        wireToggle(card.querySelector(".act-all"), "整卡读", playAll);
+        wireToggle(card.querySelector(".act-loop"), "循环×2", function () {
+          playChain(repIds, repEls, 260, {
+            times:2, gapAfter:function(i){return dialogueGapAt(repEls,i,260);}
+          });
+        });
         var pDlg = (PHONICS_DIALOGUES[gi] || [])[ci];
         card._dlgEl = pDlg ? buildCardDlg(pDlg) : null;
         if (card._dlgEl) {
@@ -2414,16 +2436,9 @@
         var seqIds = cardIds, seqEls = cardEls;
         function playAll(times) {
           var full = card._fullIds || seqIds, els = card._fullEls || seqEls;
-          var dialogueSections = Array.from(card.querySelectorAll(".card-dlg"));
-          var breaks = [];
-          var offset = cardIds.length;
-          dialogueSections.forEach(function(d, i) {
-            if (i > 0) breaks.push(offset - 1);
-            offset += d._ids ? d._ids.length : 0;
-          });
           playChain(full, els, 240, {
             times: Number.isInteger(times) ? times : 1,
-            gapAfter:function(i){ return breaks.indexOf(i) >= 0 ? 2000 : 240; }
+            gapAfter:function(i){return dialogueGapAt(els,i,240);}
           });
         }
         card.addEventListener("click", function (e) {
@@ -2779,11 +2794,13 @@
       function readTopicCollection(loop) {
         if (!activeCollectionTopic) return;
         var topic = activeCollectionTopic;
-        var ids = [], marks = [];
+        var ids = [], marks = [], dialogueGaps = [];
         topic.cards.forEach(function (card, i) {
-          (card._fullIds || []).forEach(function (id) {
+          (card._fullIds || []).forEach(function (id,j) {
+            var offset=ids.length;
             ids.push(id);
             marks.push(topic.wordThumbnails[i]);
+            dialogueGaps[offset]=dialogueGapAt(card._fullEls||[],j,330);
           });
         });
         /* After the topic words and their individual dialogues, continue with
@@ -2791,12 +2808,15 @@
         var scene = document.querySelector("#topic-detail-scene-body .card-dlg");
         if (scene && scene._ids && scene._els) {
           scene._ids.forEach(function (id, index) {
+            var offset=ids.length;
             ids.push(id);
             marks.push(scene._els[index]);
+            dialogueGaps[offset]=dialogueGapAt(scene._els,index,330);
           });
         }
         if (!ids.length) return;
         playChain(ids, marks, 330, {loop:loop, scroll:true,
+          gapAfter:function(i){return dialogueGaps[i]||330;},
           onStep:function (index) {
             var thumb = marks[index];
             if (thumb) {
@@ -2914,11 +2934,11 @@
         box.appendChild(hint);
 
         wireToggle(btnWhole, "整段读", function () {
-          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 300,
+          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 1000,
             { onStep: function (i) { rememberPlace({ kind: "dialogue", dialogue: di, line: i }); } });
         });
         wireToggle(btnLoop, "循环读", function () {
-          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 500,
+          playChain(d.lines.map(function (l) { return l[3]; }), bubbles, 1000,
             { scroll: true, loop: true, onStep: function (i) { rememberPlace({ kind: "dialogue", dialogue: di, line: i }); } });
         });
         btnShadow.addEventListener("click", function () {
@@ -3209,20 +3229,15 @@
         if (!pagerState) return;
         var selected = pagerState.cards[pagerState.idx];
         var topicCards = selected._topicCards || [selected];
-        var ids = [], els = [], cardIndexes = [], dialogueBreaks = [];
+        var ids = [], els = [], cardIndexes = [], dialogueGaps = [];
         topicCards.forEach(function (card) {
           var cardIndex = pagerState.cards.indexOf(card);
-          var startOffset = ids.length;
-          var dialogueSections = Array.from(card.querySelectorAll(".card-dlg"));
-          var sectionOffset = (card._fullIds || []).length - dialogueSections.reduce(function(n,d){return n+(d._ids || []).length;},0);
-          dialogueSections.forEach(function(d, j){
-            if (j > 0) dialogueBreaks.push(startOffset + sectionOffset - 1);
-            sectionOffset += (d._ids || []).length;
-          });
           (card._fullIds || []).forEach(function (id, i) {
+            var offset=ids.length;
             ids.push(id);
             els.push(card._fullEls[i]);
             cardIndexes.push(cardIndex);
+            dialogueGaps[offset]=dialogueGapAt(card._fullEls,i,280);
           });
         });
         if (!ids.length) return;
@@ -3230,7 +3245,7 @@
         playChain(ids, els, pagerState.mode === "patterns" ? 2000 : 280, {
           loop: repeat,
           gapAfter: function(i) { return pagerState && (pagerState.mode === "patterns") ? 2000 :
-            dialogueBreaks.indexOf(i) >= 0 ? 2000 : 280; },
+            dialogueGaps[i] || 280; },
           onStep: function (i) {
             var cardIndex = cardIndexes[i];
             if (cardIndex !== lastShown && cardIndex >= 0) {

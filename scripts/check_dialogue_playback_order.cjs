@@ -21,8 +21,8 @@ test('情景拓展（4）在小对话（3）之前朗读，并与页面显示顺
   assert.deepEqual(card._fullEls, ['wordRow', 'sentenceRow', 'sceneRowA', 'sceneRowB', 'miniRowA', 'miniRowB']);
 });
 
-test('情景拓展与小对话之间的间隔仍然是两秒', () => {
-  assert.match(html, /if \(i > 0\) breaks\.push\(offset - 1\)/);
-  assert.match(html, /breaks\.indexOf\(i\) >= 0 \? 2000 : 240/);
-  assert.match(html, /dialogueBreaks\.indexOf\(i\) >= 0 \? 2000 : 280/);
+test('对话 A/B 停一秒，两段之间停一点五秒', () => {
+  assert.match(html, /first === second \? 1000 : 1500/);
+  assert.match(html, /dialogueGapAt\(els,i,240\)/);
+  assert.match(html, /dialogueGapAt\(card\._fullEls,i,280\)/);
 });

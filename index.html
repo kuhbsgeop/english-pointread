@@ -409,6 +409,17 @@
       .pattern-review{font-size:12px;margin-top:6px;min-height:39px;}
       .pattern-progress{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px;}
       #view-patterns .view-head{padding-top:8px;}
+      #pattern-directory-list{display:grid;gap:10px;}
+      .pattern-topic-entry{width:100%;text-align:left;padding:16px 15px;display:flex;align-items:center;justify-content:space-between;
+        background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;font:inherit;cursor:pointer;}
+      .pattern-topic-entry:active{transform:scale(.99)}
+      .pattern-topic-entry strong{font-size:16px;line-height:1.5;}
+      .pattern-topic-entry small{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:12px;}
+      .pager-slide .pattern-card{position:relative;width:100%;max-width:560px;margin:0 auto;flex:1 0 auto;padding:64px 14px 18px;}
+      .pager-slide .pattern-card h3{font-size:19px;}
+      .pager-slide .pattern-card .pattern-row{background:var(--surface-2);margin:12px 0;padding:14px;}
+      .pager-slide .pattern-card .pattern-grammar{font-size:12px;}
+      .pager-slide .pattern-row .focus-term{color:#145b3b;background:#b7f4cb;padding:1px 4px;border-radius:5px;}
       .entry .e-main { flex: 1 1 auto; min-width: 0; }
       .entry h3 { margin: 0; font-size: 20px; font-weight: 800; }
       .entry p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -1073,16 +1084,11 @@
         <div id="favorites-list"></div>
       </div>
       <div class="view" id="view-patterns" hidden>
-        <div class="view-head"><h2>高频句型 · 开口就能用</h2><span class="tag">日常口语 + 雅思 5–6 分</span></div>
-        <p class="view-note">先听一个完整句子，再用高亮词替换语境。不同句型分散练习，学过的句子隔天复现。</p>
-        <div id="pattern-filters" class="pattern-filter" aria-label="句型主题分类"></div>
-        <div class="pattern-controls">
-          <button type="button" id="pattern-play-core">▶ 听本组原句</button>
-          <button type="button" id="pattern-play-all">▶ 本组替换跟读</button>
-          <button type="button" id="pattern-stop">■ 停止</button>
-        </div>
-        <div class="pattern-progress" id="pattern-progress" role="status"></div>
-        <div id="pattern-list" class="pattern-list"></div>
+        <nav class="topic-directory" id="pattern-directory" aria-label="高频句型主题目录">
+          <div class="topic-directory-heading"><strong>高频句型</strong></div>
+          <div id="pattern-directory-list"></div>
+        </nav>
+        <div id="pattern-bank" hidden aria-hidden="true"></div>
       </div>
       <div class="view" id="view-phonics" hidden>
         <div id="phonics-groups"></div>
@@ -3517,7 +3523,8 @@
       }
       function setPagerModeUI() {
         var active = pagerState && pagerState.mode;
-        var supported = !!(pagerState && pagerState.topic && active !== "favorites");
+        var supported = !!(pagerState && pagerState.topic &&
+          active !== "favorites" && active !== "patterns");
         pagerModes.hidden = !supported;
         pagerTopicLoop.hidden = true;
         pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
@@ -3563,12 +3570,19 @@
         });
         if (!ids.length) return;
         var lastShown = -1;
-        playChain(ids, els, 280, {
+        playChain(ids, els, pagerState.mode === "patterns" ? 2000 : 280, {
           loop: repeat,
-          gapAfter: function(i) { return dialogueBreaks.indexOf(i) >= 0 ? 2000 : 280; },
+          gapAfter: function(i) { return pagerState && pagerState.mode === "patterns" ? 2000 :
+            dialogueBreaks.indexOf(i) >= 0 ? 2000 : 280; },
           onStep: function (i) {
             var cardIndex = cardIndexes[i];
             if (cardIndex !== lastShown && cardIndex >= 0) {
+              if (pagerState && pagerState.mode === "patterns" && lastShown >= 0) {
+                var finishedCard = pagerState.cards[lastShown];
+                if (finishedCard && finishedCard.dataset.patternId) {
+                  markPatternStudied(finishedCard.dataset.patternId);
+                }
+              }
               lastShown = cardIndex;
               /* Keep continuous playback active while following the next card. */
               pagerGo(cardIndex, true, true);
@@ -3577,6 +3591,14 @@
             if (activeCard && activeCard._setAutoStep) {
               var clipIndex = ids.slice(0, i + 1).filter(function (_, j) { return cardIndexes[j] === cardIndex; }).length - 1;
               activeCard._setAutoStep(clipIndex);
+            }
+          },
+          onDone: function () {
+            if (pagerState && pagerState.mode === "patterns" && lastShown >= 0) {
+              var finishedCard = pagerState.cards[lastShown];
+              if (finishedCard && finishedCard.dataset.patternId) {
+                markPatternStudied(finishedCard.dataset.patternId);
+              }
             }
           }
         });
@@ -3634,7 +3656,7 @@
           var firstTopicWord = pagerState.mode === "words" && currentCard._topicRecord &&
             currentCard._topicRecord.cards[0] === currentCard;
           var firstPhonics = pagerState.mode === "phonics" && idx === 0;
-          if (firstTopicWord || firstPhonics) {
+          if (firstTopicWord || firstPhonics || pagerState.mode === "patterns") {
             currentCard.appendChild(headerLoop);
             headerLoop.classList.add("card-first-loop");
             headerLoop.hidden = false;
@@ -3919,119 +3941,99 @@
         backBtns[bi].addEventListener("click", function () { showView("home"); });
       }
 
-      /* Fifty short, original sentence frameworks. Three prerecorded spoken
-         examples each, followed by spaced (not immediate) voluntary review. */
+      /* Sentence patterns share the existing word/phonics swipe pager:
+         directory first, one interactive card per pattern and three recorded
+         alternatives per card. No extra review buttons or counters on cards. */
       var PATTERN_GROUPS = window.SENTENCE_PATTERNS ? window.SENTENCE_PATTERNS.groups : [];
-      var patternGroupIndex = 0;
       var patternReviewKey = "english-pointread:pattern-review:v1";
       var patternReview = {};
       try { patternReview = JSON.parse(localStorage.getItem(patternReviewKey) || "{}") || {}; }
       catch (ignored) { patternReview = {}; }
-      var patternFilters = document.getElementById("pattern-filters");
-      var patternList = document.getElementById("pattern-list");
-      var patternProgress = document.getElementById("pattern-progress");
-      function patternSaveReview() {
-        try { localStorage.setItem(patternReviewKey, JSON.stringify(patternReview)); }
-        catch (ignored) {}
+      var patternDirectoryList = document.getElementById("pattern-directory-list");
+      var patternBank = document.getElementById("pattern-bank");
+      var PATTERN_TOPICS = [];
+      function markPatternStudied(id) {
+        var state = patternReview[id] || {stage:0,due:0};
+        /* Hearing a sentence ten times today must not advance the schedule ten steps. */
+        if (state.stage > 0 && state.due > Date.now()) return;
+        var stage = Math.min((state.stage || 0) + 1, 5);
+        var intervals = [1,3,7,14,30];
+        patternReview[id] = {stage:stage,due:Date.now()+intervals[stage-1]*86400000};
+        try { localStorage.setItem(patternReviewKey, JSON.stringify(patternReview)); } catch (ignored) {}
       }
       function patternEnglishRow(pattern, choiceIndex) {
-        var choice = pattern.choices[choiceIndex], pieces = pattern.en.split("{x}");
+        var choice = pattern.choices[choiceIndex];
+        var pieces = pattern.en.split("{x}");
         var row = document.createElement("button");
         row.type = "button"; row.className = "pattern-row";
         row.dataset.audioId = pattern.id + "_" + choiceIndex;
         var en = document.createElement("span"); en.className = "en";
         en.appendChild(document.createTextNode(pieces[0] || ""));
         var focus = document.createElement("span"); focus.className = "focus-term";
-        focus.textContent = choice[0]; en.appendChild(focus);
+        focus.textContent = choice[0];
+        en.appendChild(focus);
         en.appendChild(document.createTextNode(pieces[1] || ""));
         var zh = document.createElement("span"); zh.className = "zh";
         zh.textContent = pattern.zh.replace("{x}", choice[1]);
         row.appendChild(en); row.appendChild(zh);
-        row.setAttribute("aria-label", en.textContent + "。 " + zh.textContent + "，点击播放");
-        row.addEventListener("click", function () { playClip(row.dataset.audioId, row); });
+        row.setAttribute("aria-label", en.textContent + "。" + zh.textContent + "，点击点读");
+        row.addEventListener("click", function (event) {
+          event.stopPropagation();
+          playClip(row.dataset.audioId, row);
+        });
         return row;
       }
-      function renderPatternGroup() {
-        var group = PATTERN_GROUPS[patternGroupIndex];
-        if (!group) return;
-        stopPlayback();
-        patternList.textContent = "";
-        Array.from(patternFilters.children).forEach(function (button, index) {
-          button.classList.toggle("on", index === patternGroupIndex);
-          button.setAttribute("aria-pressed", String(index === patternGroupIndex));
-        });
-        var mastered = 0, due = 0;
-        group.patterns.forEach(function (pattern, index) {
-          var card = document.createElement("section"); card.className = "pattern-card";
+      PATTERN_GROUPS.forEach(function(group, gi) {
+        var cards = [];
+        var topic = {key:"patterns:"+gi,group:group,cards:cards,_pagerIndexes:{patterns:0}};
+        group.patterns.forEach(function(pattern,index) {
+          var card = document.createElement("section");
+          card.className = "pattern-card";
           card.dataset.patternId = pattern.id;
-          var h = document.createElement("h3"), n = document.createElement("small");
-          n.textContent = String(patternGroupIndex*10 + index+1).padStart(2,"0");
+          var h = document.createElement("h3"), n=document.createElement("small");
+          n.textContent = String(gi*10+index+1).padStart(2,"0");
           h.appendChild(n);
-          h.appendChild(document.createTextNode(pattern.en.replace("{x}", "…")));
-          var grammar = document.createElement("p"); grammar.className = "pattern-grammar";
-          grammar.textContent = "用法：" + pattern.grammar;
+          h.appendChild(document.createTextNode(pattern.en.replace("{x}","…")));
           card.appendChild(h);
-          pattern.choices.forEach(function (unused, choiceIndex) {
-            card.appendChild(patternEnglishRow(pattern, choiceIndex));
-          });
+          var rows = pattern.choices.map(function(choice,i) {return patternEnglishRow(pattern,i);});
+          rows.forEach(function(row){card.appendChild(row);});
+          var grammar=document.createElement("p"); grammar.className="pattern-grammar";
+          grammar.textContent=pattern.grammar;
           card.appendChild(grammar);
-          var progressButton = document.createElement("button");
-          progressButton.type = "button"; progressButton.className = "pattern-review";
-          function refreshReview() {
-            var state = patternReview[pattern.id];
-            progressButton.textContent = state && state.stage > 0 ?
-              "✓ 已练习 · 下次复习：" + new Date(state.due).toLocaleDateString() : "✓ 今天练过了";
-          }
-          refreshReview();
-          progressButton.addEventListener("click", function () {
-            var old = patternReview[pattern.id] || {stage:0};
-            var days = [1,3,7,14,30][Math.min(old.stage,4)];
-            patternReview[pattern.id] = {stage:Math.min(old.stage+1,5),due:Date.now()+days*86400000};
-            patternSaveReview(); refreshReview(); updatePatternProgress();
+          card._fullIds=rows.map(function(row){return row.dataset.audioId;});
+          card._fullEls=rows;
+          card._playFull=function() {
+            playChain(card._fullIds,card._fullEls,2000,{
+              onDone:function(){markPatternStudied(pattern.id);}
+            });
+          };
+          card._topicRecord=topic;
+          card._topicName=group.name;
+          card._topicCards=cards;
+          installStar(card,"pattern:"+pattern.id,pattern.en.replace("{x}","…"));
+          patternBank.appendChild(card);
+          cards.push(card);
+        });
+        PATTERN_TOPICS.push(topic);
+        var entry=document.createElement("button");
+        entry.className="pattern-topic-entry";
+        entry.type="button";
+        var name=document.createElement("strong"); name.textContent=group.name;
+        var count=document.createElement("small"); count.textContent=group.patterns.length+" 个句型  ›";
+        entry.appendChild(name);entry.appendChild(count);
+        entry.addEventListener("click",function(){
+          /* Never automatically open saved cards when the app starts.
+             Restore within the topic only after the learner taps that directory entry. */
+          var remembered=topic._pagerIndexes.patterns;
+          var dueIndex=group.patterns.findIndex(function(pattern){
+            var state=patternReview[pattern.id];
+            return state && state.stage>0 && state.due<=Date.now();
           });
-          card.appendChild(progressButton);
-          patternList.appendChild(card);
-          var state = patternReview[pattern.id];
-          if (state && state.stage > 0) mastered++;
-          if (state && state.stage > 0 && state.due <= Date.now()) due++;
+          var start=dueIndex>=0?dueIndex:(Number.isInteger(remembered)?remembered:0);
+          openPager(group.name,cards,start,"patterns",topic);
         });
-        patternProgress.textContent = "本组 " + group.patterns.length + " 个句型 · 已练习 " +
-          mastered + " · 到期复习 " + due + "（按 1、3、7、14、30 天逐步间隔）";
-      }
-      function updatePatternProgress() {
-        var group = PATTERN_GROUPS[patternGroupIndex];
-        if (!group) return;
-        var done=0, due=0;
-        group.patterns.forEach(function (pattern) {
-          var state=patternReview[pattern.id];
-          if (state && state.stage > 0) { done++; if (state.due <= Date.now()) due++; }
-        });
-        patternProgress.textContent = "本组 " + group.patterns.length + " 个句型 · 已练习 " +
-          done + " · 到期复习 " + due + "（按 1、3、7、14、30 天逐步间隔）";
-      }
-      PATTERN_GROUPS.forEach(function (group, index) {
-        var button=document.createElement("button");
-        button.type="button"; button.textContent=group.name;
-        button.addEventListener("click", function () { patternGroupIndex=index; renderPatternGroup(); });
-        patternFilters.appendChild(button);
+        patternDirectoryList.appendChild(entry);
       });
-      renderPatternGroup();
-      function playPatternGroup(allVariations) {
-        var ids=[], els=[];
-        Array.from(patternList.querySelectorAll(".pattern-card")).forEach(function (card) {
-          var rows=card.querySelectorAll(".pattern-row");
-          Array.from(rows).forEach(function (row,index) {
-            if (allVariations || index === 0) { ids.push(row.dataset.audioId); els.push(row); }
-          });
-        });
-        if (!ids.length) return;
-        playChain(ids,els,950,{scroll:true,gapAfter:function (index) {
-          return allVariations && (index+1)%3 === 0 ? 1800 : 850;
-        }});
-      }
-      document.getElementById("pattern-play-core").addEventListener("click", function () { playPatternGroup(false); });
-      document.getElementById("pattern-play-all").addEventListener("click", function () { playPatternGroup(true); });
-      document.getElementById("pattern-stop").addEventListener("click", stopPlayback);
 
       /* 页面重开时恢复上次学到的具体卡片/句子，不未经用户操作自动发声。 */
       function resumeLearningPlace() {

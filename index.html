@@ -3368,6 +3368,11 @@
         var n = pagerState.cards.length;
         var idx = ((i % n) + n) % n;
         if (!silent && idx === pagerState.idx) return;
+        /* A swipe or Arrow key can leave focus on an old, now offscreen
+           card. Its own Space listener would replay that stale card. */
+        var previousSlide = pagerTrack.children[pagerState.idx];
+        var staleCardFocus = idx !== pagerState.idx && previousSlide &&
+          previousSlide.contains(document.activeElement);
         pagerState.idx = idx;
         if (!keepPlaying) stopPlayback();
         var currentCard = pagerState.cards[idx];
@@ -3440,6 +3445,10 @@
             (topicCards ? " · " + topicCards.length + " 张" : "")) : "";
         var slide = pagerTrack.children[idx];
         if (slide) slide.scrollTop = 0;
+        if (staleCardFocus) {
+          try { pagerEl.focus({preventScroll:true}); }
+          catch (e) { pagerEl.focus(); }
+        }
       }
       function closePager() {
         if (!pagerState) { pagerEl.hidden = true; return; }
@@ -3912,7 +3921,10 @@
         var handled = false;
         if (pagerState) {
           var card = pagerState.cards[pagerState.idx];
-          if (card && card._playFull) { card._playFull(); handled = true; }
+          if (card && card._playFull) {
+            toggleBlankCardPlayback(card);
+            handled = true;
+          }
         } else if (!viewWords.hidden && WORD_BATCHES.length) {
           if (lastPlace && lastPlace.kind === "dialogue") {
             var dlgEl = DIALOGUE_EL_BY_ID[lastPlace.dialogue];

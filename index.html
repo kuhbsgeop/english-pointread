@@ -428,16 +428,6 @@
       }
       .pager-slide .pattern-card{padding-top:58px;}
       .pager-slide .pattern-card .pattern-row{margin:10px 0;}
-      .word-recall{border:1px solid var(--line);background:var(--surface-2);border-radius:14px;
-        padding:12px 13px;margin:15px 0 4px;line-height:1.6;}
-      .word-recall[hidden],.word-recall-answer[hidden]{display:none!important;}
-      .word-recall > strong{font-size:13px;color:var(--ink);}
-      .word-recall-prompt{font-size:14px;color:var(--ink);margin:7px 0 10px;}
-      .word-recall-answer{margin-top:10px;font-size:14px;}
-      .word-recall-answer p{margin:5px 0;}
-      .word-recall button{min-height:36px;border:1px solid var(--line);border-radius:10px;
-        background:var(--surface);color:var(--ink);padding:7px 11px;margin:4px 6px 0 0;font:inherit;font-size:12px;}
-      .word-recall button:active{transform:scale(.96);}
       .word-practice-card .practice-speaking-line{display:block;width:100%;text-align:left;
         font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);
         border-radius:12px;padding:14px 13px;margin:12px 0;cursor:pointer;line-height:1.5;}
@@ -1001,6 +991,19 @@
         color:var(--ink);font-size:0!important;cursor:pointer;}
       .pager-header-loop::before{content:"↻";font-size:25px;line-height:1;}
       .pager-header-loop.on::before{content:"■";font-size:17px;}
+      .pager-header-loop svg{display:none!important;}
+      .pager-header-loop.card-page-play:not(.on)::before{content:"▶";font-size:21px;}
+      .record-clear{display:inline-grid;place-items:center;flex:none;
+        width:38px;height:38px;min-height:38px;border:1px solid var(--line);
+        border-radius:11px;background:var(--surface-2);color:var(--ink);
+        cursor:pointer;margin-left:auto;}
+      .record-clear svg{width:21px;height:21px;stroke:currentColor;fill:none;
+        stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+      .record-clear:active{transform:scale(.94);}
+      .topic-directory-heading{display:flex;align-items:center;gap:8px;}
+      .ph-thumb.ph-visited,.pattern-topic-entry.has-visited{border-color:var(--accent);
+        background:var(--accent-soft);}
+      .ph-thumb .ph-visited-mark{font-size:12px;color:var(--accent);font-weight:700;}
       .pager-head .theme-toggle{order:1;flex:none;}
       .pager-head .pager-header-loop{order:2;}
       .pager-head{flex-wrap:nowrap!important;gap:6px!important;}
@@ -1109,19 +1112,20 @@
       </div>
       <div class="view" id="view-patterns" hidden>
         <nav class="topic-directory" id="pattern-directory" aria-label="高频句型主题目录">
-          <div class="topic-directory-heading"><strong>高频句型</strong></div>
+          <div class="topic-directory-heading"><strong>高频句型</strong><button class="record-clear" id="clear-pattern-visits" type="button" aria-label="清除高频句型浏览记录" title="清除高频句型浏览记录"></button></div>
           <div id="pattern-directory-list"></div>
         </nav>
         <div id="pattern-bank" hidden aria-hidden="true"></div>
       </div>
       <div class="view" id="view-phonics" hidden>
+        <div class="topic-directory-heading"><strong>自然拼读</strong><button class="record-clear" id="clear-phonics-visits" type="button" aria-label="清除自然拼读浏览记录" title="清除自然拼读浏览记录"></button></div>
         <div id="phonics-groups"></div>
         <div id="phonics-bank" hidden></div>
       </div>
 
       <div class="view" id="view-words" hidden>
         <nav id="topic-directory" class="topic-directory" aria-label="高频词主题目录">
-          <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span></div>
+          <div class="topic-directory-heading"><strong>主题目录</strong><span id="topic-directory-count"></span><button class="record-clear" id="clear-word-visits" type="button" aria-label="清除全部高频词浏览记录" title="清除全部高频词浏览记录"></button></div>
           <input class="topic-search" id="topic-search" type="search" placeholder="搜索主题、日常词或雅思单词" aria-label="搜索词汇主题">
           <div id="topic-directory-list"></div>
         </nav>
@@ -1132,6 +1136,7 @@
               <h2 id="topic-detail-title"></h2>
               <p id="topic-detail-progress" role="status"></p>
             </div>
+            <button class="record-clear" id="clear-topic-visits" type="button" aria-label="清除本主题浏览记录" title="清除本主题浏览记录"></button>
           </header>
           <p id="topic-detail-knowledge" class="topic-detail-knowledge"></p>
           <div class="topic-detail-actions" aria-label="当前主题朗读">
@@ -2201,6 +2206,19 @@
       var pnGroups = document.getElementById("phonics-groups");
       var pnBank = document.getElementById("phonics-bank");
       var ALL_PH_CARDS = [];
+      var PHONICS_VISITED_KEY = "english-pointread:phonics-visited:v1";
+      var phonicsVisited = {};
+      try { phonicsVisited = JSON.parse(localStorage.getItem(PHONICS_VISITED_KEY) || "{}") || {}; } catch(e) {}
+      if (!phonicsVisited || typeof phonicsVisited !== "object") phonicsVisited = {};
+      function updatePhonicsVisitMarkers() {
+        ALL_PH_CARDS.forEach(function(card) {
+          var thumb=card._visitedThumb;
+          if (!thumb) return;
+          var seen=!!phonicsVisited[card._resumeKey];
+          thumb.classList.toggle("ph-visited",seen);
+          if (card._visitMark) card._visitMark.textContent=seen?"✓ 已浏览":"";
+        });
+      }
       PHONICS.forEach(function (g, gi) {
         var grid = document.createElement("div");
         grid.className = "thumb-grid";
@@ -2222,6 +2240,15 @@
           thumb.setAttribute("aria-label", "拼读规律 " + c.pat + "，例词 " + c.w[0] + "。点按进入翻页模式");
           thumb.innerHTML = '<span class="t-pat">' + c.pat + '</span>' +
             '<span class="t-word">' + c.w[0] + '</span><span class="t-zh">' + c.w[1] + "</span>";
+          var visitMark=document.createElement("small");
+          visitMark.className="ph-visited-mark";
+          thumb.appendChild(visitMark);
+          el._visitedThumb=thumb;
+          el._visitMark=visitMark;
+          if (phonicsVisited[el._resumeKey]) {
+            thumb.classList.add("ph-visited");
+            visitMark.textContent="✓ 已浏览";
+          }
           (function (cardEl) {
             thumb.addEventListener("click", function () {
               openPager("自然拼读", ALL_PH_CARDS, ALL_PH_CARDS.indexOf(cardEl));
@@ -2347,80 +2374,6 @@
         visitedWords = JSON.parse(localStorage.getItem(WORD_VISITED_KEY) || "{}") || {};
       } catch (e) { visitedWords = {}; }
       if (!visitedWords || typeof visitedWords !== "object" || Array.isArray(visitedWords)) visitedWords = {};
-      var CONTEXT_RECALL_KEY = "english-pointread:context-recall:v1";
-      var contextRecallState = {};
-      try {contextRecallState=JSON.parse(localStorage.getItem(CONTEXT_RECALL_KEY)||"{}")||{};} catch(e){}
-      if(!contextRecallState || typeof contextRecallState!=="object")contextRecallState={};
-      function storeContextRecall(key,remembered){
-        var previous=contextRecallState[key]||{stage:0};
-        var stage=remembered?Math.min(5,(previous.stage||0)+1):previous.stage||0;
-        var days=[1,3,7,14,30];
-        contextRecallState[key]={stage:stage,due:Date.now()+
-          (remembered?days[stage-1]*86400000:6*3600000)};
-        try{localStorage.setItem(CONTEXT_RECALL_KEY,JSON.stringify(contextRecallState));}catch(e){}
-      }
-      function refreshWordRecall(card){
-        if(!card || !card._recallChallenge)return;
-        var challenge=card._recallChallenge;
-        var source=challenge.topic.group.words.slice(challenge.index-5,challenge.index);
-        var learned=source.every(function(word){return !!visitedWords[word[3]];});
-        var previous=contextRecallState[challenge.key];
-        challenge.panel.hidden=!learned || !!(previous && previous.due>Date.now());
-        if(!challenge.panel.hidden){
-          challenge.answer.hidden=true;
-          challenge.reveal.hidden=false;
-        }
-      }
-      function buildWordRecallPanel(topic,index,card){
-        /* A small recall checkpoint after FIVE distinct word cards, never an
-           immediate duplicate of the word's own dialogue. Only separately
-           recorded TOPIC_LEARNING expressions qualify. */
-        if(index<5 || index%6!==5)return;
-        var lesson=window.TOPIC_LEARNING && window.TOPIC_LEARNING[TOPIC_RECORDS.indexOf(topic)];
-        if(!lesson || lesson.title!==topic.group.name || !lesson.choices)return;
-        var prior=topic.group.words.slice(0,Math.max(0,index-2));
-        var earlier=prior.map(function(word){return word[0].toLowerCase();});
-        var choices=lesson.choices.filter(function(choice){
-          return earlier.indexOf(choice.term.toLowerCase())>=0 &&
-            choice.q && choice.a && choice.q[2] && choice.a[2] &&
-            !topic.group.words.some(function(word){
-              var own=WORD_DIALOGUES[word[0].toLowerCase()];
-              return own && own.length>=2 &&
-                own[0][0]===choice.q[0] && own[1][0]===choice.a[0];
-            });
-        });
-        if(!choices.length)return;
-        var choice=choices[Math.floor(index/6)%choices.length];
-        var key=topic.key+":"+choice.q[2];
-        var panel=document.createElement("section");
-        panel.className="word-recall";
-        panel.hidden=true;
-        panel.setAttribute("aria-label","隔卡主动回忆");
-        var heading=document.createElement("strong");heading.textContent="隔卡回忆 · 先自己说英文";
-        var prompt=document.createElement("p");prompt.className="word-recall-prompt";
-        prompt.textContent="A："+choice.q[1]+"　B："+choice.a[1];
-        var reveal=document.createElement("button");reveal.type="button";reveal.textContent="显示英文";
-        var answer=document.createElement("div");answer.className="word-recall-answer";answer.hidden=true;
-        var qa=document.createElement("p");qa.textContent="A: "+choice.q[0];
-        var reply=document.createElement("p");reply.textContent="B: "+choice.a[0];
-        var listen=document.createElement("button");listen.type="button";listen.textContent="▶ 听示范";
-        listen.addEventListener("click",function(){playChain([choice.q[2],choice.a[2]],[qa,reply],2000);});
-        var known=document.createElement("button");known.type="button";known.textContent="记住了";
-        var later=document.createElement("button");later.type="button";later.textContent="稍后再练";
-        function finish(remembered){storeContextRecall(key,remembered);panel.hidden=true;stopPlayback();}
-        known.addEventListener("click",function(){finish(true);});
-        later.addEventListener("click",function(){finish(false);});
-        reveal.addEventListener("click",function(){answer.hidden=false;reveal.hidden=true;});
-        answer.appendChild(qa);answer.appendChild(reply);
-        answer.appendChild(listen);answer.appendChild(known);answer.appendChild(later);
-        panel.appendChild(heading);panel.appendChild(prompt);panel.appendChild(reveal);panel.appendChild(answer);
-        /* None of the recall interactions may bubble to the parent's full-card
-           player, which otherwise would restart the original word dialogue. */
-        panel.addEventListener("click",function(event){event.stopPropagation();});
-        card.appendChild(panel);
-        card._recallPanel=panel;
-        card._recallChallenge={topic:topic,index:index,key:key,panel:panel,answer:answer,reveal:reveal};
-      }
       function updateTopicVisitStatus(topic) {
         var seen = 0;
         topic.group.words.forEach(function (word) {
@@ -2529,7 +2482,6 @@
             batchCards.push(card);
             topicCards.push(card);
             topicRecord.cards.push(card);
-            buildWordRecallPanel(topicRecord,wordIndex,card);
             WORD_SEQ_IDS = WORD_SEQ_IDS.concat(w._unit.ids);
             WORD_SEQ_ELS = WORD_SEQ_ELS.concat(w._unit.els);
             gIds = gIds.concat(w._unit.ids);
@@ -3197,7 +3149,14 @@
         });
       }
       wireToggle(pagerTopicOnce, "▶ 整个主题读一遍", function () { playEntireTopic(false); });
-      wireToggle(pagerTopicLoop, "↻ 整个主题循环读", function () { playEntireTopic(true); });
+      wireToggle(pagerTopicLoop, "↻ 整个主题循环读", function () {
+        if (pagerState && pagerState.mode === "patterns" && pagerState.idx > 0) {
+          var card=pagerState.cards[pagerState.idx];
+          if (card && card._playFull) card._playFull();
+        } else {
+          playEntireTopic(true);
+        }
+      });
       function ensureWordScene(card) {
         /* Every word gets a different recorded A/B exchange from the SAME
            theme, spaced half a theme apart. The shifted mapping is a bijection:
@@ -3245,7 +3204,7 @@
         scene.dataset.sourceWord=partner._resumeKey;
         var title=scene.querySelector(".cd-title");
         if (title) title.textContent="情景拓展 · 同主题新场景";
-        card.insertBefore(scene,card._recallPanel||null);
+        card.appendChild(scene);
         var miniCount=card._dlgEl && card._dlgEl._ids ? card._dlgEl._ids.length : 0;
         var beforeMini=Math.max(0,card._fullIds.length-miniCount);
         card._fullIds.splice.apply(card._fullIds,[beforeMini,0].concat(scene._ids));
@@ -3277,7 +3236,7 @@
             if (target===slide || card.contains(target)) card._playFull();
           });
           if (card._dlgEl) {
-            if (card._dlgInside) card.insertBefore(card._dlgEl,card._recallPanel||null);
+            if (card._dlgInside) card.appendChild(card._dlgEl);
             else slide.appendChild(card._dlgEl);
           }
           pagerTrack.appendChild(slide);
@@ -3308,6 +3267,10 @@
           var firstTopicWord = pagerState.mode === "words" && currentCard._topicRecord &&
             currentCard._topicRecord.cards[0] === currentCard;
           var firstPhonics = pagerState.mode === "phonics" && idx === 0;
+          var patternPagePlay = pagerState.mode === "patterns" && idx > 0;
+          headerLoop.classList.toggle("card-page-play", patternPagePlay);
+          headerLoop.setAttribute("aria-label",patternPagePlay?"播放本页":"整个主题循环读");
+          headerLoop.setAttribute("title",patternPagePlay?"播放本页":"整个主题循环读");
           if (firstTopicWord || firstPhonics || pagerState.mode === "patterns") {
             currentCard.appendChild(headerLoop);
             headerLoop.classList.add("card-first-loop");
@@ -3328,8 +3291,17 @@
             topicWordHistory[pagerState.topic.key] = currentCard._resumeKey;
             try { localStorage.setItem(TOPIC_WORD_HISTORY_KEY, JSON.stringify(topicWordHistory)); } catch (e) {}
             markWordVisited(currentCard);
-            refreshWordRecall(currentCard);
           }
+        }
+        if (pagerState.mode === "phonics" && currentCard && currentCard._resumeKey) {
+          phonicsVisited[currentCard._resumeKey]=Date.now();
+          try{localStorage.setItem(PHONICS_VISITED_KEY,JSON.stringify(phonicsVisited));}catch(e){}
+          updatePhonicsVisitMarkers();
+        }
+        if (pagerState.mode === "patterns" && currentCard && currentCard.dataset.patternId) {
+          patternVisited[currentCard.dataset.patternId]=Date.now();
+          try{localStorage.setItem(PATTERN_VISITED_KEY,JSON.stringify(patternVisited));}catch(e){}
+          updatePatternVisitMarkers();
         }
         pagerTrack.style.transform = "translateX(" + (-idx * 100) + "%)";
         if (pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice) {
@@ -3605,9 +3577,24 @@
       var patternReview = {};
       try { patternReview = JSON.parse(localStorage.getItem(patternReviewKey) || "{}") || {}; }
       catch (ignored) { patternReview = {}; }
+      var PATTERN_VISITED_KEY = "english-pointread:pattern-visited:v1";
+      var patternVisited = {};
+      try { patternVisited=JSON.parse(localStorage.getItem(PATTERN_VISITED_KEY)||"{}")||{}; } catch(e){}
+      if (!patternVisited || typeof patternVisited !== "object") patternVisited={};
       var patternDirectoryList = document.getElementById("pattern-directory-list");
       var patternBank = document.getElementById("pattern-bank");
       var PATTERN_TOPICS = [];
+      function updatePatternVisitMarkers() {
+        PATTERN_TOPICS.forEach(function(topic) {
+          var seen=topic.group.patterns.filter(function(p){return !!patternVisited[p.id];}).length;
+          if (topic.directoryButton) {
+            topic.directoryButton.classList.toggle("has-visited",seen>0);
+            topic.directoryButton.querySelector("small").textContent=seen ?
+              "已浏览 "+seen+"/"+topic.group.patterns.length+" ›":
+              topic.group.patterns.length+" 个句型 ›";
+          }
+        });
+      }
       function markPatternStudied(id) {
         var state = patternReview[id] || {stage:0,due:0};
         /* Hearing a sentence ten times today must not advance the schedule ten steps. */
@@ -3668,6 +3655,7 @@
         var entry=document.createElement("button");
         entry.className="pattern-topic-entry";
         entry.type="button";
+        topic.directoryButton=entry;
         var name=document.createElement("strong"); name.textContent=group.name;
         var count=document.createElement("small"); count.textContent=group.patterns.length+" 个句型  ›";
         entry.appendChild(name);entry.appendChild(count);
@@ -3683,6 +3671,47 @@
           openPager(group.name,cards,start,"patterns",topic);
         });
         patternDirectoryList.appendChild(entry);
+      });
+      updatePatternVisitMarkers();
+
+      /* Browse-history controls are scoped to their own study section;
+         favorites and other sections are never cleared. */
+      document.querySelectorAll(".record-clear").forEach(function(button) {
+        button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+
+          '<path d="m14 3 7 7M13 7l4 4M15 5 5 5M12.5 9.5 18 15"/>'+
+          '<path d="m11 11 7 7-5 3-9-9 7-7 5 5M3 16l5 5M6 13l5 7"/></svg>';
+      });
+      document.getElementById("clear-word-visits").addEventListener("click",function() {
+        if (!window.confirm("清除全部高频词已浏览记录？收藏不会删除。")) return;
+        visitedWords={};
+        topicWordHistory={};
+        try{localStorage.removeItem(WORD_VISITED_KEY);
+            localStorage.removeItem(TOPIC_WORD_HISTORY_KEY);}catch(e){}
+        TOPIC_RECORDS.forEach(updateTopicVisitStatus);
+      });
+      document.getElementById("clear-topic-visits").addEventListener("click",function() {
+        var topic=activeCollectionTopic;
+        if (!topic || !window.confirm("清除「"+topic.group.name+"」的已浏览记录？收藏不会删除。"))return;
+        topic.group.words.forEach(function(w){delete visitedWords[w[3]];});
+        delete topicWordHistory[topic.key];
+        try{localStorage.setItem(WORD_VISITED_KEY,JSON.stringify(visitedWords));
+            localStorage.setItem(TOPIC_WORD_HISTORY_KEY,JSON.stringify(topicWordHistory));}catch(e){}
+        updateTopicVisitStatus(topic);
+      });
+      document.getElementById("clear-phonics-visits").addEventListener("click",function() {
+        if (!window.confirm("清除自然拼读全部已浏览记录？收藏不会删除。"))return;
+        phonicsVisited={};
+        try{localStorage.removeItem(PHONICS_VISITED_KEY);}catch(e){}
+        updatePhonicsVisitMarkers();
+      });
+      document.getElementById("clear-pattern-visits").addEventListener("click",function() {
+        if (!window.confirm("清除高频句型全部已浏览记录？收藏不会删除。"))return;
+        patternVisited={};
+        patternReview={};
+        PATTERN_TOPICS.forEach(function(topic){topic._pagerIndexes.patterns=0;});
+        try{localStorage.removeItem(PATTERN_VISITED_KEY);
+            localStorage.removeItem(patternReviewKey);}catch(e){}
+        updatePatternVisitMarkers();
       });
 
       /* 页面重开时恢复上次学到的具体卡片/句子，不未经用户操作自动发声。 */

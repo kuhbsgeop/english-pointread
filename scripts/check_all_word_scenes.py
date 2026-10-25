@@ -93,7 +93,7 @@ def main():
             page.evaluate("playEntireTopic(false)")
             probe=page.evaluate("window._sceneProbe.at(-1)")
             assert len(probe["ids"])>=14*6 and probe["afterScene"]==2000,probe
-            assert page.locator(".word-recall").count()>=1
+            assert page.locator(".word-recall").count()==0
             assert not errors,errors
             context.close();browser.close()
             print("PASS 57 topics, 1,267 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")

@@ -2791,39 +2791,19 @@
         if (search) search.focus({ preventScroll: true });
       }
       document.getElementById("topic-detail-back").addEventListener("click", closeTopicCollection);
+      /* Topic-directory playback is a word-only drill. Full cards and their
+         dialogue/scene recordings still play inside the study pager. */
       function readTopicCollection(loop) {
         if (!activeCollectionTopic) return;
         var topic = activeCollectionTopic;
-        var ids = [], marks = [], dialogueGaps = [];
-        topic.cards.forEach(function (card, i) {
-          (card._fullIds || []).forEach(function (id,j) {
-            var offset=ids.length;
-            ids.push(id);
-            marks.push(topic.wordThumbnails[i]);
-            dialogueGaps[offset]=dialogueGapAt(card._fullEls||[],j,330);
-          });
+        var ids = [], marks = [];
+        topic.group.words.forEach(function (word, i) {
+          if (!word[3]) return;
+          ids.push(word[3]);
+          marks.push(topic.wordThumbnails[i]);
         });
-        /* After the topic words and their individual dialogues, continue with
-           the distinct complete A/B conversation shown below the collection. */
-        var scene = document.querySelector("#topic-detail-scene-body .card-dlg");
-        if (scene && scene._ids && scene._els) {
-          scene._ids.forEach(function (id, index) {
-            var offset=ids.length;
-            ids.push(id);
-            marks.push(scene._els[index]);
-            dialogueGaps[offset]=dialogueGapAt(scene._els,index,330);
-          });
-        }
         if (!ids.length) return;
-        playChain(ids, marks, 330, {loop:loop, scroll:true,
-          gapAfter:function(i){return dialogueGaps[i]||330;},
-          onStep:function (index) {
-            var thumb = marks[index];
-            if (thumb) {
-              thumb.scrollIntoView({block:"nearest", behavior:reduceMotion ? "auto" : "smooth"});
-            }
-          }
-        });
+        playChain(ids, marks, 330, {loop:loop, scroll:true});
       }
       wireToggle(document.getElementById("topic-detail-once"), "▶ 顺序读", function () { readTopicCollection(false); });
       wireToggle(document.getElementById("topic-detail-loop"), "↻ 循环读", function () { readTopicCollection(true); });

@@ -23,7 +23,7 @@ def main():
     assert "src=\"assets/ielts45.js?v=" in index
     assert "warmUp(allIds.slice(0, 40))" in index
     assert "audioUrl(id)" in index and 'AUDIO + "ielts45/"' in index
-    assert len(list((ROOT / "assets/audio").glob("*.mp3"))) == 2793
+    assert len(list((ROOT / "assets/audio").glob("*.mp3"))) == 2812  # 1.0.32 already shipped 2812
     ids = [x[0] for x in clips]
     assert len(ids) == len(set(ids)) and len(ids) >= 1800
     assert len(data["wordDialogues"]) == words, "Every new target word must have a dialogue"

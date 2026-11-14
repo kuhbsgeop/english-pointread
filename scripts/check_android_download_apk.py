@@ -12,6 +12,7 @@ expected = {
     "assets/index.html": ROOT / "index.html",
     "assets/assets/ielts45.js": ROOT / "assets/ielts45.js",
     "assets/assets/topic_learning.js": ROOT / "assets/topic_learning.js",
+    "assets/assets/sentence_patterns.js": ROOT / "assets/sentence_patterns.js",  # bundled since 1.0.21
 }
 with ZipFile(apk) as z:
     have = {n for n in z.namelist() if n.startswith("assets/")}

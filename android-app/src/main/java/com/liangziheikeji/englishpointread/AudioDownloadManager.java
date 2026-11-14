@@ -30,10 +30,10 @@ final class AudioDownloadManager {
        audio is recorded on the Mac (do not edit by hand). */
     private static final String AUDIO_REVISION = "20261114";
     private static final String PACK_URL = ROOT + "app/EnglishCommunicationIELTS-audio-20261114.zip";
-    private static final String PACK_SHA256 = "177742cecb3f53f9d8457f0ef0444c1c6456278c4fd37fd99fa98c3790a4c50b";
-    private static final long PACK_BYTES = 104876443L;
-    private static final int CLIPS = 6231;
-    private static final long AUDIO_BYTES = 104069224L;
+    private static final String PACK_SHA256 = "851631f5c252094867d2e237552af9ad33b663717da1e59937124cadd5a4b379";
+    private static final long PACK_BYTES = 145137240L;
+    private static final int CLIPS = 8257;
+    private static final long AUDIO_BYTES = 144044261L;
     private static final String PACK_NAME = "english-audio-pack-" + AUDIO_REVISION;
 
     interface Listener {

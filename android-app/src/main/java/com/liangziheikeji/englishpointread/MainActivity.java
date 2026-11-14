@@ -157,14 +157,17 @@ public final class MainActivity extends Activity {
         if (path == null || !path.startsWith(prefix)) return null;
         String relative = path.substring(prefix.length());
         boolean audio = relative.startsWith("audio/");
-        if (!audio && !"ielts45.js".equals(relative)
+        boolean scene = relative.matches("scenes/[A-Za-z0-9_\\-]+\\.webp");
+        if (!audio && !scene && !"ielts45.js".equals(relative)
                 && !"topic_learning.js".equals(relative)
-                && !"sentence_patterns.js".equals(relative)) return null;
+                && !"sentence_patterns.js".equals(relative)
+                && !"palace_scenes.js".equals(relative)) return null;
         if (relative.contains("..") || relative.contains("\\")
                 || relative.startsWith("/") || relative.contains("//")) return missingAsset();
         String mime = relative.endsWith(".mp3") ? "audio/mpeg"
                 : relative.endsWith(".m4a") ? "audio/mp4"
-                : relative.endsWith(".js") ? "application/javascript" : null;
+                : relative.endsWith(".js") ? "application/javascript"
+                : scene ? "image/webp" : null;
         if (mime == null || (audio && !(relative.endsWith(".mp3")
                 || relative.endsWith(".m4a")))) return missingAsset();
         InputStream input;

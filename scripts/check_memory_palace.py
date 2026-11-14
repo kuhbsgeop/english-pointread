@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Browser regression: memory-palace tap-to-read under the topic word directory.
+
+Checks every topic in window.PALACE_SCENES: at most two images, one spot per
+hotspot positioned by percentage, every hotspot id is a word of that topic with
+an audio file, tapping a card / red dot calls playClip(id), clockwise chain and
+hide-cards toggle work, topics without data show nothing. Optional argv[1]:
+directory for 390px / 1280px screenshots."""
+import json
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
+
+ROOT = Path(__file__).resolve().parents[1]
+SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+raw = (ROOT / "assets/palace_scenes.js").read_text(encoding="utf-8")
+DATA = json.loads(raw[raw.index("{"):raw.rstrip().rstrip(";").rindex("}") + 1])
+for name, topic in DATA.items():
+    assert 1 <= len(topic["scenes"]) <= 2, name
+    for scene in topic["scenes"]:
+        assert (ROOT / scene["bgImage"]).is_file(), scene["bgImage"]
+        for h in scene["hotspots"]:
+            assert 0 <= h["x"] <= 100 and 0 <= h["y"] <= 100, (scene["id"], h)
+            assert (ROOT / "assets/audio" / (h["id"] + ".mp3")).is_file(), h["id"]
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+
+def open_topic(page, name):
+    page.evaluate("""(name) => {
+        const t = TOPIC_RECORDS.find(t => t.group.name === name);
+        openTopicCollection(t);
+    }""", name)
+
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=True)
+        for width, height in ((390, 844), (1280, 900)):
+            page = browser.new_page(viewport={"width": width, "height": height},
+                                    device_scale_factor=2 if width < 600 else 1)
+            errors = []
+            page.on("pageerror", lambda err: errors.append(str(err)))
+            page.goto(url, wait_until="domcontentloaded")
+            page.locator("#tab-words").click()
+            page.evaluate("""() => {
+                window.__clips = [];
+                window.__origClip = playClip;
+                playClip = function (id, el) { window.__clips.push(id); return window.__origClip(id, el); };
+                window.__origChain = playChain;
+                playChain = function (ids, els, gap, opts) {
+                    window.__chain = {ids: ids.slice(), n: els.length, gap: gap, loop: !!(opts && opts.loop)};
+                    return window.__origChain(ids, els, gap, opts);
+                };
+            }""")
+            for name, topic in DATA.items():
+                open_topic(page, name)
+                assert page.locator("#topic-palace").is_visible(), name
+                spots = [h for s in topic["scenes"] for h in s["hotspots"]]
+                assert page.locator("#topic-palace .palace-figure").count() == len(topic["scenes"]), name
+                assert page.locator("#topic-palace .palace-spot").count() == len(spots), name
+                words = page.evaluate("""(name) => TOPIC_RECORDS.find(t => t.group.name === name)
+                    .group.words.map(w => w[3])""", name)
+                assert all(h["id"] in words for h in spots), (name, [h["id"] for h in spots if h["id"] not in words])
+                # palace sits below the word grid, above the scene dialogue
+                order = page.evaluate("""() => {
+                    const g = document.getElementById('topic-detail-words'),
+                          p = document.getElementById('topic-palace'),
+                          s = document.getElementById('topic-detail-scene');
+                    return !!(g.compareDocumentPosition(p) & 4) && !!(p.compareDocumentPosition(s) & 4);
+                }""")
+                assert order, name
+                # tap first card and last red dot
+                first, last = spots[0], spots[-1]
+                page.evaluate("window.__clips = []")
+                card = page.locator(f'#topic-palace .palace-spot[data-a="{first["id"]}"] .palace-card')
+                card.scroll_into_view_if_needed()
+                card.click()
+                dot = page.locator(f'#topic-palace .palace-spot[data-a="{last["id"]}"] .palace-dot')
+                dot.scroll_into_view_if_needed()
+                dot.click()
+                clips = page.evaluate("window.__clips")
+                assert clips == [first["id"], last["id"]], (name, clips)
+                # percentage placement: red dot centre matches x/y of the image box
+                pos = page.evaluate("""(id) => {
+                    const spot = document.querySelector('#topic-palace .palace-spot[data-a="' + id + '"]');
+                    const board = spot.closest('.palace').getBoundingClientRect();
+                    const r = spot.querySelector('.palace-dot').getBoundingClientRect();
+                    return [((r.left + r.width / 2) - board.left) / board.width * 100,
+                            ((r.top + r.height / 2) - board.top) / board.height * 100];
+                }""", first["id"])
+                assert abs(pos[0] - first["x"]) < 0.6 and abs(pos[1] - first["y"]) < 0.8, (name, pos, first)
+                # card legibility: word text >= 12px
+                fs = page.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('#topic-palace .palace-card .p-word')).fontSize)""")
+                assert fs >= 12, (name, fs)
+                # clockwise chain
+                page.locator("#topic-palace-once").click()
+                chain = page.evaluate("window.__chain")
+                assert chain["ids"] == [h["id"] for h in spots] and chain["n"] == len(spots) and not chain["loop"], chain
+                assert "停止" in page.locator("#topic-palace-once").inner_text()
+                page.locator("#topic-palace-once").click()
+                assert "顺时针连读" in page.locator("#topic-palace-once").inner_text()
+                page.locator("#topic-palace-loop").click()
+                assert page.evaluate("window.__chain.loop") is True
+                page.locator("#topic-palace-loop").click()
+                # hide cards self-test keeps red dots tappable
+                page.locator("#topic-palace-hide").check()
+                page.wait_for_timeout(350)
+                assert page.evaluate("document.getElementById('topic-palace').classList.contains('hide-cards')")
+                assert page.locator("#topic-palace .palace-card").first.evaluate("e => getComputedStyle(e).opacity") == "0"
+                page.locator("#topic-palace-hide").uncheck()
+            # topics without palace data are unchanged
+            no_palace = page.evaluate("""(names) => TOPIC_RECORDS.filter(t => names.indexOf(t.group.name) < 0)
+                .map(t => t.group.name)""", list(DATA))
+            for name in (no_palace[0], no_palace[-1]):
+                open_topic(page, name)
+                assert page.locator("#topic-palace").is_hidden(), name
+            if SHOTS:
+                SHOTS.mkdir(parents=True, exist_ok=True)
+                tag = "mobile390" if width < 600 else "desktop1280"
+                for name, fname in (("核心动词", "topic02_two_images"), ("功能词 · 的、和、去", "topic05")):
+                    open_topic(page, name)
+                    page.wait_for_function("""() => [...document.querySelectorAll('#topic-palace img')]
+                        .every(i => i.complete && i.naturalWidth > 0)""", timeout=20000)
+                    page.wait_for_timeout(300)
+                    page.locator("#topic-palace").scroll_into_view_if_needed()
+                    page.locator("#topic-palace").screenshot(path=str(SHOTS / f"palace_{fname}_{tag}.png"))
+                    page.screenshot(path=str(SHOTS / f"palace_{fname}_{tag}_page.png"), full_page=True)
+            page.evaluate("() => { playClip = window.__origClip; playChain = window.__origChain; }")
+            assert not errors, errors
+            page.close()
+        browser.close()
+finally:
+    server.shutdown()
+total = sum(len(s["hotspots"]) for t in DATA.values() for s in t["scenes"])
+print(f"PASS memory palace: {len(DATA)} topics, "
+      f"{sum(len(t['scenes']) for t in DATA.values())} images, {total} tappable words; "
+      "card/dot tap -> playClip(id), clockwise chain, hide-cards, 390px + 1280px")

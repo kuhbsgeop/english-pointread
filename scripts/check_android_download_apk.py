@@ -13,7 +13,10 @@ expected = {
     "assets/assets/ielts45.js": ROOT / "assets/ielts45.js",
     "assets/assets/topic_learning.js": ROOT / "assets/topic_learning.js",
     "assets/assets/sentence_patterns.js": ROOT / "assets/sentence_patterns.js",  # bundled since 1.0.21
+    "assets/assets/palace_scenes.js": ROOT / "assets/palace_scenes.js",  # 1.0.34 memory palace
 }
+for _scene in sorted((ROOT / "assets/scenes").glob("*.webp")):
+    expected["assets/assets/scenes/" + _scene.name] = _scene
 with ZipFile(apk) as z:
     have = {n for n in z.namelist() if n.startswith("assets/")}
     assert have == set(expected), (sorted(have - set(expected))[:5], sorted(set(expected) - have))

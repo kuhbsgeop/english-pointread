@@ -127,7 +127,7 @@ TOPIC_SCENES = {
         ("OK, I'll come every week. Goodbye!", '好的，我每周都来。再见！'),
         ('Goodbye, and have a really nice day!', '再见，祝你今天过得真愉快！'),
     ]),
-    '雅思 · 教育话题': ('和朋友聊大学申请', [
+    '教育话题': ('和朋友聊大学申请', [
         ('Which university do you want to go to?', '你想上哪所大学？'),
         ('One in London. I want to study a language course.', '伦敦的一所。我想学一门语言课程。'),
         ('Do you need a high grade in the exam?', '考试需要高分吗？'),
@@ -135,7 +135,7 @@ TOPIC_SCENES = {
         ('What subject will you do for your degree?', '你的学位读什么科目？'),
         ('English. I think language skills are very useful.', '英语。我觉得语言技能很有用。'),
     ]),
-    '雅思 · 工作话题': ('和朋友聊新工作', [
+    '工作话题': ('和朋友聊新工作', [
         ('How was your interview at the company?', '你在那家公司的面试怎么样？'),
         ('Good! The manager asked about my experience.', '很好！经理问了我的工作经验。'),
         ("What's the job?", '是什么工作？'),
@@ -143,7 +143,7 @@ TOPIC_SCENES = {
         ('Is the salary good?', '薪水好吗？'),
         ("Not bad, and there's a team meeting every Monday to plan each project.", '不错，每周一有团队会议来规划每个项目。'),
     ]),
-    '雅思 · 学习动词': ('考试前和同学商量复习', [
+    '学习动词': ('考试前和同学商量复习', [
         ("Can you explain this question? I don't understand it.", '你能解释一下这道题吗？我不懂。'),
         ("Sure. Let's discuss it after class.", '当然，我们下课后讨论。'),
         ('Thanks. I want to pass the exam and improve my grade.', '谢谢。我想通过考试，提高成绩。'),
@@ -151,7 +151,7 @@ TOPIC_SCENES = {
         ("Good. You choose the time, and I'll follow.", '好。你定时间，我跟着你。'),
         ("Let's decide tomorrow. I agree it's a good plan.", '我们明天定吧。我同意这是个好计划。'),
     ]),
-    '雅思 · 学校生活': ('开学第一天找教室', [
+    '学校生活': ('开学第一天找教室', [
         ('Excuse me, where is the classroom for English?', '打扰一下，英语课的教室在哪？'),
         ('Room five. The lesson starts when the bell rings.', '五号教室。铃一响就上课。'),
         ('Do I need a textbook and a notebook?', '我需要课本和笔记本吗？'),
@@ -159,7 +159,7 @@ TOPIC_SCENES = {
         ('Thanks. Do students wear a uniform here?', '谢谢。这里的学生要穿校服吗？'),
         ("Only on Monday. You'll meet your group at the break.", '只在周一穿。课间你会见到你的小组。'),
     ]),
-    '雅思 · 健康话题': ('和朋友聊保持健康', [
+    '健康话题': ('和朋友聊保持健康', [
         ('You look healthy and strong these days.', '你最近看起来又健康又强壮。'),
         ('Thanks. I exercise every morning and eat more fruit.', '谢谢。我每天早上锻炼，多吃水果。'),
         ('I feel weak and often get sick.', '我总觉得没力气，还经常生病。'),
@@ -167,7 +167,7 @@ TOPIC_SCENES = {
         ('Yes. She said my diet is bad and I need more rest.', '看过。她说我的饮食不好，需要多休息。'),
         ('Try fresh vegetables and some sport. Your health will get better.', '试试新鲜蔬菜和一些运动，你的健康会好起来的。'),
     ]),
-    '雅思 · 身体与就医': ('在诊所看病', [
+    '身体与就医': ('在诊所看病', [
         ("What's the problem today?", '今天哪里不舒服？'),
         ('I have a fever and a bad cough.', '我发烧，咳嗽得很厉害。'),
         ('Let me take your temperature. Does your body hurt?', '我给你量一下体温。你身上疼吗？'),
@@ -175,7 +175,7 @@ TOPIC_SCENES = {
         ('My advice is to rest and relax for three days.', '我的建议是休息放松三天。'),
         ('Thank you. Do I need any treatment?', '谢谢。我需要什么治疗吗？'),
     ]),
-    '雅思 · 旅行话题': ('在机场准备出发去度假', [
+    '旅行话题': ('在机场准备出发去度假', [
         ('Do you have your flight ticket?', '你拿到机票了吗？'),
         ("Yes, it's on my phone. Where do we check our luggage?", '拿到了，在手机上。我们在哪里托运行李？'),
         ('Over there. Then we go to gate eight.', '那边。然后我们去八号登机口。'),
@@ -183,7 +183,7 @@ TOPIC_SCENES = {
         ('Me too. I want to take a photo at the beach.', '我也是。我想在海滩拍张照。'),
         ('And I want a museum tour with a local guide.', '我想跟当地导游参观博物馆。'),
     ]),
-    '雅思 · 出行与住宿': ('计划去海边旅行', [
+    '出行与住宿': ('计划去海边旅行', [
         ('Shall we take the train or a taxi to the coast?', '我们坐火车还是打车去海边？'),
         ("The train. It's cheap and the view is lovely.", '坐火车，便宜，风景也好。'),
         ('Where will we stay?', '我们住哪里？'),
@@ -191,7 +191,7 @@ TOPIC_SCENES = {
         ('When do we leave and return?', '我们什么时候出发、什么时候回来？'),
         ("We leave on Friday and return on Sunday. Let's pack tonight.", '周五走，周日回。我们今晚收拾行李吧。'),
     ]),
-    '雅思 · 科技话题': ('帮家人用新手机应用', [
+    '科技话题': ('帮家人用新手机应用', [
         ('Can you help me with this app? The screen is so small.', '你能帮我弄一下这个应用吗？屏幕太小了。'),
         ('Sure. Are you online? Check the internet first.', '当然。你联网了吗？先检查一下网络。'),
         ('Yes. I want to send an email with a video.', '联网了。我想发一封带视频的邮件。'),
@@ -199,7 +199,7 @@ TOPIC_SCENES = {
         ('Thanks. Technology is hard for me.', '谢谢。科技对我来说太难了。'),
         ("Don't worry. Every new device takes time.", '别担心，每个新设备都需要时间适应。'),
     ]),
-    '雅思 · 上网动词': ('帮同事处理电脑文件', [
+    '上网动词': ('帮同事处理电脑文件', [
         ("I can't login. Can you help?", '我登录不了，你能帮忙吗？'),
         ('Sure. First, install the update, then try again.', '当然。先安装更新，然后再试。'),
         ('It works! Now how do I upload this file?', '好了！现在怎么上传这个文件？'),
@@ -207,7 +207,7 @@ TOPIC_SCENES = {
         ('Should I delete the old one?', '旧的要删掉吗？'),
         ('No, download a copy first. Then you can type a message to the boss.', '不，先下载一份。然后给老板打一条消息。'),
     ]),
-    '雅思 · 环境话题': ('讨论社区环保活动', [
+    '环境话题': ('讨论社区环保活动', [
         ('Our town wants to protect the environment.', '我们镇想保护环境。'),
         ('Good. Pollution in the river is bad for every animal.', '很好。河里的污染对所有动物都不好。'),
         ('We can recycle more and plant a tree in every street.', '我们可以多回收，在每条街种一棵树。'),
@@ -215,7 +215,7 @@ TOPIC_SCENES = {
         ('Yes. The climate is changing, and the weather is strange.', '对。气候在变化，天气也很怪。'),
         ("Let's make our town green and clean.", '让我们的小镇变得绿色又干净。'),
     ]),
-    '雅思 · 问题与解决': ('讨论城市噪音和垃圾问题', [
+    '问题与解决': ('讨论城市噪音和垃圾问题', [
         ('Noise is a big problem in our street.', '噪音是我们街上的大问题。'),
         ("What's the cause?", '是什么原因？'),
         ('Cars and the new building work. The streets are dirty too.', '汽车和新的施工。街道也很脏。'),
@@ -319,7 +319,7 @@ TOPIC_SCENES = {
         ("Is the traffic bad now? I don't want a delay.", '现在堵车吗？我不想耽误。'),
         ("A little. The metro is faster. It's on the platform below the centre.", '有点堵。地铁更快，站台在市中心下面。'),
     ]),
-    '旅行住宿及雅思听力预约': ('打电话预订酒店房间', [
+    '旅行住宿与预约': ('打电话预订酒店房间', [
         ("Hello, I'd like to make a reservation for two nights.", '你好，我想预订两晚的房间。'),
         ('Sure. Would you prefer a single or a double room?', '好的。您想要单人间还是双人间？'),
         ('A double, please. Is a double room available on Friday?', '双人间。周五有双人房吗？'),
@@ -383,7 +383,7 @@ TOPIC_SCENES = {
         ("Very likely! I'm proud of you.", '很有可能！我为你骄傲。'),
         ("You're so kind. I feel more confident now.", '你真好。我现在更有信心了。'),
     ]),
-    '雅思口语常见行动动词': ('讨论组织志愿活动', [
+    '常见行动动词': ('讨论组织志愿活动', [
         ("Let's create a volunteer group to collect rubbish in the park.", '我们成立一个志愿小组去公园捡垃圾吧。'),
         ('Good idea. Can you arrange a time?', '好主意。你能安排个时间吗？'),
         ('Saturday morning. Shall we include the children?', '周六上午。要让孩子们参加吗？'),
@@ -407,7 +407,7 @@ TOPIC_SCENES = {
         ("What's the minimum number of students?", '最少要多少学生？'),
         ("Eight, and the maximum is twelve. It's fifty percent off for the first few.", '八个，最多十二个。前几位报名的打五折。'),
     ]),
-    '雅思听读题型常用词': ('和同伴一起练阅读题', [
+    '听读题目常用词': ('和同伴一起练阅读题', [
         ("This passage has five sections. Let's look at the first heading.", '这篇文章有五个部分。我们看看第一个标题。'),
         ('OK. First, underline the keyword in each question.', '好。先划出每道题的关键词。'),
         ('Question three is true, false or not given.', '第三题是判断正误或未提及。'),
@@ -423,7 +423,7 @@ TOPIC_SCENES = {
         ("Charity can help too, but it's not enough.", '慈善也能帮忙，但不够。'),
         ('We need a good policy and a positive attitude from everyone.', '我们需要好的政策，也需要大家积极的态度。'),
     ]),
-    '雅思写作观点与论证': ('和同学讨论一篇雅思议论文', [
+    '观点与论证': ('和同学讨论一篇雅思议论文', [
         ("What's your approach to this essay about city life?", '你写这篇关于城市生活的文章用什么思路？'),
         ("I'll argue that the benefits outweigh the problems.", '我会论证好处大于问题。'),
         ('Good. But you need to examine one important aspect: cost.', '好。不过你需要考察一个重要方面：成本。'),
@@ -431,7 +431,7 @@ TOPIC_SCENES = {
         ("And give evidence. It's essential for a high score.", '还要给出证据，这对高分至关重要。'),
         ("OK. In my conclusion, I'll say the majority still prefer cities.", '好。在结论里我会说大多数人仍然喜欢城市。'),
     ]),
-    '雅思图表趋势与数据': ('一起描述一张雅思折线图', [
+    '图表趋势与数据': ('一起描述一张雅思折线图', [
         ('What does the graph show overall?', '这张图总体上显示了什么？'),
         ('A steady rise in online shopping from 2010 to 2020.', '2010年到2020年网购稳步上升。'),
         ('And shop sales?', '那实体店销量呢？'),

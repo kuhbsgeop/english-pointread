@@ -7,12 +7,13 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 import json
 import re
+from chrome_path import CHROME_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = ROOT / "assets/topic_learning.js"
 AUDIO = ROOT / "assets/audio/topic_learning"
 data = json.loads(JS.read_text(encoding="utf-8").split("= ", 1)[1].rsplit(";", 1)[0])
-assert len(data) == 57
+assert len(data) == 59
 ids = set()
 for topic in data:
     assert topic["title"] and topic["grammar"] and topic["explain"]
@@ -28,7 +29,21 @@ for topic in data:
             ids.add(aid)
             path = AUDIO / (aid + ".m4a")
             assert path.is_file() and path.stat().st_size > 900, str(path)
-assert len(ids) == 342
+assert len(ids) == 354
+# 2026-11-14: topic-specific scenes (topics #6-#59), 3 A/B exchanges each.
+scene_ids = set()
+for ti, topic in enumerate(data):
+    scene = topic.get("scene")
+    if ti < 5:
+        continue
+    assert scene and scene["tag"] and len(scene["lines"]) == 6, topic["title"]
+    for li, (speaker, line, translation, aid) in enumerate(scene["lines"], 1):
+        assert speaker == ("A" if li % 2 else "B") and line and translation
+        assert aid == f"tsc_{ti:02d}_{li}" and aid not in scene_ids
+        scene_ids.add(aid)
+        path = AUDIO / (aid + ".m4a")
+        assert path.is_file() and path.stat().st_size > 900, str(path)
+assert len(scene_ids) == 324
 
 server = ThreadingHTTPServer(("127.0.0.1", 0),
                              partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
@@ -36,7 +51,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
-            executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            executable_path=CHROME_PATH,
             headless=True,
         )
         page = browser.new_page(viewport={"width": 390, "height": 844})
@@ -52,7 +67,7 @@ try:
           voices: TOPIC_LEARNING.reduce((n,t) => n+t.choices.length*2,0),
           missing: TOPIC_RECORDS.filter(t=>!t.practice || !t.sceneHolder.children.length).length,
         })""")
-        assert info["topics"] == 57 and info["valid"] and info["voices"] == 342 and not info["missing"], info
+        assert info["topics"] == 59 and info["valid"] and info["voices"] == 354 and not info["missing"], info
         page.locator("#entry-words").click()
         page.locator(".word-thumb").nth(620).click()
         assert page.locator('[data-pager-mode="dialogues"]').count() == 0
@@ -84,5 +99,5 @@ finally:
     server.shutdown()
     server.server_close()
 
-print("PASS: 57 topic lessons, 342 audio clips, targeted conversations, highlighted swaps, "
+print("PASS: 59 topic lessons, 354 audio clips + 324 topic-scene clips, targeted conversations, highlighted swaps, "
       "grammar explanations, directly visible answers, compact controls and sequential audio")

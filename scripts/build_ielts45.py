@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 from ielts45_minis import make_mini
+from ielts45_minis_v2 import CUSTOM_V2
+from ielts45_examples import EXAMPLES
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
@@ -53,15 +55,18 @@ def dataset():
             continue
         if text.startswith("#"):
             continue
-        if current is None or text.count("|") != 1:
+        if current is None or text.count("|") not in (1, 2):
             raise ValueError(f"Malformed TSV line {n}: {text!r}")
-        word, chinese = (x.strip() for x in text.split("|", 1))
+        # Optional third column: British IPA without slashes (2026-11-14).
+        parts = [x.strip() for x in text.split("|")]
+        word, chinese = parts[0], parts[1]
+        ipa = parts[2] if len(parts) == 3 else ""
         if not re.fullmatch(r"[a-z]+(?:-[a-z]+)?", word) or not chinese:
             raise ValueError(f"Invalid vocabulary entry at line {n}: {text}")
         if word.lower() in seen:
             continue
         seen.add(word.lower())
-        current["words"].append([word, "", chinese, f"i45w_{slug(word)}"])
+        current["words"].append([word, ipa, chinese, f"i45w_{slug(word)}"])
     groups = [g for g in groups if g["words"]]
     dialogues = json.loads(DIALOGUES.read_text(encoding="utf-8"))
     sentences = {}
@@ -82,7 +87,8 @@ def dataset():
         for group in groups:
             for word, _, _, _ in group["words"]:
                 key = word.lower()
-                if key in sentences:
+                # v2: hand-written minis win over shared standalone excerpts.
+                if key in sentences or key in CUSTOM_V2:
                     continue
                 hit = next((j for j, line in enumerate(drows) if re.search(
                     r"(?<![a-z])" + re.escape(word) + r"(?![a-z])", line[1], re.I)), None)
@@ -114,6 +120,21 @@ def dataset():
                 r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", ln[0], re.I
             )), created[0])
             sentences[key] = target
+    # 2026-11-14: every card gets its own example sentence + audio ID, so a
+    # full card read no longer repeats mini-dialogue line A as the example.
+    for group in groups:
+        for word, _, _, _ in group["words"]:
+            key = word.lower()
+            if key not in EXAMPLES:
+                raise ValueError("Missing dedicated example: " + word)
+            english, zh = EXAMPLES[key]
+            if not re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", english, re.I):
+                raise ValueError("Example does not include target word: " + word)
+            if english.strip() == mini[key][0][0].strip():
+                raise ValueError("Example repeats dialogue line A: " + word)
+            aid = f"i45s_{slug(word)}"
+            sentences[key] = [english, zh, aid]
+            spoken.append((aid, english))
     ids = [w[3] for g in groups for w in g["words"]]
     if len(ids) != len(set(ids)):
         raise ValueError("Audio ID collision")

@@ -10,10 +10,11 @@ from pathlib import Path
 import threading
 
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = CHROME_PATH
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -36,14 +37,14 @@ def run():
             page.on("pageerror", lambda e: errors.append(str(e)))
             address = "http://127.0.0.1:%d/" % server.server_port
             page.goto(address, wait_until="domcontentloaded")
-            assert page.evaluate("ALL_WORDS.length") == 1267
+            assert page.evaluate("ALL_WORDS.length") == 1386
             assert page.evaluate("""() => ALL_WORDS.every(w =>
               WORD_DIALOGUES[w[0].toLowerCase()] &&
               WORD_DIALOGUES[w[0].toLowerCase()].length >= 2
             )"""), "Every baseline and IELTS word must have at least two spoken dialogue turns"
             assert page.evaluate("""() => {
               var words = window.IELTS45.groups.reduce(function(a,g){return a.concat(g.words);}, []);
-              return words.length === 648 && words.every(function(w){
+              return words.length === 767 && words.every(function(w){
                 return WORD_DIALOGUES[w[0]].length >= 2 &&
                   WORD_CARD_BY_ID[w[3]]._dlgEl &&
                   WORD_CARD_BY_ID[w[3]]._fullIds.length >= 4;
@@ -93,9 +94,15 @@ def run():
             assert page.locator("#pager-count").inner_text().startswith("2 / ")
             chosen_key = page.evaluate("JSON.parse(localStorage.getItem(HISTORY_KEY)).key")
             page.reload(wait_until="domcontentloaded")
-            assert page.locator("#pager").is_visible()
-            assert page.locator("#pager-count").inner_text().startswith("2 / ")
+            assert not page.locator("#pager").is_visible(), "Startup should remain on the home page"
             assert page.evaluate("JSON.parse(localStorage.getItem(HISTORY_KEY)).key") == chosen_key
+            # History stays available on demand once a learning card is opened.
+            page.locator("#entry-words").click()
+            page.locator(".word-thumb").first.click()
+            page.locator("#pager-history").click()
+            assert page.locator("#pager-history-panel").is_visible()
+            assert page.locator("#pager-history-items button").count() > 0
+            page.locator("#pager-history").click()
             before = page.evaluate("playToken")
             page.keyboard.press("Space")
             assert page.evaluate("playToken") > before
@@ -124,7 +131,10 @@ def run():
             audio_bubble.click()
             assert page.evaluate("lastPlace.kind") == "pager"
             page.reload(wait_until="domcontentloaded")
-            assert page.evaluate("pagerState.mode") == "words"
+            assert not page.locator("#pager").is_visible()
+            assert page.evaluate("lastPlace.kind") == "pager"
+            page.locator("#tab-words").click()
+            page.locator(".word-thumb").nth(620).click()
             assert page.locator("#pager .pager-slide").nth(card_idx).locator(".word-card .card-dlg").count() == 1
             before = page.evaluate("playToken")
             page.locator("#pager").focus()
@@ -137,6 +147,10 @@ def run():
             page.locator("#tab-words").click()
             page.locator(".topic-section .drill").nth(1).locator(".chip").nth(3).click()
             page.reload(wait_until="domcontentloaded")
+            assert not page.locator("#pager").is_visible()
+            assert page.evaluate("lastPlace.kind") == "drill"
+            page.locator("#tab-words").click()
+            page.locator(".topic-section .drill").nth(1).locator(".chip").nth(3).click()
             assert page.locator(".topic-section .drill").nth(1).locator(".chip").nth(3).evaluate(
                 "(el) => el.classList.contains('on')"
             )
@@ -158,19 +172,19 @@ def run():
             # All topics have a navigable directory, a relevant dialogue,
             # and an automatic replacement / question-and-answer panel.
             page.locator("#tab-words").click()
-            assert page.locator(".topic-section").count() == 57
-            assert page.locator(".topic-link").count() == 57
-            assert page.locator(".topic-directory-batch").count() == 16
+            assert page.locator(".topic-section").count() == 59
+            assert page.locator(".topic-link").count() == 59
+            assert page.locator(".topic-directory-batch").count() == 17
             assert page.locator("#topic-directory details").count() == 0
-            assert page.locator(".topic-link:visible").count() == 57
+            assert page.locator(".topic-link:visible").count() == 59
             assert page.locator(".topic-directory-number").all_inner_texts() == [
-                "%02d" % n for n in range(1, 17)
+                "%02d" % n for n in range(1, 18)
             ]
             assert page.evaluate("""() => Object.values(WORD_DIALOGUES).every(
               lines => ANSWER_AUDIO_IDS[lines[1][2]] &&
                 audioUrl(lines[1][2]).includes('audio/answers/')
             )""")
-            assert page.locator(".topic-section .practice-panel").count() == 57
+            assert page.locator(".topic-section .practice-panel").count() == 59
             assert page.evaluate("""() => TOPIC_RECORDS.every(t =>
               t.sceneHolder.children.length > 0 &&
               t.practice && t.practice.deck.length >= 3
@@ -178,7 +192,7 @@ def run():
             assert not page.locator("#tab-dialogues").count()
             assert not page.locator("#tab-drills").count()
             page.locator("#topic-search").fill("环境")
-            assert 0 < page.locator(".topic-link:visible").count() < 57
+            assert 0 < page.locator(".topic-link:visible").count() < 59
             page.locator("#topic-search").fill("")
             first_practice = page.locator(".topic-section .practice-panel").first
             first_practice.locator(".practice-auto-words").click()
@@ -194,7 +208,10 @@ def run():
             first_practice.locator(".practice-option").nth(2).click()
             assert page.evaluate("lastPlace.kind") == "topicPractice"
             page.reload(wait_until="domcontentloaded")
-            assert page.locator(".topic-section .practice-panel").first.locator(".practice-option.on").count() == 1
+            assert not page.locator("#pager").is_visible()
+            assert page.evaluate("lastPlace.kind") == "topicPractice"
+            page.locator("#tab-words").click()
+            page.locator(".topic-section .practice-panel").first.locator(".practice-option").nth(2).click()
             assert page.locator(".topic-section .practice-panel").first.locator(".practice-turn.answer").is_visible()
 
             # The controls remain usable on narrow mobile viewports.

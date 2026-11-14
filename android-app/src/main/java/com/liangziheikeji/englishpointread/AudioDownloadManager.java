@@ -23,11 +23,18 @@ import java.util.zip.ZipInputStream;
 final class AudioDownloadManager {
     private static final String HOST = "www.liangziheikeji.com";
     private static final String ROOT = "https://" + HOST + "/english-pointread/";
-    private static final String PACK_URL = ROOT + "app/EnglishCommunicationIELTS-audio-20261023.zip";
+    /* 2026-11-14 content pass re-recorded clips under the SAME file names, so
+       the pack and the per-clip cache use new directory names: devices never
+       replay a stale cached clip. PACK_* values are written by
+       scripts/build_downloadable_audio_pack.py --update-java after the new
+       audio is recorded on the Mac (do not edit by hand). */
+    private static final String AUDIO_REVISION = "20261114";
+    private static final String PACK_URL = ROOT + "app/EnglishCommunicationIELTS-audio-20261114.zip";
     private static final String PACK_SHA256 = "177742cecb3f53f9d8457f0ef0444c1c6456278c4fd37fd99fa98c3790a4c50b";
     private static final long PACK_BYTES = 104876443L;
     private static final int CLIPS = 6231;
     private static final long AUDIO_BYTES = 104069224L;
+    private static final String PACK_NAME = "english-audio-pack-" + AUDIO_REVISION;
 
     interface Listener {
         void progress(int percent);
@@ -43,8 +50,16 @@ final class AudioDownloadManager {
 
     AudioDownloadManager(Context context) {
         this.context = context.getApplicationContext();
-        this.packDir = new File(this.context.getFilesDir(), "english-audio-pack-v1");
-        this.singleDir = new File(this.context.getFilesDir(), "english-audio-cache");
+        this.packDir = new File(this.context.getFilesDir(), PACK_NAME);
+        this.singleDir = new File(this.context.getFilesDir(), "english-audio-cache-" + AUDIO_REVISION);
+        final File files = this.context.getFilesDir();
+        /* Free space used by the pre-20261114 audio (stale for changed clips). */
+        new Thread(() -> {
+            deleteTree(new File(files, "english-audio-pack-v1"));
+            deleteTree(new File(files, "english-audio-pack-v1.stage"));
+            deleteTree(new File(files, "english-audio-pack-v1.zip.part"));
+            deleteTree(new File(files, "english-audio-cache"));
+        }, "english-audio-cleanup").start();
     }
 
     boolean installed() {
@@ -116,7 +131,7 @@ final class AudioDownloadManager {
     }
 
     private void downloadArchive(Listener listener) throws Exception {
-        File zip = new File(context.getFilesDir(), "english-audio-pack-v1.zip.part");
+        File zip = new File(context.getFilesDir(), PACK_NAME + ".zip.part");
         long offset = zip.exists() ? zip.length() : 0;
         if (offset > PACK_BYTES) { zip.delete(); offset = 0; }
         if (offset == PACK_BYTES) {
@@ -170,10 +185,10 @@ final class AudioDownloadManager {
     }
 
     private void extractVerifiedArchive() throws Exception {
-        File zip = new File(context.getFilesDir(), "english-audio-pack-v1.zip.part");
+        File zip = new File(context.getFilesDir(), PACK_NAME + ".zip.part");
         if (!zip.isFile() || !PACK_SHA256.equals(sha256(zip)))
             throw new IOException("音频包校验失败");
-        File stage = new File(context.getFilesDir(), "english-audio-pack-v1.stage");
+        File stage = new File(context.getFilesDir(), PACK_NAME + ".stage");
         deleteTree(stage);
         if (!stage.mkdirs()) throw new IOException("没有足够的存储空间");
         int count = 0;

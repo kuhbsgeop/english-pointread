@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import wave
+from chrome_path import CHROME_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/audio/answers"
@@ -29,7 +30,7 @@ def dialogue_replies():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
-            executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            executable_path=CHROME_PATH,
             headless=True,
         )
         try:
@@ -41,7 +42,7 @@ def dialogue_replies():
               .filter(lines => lines && lines.length >= 2)
               .map(lines => [lines[1][2], lines[1][0]])""")
             assert not errors, errors
-            assert len(reply_pairs) == 1267, len(reply_pairs)
+            assert len(reply_pairs) == 1386, len(reply_pairs)
         finally:
             browser.close()
     replies = {}

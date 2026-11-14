@@ -11,6 +11,10 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from topic_scenes import TOPIC_SCENES
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "assets/topic_learning.js"
@@ -74,12 +78,14 @@ ROWS = [
  ("句子衔接比较与原因结果","对比：however / whereas / while","雅思写作使用连接表达时须关注句子位置和标点。","Which word shows a contrast: {x}?","The word {x} can show a contrast.","哪个词可以表达对比：{x}？","{x}可以用于表达对比。",[("however","然而"),("whereas","而"),("while","而")]),
  ("听力数字时间方位和单位","安排：free on + 日期","听力里要重点听清日期与时间的变化。","Are you free on {x}?","Yes, I'm available on {x}.","你{x}有空吗？","有，我{x}有空。",[("Monday","周一"),("Friday","周五"),("Saturday","周六")]),
  ("雅思听读题型常用词","题型确认：Is it a...?","读题前先确认单选、多选、判断或简答。","Is it a {x} question?","Yes, it's a {x} question.","这是一道{x}题吗？","是的，是一道{x}题。",[("multiple-choice","选择"),("true-or-false","判断"),("short-answer","简答")]),
- ("社会教育与社区观点","雅思 Part 3：Should + 动词","用公共政策相关话题提出可解释的观点。","Should the government invest more in {x}?","Yes, investing in {x} could benefit everyone.","政府应该增加对{x}的投资吗？","应该，投资{x}能让大家受益。",[("education","教育"),("healthcare","医疗"),("public transport","公共交通")])
+ ("社会教育与社区观点","雅思 Part 3：Should + 动词","用公共政策相关话题提出可解释的观点。","Should the government invest more in {x}?","Yes, investing in {x} could benefit everyone.","政府应该增加对{x}的投资吗？","应该，投资{x}能让大家受益。",[("education","教育"),("healthcare","医疗"),("public transport","公共交通")]),
+ ("雅思写作观点与论证","观点论证：One ... is ...","写作 Task 2 先点明方面、后果或原因，再用 because 展开理由。","What is one {x} of this issue?","One {x} is the high cost.","这个问题的一个{x}是什么？","一个{x}是成本太高。",[("aspect","方面"),("consequence","后果"),("cause","原因")]),
+ ("雅思图表趋势与数据","描述趋势：There was a + 形容词 + rise","Task 1 用“形容词 + 名词”说明变化幅度，比只说 go up 更准确。","What kind of change does the graph show?","There was a {x} rise in sales.","图表显示了什么样的变化？","销量出现了{x}上升。",[("steady","平稳的"),("sharp","急剧的"),("gradual","逐渐的")]),
 ]
 
 
 def make_data():
-    assert len(ROWS) == 57, len(ROWS)
+    assert len(ROWS) == 59, len(ROWS)
     data, tasks = [], []
     for ti, (title, grammar, explain, q, a, qz, az, choices) in enumerate(ROWS):
         assert "{x}" in q + a and "{x}" in qz + az, title
@@ -93,9 +99,21 @@ def make_data():
             qid, aid = f"tpl_{ti:02d}_{vi}_q", f"tpl_{ti:02d}_{vi}_a"
             cases.append({"term":en,"zh":zh,"q":[question,qzh,qid],"a":[answer,azh,aid]})
             tasks.extend([(qid,question),(aid,answer)])
-        data.append({"title":title,"grammar":grammar,"explain":explain,
-                     "qTemplate":q,"aTemplate":a,"choices":cases})
+        entry={"title":title,"grammar":grammar,"explain":explain,
+               "qTemplate":q,"aTemplate":a,"choices":cases}
+        if title in TOPIC_SCENES:
+            tag, turns = TOPIC_SCENES[title]
+            assert len(turns) == 6, title
+            lines=[]
+            for li,(en,zh) in enumerate(turns,1):
+                sid=f"tsc_{ti:02d}_{li}"
+                lines.append(["A" if li % 2 else "B",en,zh,sid])
+                tasks.append((sid,en))
+            entry["scene"]={"tag":tag,"lines":lines}
+        data.append(entry)
     assert len({aid for aid,_ in tasks}) == len(tasks)
+    missing=set(TOPIC_SCENES)-{d["title"] for d in data}
+    assert not missing, missing
     return data,tasks
 
 
@@ -107,8 +125,16 @@ def render(task):
     with tempfile.TemporaryDirectory(prefix="topic_tts_") as td:
         raw=Path(td)/"voice.aiff"
         ready=Path(td)/"voice.m4a"
-        subprocess.run(["say","-v","Samantha","-r","158","-o",str(raw),sentence],check=True,
+        scene_b = aid.startswith("tsc_") and int(aid.rsplit("_",1)[1]) % 2 == 0
+        voice, rate = ("Daniel","155") if aid.startswith("tsc_") and not scene_b else ("Samantha","153" if scene_b else "158")
+        subprocess.run(["say","-v",voice,"-r",rate,"-o",str(raw),sentence],check=True,
                        stderr=subprocess.PIPE)
+        if scene_b:
+            from rebuild_card_answers import soften_aiff
+            pcm=Path(td)/"pcm.aiff"; clean=Path(td)/"clean.wav"
+            subprocess.run(["afconvert","-f","AIFF","-d","BEI16",str(raw),str(pcm)],check=True,stderr=subprocess.PIPE)
+            soften_aiff(pcm,clean)
+            raw=clean
         subprocess.run(["afconvert","-f","m4af","-d","aac","-b","64000",str(raw),str(ready)],
                        check=True,stderr=subprocess.PIPE)
         if ready.stat().st_size<900: raise ValueError("Empty sound "+aid)

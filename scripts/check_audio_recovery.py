@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 def main():
@@ -12,7 +13,7 @@ def main():
     Thread(target=srv.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            b=pw.chromium.launch(executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless=True)
+            b=pw.chromium.launch(executable_path=CHROME_PATH,headless=True)
             page=b.new_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(f"http://127.0.0.1:{srv.server_port}/",wait_until="domcontentloaded")

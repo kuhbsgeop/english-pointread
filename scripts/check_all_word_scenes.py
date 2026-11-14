@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -16,7 +17,7 @@ def main():
     Thread(target=server.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",headless=True)
+            browser=pw.chromium.launch(executable_path=CHROME_PATH,headless=True)
             context=browser.new_context(viewport={"width":375,"height":812},is_mobile=True,has_touch=True)
             page=context.new_page()
             errors=[]
@@ -58,8 +59,8 @@ def main():
                     scenes:cards.filter(c=>c._scenePrepared).length,
                     lazy,minimum,issues:issues.slice(0,12)};
             }""")
-            assert result["lazy"] and result["topicCount"]==57 and result["wordCount"]==1267, result
-            assert result["scenes"]==1267 and result["minimum"]>=6 and not result["issues"],result
+            assert result["lazy"] and result["topicCount"]==59 and result["wordCount"]==1386, result
+            assert result["scenes"]==1386 and result["minimum"]>=6 and not result["issues"],result
 
             page.evaluate("() => {showView('words');openTopicPager(TOPIC_RECORDS[0],'words',0);}")
             assert page.locator(".pager-slide").count()==14
@@ -96,7 +97,7 @@ def main():
             assert page.locator(".word-recall").count()==0
             assert not errors,errors
             context.close();browser.close()
-            print("PASS 57 topics, 1,267 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")
+            print("PASS 59 topics, 1,386 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")
             print("PASS every card displays its scene, blank/full/loop and topic chain all include scene audio, 1.5s dialogue boundary")
     finally:
         server.shutdown();server.server_close()

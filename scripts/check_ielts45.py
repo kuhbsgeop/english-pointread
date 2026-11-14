@@ -17,8 +17,8 @@ def main():
     generated = MODULE.read_text(encoding="utf-8").split("window.IELTS45 = ", 1)[1].rsplit(";", 1)[0]
     assert json.loads(generated) == data, "Generated JS and source data disagree"
     words = sum(len(g["words"]) for g in data["groups"])
-    assert words == 648 and 619 + words == 1267
-    assert len(data["groups"]) == 17 and len(data["dialogues"]) == 19
+    assert words == 767 and 619 + words == 1386  # 648 + 119 IELTS 6+ words (2026-11-14)
+    assert len(data["groups"]) == 19 and len(data["dialogues"]) == 19
     assert sum(len(d["lines"]) for d in data["dialogues"]) == 152
     assert "src=\"assets/ielts45.js?v=" in index
     assert "warmUp(allIds.slice(0, 40))" in index
@@ -36,12 +36,18 @@ def main():
                        for x in rows), f"{word}: target missing from dialogue"
             assert aid in ids, word
             assert all(row[0].strip() and row[1].strip() and row[2] in ids for row in rows)
+            example = data["sentences"][word.lower()]
+            assert example[2] == "i45s_" + re.sub(r"[^a-z0-9]+", "_", word.lower()).strip("_"), word
+            assert example[2] in ids and example[0].strip() != rows[0][0].strip(), f"{word}: example repeats line A"
+            assert re.search(r"(?<![A-Za-z])" + re.escape(word) + r"(?![A-Za-z])", example[0], re.I), word
     if args.require_audio:
         missing = [name for name in ids if not (AUDIO / (name + ".m4a")).is_file()]
         short = [name for name in ids if (AUDIO / (name + ".m4a")).is_file()
                  and (AUDIO / (name + ".m4a")).stat().st_size < 1024]
         assert not missing and not short, f"missing {missing[:6]}; short {short[:6]}"
-    print(f"PASS: {619 + words} unique target words, 17 categories, 19 new dialogues, 152 spoken lines, {len(ids)} new audio ids")
+    with_ipa = sum(1 for g in data["groups"] for w in g["words"] if w[1])
+    print(f"PASS: {619 + words} unique target words, {len(data['groups'])} categories, 19 new dialogues, 152 spoken lines, "
+          f"{len(ids)} new audio ids, every card has its own example, {with_ipa} words with IPA")
 
 
 if __name__ == "__main__":

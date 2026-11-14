@@ -5,9 +5,10 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = CHROME_PATH
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -30,8 +31,8 @@ def main():
                 ids:t.practice.deck.map(x=>x.wordId),
                 words:t.group.words.map(x=>x[3])
               }))""")
-            assert len(all_topics)==57
-            assert sum(t["n"] for t in all_topics)==1267
+            assert len(all_topics)==59
+            assert sum(t["n"] for t in all_topics)==1386
             assert all(t["n"]==t["p"] and t["ids"]==t["words"] for t in all_topics)
             assert page.locator(".practice-auto-words,.practice-auto-qa").count()==0
             assert page.locator(".topic-section .practice-panel").count()==0
@@ -103,7 +104,7 @@ def main():
             assert len(probe["ids"])>=2*all_topics[0]["n"]
             page.evaluate("playChain=window._oldPlayChain;playClip=window._oldPlayClip;")
             assert not errors, errors
-            print("PASS 1267 distinct word expressions; ONE fixed card; horizontal swipe swaps words; blank reads all dialogue with 2s; single tap")
+            print("PASS 1386 distinct word expressions; ONE fixed card; horizontal swipe swaps words; blank reads all dialogue with 2s; single tap")
             ctx.close();browser.close()
     finally:
         srv.shutdown();srv.server_close()

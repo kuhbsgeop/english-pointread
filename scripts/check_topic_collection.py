@@ -22,7 +22,7 @@ try:
                 wait_until="domcontentloaded")
             page.locator("#tab-words").click()
             topic_buttons = page.locator("#topic-directory-list .topic-link")
-            assert topic_buttons.count() == 57
+            assert topic_buttons.count() == 59
             assert page.locator("#topic-detail").is_hidden()
             topic_buttons.first.click()
             assert page.locator("#topic-directory").is_hidden()

@@ -5,6 +5,7 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
@@ -15,7 +16,7 @@ def main():
     Thread(target=srv.serve_forever,daemon=True).start()
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless=True)
+            browser=pw.chromium.launch(executable_path=CHROME_PATH,headless=True)
             ctx=browser.new_context(viewport={'width':375,'height':812},is_mobile=True,has_touch=True)
             page=ctx.new_page()
             errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -102,7 +103,7 @@ def main():
             assert page.locator('.pattern-topic-entry.has-visited').count()==0
             assert page.evaluate('Object.keys(favoriteIds).length')==fav_before
             assert not errors,errors
-            print("PASS no recall UI across 1,267 cards; broom confirmation and scoped clearing in words/topic/phonics/patterns; favorites retained")
+            print("PASS no recall UI across 1,386 cards; broom confirmation and scoped clearing in words/topic/phonics/patterns; favorites retained")
             print("PASS patterns page 1 loops whole theme; pages 2+ play only this card once with 2s intervals and no paging; browser clean")
             ctx.close();browser.close()
     finally:

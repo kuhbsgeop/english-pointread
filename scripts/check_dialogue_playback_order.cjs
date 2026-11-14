@@ -23,6 +23,12 @@ test('情景拓展（4）在小对话（3）之前朗读，并与页面显示顺
 
 test('对话 A/B 停一秒，两段之间停一点五秒', () => {
   assert.match(html, /first === second \? 1000 : 1500/);
-  assert.match(html, /dialogueGapAt\(els,i,240\)/);
-  assert.match(html, /dialogueGapAt\(card\._fullEls,i,280\)/);
+  assert.match(html, /wordCardGapAt\(els,i,240\)/);
+  assert.match(html, /wordCardGapAt\(card\._fullEls,i,280\)/);
+  assert.match(html, /return dialogueGapAt\(els, index, normalGap\);/);
+});
+
+test('词卡整卡读：单词后停 1.5 秒读例句，例句后停 2 秒进入对话', () => {
+  assert.match(html, /var WORD_TO_EXAMPLE_GAP = 1500;/);
+  assert.match(html, /var EXAMPLE_TO_DIALOGUE_GAP = 2000;/);
 });

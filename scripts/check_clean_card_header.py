@@ -2,13 +2,14 @@
 """Regression for simplified English cards, playback controls and history."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
 
 url=(Path(__file__).resolve().parents[1]/"index.html").as_uri()
 with sync_playwright() as pw:
     try:
         browser=pw.chromium.launch(headless=True)
     except Exception:
-        browser=pw.chromium.launch(headless=True,executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+        browser=pw.chromium.launch(headless=True,executable_path=CHROME_PATH)
     for width in (320,390,768):
         page=browser.new_page(viewport={"width":width,"height":844},color_scheme="dark",has_touch=width<500,is_mobile=width<500)
         errors=[]

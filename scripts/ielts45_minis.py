@@ -7,6 +7,8 @@ unlike a dictionary definition, each has two speakable turns.
 """
 import hashlib
 
+from ielts45_minis_v2 import CUSTOM_V2
+
 
 # Custom context for commonly used expressions (target word occurs in the English).
 CUSTOM = {
@@ -135,6 +137,9 @@ TIME = [
 
 def make_mini(word, chinese, group_index, item_index):
     key = word.lower()
+    if key in CUSTOM_V2:
+        a, az, b, bz = CUSTOM_V2[key]
+        return [(a, az), (b, bz)]
     if key in CUSTOM:
         a, az, b, bz = CUSTOM[key]
         return [(a, az), (b, bz)]

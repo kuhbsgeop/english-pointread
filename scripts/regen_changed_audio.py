@@ -40,8 +40,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def say(voice, rate, text, out):
-    subprocess.run(["say", "-v", voice, "-r", str(rate), "-o", str(out), text],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    last = None
+    for attempt in range(4):
+        try:
+            subprocess.run(["say", "-v", voice, "-r", str(rate), "-o", str(out), text],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=45)
+            return
+        except subprocess.TimeoutExpired as e:  # `say` occasionally hangs; retry
+            last = e
+    raise last
 
 
 def make_answer(text, dest):
@@ -88,10 +95,15 @@ MAKERS = {"answer": make_answer, "scene_b": make_answer, "ielts45": make_ielts45
           "scene_a": make_ielts45, "topic": make_topic, "mp3": make_mp3}
 
 
+FORCE = False
+
+
 def render(job):
     rel, text, kind, base = job
     dest = base / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and dest.stat().st_size >= 1024 and not FORCE:
+        return rel
     MAKERS[kind](text, dest)
     if dest.stat().st_size < 1024:
         raise RuntimeError("audio too small: " + rel)
@@ -104,7 +116,10 @@ def main():
     ap.add_argument("--install", action="store_true", help="overwrite assets/ in place")
     ap.add_argument("--dry-run", action="store_true", help="only print what would be recorded")
     ap.add_argument("--kinds", default="", help="comma list to limit, e.g. ielts45,answer")
+    ap.add_argument("--force", action="store_true", help="re-record clips that already exist in the output")
     args = ap.parse_args()
+    global FORCE
+    FORCE = args.force or args.install
     if args.dry_run:
         items = json.loads(MANIFEST.read_text(encoding="utf-8"))
         from collections import Counter

@@ -56,7 +56,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_where",
       "word": "where",
-      "ipa": "weə",
+      "ipa": "wɛr",
       "zh": "哪里",
       "x": 54.0,
       "y": 31.0,
@@ -67,7 +67,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_there",
       "word": "there",
-      "ipa": "ðeə",
+      "ipa": "ðɛr",
       "zh": "那里",
       "x": 61.5,
       "y": 37.5,
@@ -89,7 +89,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_what",
       "word": "what",
-      "ipa": "wɒt",
+      "ipa": "wʌt",
       "zh": "什么",
       "x": 95.0,
       "y": 36.0,
@@ -133,7 +133,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_here",
       "word": "here",
-      "ipa": "hɪə",
+      "ipa": "hɪr",
       "zh": "这里",
       "x": 52.0,
       "y": 77.5,
@@ -216,7 +216,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_where",
     "word": "where",
-    "ipa": "weə",
+    "ipa": "wɛr",
     "zh": "哪里",
     "x": 54.0,
     "y": 31.0,
@@ -227,7 +227,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_there",
     "word": "there",
-    "ipa": "ðeə",
+    "ipa": "ðɛr",
     "zh": "那里",
     "x": 61.5,
     "y": 37.5,
@@ -249,7 +249,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_what",
     "word": "what",
-    "ipa": "wɒt",
+    "ipa": "wʌt",
     "zh": "什么",
     "x": 95.0,
     "y": 36.0,
@@ -293,7 +293,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_here",
     "word": "here",
-    "ipa": "hɪə",
+    "ipa": "hɪr",
     "zh": "这里",
     "x": 52.0,
     "y": 77.5,
@@ -392,7 +392,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_work",
       "word": "work",
-      "ipa": "wɜːk",
+      "ipa": "wɜrk",
       "zh": "工作",
       "x": 36.0,
       "y": 50.0,
@@ -403,7 +403,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_know",
       "word": "know",
-      "ipa": "nəʊ",
+      "ipa": "noʊ",
       "zh": "知道；认识",
       "x": 38.8,
       "y": 33.2,
@@ -425,7 +425,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_go",
       "word": "go",
-      "ipa": "ɡəʊ",
+      "ipa": "ɡoʊ",
       "zh": "去",
       "x": 53.5,
       "y": 56.8,
@@ -458,7 +458,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_want",
       "word": "want",
-      "ipa": "wɒnt",
+      "ipa": "wɑnt",
       "zh": "想要",
       "x": 73.0,
       "y": 45.0,
@@ -618,7 +618,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_work",
     "word": "work",
-    "ipa": "wɜːk",
+    "ipa": "wɜrk",
     "zh": "工作",
     "x": 36.0,
     "y": 50.0,
@@ -629,7 +629,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_know",
     "word": "know",
-    "ipa": "nəʊ",
+    "ipa": "noʊ",
     "zh": "知道；认识",
     "x": 38.8,
     "y": 33.2,
@@ -651,7 +651,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_go",
     "word": "go",
-    "ipa": "ɡəʊ",
+    "ipa": "ɡoʊ",
     "zh": "去",
     "x": 53.5,
     "y": 56.8,
@@ -684,7 +684,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_want",
     "word": "want",
-    "ipa": "wɒnt",
+    "ipa": "wɑnt",
     "zh": "想要",
     "x": 73.0,
     "y": 45.0,
@@ -838,7 +838,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_car",
       "word": "car",
-      "ipa": "kɑː",
+      "ipa": "kɑr",
       "zh": "汽车",
       "x": 77.5,
       "y": 45.5,
@@ -893,7 +893,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_water",
       "word": "water",
-      "ipa": "ˈwɔːtə",
+      "ipa": "ˈwɔtər",
       "zh": "水",
       "x": 52.5,
       "y": 78.0,
@@ -915,7 +915,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_job",
       "word": "job",
-      "ipa": "dʒɒb",
+      "ipa": "dʒɑb",
       "zh": "工作（职业）",
       "x": 17.0,
       "y": 56.5,
@@ -976,7 +976,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_car",
     "word": "car",
-    "ipa": "kɑː",
+    "ipa": "kɑr",
     "zh": "汽车",
     "x": 77.5,
     "y": 45.5,
@@ -1031,7 +1031,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_water",
     "word": "water",
-    "ipa": "ˈwɔːtə",
+    "ipa": "ˈwɔtər",
     "zh": "水",
     "x": 52.5,
     "y": 78.0,
@@ -1053,7 +1053,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_job",
     "word": "job",
-    "ipa": "dʒɒb",
+    "ipa": "dʒɑb",
     "zh": "工作（职业）",
     "x": 17.0,
     "y": 56.5,
@@ -1097,7 +1097,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_small",
       "word": "small",
-      "ipa": "smɔːl",
+      "ipa": "smɔl",
       "zh": "小的",
       "x": 25.5,
       "y": 28.5,
@@ -1108,7 +1108,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_hot",
       "word": "hot",
-      "ipa": "hɒt",
+      "ipa": "hɑt",
       "zh": "热的；烫的",
       "x": 33.0,
       "y": 23.5,
@@ -1119,7 +1119,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_cold",
       "word": "cold",
-      "ipa": "kəʊld",
+      "ipa": "koʊld",
       "zh": "冷的",
       "x": 40.5,
       "y": 22.0,
@@ -1130,7 +1130,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_hello",
       "word": "hello",
-      "ipa": "həˈləʊ",
+      "ipa": "həˈloʊ",
       "zh": "你好",
       "x": 55.0,
       "y": 19.0,
@@ -1196,7 +1196,7 @@ window.PALACE_SCENES = {
      {
       "id": "w_sorry",
       "word": "sorry",
-      "ipa": "ˈsɒri",
+      "ipa": "ˈsɑri",
       "zh": "对不起",
       "x": 24.0,
       "y": 79.0,
@@ -1257,7 +1257,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_small",
     "word": "small",
-    "ipa": "smɔːl",
+    "ipa": "smɔl",
     "zh": "小的",
     "x": 25.5,
     "y": 28.5,
@@ -1268,7 +1268,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_hot",
     "word": "hot",
-    "ipa": "hɒt",
+    "ipa": "hɑt",
     "zh": "热的；烫的",
     "x": 33.0,
     "y": 23.5,
@@ -1279,7 +1279,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_cold",
     "word": "cold",
-    "ipa": "kəʊld",
+    "ipa": "koʊld",
     "zh": "冷的",
     "x": 40.5,
     "y": 22.0,
@@ -1290,7 +1290,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_hello",
     "word": "hello",
-    "ipa": "həˈləʊ",
+    "ipa": "həˈloʊ",
     "zh": "你好",
     "x": 55.0,
     "y": 19.0,
@@ -1356,7 +1356,7 @@ window.PALACE_SCENES = {
    {
     "id": "w_sorry",
     "word": "sorry",
-    "ipa": "ˈsɒri",
+    "ipa": "ˈsɑri",
     "zh": "对不起",
     "x": 24.0,
     "y": 79.0,
@@ -1455,7 +1455,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_on",
       "word": "on",
-      "ipa": "ɒn",
+      "ipa": "ɑn",
       "zh": "在……上",
       "x": 55.0,
       "y": 12.63,
@@ -1488,7 +1488,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_for",
       "word": "for",
-      "ipa": "fɔː",
+      "ipa": "fɔr",
       "zh": "为了；给",
       "x": 81.0,
       "y": 54.43,
@@ -1532,7 +1532,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_not",
       "word": "not",
-      "ipa": "nɒt",
+      "ipa": "nɑt",
       "zh": "不",
       "x": 38.1,
       "y": 83.29,
@@ -1543,7 +1543,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_no",
       "word": "no",
-      "ipa": "nəʊ",
+      "ipa": "noʊ",
       "zh": "不；没有",
       "x": 18.1,
       "y": 61.59,
@@ -1626,7 +1626,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_on",
     "word": "on",
-    "ipa": "ɒn",
+    "ipa": "ɑn",
     "zh": "在……上",
     "x": 55.0,
     "y": 12.63,
@@ -1659,7 +1659,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_for",
     "word": "for",
-    "ipa": "fɔː",
+    "ipa": "fɔr",
     "zh": "为了；给",
     "x": 81.0,
     "y": 54.43,
@@ -1703,7 +1703,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_not",
     "word": "not",
-    "ipa": "nɒt",
+    "ipa": "nɑt",
     "zh": "不",
     "x": 38.1,
     "y": 83.29,
@@ -1714,7 +1714,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_no",
     "word": "no",
-    "ipa": "nəʊ",
+    "ipa": "noʊ",
     "zh": "不；没有",
     "x": 18.1,
     "y": 61.59,
@@ -1758,7 +1758,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_are",
       "word": "are",
-      "ipa": "ɑː",
+      "ipa": "ɑr",
       "zh": "是（复数）",
       "x": 8.0,
       "y": 21.2,
@@ -1813,7 +1813,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_talk",
       "word": "talk",
-      "ipa": "tɔːk",
+      "ipa": "tɔk",
       "zh": "说话；谈",
       "x": 65.0,
       "y": 52.2,
@@ -1846,7 +1846,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_stop",
       "word": "stop",
-      "ipa": "stɒp",
+      "ipa": "stɑp",
       "zh": "停下",
       "x": 88.0,
       "y": 11.2,
@@ -1879,7 +1879,7 @@ window.PALACE_SCENES = {
      {
       "id": "w2_start",
       "word": "start",
-      "ipa": "stɑːt",
+      "ipa": "stɑrt",
       "zh": "开始；启动",
       "x": 75.0,
       "y": 70.2,
@@ -1929,7 +1929,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_are",
     "word": "are",
-    "ipa": "ɑː",
+    "ipa": "ɑr",
     "zh": "是（复数）",
     "x": 8.0,
     "y": 21.2,
@@ -1984,7 +1984,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_talk",
     "word": "talk",
-    "ipa": "tɔːk",
+    "ipa": "tɔk",
     "zh": "说话；谈",
     "x": 65.0,
     "y": 52.2,
@@ -2017,7 +2017,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_stop",
     "word": "stop",
-    "ipa": "stɒp",
+    "ipa": "stɑp",
     "zh": "停下",
     "x": 88.0,
     "y": 11.2,
@@ -2050,7 +2050,7 @@ window.PALACE_SCENES = {
    {
     "id": "w2_start",
     "word": "start",
-    "ipa": "stɑːt",
+    "ipa": "stɑrt",
     "zh": "开始；启动",
     "x": 75.0,
     "y": 70.2,

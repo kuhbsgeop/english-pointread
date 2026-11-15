@@ -1,5 +1,5 @@
 # 雅思 4.0–5.0 入门词库：主题|单词|中文释义
-# 第三列为 IPA（不带斜杠），例如 word|中文|ˈwɜːd。2026-11-14 部分新增词保留原音标；其余缺失音标已补美式 IPA。
+# 第三列为美式 IPA（不带斜杠），例如 word|中文|ˈwɜrd。英式音标已统一为美式。
 # 每组前缀 # 表示主题；构建程序自动去除与原有词卡重复的单词。
 # 单词卡优先选择有生活场景用途、能用于雅思听力/口语的词。
 # 词形变化、搭配和例句仍需在实际练习中学习；词条数量不等于雅思分数。
@@ -58,9 +58,9 @@ visit|拜访|ˈvɪzɪt
 meet|见面|miːt
 share|分享|ʃɛr
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
-elderly|年长的；老年人|ˈeldəli
+elderly|年长的；老年人|ˈɛldərli
 generation|一代人|ˌdʒenəˈreɪʃn
-gender|性别|ˈdʒendə
+gender|性别|ˈdʒɛndər
 childhood|童年|ˈtʃaɪldhʊd
 sibling|兄弟姐妹|ˈsɪblɪŋ
 
@@ -183,7 +183,7 @@ choose|选择|tʃuːz
 compare|比较|kəmˈpɛr
 return|退还；返回|rɪˈtɜrn
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
-shop|商店；购物|ʃɒp
+shop|商店；购物|ʃɑp
 takeaway|外卖|ˈteɪkəweɪ
 
 ## 城市交通与问路
@@ -244,12 +244,12 @@ luggage|行李|ˈlʌɡədʒ
 passport|护照|ˈpæˌspɔrt
 visa|签证|ˈviːzə
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
-urban|城市的|ˈɜːbən
-rural|农村的|ˈrʊərəl
+urban|城市的|ˈɜrbən
+rural|农村的|ˈrʊrəl
 congestion|拥堵|kənˈdʒestʃən
 infrastructure|基础设施|ˈɪnfrəstrʌktʃə
 police|警察|pəˈliːs
-overcrowded|过度拥挤的|ˌəʊvəˈkraʊdɪd
+overcrowded|过度拥挤的|ˈoʊvərˌkraʊdɪd
 
 ## 旅行住宿与预约
 reservation|预订|ˌrɛzərˈveɪʃən
@@ -366,12 +366,12 @@ flexible|灵活的|ˈflɛksəbəl
 temporary|临时的|ˈtɛmpəˌrɛri
 permanent|长期的；永久的|ˈpɜrmənənt
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
-promotion|晋升；促销|prəˈməʊʃn
-workload|工作量|ˈwɜːkləʊd
+promotion|晋升；促销|prəˈmoʊʃən
+workload|工作量|ˈwɜrˌkloʊd
 unemployment|失业|ˌʌnɪmˈplɔɪmənt
 invest|投资|ɪnˈvest
 investment|投资|ɪnˈvestmənt
-workplace|工作场所|ˈwɜːkpleɪs
+workplace|工作场所|ˈwɜrkˌpleɪs
 
 ## 学校课程与学术基础
 school|学校|skuːl
@@ -435,11 +435,11 @@ revise|复习；修改|rɪˈvaɪz
 review|复习；评论|ˌriːˈvjuː
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
 tuition|学费；教学|tjuˈɪʃn
-scholarship|奖学金|ˈskɒləʃɪp
+scholarship|奖学金|ˈskɑlərˌʃɪp
 curriculum|课程体系|kəˈrɪkjələm
 graduate|毕业；毕业生|ˈɡrædʒueɪt
 undergraduate|本科生|ˌʌndəˈɡrædʒuət
-postgraduate|研究生|ˌpəʊstˈɡrædʒuət
+postgraduate|研究生|ˌpoʊstˈɡrædʒuət
 academic|学术的|ˌækəˈdemɪk
 literacy|读写能力|ˈlɪtərəsi
 
@@ -498,7 +498,7 @@ daily|每天的|ˈdeɪli
 weekly|每周的|ˈwiːkli
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
 lifestyle|生活方式|ˈlaɪfstaɪl
-obesity|肥胖|əʊˈbiːsəti
+obesity|肥胖|oʊˈbiːsəti
 balanced|均衡的|ˈbælənst
 junk|垃圾；无用的东西|dʒʌŋk
 stressful|压力大的|ˈstresfl
@@ -562,17 +562,17 @@ future|未来|ˈfjuːtʃər
 responsibility|责任|riˌspɑnsəˈbɪləti
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
 emission|排放|iˈmɪʃn
-carbon|碳|ˈkɑːbən
+carbon|碳|ˈkɑrbən
 fuel|燃料|ˈfjuːəl
 renewable|可再生的|rɪˈnjuːəbl
-solar|太阳的|ˈsəʊlə
+solar|太阳的|ˈsoʊlər
 species|物种|ˈspiːʃiːz
 habitat|栖息地|ˈhæbɪtæt
-conservation|保护|ˌkɒnsəˈveɪʃn
+conservation|保护|ˌkɑnsərˈveɪʃən
 extinct|灭绝的|ɪkˈstɪŋkt
-warming|变暖|ˈwɔːmɪŋ
-deforestation|森林砍伐|diːˌfɒrɪˈsteɪʃn
-ecosystem|生态系统|ˈiːkəʊsɪstəm
+warming|变暖|ˈwɔrmɪŋ
+deforestation|森林砍伐|dɪˌfɔrɪˈsteɪʃən
+ecosystem|生态系统|ˈiːkoʊˌsɪstəm
 
 ## 科技沟通与媒体
 technology|科技|tɛkˈnɑlədʒi
@@ -639,7 +639,7 @@ innovation|创新|ˌɪnəˈveɪʃn
 invention|发明|ɪnˈvenʃn
 addiction|上瘾|əˈdɪkʃn
 intelligence|智能；智力|ɪnˈtelɪdʒəns
-artificial|人造的；人工的|ˌɑːtɪˈfɪʃl
+artificial|人造的；人工的|ˌɑrtəˈfɪʃəl
 reliable|可靠的|rɪˈlaɪəbl
 
 ## 爱好休闲与文化
@@ -871,11 +871,11 @@ previously|以前|ˈpriːviəsli
 # 2026-11-14 新增（雅思 6+ 写作/口语缺口）
 definitely|肯定地|ˈdefɪnətli
 absolutely|绝对地；完全|ˈæbsəluːtli
-honestly|说实话|ˈɒnɪstli
+honestly|说实话|ˈɑnəstli
 basically|基本上|ˈbeɪsɪkli
 nowadays|如今|ˈnaʊədeɪz
-personally|就我个人而言|ˈpɜːsənəli
-obviously|显然|ˈɒbviəsli
+personally|就我个人而言|ˈpɜrsənəli
+obviously|显然|ˈɑbviəsli
 
 ## 听力数字时间方位和单位
 morning|早晨|ˈmɔrnɪŋ
@@ -1063,51 +1063,51 @@ immigration|移民|ˌɪmɪˈɡreɪʃn
 criminal|罪犯；犯罪的|ˈkrɪmɪnl
 punishment|惩罚|ˈpʌnɪʃmənt
 prison|监狱|ˈprɪzn
-welfare|福利|ˈwelfeə
+welfare|福利|ˈwɛlˌfɛr
 
 ## 观点与论证
 # 2026-11-14 新增主题（雅思 6+）
 aspect|方面|ˈæspekt
-approach|方法；接近|əˈprəʊtʃ
-concept|概念|ˈkɒnsept
-theory|理论|ˈθɪəri
-argue|争论；论证|ˈɑːɡjuː
+approach|方法；接近|əˈproʊtʃ
+concept|概念|ˈkɑnsɛpt
+theory|理论|ˈθɪri
+argue|争论；论证|ˈɑrɡjuː
 claim|声称；索赔|kleɪm
 conclude|得出结论；结束|kənˈkluːd
 conclusion|结论|kənˈkluːʒn
 contribute|贡献；促成|kənˈtrɪbjuːt
 demonstrate|证明；演示|ˈdemənstreɪt
-determine|决定；查明|dɪˈtɜːmɪn
+determine|决定；查明|dɪˈtɜrmən
 establish|建立|ɪˈstæblɪʃ
 evaluate|评估|ɪˈvæljueɪt
 assess|评估|əˈses
 examine|检查；审查|ɪɡˈzæmɪn
 indicate|表明；指示|ˈɪndɪkeɪt
-involve|涉及；包含|ɪnˈvɒlv
+involve|涉及；包含|ˌɪnˈvɑlv
 maintain|维持；保养|meɪnˈteɪn
-promote|促进；推广|prəˈməʊt
+promote|促进；推广|prəˈmoʊt
 essential|必不可少的|ɪˈsenʃl
 crucial|至关重要的|ˈkruːʃl
 significant|重大的；显著的|sɪɡˈnɪfɪkənt
 sufficient|足够的|səˈfɪʃnt
-consequence|后果|ˈkɒnsɪkwəns
+consequence|后果|ˈkɑnsəkwəns
 tendency|倾向|ˈtendənsi
 outweigh|超过；比……重要|ˌaʊtˈweɪ
 despite|尽管|dɪˈspaɪt
 thus|因此|ðʌs
-majority|大多数|məˈdʒɒrəti
-minority|少数|maɪˈnɒrəti
+majority|大多数|məˈdʒɔrəti
+minority|少数|maɪˈnɔrəti
 
 ## 图表趋势与数据
 # 2026-11-14 新增主题（雅思 6+）
-proportion|比例|prəˈpɔːʃn
-overall|总体的；总体上|ˌəʊvərˈɔːl
+proportion|比例|prəˈpɔrʃən
+overall|总体的；总体上|ˈoʊvərˌɔl
 fluctuate|波动|ˈflʌktʃueɪt
 fluctuation|波动|ˌflʌktʃuˈeɪʃn
 steady|稳定的|ˈstedi
 steadily|稳步地|ˈstedəli
-sharp|急剧的；锋利的|ʃɑːp
-sharply|急剧地|ˈʃɑːpli
+sharp|急剧的；锋利的|ʃɑrp
+sharply|急剧地|ˈʃɑrpli
 gradual|逐渐的|ˈɡrædʒuəl
 gradually|逐渐地|ˈɡrædʒuəli
 dramatic|巨大的；戏剧性的|drəˈmætɪk
@@ -1115,10 +1115,10 @@ dramatically|显著地|drəˈmætɪkli
 considerable|相当大的|kənˈsɪdərəbl
 significantly|显著地|sɪɡˈnɪfɪkəntli
 decline|下降；衰退|dɪˈklaɪn
-growth|增长|ɡrəʊθ
+growth|增长|ɡroʊθ
 remain|保持；仍然|rɪˈmeɪn
 reach|达到；到达|riːtʃ
 respectively|分别地|rɪˈspektɪvli
-compared|相比|kəmˈpeəd
+compared|相比|kəmˈpɛrd
 triple|三倍；增至三倍|ˈtrɪpl
 estimate|估计|ˈestɪmeɪt

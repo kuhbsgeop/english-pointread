@@ -2,9 +2,12 @@
 """Browser regression: memory-palace fullscreen viewer, saved progress, keep-awake.
 
 * tapping a blank part of the palace picture opens the viewer; only × closes it
-* portrait phone (coarse pointer): stage rotated 90° by CSS = landscape picture
-  filling the screen; landscape viewport (Android after native rotation): no CSS
-  rotation; desktop: large overlay
+* portrait phone (short side < 600px): stage rotated 90° by CSS = landscape
+  picture filling the screen; landscape viewport (Android after native
+  rotation) and tablets/iPad (short side ≥ 600px, any orientation): no CSS
+  rotation, image upright, fitted to the screen
+* the corner control bar (连读 / 循环 / 隐藏词卡) starts expanded and collapses
+  to one small toggle in the same corner; tapping the toggle expands it again
 * inside the viewer every card sits next to its dot inside the picture, cards
   and dots call playClip(id), clockwise read / loop / hide-cards work
 * Android bridge: setPalaceViewer(true/false), setKeepScreenOn(true/false)
@@ -100,11 +103,13 @@ def check_viewer_inside(page, label, expect_rotated):
     g = viewer_geometry(page)
     assert g["rotated"] == expect_rotated, (label, g)
     x, y, w, h = g["board"]
-    long_side, short_side = (h, w) if expect_rotated else (w, h)
+    long_side, short_side = max(w, h), min(w, h)
     assert abs(long_side / short_side - 16 / 9) < 0.03, (label, g["board"])
-    # the picture fills the screen's long edge (or its short edge, letterboxed)
-    screen_long = max(g["vw"], g["vh"]); screen_short = min(g["vw"], g["vh"])
-    assert long_side >= screen_long - 2 or short_side >= screen_short - 2, (label, g)
+    # The 16:9 picture fills the viewport width or the viewport height
+    # (letterboxed on the other axis). Phone portrait uses CSS rotation, so
+    # the bounding box is tall; iPad portrait stays upright and letterboxes
+    # vertically; landscape/desktop stay upright too.
+    assert w >= g["vw"] - 2 or h >= g["vh"] - 2, (label, g)
     assert not g["far"], (label, "cards away from dots", g["far"])
     assert not g["outside"], (label, "cards clipped", g["outside"])
     print(f"  {label}: board {round(w)}x{round(h)} rotated={g['rotated']} spots={g['spots']} overlapping pairs={g['overlaps']} {g.get('pairs') or ''}")
@@ -152,6 +157,37 @@ try:
         if SHOTS:
             SHOTS.mkdir(parents=True, exist_ok=True)
             page.screenshot(path=str(SHOTS / "palace_05_mobile390_portrait_viewer.png"))
+        # control bar: default expanded; collapse to one button; expand again
+        assert page.evaluate("""() => {
+          const bar = document.getElementById('pv-bar');
+          const btn = document.getElementById('pv-bar-toggle');
+          const tools = document.getElementById('pv-bar-tools');
+          return !!bar && !bar.classList.contains('collapsed')
+            && btn.getAttribute('aria-expanded') === 'true'
+            && getComputedStyle(tools).display !== 'none'
+            && document.getElementById('pv-once').offsetHeight > 0;
+        }"""), "control bar should start expanded"
+        page.locator("#pv-bar-toggle").click()
+        page.wait_for_timeout(150)
+        assert page.evaluate("""() => {
+          const bar = document.getElementById('pv-bar');
+          const btn = document.getElementById('pv-bar-toggle');
+          const tools = document.getElementById('pv-bar-tools');
+          return bar.classList.contains('collapsed')
+            && btn.getAttribute('aria-expanded') === 'false'
+            && getComputedStyle(tools).display === 'none'
+            && document.getElementById('pv-once').offsetHeight === 0
+            && btn.offsetHeight >= 30 && btn.offsetWidth >= 30;
+        }"""), "collapsed bar should be a single small toggle"
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_mobile390_portrait_viewer_collapsed.png"))
+        # collapsing must not close the viewer or move cards off their dots
+        assert page.locator("#palace-viewer").is_visible()
+        check_viewer_inside(page, "390 portrait after collapse", True)
+        page.locator("#pv-bar-toggle").click()
+        page.wait_for_timeout(150)
+        assert page.evaluate("""() => !document.getElementById('pv-bar').classList.contains('collapsed')
+          && document.getElementById('pv-once').offsetHeight > 0"""), "toggle expands the bar again"
         # clockwise read-through in the viewer resumes at the saved word (first[1])
         page.evaluate("() => { __clips.length = 0; }")
         page.locator("#pv-once").click()
@@ -177,6 +213,17 @@ try:
         check_viewer_inside(page, "844x390 Android after rotation", False)
         if SHOTS:
             page.screenshot(path=str(SHOTS / "palace_05_android_landscape_viewer.png"))
+        # iPad / tablet: never CSS-rotate, follow the real orientation
+        page.set_viewport_size({"width": 820, "height": 1180})
+        page.wait_for_timeout(300)
+        check_viewer_inside(page, "820x1180 iPad portrait (no CSS rotation)", False)
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_ipad_portrait_820x1180_viewer.png"))
+        page.set_viewport_size({"width": 1180, "height": 820})
+        page.wait_for_timeout(300)
+        check_viewer_inside(page, "1180x820 iPad landscape (no CSS rotation)", False)
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_ipad_landscape_1180x820_viewer.png"))
         page.set_viewport_size({"width": 390, "height": 844})
         page.wait_for_timeout(200)
         page.locator("#pv-close").click()
@@ -276,6 +323,7 @@ try:
         assert not errors, errors
         browser.close()
     print("PASS palace viewer: blank tap opens, only × closes, CSS landscape on portrait phones, "
+          "no CSS rotation on iPad/tablets or landscape viewports, collapse/expand control bar, "
           "native landscape via Android bridge, cards/dots/chain/loop/hide in viewer, "
           "saved progress + hide/loop restored after reload, keep-awake on/off")
 finally:

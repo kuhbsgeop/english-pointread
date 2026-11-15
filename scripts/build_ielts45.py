@@ -57,7 +57,7 @@ def dataset():
             continue
         if current is None or text.count("|") not in (1, 2):
             raise ValueError(f"Malformed TSV line {n}: {text!r}")
-        # Optional third column: British IPA without slashes (2026-11-14).
+        # Optional third column: American IPA without slashes.
         parts = [x.strip() for x in text.split("|")]
         word, chinese = parts[0], parts[1]
         ipa = parts[2] if len(parts) == 3 else ""

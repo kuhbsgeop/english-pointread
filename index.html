@@ -1323,10 +1323,10 @@
       </div>
     </div>
 
-    <script src="assets/ielts45.js?v=20261115-palace-135"></script>
-    <script src="assets/topic_learning.js?v=20261115-palace-135"></script>
+    <script src="assets/ielts45.js?v=20261115-palace-136"></script>
+    <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261115-palace-135"></script>
+    <script src="assets/palace_scenes.js?v=20261115-palace-136"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3036,7 +3036,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261115-palace-135";
+      var PALACE_ASSET_REVISION = "20261115-palace-136";
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
       var topicPalaceHide = document.getElementById("topic-palace-hide");
@@ -3198,7 +3198,29 @@
         board.classList.remove("measuring");
       }
       /* One picture with its red dots + cards; used inline and in the viewer.
-         route collects {id, el, scene} in clockwise order. */
+         route collects {id, el, scene}. 连读 order is the topic word-directory
+         / flashcard order (not hotspot array order and not left-to-right x-sort).
+         After the images were laid out, that directory order is also the
+         clockwise route on the picture. */
+      function palaceDirectoryIndex(topic) {
+        var map = {};
+        if (topic && topic.group && topic.group.words) {
+          topic.group.words.forEach(function (w, i) {
+            if (w[3]) map[w[3]] = i;
+            if (w[0]) map[String(w[0]).toLowerCase()] = i;
+          });
+        }
+        return map;
+      }
+      function sortPalaceRoute(route, topic) {
+        var map = palaceDirectoryIndex(topic);
+        route.sort(function (a, b) {
+          var ia = map.hasOwnProperty(a.id) ? map[a.id] : 9999;
+          var ib = map.hasOwnProperty(b.id) ? map[b.id] : 9999;
+          return ia - ib;
+        });
+        return route;
+      }
       function buildPalaceBoard(scene, sceneIndex, onBlank, route) {
         var board = document.createElement("div");
         board.className = "palace";
@@ -3277,13 +3299,15 @@
           figure.appendChild(hint);
           topicPalaceScenes.appendChild(figure);
         });
+        sortPalaceRoute(palaceSpots, topic);
         applyPalaceHide(!!palaceState(topic).hide);
         sizePalaces();
         showPalaceResume(topic);
         updateKeepAwake();
       }
-      /* clockwise read-through; continues from the saved word when the last
-         route was left unfinished, and saves progress at every step */
+      /* 连读 follows word-directory / flashcard order (sortPalaceRoute).
+         Continues from the saved word when the last route was left unfinished,
+         and saves progress at every step. */
       function readPalaceRoute(route, loop) {
         if (!route.length || !palaceTopic) return;
         var topic = palaceTopic, st = palaceState(topic), start = 0;
@@ -3337,6 +3361,7 @@
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
         pvBoard = buildPalaceBoard(scenes[pvSceneIndex], pvSceneIndex, function () { stopPlayback(); }, pvRoute);
         pvWrap.appendChild(pvBoard);
+        sortPalaceRoute(pvRoute, palaceTopic);
         if (scenes.length > 1) {
           scenes.forEach(function (scene, i) {
             var b = document.createElement("button");

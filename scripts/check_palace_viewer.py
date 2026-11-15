@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Browser regression: memory-palace fullscreen viewer, saved progress, keep-awake.
+
+* tapping a blank part of the palace picture opens the viewer; only × closes it
+* portrait phone (coarse pointer): stage rotated 90° by CSS = landscape picture
+  filling the screen; landscape viewport (Android after native rotation): no CSS
+  rotation; desktop: large overlay
+* inside the viewer every card sits next to its dot inside the picture, cards
+  and dots call playClip(id), clockwise read / loop / hide-cards work
+* Android bridge: setPalaceViewer(true/false), setKeepScreenOn(true/false)
+* 点读要保存: last word, unfinished route, hide-cards, loop survive a reload; the
+  read-through resumes at the saved word; tapped words are marked visited
+Optional argv[1]: directory for *_viewer screenshots."""
+import json
+import sys
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+from chrome_path import CHROME_PATH
+
+ROOT = Path(__file__).resolve().parents[1]
+SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+raw = (ROOT / "assets/palace_scenes.js").read_text(encoding="utf-8")
+DATA = json.loads(raw[raw.index("{"):raw.rstrip().rstrip(";").rindex("}") + 1])
+TOPIC5 = next(n for n, t in DATA.items() if t.get("topicNo") == 5)
+MULTI = next((n for n, t in DATA.items() if len(t["scenes"]) > 1), None)
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
+Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/"
+
+BRIDGE = """window.__bridge = [];
+window.EPAndroid = {
+  setPalaceViewer: function (v) { window.__bridge.push(['viewer', !!v]); },
+  setKeepScreenOn: function (v) { window.__bridge.push(['awake', !!v]); }
+};"""
+STUB = """() => {
+  window.__clips = [];
+  window.__origClip = playClip;
+  playClip = function (id, el) { window.__clips.push(id); return window.__origClip(id, el); };
+  /* silent, fast clip so chains run deterministically */
+  playOne = function (id, done) { window.__clips.push('one:' + id); setTimeout(done, 30); };
+}"""
+
+def open_topic(page, name):
+    page.evaluate("""(name) => openTopicCollection(TOPIC_RECORDS.find(t => t.group.name === name))""", name)
+    page.wait_for_timeout(250)
+
+def blank_point(page, sel):
+    """screen point on a picture where nothing but the picture is hit"""
+    return page.evaluate("""(sel) => {
+      const b = document.querySelector(sel);
+      if (!b.closest('#palace-viewer')) b.scrollIntoView({block: 'center', behavior: 'instant'});
+      const r = b.getBoundingClientRect();
+      for (let fy = .5; fy < .98; fy += .04) for (let fx = .5; fx < .98; fx += .03) {
+        for (const sx of [1, -1]) {
+          const x = r.left + r.width * (sx > 0 ? fx : 1 - fx), y = r.top + r.height * fy;
+          if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) continue;
+          const el = document.elementFromPoint(x, y);
+          if (el === b || (el && el.classList.contains('palace-bg') && el.parentNode === b)) return [x, y];
+        }
+      }
+      return null;
+    }""", sel)
+
+def viewer_geometry(page):
+    return page.evaluate("""() => {
+      const board = document.querySelector('#palace-viewer .palace');
+      const br = board.getBoundingClientRect();
+      const out = {board: [br.left, br.top, br.width, br.height], far: [], outside: [], overlaps: 0,
+                   rotated: document.getElementById('palace-viewer').classList.contains('pv-rotated'),
+                   vw: innerWidth, vh: innerHeight, spots: 0};
+      const rects = [], ids = [];
+      document.querySelectorAll('#palace-viewer .palace-spot').forEach(s => {
+        out.spots++;
+        const d = s.querySelector('.palace-dot').getBoundingClientRect();
+        const c = s.querySelector('.palace-card').getBoundingClientRect();
+        const cx = d.left + d.width / 2, cy = d.top + d.height / 2;
+        const dx = Math.max(c.left - cx, 0, cx - c.right), dy = Math.max(c.top - cy, 0, cy - c.bottom);
+        if (Math.hypot(dx, dy) > 18) out.far.push(s.dataset.a + ':' + Math.round(Math.hypot(dx, dy)));
+        if (c.left < br.left - 1 || c.right > br.right + 1 || c.top < br.top - 1 || c.bottom > br.bottom + 1)
+          out.outside.push(s.dataset.a);
+        rects.push(c); ids.push(s.dataset.a);
+      });
+      for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) {
+          out.overlaps++; out.pairs = (out.pairs || []).concat([ids[i] + '/' + ids[j]]); }
+      }
+      return out;
+    }""")
+
+def check_viewer_inside(page, label, expect_rotated):
+    g = viewer_geometry(page)
+    assert g["rotated"] == expect_rotated, (label, g)
+    x, y, w, h = g["board"]
+    long_side, short_side = (h, w) if expect_rotated else (w, h)
+    assert abs(long_side / short_side - 16 / 9) < 0.03, (label, g["board"])
+    # the picture fills the screen's long edge (or its short edge, letterboxed)
+    screen_long = max(g["vw"], g["vh"]); screen_short = min(g["vw"], g["vh"])
+    assert long_side >= screen_long - 2 or short_side >= screen_short - 2, (label, g)
+    assert not g["far"], (label, "cards away from dots", g["far"])
+    assert not g["outside"], (label, "cards clipped", g["outside"])
+    print(f"  {label}: board {round(w)}x{round(h)} rotated={g['rotated']} spots={g['spots']} overlapping pairs={g['overlaps']} {g.get('pairs') or ''}")
+    return g
+
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=True)
+
+        # ---------- portrait phone, Android app (bridge present) ----------
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
+                                  is_mobile=True, has_touch=True)
+        ctx.add_init_script(BRIDGE)
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.goto(url, wait_until="domcontentloaded")
+        page.evaluate("() => localStorage.removeItem('english_palace_state_v1')")
+        page.locator("#tab-words").click()
+        page.evaluate(STUB)
+        open_topic(page, TOPIC5)
+        page.wait_for_function("() => [...document.querySelectorAll('#topic-palace .palace-bg')].every(i => i.complete)")
+        assert page.evaluate("__keepAwake().on"), "keep-awake while palace on screen"
+        assert ["awake", True] in page.evaluate("__bridge"), page.evaluate("__bridge")
+        pt = blank_point(page, "#topic-palace .palace")
+        assert pt, "no blank point on picture"
+        page.mouse.click(*pt)
+        page.wait_for_timeout(300)
+        assert page.locator("#palace-viewer").is_visible(), "blank tap opens the viewer"
+        assert ["viewer", True] in page.evaluate("__bridge"), "Android asked for landscape"
+        g = check_viewer_inside(page, "390x844 portrait phone (CSS landscape)", True)
+        # blank tap inside the viewer does not close it; only × does
+        vpt = blank_point(page, "#palace-viewer .palace")
+        page.mouse.click(*vpt)
+        page.wait_for_timeout(150)
+        assert page.locator("#palace-viewer").is_visible(), "blank tap must not close the viewer"
+        # tap a card and a dot inside the rotated viewer
+        first = DATA[TOPIC5]["scenes"][0]["hotspots"]
+        page.evaluate("() => { __clips.length = 0; }")
+        page.locator(f'#palace-viewer .palace-spot[data-a="{first[0]["id"]}"] .palace-card').click()
+        page.locator(f'#palace-viewer .palace-spot[data-a="{first[1]["id"]}"] .palace-dot').click()
+        clips = [c for c in page.evaluate("__clips") if not c.startswith("one:")]
+        assert clips == [first[0]["id"], first[1]["id"]], clips
+        assert page.evaluate("Object.keys(visitedWords).length") >= 1
+        if SHOTS:
+            SHOTS.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(SHOTS / "palace_05_mobile390_portrait_viewer.png"))
+        # clockwise read-through in the viewer resumes at the saved word (first[1])
+        page.evaluate("() => { __clips.length = 0; }")
+        page.locator("#pv-once").click()
+        page.wait_for_timeout(120 + 470 * 3)
+        played = [c[4:] for c in page.evaluate("__clips") if c.startswith("one:")]
+        ids = [h["id"] for h in first]
+        assert played and played[0] == ids[1] and played == ids[1:1 + len(played)], played
+        page.wait_for_function("() => !document.getElementById('pv-once').classList.contains('on')", timeout=30000)
+        st = page.evaluate("() => JSON.parse(localStorage.getItem('english_palace_state_v1'))")[TOPIC5]
+        assert st["resume"] is False and st["last"] == ids[-1] and st["loop"] is False, st
+        # loop + hide-cards inside the viewer
+        page.locator("#pv-loop").click()
+        page.wait_for_timeout(200)
+        assert page.locator("#pv-loop.on").count() == 1
+        page.locator("#pv-hide").check()
+        page.wait_for_timeout(350)
+        assert page.evaluate("getComputedStyle(document.querySelector('#palace-viewer .palace-card')).opacity") == "0"
+        page.locator("#pv-loop").click()  # stop
+        page.locator("#pv-hide").uncheck()
+        # Android after the native rotation: landscape viewport, no CSS rotation
+        page.set_viewport_size({"width": 844, "height": 390})
+        page.wait_for_timeout(300)
+        check_viewer_inside(page, "844x390 Android after rotation", False)
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_android_landscape_viewer.png"))
+        page.set_viewport_size({"width": 390, "height": 844})
+        page.wait_for_timeout(200)
+        page.locator("#pv-close").click()
+        page.wait_for_timeout(200)
+        assert not page.locator("#palace-viewer").is_visible()
+        assert page.evaluate("__bridge").count(["viewer", False]) >= 1, "Android orientation restored"
+        assert page.locator("#topic-palace").is_visible()
+        # every palace topic: viewer geometry in portrait phone
+        for name in DATA:
+            open_topic(page, name)
+            for si in range(len(DATA[name]["scenes"])):
+                page.evaluate("(i) => openPalaceViewer(i)", si)
+                page.wait_for_function("() => [...document.querySelectorAll('#palace-viewer .palace-bg')].every(i => i.complete)")
+                page.evaluate("() => window.dispatchEvent(new Event('resize'))")
+                page.wait_for_timeout(120)
+                check_viewer_inside(page, f"{name} scene {si + 1} @390 portrait", True)
+                page.evaluate("() => closePalaceViewer()")
+        # 点读要保存: state survives a reload
+        open_topic(page, TOPIC5)
+        page.locator("#topic-palace-hide").check()
+        third = first[2]["id"]
+        page.locator("#topic-palace-hide").uncheck()
+        page.locator(f'#topic-palace .palace-spot[data-a="{third}"] .palace-dot').dispatch_event("click")
+        page.locator("#topic-palace-hide").check()
+        page.reload(wait_until="domcontentloaded")
+        page.locator("#tab-words").click()
+        page.evaluate(STUB)
+        open_topic(page, TOPIC5)
+        assert page.locator("#topic-palace-hide").is_checked(), "hide-cards restored"
+        assert page.locator("#topic-palace.hide-cards").count() == 1
+        assert page.locator(f'#topic-palace .palace-spot.palace-last[data-a="{third}"]').count() == 1
+        note = page.locator("#topic-palace-resume").inner_text()
+        assert first[2]["word"] in note and "继续" in note, note
+        assert page.evaluate("(k) => !!visitedWords[WORD_CARD_BY_ID[k]._resumeKey]", third)
+        page.evaluate("() => { __clips.length = 0; }")
+        page.locator("#topic-palace-once").click()
+        page.wait_for_timeout(200)
+        played = [c[4:] for c in page.evaluate("__clips") if c.startswith("one:")]
+        assert played and played[0] == third, played
+        page.evaluate("() => stopPlayback()")
+        print("  saved state restored after reload:", note)
+        # leaving the topic releases keep-awake
+        page.evaluate("() => closeTopicCollection()")
+        page.wait_for_timeout(100)
+        assert not page.evaluate("__keepAwake().on")
+        assert page.evaluate("__bridge")[-1] == ["awake", False], page.evaluate("__bridge")[-3:]
+        assert not errors, errors
+        ctx.close()
+
+        # ---------- portrait phone browser / WeChat web-view (no bridge) ----------
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
+                                  is_mobile=True, has_touch=True,
+                                  user_agent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile MicroMessenger/8.0.50 miniProgram")
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#tab-words").click()
+        page.evaluate(STUB)
+        open_topic(page, TOPIC5)
+        page.evaluate("() => openPalaceViewer(0)")
+        page.wait_for_function("() => [...document.querySelectorAll('#palace-viewer .palace-bg')].every(i => i.complete)")
+        page.wait_for_timeout(200)
+        check_viewer_inside(page, "390x844 WeChat web-view (CSS landscape)", True)
+        assert page.evaluate("!document.fullscreenElement"), "WeChat: no Fullscreen API call"
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_wechat390_portrait_viewer.png"))
+        page.locator("#pv-close").click()
+        assert not errors, errors
+        ctx.close()
+
+        # ---------- desktop ----------
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#tab-words").click()
+        page.evaluate(STUB)
+        open_topic(page, TOPIC5)
+        pt = blank_point(page, "#topic-palace .palace")
+        page.mouse.click(*pt)
+        page.wait_for_function("() => [...document.querySelectorAll('#palace-viewer .palace-bg')].every(i => i.complete)")
+        page.wait_for_timeout(300)
+        g = check_viewer_inside(page, "1280x800 desktop overlay", False)
+        assert g["board"][2] >= 1270, g
+        if SHOTS:
+            page.screenshot(path=str(SHOTS / "palace_05_desktop_viewer.png"))
+        if MULTI:
+            page.evaluate("() => closePalaceViewer()")
+            open_topic(page, MULTI)
+            page.evaluate("() => openPalaceViewer(0)")
+            page.wait_for_timeout(200)
+            assert page.locator("#pv-scenes button").count() == len(DATA[MULTI]["scenes"])
+            page.locator("#pv-scenes button").nth(1).click()
+            page.wait_for_timeout(200)
+            assert page.evaluate("document.querySelector('#palace-viewer .palace').dataset.scene") == DATA[MULTI]["scenes"][1]["id"]
+        page.locator("#pv-close").click()
+        assert not page.locator("#palace-viewer").is_visible()
+        assert not errors, errors
+        browser.close()
+    print("PASS palace viewer: blank tap opens, only × closes, CSS landscape on portrait phones, "
+          "native landscape via Android bridge, cards/dots/chain/loop/hide in viewer, "
+          "saved progress + hide/loop restored after reload, keep-awake on/off")
+finally:
+    server.shutdown()

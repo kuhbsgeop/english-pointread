@@ -44,7 +44,7 @@ try:
             };
         }""")
         assert result == {"count":59,"idsMatch":True,"marksMatch":True,
-            "gap":330,"loop":False,"fullCardRetained":True,"sceneRetained":True},result
+            "gap":1500,"loop":False,"fullCardRetained":True,"sceneRetained":True},result
         assert "停止" in page.locator("#topic-detail-once").inner_text()
         before=page.evaluate("playToken")
         page.locator("#topic-detail-once").click()

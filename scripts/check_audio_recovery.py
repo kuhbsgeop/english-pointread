@@ -58,17 +58,20 @@ def main():
             page.evaluate("""() => {
               fetch=window._oldFetch;ensureCtx=()=>null;
               playViaElement=window._oldElement;
-              window._savedPlay=player.play;window._savedLoad=player.load;
+              /* 2026-11-15: the retry runs on a brand-new <audio> element, so
+                 deny play() on the prototype: first try + one retry = 2. */
+              const P=HTMLMediaElement.prototype;
+              window._savedPlay=P.play;window._savedLoad=P.load;
               window._attempts=0;
-              player.play=()=>{window._attempts++;return Promise.reject(Error('NotAllowedError'))};
-              player.load=()=>{};
+              P.play=function(){window._attempts++;return Promise.reject(Error('NotAllowedError'))};
+              P.load=function(){};
               playClip('unavailable_clip',null);
             }""")
             page.wait_for_timeout(300)
             assert page.evaluate("window._attempts")==2
             assert page.locator("#audio-playback-notice").is_visible()
             page.evaluate("""() => {
-              player.play=window._savedPlay;player.load=window._savedLoad;
+              HTMLMediaElement.prototype.play=window._savedPlay;HTMLMediaElement.prototype.load=window._savedLoad;
               ensureCtx=window._oldCtx;
               playViaElement=window._oldElement;
             }""")

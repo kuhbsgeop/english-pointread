@@ -4,6 +4,13 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.content.pm.ActivityInfo;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -22,6 +29,61 @@ public final class MainActivity extends Activity {
     private UpdateManager updater;
     private AudioDownloadManager audioDownloads;
     private android.widget.Button downloadButton;
+    private boolean palaceViewerOpen = false;
+    private boolean keepScreenOn = false;
+
+    /**
+     * Small page bridge (window.EPAndroid): the memory-palace viewer asks for a
+     * landscape, immersive Activity while it is open, and the page asks to keep
+     * the screen on while the palace or a read-through is on screen. Only
+     * pages on the app's own origin are ever loaded in this WebView.
+     */
+    private final class PageBridge {
+        @JavascriptInterface
+        public void setPalaceViewer(boolean open) {
+            runOnUiThread(() -> applyPalaceViewer(open));
+        }
+
+        @JavascriptInterface
+        public void setKeepScreenOn(boolean on) {
+            runOnUiThread(() -> applyKeepScreenOn(on));
+        }
+    }
+
+    private void applyPalaceViewer(boolean open) {
+        palaceViewerOpen = open;
+        setRequestedOrientation(open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        applyImmersive(open);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void applyImmersive(boolean immersive) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller == null) return;
+            if (immersive) {
+                controller.hide(WindowInsets.Type.systemBars());
+                controller.setSystemBarsBehavior(
+                        WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            } else {
+                controller.show(WindowInsets.Type.systemBars());
+            }
+        } else {
+            View decor = getWindow().getDecorView();
+            decor.setSystemUiVisibility(immersive
+                    ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                    : View.SYSTEM_UI_FLAG_VISIBLE);
+        }
+    }
+
+    private void applyKeepScreenOn(boolean on) {
+        keepScreenOn = on;
+        if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +108,7 @@ public final class MainActivity extends Activity {
         // 连续朗读由网页内的播放按钮控制，不在页面启动时自动播放。
         settings.setMediaPlaybackRequiresUserGesture(false);
 
+        webView.addJavascriptInterface(new PageBridge(), "EPAndroid");
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -237,7 +300,8 @@ public final class MainActivity extends Activity {
     public void onBackPressed() {
         // 优先关掉卡片翻页层，而不是误退出学习。
         webView.evaluateJavascript(
-                "(function(){var p=document.getElementById('pager');" +
+                "(function(){if(typeof closePalaceViewer==='function'&&closePalaceViewer())return 'pager';" +
+                "var p=document.getElementById('pager');" +
                 "if(p&&!p.hidden&&typeof closePager==='function'){closePager();return 'pager';}" +
                 "return 'none';})()",
                 result -> {
@@ -246,6 +310,23 @@ public final class MainActivity extends Activity {
                     else finish();
                 }
         );
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && palaceViewerOpen) applyImmersive(true);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) {
+            webView.onResume();
+            webView.resumeTimers();
+        }
+        applyKeepScreenOn(keepScreenOn);
+        if (palaceViewerOpen) applyImmersive(true);
     }
 
     @Override

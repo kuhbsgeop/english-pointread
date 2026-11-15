@@ -13,7 +13,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 
 try:
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+        browser = pw.chromium.launch(headless=True, channel=__import__("os").environ.get("PLAYWRIGHT_CHROME_CHANNEL") or None)
         for width in (320, 390, 768):
             page = browser.new_page(viewport={"width": width, "height": 844})
             errors = []

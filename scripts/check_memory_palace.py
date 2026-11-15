@@ -98,6 +98,38 @@ try:
                             ((r.top + r.height / 2) - board.top) / board.height * 100];
                 }""", first["id"])
                 assert abs(pos[0] - first["x"]) < 0.6 and abs(pos[1] - first["y"]) < 0.8, (name, pos, first)
+                # every card hugs its dot (short connector) and stays inside the picture
+                tight = page.evaluate("""() => [...document.querySelectorAll('#topic-palace .palace')].flatMap(board => {
+                    const b = board.getBoundingClientRect();
+                    return [...board.querySelectorAll('.palace-spot')].map(spot => {
+                        const c = spot.querySelector('.palace-card').getBoundingClientRect();
+                        const d = spot.querySelector('.palace-dot').getBoundingClientRect();
+                        const cx = d.left + d.width / 2, cy = d.top + d.height / 2;
+                        const cl = spot.classList;
+                        const gap = cl.contains('flip') ? c.top - cy : cl.contains('side-r') ? c.left - cx :
+                                    cl.contains('side-l') ? cx - c.right : cy - c.bottom;
+                        const side = cl.contains('side-r') || cl.contains('side-l');
+                        return {id: spot.dataset.a, gap: gap,
+                                inside: c.left >= b.left + 1 && c.right <= b.right - 1 &&
+                                        c.top >= b.top + 1 && c.bottom <= b.bottom + 1,
+                                overDot: side ? (cy >= c.top - 1 && cy <= c.bottom + 1) : (cx >= c.left - 1 && cx <= c.right + 1)};
+                    });
+                })""")
+                bad = [t for t in tight if not (0 < t["gap"] <= 18 and t["inside"] and t["overDot"])]
+                assert not bad, (name, width, bad[:5])
+                overlaps = page.evaluate("""() => [...document.querySelectorAll('#topic-palace .palace')].reduce((n, board) => {
+                    const rs = [...board.querySelectorAll('.palace-card')].map(c => c.getBoundingClientRect());
+                    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
+                        const a = rs[i], b = rs[j];
+                        if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) n++;
+                    }
+                    return n; }, 0)""")
+                pairs = page.evaluate("""() => { const out = []; document.querySelectorAll('#topic-palace .palace').forEach(board => {
+                    const cs = [...board.querySelectorAll('.palace-spot')].map(s => [s.dataset.a, s.querySelector('.palace-card').getBoundingClientRect()]);
+                    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) { const a = cs[i][1], b = cs[j][1];
+                        if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) out.push(cs[i][0] + '/' + cs[j][0]); } });
+                    return out; }""")
+                print(f"  {name} @{width}px: overlapping card pairs = {overlaps} {pairs}")
                 # card legibility: word text >= 12px
                 fs = page.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('#topic-palace .palace-card .p-word')).fontSize)""")
                 assert fs >= 12, (name, fs)
@@ -134,6 +166,11 @@ try:
                     page.locator("#topic-palace").scroll_into_view_if_needed()
                     page.locator("#topic-palace").screenshot(path=str(SHOTS / f"palace_{fname}_{tag}.png"))
                     page.screenshot(path=str(SHOTS / f"palace_{fname}_{tag}_page.png"), full_page=True)
+                    if width < 600:  # the 760px-wide picture scrolls sideways on phones
+                        page.evaluate("document.querySelectorAll('#topic-palace .palace-scroll').forEach(s => s.scrollLeft = s.scrollWidth)")
+                        page.wait_for_timeout(200)
+                        page.locator("#topic-palace").screenshot(path=str(SHOTS / f"palace_{fname}_{tag}_right.png"))
+                        page.evaluate("document.querySelectorAll('#topic-palace .palace-scroll').forEach(s => s.scrollLeft = 0)")
             page.evaluate("() => { playClip = window.__origClip; playChain = window.__origChain; }")
             assert not errors, errors
             page.close()

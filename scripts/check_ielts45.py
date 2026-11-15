@@ -45,9 +45,35 @@ def main():
         short = [name for name in ids if (AUDIO / (name + ".m4a")).is_file()
                  and (AUDIO / (name + ".m4a")).stat().st_size < 1024]
         assert not missing and not short, f"missing {missing[:6]}; short {short[:6]}"
-    with_ipa = sum(1 for g in data["groups"] for w in g["words"] if w[1])
+    with_ipa = sum(1 for g in data["groups"] for w in g["words"] if w[1].strip())
+    missing_ipa = [w[0] for g in data["groups"] for w in g["words"] if not w[1].strip()]
+    assert not missing_ipa, f"{len(missing_ipa)} IELTS words missing IPA, e.g. {missing_ipa[:10]}"
+    # Source TSV must also carry IPA for every vocabulary row, including
+    # baseline duplicates that the builder skips.
+    tsv_missing = []
+    for n, line in enumerate((ROOT / "data/ielts45_words.tsv").read_text(encoding="utf-8").splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        parts = [x.strip() for x in s.split("|")]
+        if len(parts) < 3 or not parts[2]:
+            tsv_missing.append(f"{parts[0]}:L{n}")
+    assert not tsv_missing, f"{len(tsv_missing)} TSV rows missing IPA, e.g. {tsv_missing[:10]}"
+    # Baseline WORD_GROUPS in index.html already show IPA; keep them complete.
+    page = index
+    base_missing = []
+    for name in ["WORD_GROUPS"] + [f"WORD_GROUPS_{i}" for i in range(2, 11)]:
+        match = re.search(r"\bvar\s+" + name + r"\s*=\s*\[", page)
+        assert match, name
+        seg = page[match.start():page.find("];", match.end()) + 2]
+        for en, ipa, zh, aid in re.findall(
+            r'\[\s*"([^"]+)"\s*,\s*"([^"]*)"\s*,\s*"([^"]*)"\s*,\s*"([^"]+)"\s*\]', seg
+        ):
+            if not ipa.strip():
+                base_missing.append(en)
+    assert not base_missing, f"baseline words missing IPA: {base_missing[:10]}"
     print(f"PASS: {619 + words} unique target words, {len(data['groups'])} categories, 19 new dialogues, 152 spoken lines, "
-          f"{len(ids)} new audio ids, every card has its own example, {with_ipa} words with IPA")
+          f"{len(ids)} new audio ids, every card has its own example, {with_ipa}/{words} words with IPA")
 
 
 if __name__ == "__main__":

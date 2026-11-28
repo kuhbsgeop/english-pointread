@@ -13,6 +13,7 @@ expected = {
     "assets/assets/ielts45.js": ROOT / "assets/ielts45.js",
     "assets/assets/topic_learning.js": ROOT / "assets/topic_learning.js",
     "assets/assets/sentence_patterns.js": ROOT / "assets/sentence_patterns.js",  # bundled since 1.0.21
+    "assets/assets/vocab60.js": ROOT / "assets/vocab60.js",
     "assets/assets/palace_scenes.js": ROOT / "assets/palace_scenes.js",  # 1.0.34 memory palace
 }
 for _scene in sorted((ROOT / "assets/scenes").glob("*.webp")):

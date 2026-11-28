@@ -27,13 +27,15 @@ def main():
             assert page.locator("#view-home").is_visible()
             all_topics=page.evaluate("""() => TOPIC_RECORDS.map(t=>({
                 n:t.group.words.length,
-                p:t.practice.deck.length,
-                ids:t.practice.deck.map(x=>x.wordId),
+                sub:!t.noSubstitution,
+                p:t.practice ? t.practice.deck.length : null,
+                ids:t.practice ? t.practice.deck.map(x=>x.wordId) : [],
                 words:t.group.words.map(x=>x[3])
               }))""")
-            assert len(all_topics)==59
-            assert sum(t["n"] for t in all_topics)==1386
-            assert all(t["n"]==t["p"] and t["ids"]==t["words"] for t in all_topics)
+            assert len(all_topics)==74
+            assert sum(t["n"] for t in all_topics)==1675
+            assert all((t["sub"] and t["p"]==t["n"] and t["ids"]==t["words"]) or
+                       (not t["sub"] and t["p"] is None) for t in all_topics)
             assert page.locator(".practice-auto-words,.practice-auto-qa").count()==0
             assert page.locator(".topic-section .practice-panel").count()==0
 
@@ -104,7 +106,7 @@ def main():
             assert len(probe["ids"])>=2*all_topics[0]["n"]
             page.evaluate("playChain=window._oldPlayChain;playClip=window._oldPlayClip;")
             assert not errors, errors
-            print("PASS 1386 distinct word expressions; ONE fixed card; horizontal swipe swaps words; blank reads all dialogue with 2s; single tap")
+            print("PASS 1675 distinct word expressions; ONE fixed card; horizontal swipe swaps words; blank reads all dialogue with 2s; single tap")
             ctx.close();browser.close()
     finally:
         srv.shutdown();srv.server_close()

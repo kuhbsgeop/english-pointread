@@ -59,8 +59,8 @@ def main():
                     scenes:cards.filter(c=>c._scenePrepared).length,
                     lazy,minimum,issues:issues.slice(0,12)};
             }""")
-            assert result["lazy"] and result["topicCount"]==59 and result["wordCount"]==1386, result
-            assert result["scenes"]==1386 and result["minimum"]>=6 and not result["issues"],result
+            assert result["lazy"] and result["topicCount"]==74 and result["wordCount"]==1675, result
+            assert result["scenes"]==1675 and result["minimum"]>=6 and not result["issues"],result
 
             page.evaluate("() => {showView('words');openTopicPager(TOPIC_RECORDS[0],'words',0);}")
             assert page.locator(".pager-slide").count()==14
@@ -97,7 +97,7 @@ def main():
             assert page.locator(".word-recall").count()==0
             assert not errors,errors
             context.close();browser.close()
-            print("PASS 59 topics, 1,386 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")
+            print("PASS 74 topics, 1,675 distinct spaced recorded scene dialogues, lazy startup, >=6 card gap")
             print("PASS every card displays its scene, blank/full/loop and topic chain all include scene audio, 1.5s dialogue boundary")
     finally:
         server.shutdown();server.server_close()

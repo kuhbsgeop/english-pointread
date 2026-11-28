@@ -80,10 +80,21 @@ def main():
     assert len(answer_ids) == 289
     assert all(aid.startswith("cwd") and aid.endswith("_2") for aid in answer_ids)
     vocab_dir = ROOT / "assets" / "audio" / "vocab60"
-    assert not list(ROOT.glob("assets/audio/vocab60/**/*.m4a")), "do not commit generated vocab60 audio"
-    if vocab_dir.exists():
-        tiny = [path.name for path in vocab_dir.glob("*.m4a") if path.stat().st_size < 1024]
-        assert not tiny, tiny
+    answer_dir = ROOT / "assets" / "audio" / "answers"
+    vocab_ids = [aid for aid in audio_ids if aid not in answer_ids]
+    vocab_files = {path.stem: path for path in vocab_dir.glob("*.m4a")} if vocab_dir.exists() else {}
+    missing_vocab = [aid for aid in vocab_ids if aid not in vocab_files]
+    extra_vocab = sorted(set(vocab_files) - set(vocab_ids))
+    missing_answers = [aid for aid in answer_ids if not (answer_dir / f"{aid}.m4a").is_file()]
+    tiny = [name for name, path in vocab_files.items() if path.stat().st_size < 1024]
+    tiny += [aid for aid in answer_ids if (answer_dir / f"{aid}.m4a").is_file()
+             and (answer_dir / f"{aid}.m4a").stat().st_size < 1024]
+    assert not missing_vocab and not extra_vocab and not missing_answers and not tiny, {
+        "missing_vocab": missing_vocab[:6],
+        "extra_vocab": extra_vocab[:6],
+        "missing_answers": missing_answers[:6],
+        "tiny": tiny[:6],
+    }
     browser_check(mod)
     print("PASS: 15 topics, 289 words, topics 1–59 unchanged, British spellings and audio paths")
 

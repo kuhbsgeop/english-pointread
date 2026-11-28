@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         assert license_info.locator('a').first.is_visible()
         page.locator('#pager-close').click()
         page.locator('#tab-words').click()
-        assert page.locator('#topic-directory-list .topic-link').count()==59
+        assert page.locator('#topic-directory-list .topic-link').count()==74
         page.locator('#tab-flashcards').click()
         assert page.locator('#flashcards').is_visible()
         assert page.locator('#tab-flashcards').get_attribute('aria-current')=='page'

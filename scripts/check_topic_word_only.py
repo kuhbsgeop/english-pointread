@@ -43,7 +43,7 @@ try:
                 sceneRetained:document.querySelector('#topic-detail-scene .card-dlg')._ids.length>0
             };
         }""")
-        assert result == {"count":59,"idsMatch":True,"marksMatch":True,
+        assert result == {"count":74,"idsMatch":True,"marksMatch":True,
             "gap":1500,"loop":False,"fullCardRetained":True,"sceneRetained":True},result
         assert "停止" in page.locator("#topic-detail-once").inner_text()
         before=page.evaluate("playToken")
@@ -68,7 +68,7 @@ try:
             activeCollectionTopic=selected;
             return good;
         }""")
-        assert len(coverage)==59 and all(coverage),coverage
+        assert len(coverage)==74 and all(coverage),coverage
         page.evaluate("() => { playChain = window.__originalChain; }")
         page.locator("#topic-detail-words .word-thumb").first.click()
         assert page.locator("#pager .word-card .card-dlg").count()>0
@@ -78,6 +78,6 @@ try:
         assert page.locator("#topic-directory").is_visible()
         assert not errors, errors
         browser.close()
-    print("PASS word-only topic directory: 59 topics, one-time/loop/stop, full card preserved")
+    print("PASS word-only topic directory: 74 topics, one-time/loop/stop, full card preserved")
 finally:
     server.shutdown()

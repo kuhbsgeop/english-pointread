@@ -1,0 +1,15 @@
+{
+  "topic": "03",
+  "revision": "v4",
+  "scene": "初夏晴朗的美式 bungalow 门前草坪与车道",
+  "issues": [
+    "info start/end gap 64.7% diag",
+    "warn start/end y low 41% 61%"
+  ],
+  "canvas": [
+    2560,
+    1440
+  ],
+  "nItems": 12,
+  "packagedAt": "2026-11-28 20:40 UTC+8"
+}

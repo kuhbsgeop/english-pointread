@@ -1,44 +1,37 @@
-主题03 日常名词：最终复现提示词 / v3
-说明：这是最终复现方案，不冒充每次API逐字历史。实际采用构图预布置→GenerateImage无词卡场景→少量同场景实物局部修整→脚本叠卡。原图与旧稿保留。无新增主题，无部署。
+# 主题03 日常名词：最终复现提示词 / v4
 
-生成一张16:9、2560×1440的统一写实插画：宽阔秋日社区公园，中央草坪留白。同一光源、材质、透视，物体与场景协调，不拼贴、不分格。先锁定以下官方目录及中文意思，再选实物。能直义就直义；否则使用中文同音/近音或已诚实标注的中文片段/情境联想，绝不使用英文发音谐音，不把局部对应说成整词完全同音。非人物主题不增加真人；主题03只有字义所需少量人物，不画一圈人。
+说明：这是 2026-11-28 20:40 UTC+8 重做的定稿复现提示词。实际流程是：按下列提示词 GenerateImage 生成无字底图（16:9，后放大到 2560×1440），人工审图后按实测坐标脚本叠加词卡与红点。旧版保留在同主题目录的上一版本文件夹中，未删除。未改生产 assets、仓库代码、音频，也未发布。
 
-空间先排物体本身而非只排空标签：顺时针倒U，从左下沿左侧上行，再上沿向右，再右侧下行；中心与底部中间宽敞留白。禁止路线交叉、明显横折、反复大上下峰。少量自然浅波允许。每件物品的顶缘先留出卡片和框下点空间，必要时调整支架/尺寸，不用移空标签掩盖错位。
+场景：初夏晴朗的美式 bungalow 门前草坪与车道
 
-按目录顺序的全部中文义→实物示例：
-| 顺序 | 英文 | 美式IPA | 中文 | 联想类型 | 当前实际画面 | 桥梁与局限 |
-|---|---|---|---|---|---|---|
-| 1 | man | mæn | 男人 | 直义 | 左下站立男人 | 词义就是男人。起点 y 约 39%，低于 60% 指导值。man→woman 先略下探再上升到 people。 |
-| 2 | woman | ˈwʊmən | 女人 | 直义 | 左上长椅读书女人 | 词义就是女人，与男士区分 |
-| 3 | people | ˈpiːpl | 人；人们 | 直义 | 远处三位游人 | 一群人，不是单独的男人/女人，也不是右下那对朋友 |
-| 4 | time | taɪm | 时间 | 情境直义 | 圆盘和三角晷针的日晷 | 圆形日晷盘与三角晷针提示时间。 |
-| 5 | day | deɪ | 天；日子 | 情境直义 | 板上的无字月历格，单格淡红标记 | 无文字月历格和单日标记提示“一天/日子”，不是普通空白告示牌。 |
-| 6 | water | ˈwɔtər | 水 | 直义 | 流动清水的喷泉 | 真实的水。本主题地标。 |
-| 7 | food | fuːd | 食物 | 直义 | 桌上的食物篮 | 已从近景改到喷泉与汽车之间的中景，food→car 下探由约 10 点减到约 5 点，仍有一次浅锯齿。 |
-| 8 | car | kɑr | 汽车 | 直义 | 红色汽车 | 真实的汽车 |
-| 9 | house | haʊs | 房子 | 直义 | 低矮单层小屋 | 低矮的单层小屋直义表达房子，不再依赖高屋顶形成路线峰。 |
-| 10 | job | dʒɑb | 工作（职业） | 情境直义 | 穿工装修剪绿篱的园丁 | 正在从事职业的人；与主题02「工作」的木工台区分 |
-| 11 | money | ˈmʌni | 钱 | 直义 | 右边打开的钱盒，露出纸币 | 真钱。钱盒已从朋友前方抬到野餐篮与两位朋友之间，盒盖明显高于朋友头顶，money→friend 的纵向回收已消除。钱盒偏草坪中央（约 x=69%），所以 job→money 会先向左再接到 friend，这是仍存的横向折返。 |
-| 12 | friend | frend | 朋友 | 直义 | 右下并坐交谈的两位朋友 | 两个真人朋友，与散步的那群人、园丁都分开；头顶低于钱盒上沿，是右臂末端最低处。 |
+## 生成提示词正文
 
-实际物体布局（画幅百分比，cx/顶缘/主体锚点；最终应以真实生成图重新量测）：
-1. man: 8.3 / 62.5 / 76 — 左下站立男人
-2. woman: 11.2 / 41 / 49 — 左上长椅读书女人
-3. people: 19 / 24 / 34 — 远处三位游人
-4. time: 29.5 / 27 / 35 — 圆盘和三角晷针的日晷
-5. day: 38.4 / 22.4 / 30 — 板上的无字月历格，单格淡红标记
-6. water: 49.7 / 22 / 31 — 流动清水的喷泉
-7. food: 60.8 / 26.6 / 31 — 桌上的食物篮
-8. car: 72.1 / 24 / 33 — 红色汽车
-9. house: 87.5 / 18.8 / 31 — 低矮单层小屋
-10. job: 89.2 / 38.4 / 49 — 穿工装修剪绿篱的园丁
-11. money: 91.6 / 54.3 / 61 — 右边打开的钱盒，露出纸币
-12. friend: 90.3 / 76 / 88 — 右下并坐交谈的两位朋友
+Generate a single wide 16:9 realistic illustration of a bright early-summer Saturday morning in front of a modest cream craftsman bungalow. This is one unified scene, one sunlight, one perspective, one scale — not a collage, not a grid, not icons, not a toy diorama, not cinematic gloom.
 
-生成阶段不要画单词、音标、中文词卡、红点、箭头、UI、水印。场景生成后逐物检查有无缺物、多物、残影。局部细节只使用本主题原图同位置裁片重绘后柔边融合；少量同图修整必须实际移动物体并清理旧位，不只挪词框。
-后期叠卡：三行英文、美式IPA、中文；白底圆角；对应物正上方靠近、不遮物。红点统一红心直径15px、白边2.5px，外环顶距词框底6px，圆心距框底16px。红点绝不能作为物体热点；objectAnchor记录真实物体主体，labelDot记录框下点，两者分开。字体随空间局部缩放，优先不重叠；最终全尺寸审查。
-当前实际修整与保留项：
-- 已实质重建整座公园；女人在男人上方，钱盒移到右边并与园丁、朋友顺序下行；两位朋友再移至右下。
-- 日晷改成圆盘/三角晷针；day 的泛空牌改成无文字月历格；园丁有工装和修剪动作；钱盒内景用原图局部参考重新生成写实纸钞和硬币堆，避免误认为普通文件盒。
-- 钱盒框仅为避开园丁右臂向右偏67px，仍在钱盒上方，真实物体锚点没有跟着标签伪移。
-- 剩余自然浅波：上沿time/day/food/car/house物体顶缘有约3–8%高度差；无大横折或回到草坪中央。
+LIGHT AND COLOR (critical): late-morning high sun, clear bright blue sky with only a few small white clouds, vivid but natural colors, open unshaded lawn and driveway, short crisp shadows. Absolutely no autumn foliage, no orange or brown canopy, no heavy tree shade, no dusk, no overcast, no gray murk, no night, no dark corners dominating the frame. The whole picture must feel airy and high-key, like a sunny June day. Grass is lush green, the house is pale cream clapboard with a brick porch, concrete driveway is light gray, flowers are summer colors.
+
+CAMERA: standing at the street end of the front yard, slightly elevated three-quarter view looking toward the house, which sits clearly on the RIGHT half of the frame (a compact modest bungalow, not a mansion filling the entire background). A concrete driveway runs along the right. A simple wood fence and a strip of sidewalk occupy the left. The CENTER of the lawn and the middle of the driveway stay wide open and empty — no objects in the middle.
+
+Do not draw any text, letters, numbers, calendars with writing, logos, license-plate numbers, watermarks, UI, arrows, red dots, Chinese characters, or phonetic symbols. A calendar board may show a blank grid with one empty cell tinted light red, but no numerals or words. A clock or sundial may have marks but no numerals if possible; a simple sundial with a gnomon is preferred.
+
+People only where the story needs them, no extra pedestrians, no crowd.
+
+Place these 12 real objects so they naturally belong in this lived-in front yard (on grass, benches, planters, porch, driveway, hedge, a small table or crate — mixed supports, NOT identical little tables, NOT in a perfectly even horseshoe or a straight line). Follow a loose clockwise inverted U: start low-left, rise up the left, cross the back, come down the right, end low-right, gently curving inward at the end. Leave clear empty sky/space ABOVE each object for a later label. Objects should feel grown into the yard, slightly irregular in depth and height, like  a real Saturday morning, not a museum display.
+
+In directory order:
+
+1. man — a single adult man standing on the front-left lawn near the sidewalk, casual summer clothes, facing slightly into the yard. He is alone here.
+2. woman — a different woman sitting on a wooden garden bench along the left fence, mid-left, reading a blank-covered book. Clearly a woman, separated from the man.
+3. people — a small group of three other people standing and chatting further back along the left sidewalk near a mailbox, clearly a group, not the man, not the woman, not the later pair of friends.
+4. time — a real stone sundial with a triangular gnomon sitting on a low brick planter toward the back-left of the lawn.
+5. day — a standing wooden easel in a flower bed along the back, holding a blank monthly grid with no numbers or words, one cell gently marked in light red.
+6. water — a round stone birdbath or a small bubbling garden fountain with clearly visible clean water, along the back border, between the easel and the driveway.
+7. food — a picnic basket of real food (bread, fruit, a bottle) on a small wooden outdoor table at the back-right edge of the lawn, beside the driveway.
+8. car — a bright red compact car parked on the concrete driveway on the right, clearly a real automobile, angled slightly toward us.
+9. house — the cream craftsman bungalow itself, compact and fully readable as a house on the right: front porch, door, windows, gabled roof. It is the house of this scene, sitting behind/ beside the car, not a tiny model and not a huge wall filling the whole rear.
+10. job — a professional gardener in work overalls trimming a green hedge at the right side of the house, clearly doing a job, distinct from all other people.
+11. money — an open wooden cash box on a low crate or folding stool on the right lawn/driveway edge, slightly forward of the gardener, with clearly visible paper bills and coins inside.
+12. friend — two friends sitting together on a bench in the front-right, close and chatting, distinct from the group of people on the left and from the gardener. This is the end of the path, lowest on the right.
+
+No other major props. Keep the central lawn and the middle of the driveway empty and sunlit. Photorealistic, cohesive, bright, inviting. Horizontal 16:9.
+

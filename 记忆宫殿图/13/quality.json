@@ -1,0 +1,15 @@
+{
+  "topic": "13",
+  "revision": "v2",
+  "scene": "阳光下的市政戏水广场 / 喷泉戏水池",
+  "issues": [
+    "info start/end gap 41.2% diag"
+  ],
+  "canvas": [
+    2560,
+    1440
+  ],
+  "nItems": 15,
+  "packagedAt": "2026-11-28 20:55 UTC+8",
+  "labelFix": "t79u"
+}

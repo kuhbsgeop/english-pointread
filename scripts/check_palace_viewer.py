@@ -2,10 +2,10 @@
 """Browser regression: memory-palace fullscreen viewer, saved progress, keep-awake.
 
 * tapping a blank part of the palace picture opens the viewer; only × closes it
-* portrait phone (short side < 600px): stage rotated 90° by CSS = landscape
-  picture filling the screen; landscape viewport (Android after native
-  rotation) and tablets/iPad (short side ≥ 600px, any orientation): no CSS
-  rotation, image upright, fitted to the screen
+  (backdrop, Escape, and history back leave it open)
+* every portrait viewport, including iPad, CSS-rotates the stage 90° so the
+  picture is landscape and fills the screen; a landscape viewport stays upright
+* two-finger pinch zooms in from the fit size and cannot shrink below it
 * the corner control bar (连读 / 循环 / 隐藏词卡) starts expanded and collapses
   to one small toggle in the same corner; tapping the toggle expands it again
 * inside the viewer every card sits next to its dot inside the picture, cards
@@ -106,9 +106,8 @@ def check_viewer_inside(page, label, expect_rotated):
     long_side, short_side = max(w, h), min(w, h)
     assert abs(long_side / short_side - 16 / 9) < 0.03, (label, g["board"])
     # The 16:9 picture fills the viewport width or the viewport height
-    # (letterboxed on the other axis). Phone portrait uses CSS rotation, so
-    # the bounding box is tall; iPad portrait stays upright and letterboxes
-    # vertically; landscape/desktop stay upright too.
+    # (letterboxed on the other axis). Portrait viewports, including iPad,
+    # use CSS rotation, so the bounding box is tall. Landscape stays upright.
     assert w >= g["vw"] - 2 or h >= g["vh"] - 2, (label, g)
     assert not g["far"], (label, "cards away from dots", g["far"])
     assert not g["outside"], (label, "cards clipped", g["outside"])
@@ -141,6 +140,13 @@ try:
         assert page.locator("#palace-viewer").is_visible(), "blank tap opens the viewer"
         assert ["viewer", True] in page.evaluate("__bridge"), "Android asked for landscape"
         g = check_viewer_inside(page, "390x844 portrait phone (CSS landscape)", True)
+        # history back / browser back must not dismiss the locked viewer
+        page.evaluate("() => history.back()")
+        page.wait_for_timeout(200)
+        assert page.locator("#palace-viewer").is_visible(), "back must not close the viewer"
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(100)
+        assert page.locator("#palace-viewer").is_visible(), "Escape must not close the viewer"
         # blank tap inside the viewer does not close it; only × does
         vpt = blank_point(page, "#palace-viewer .palace")
         page.mouse.click(*vpt)
@@ -213,15 +219,43 @@ try:
         check_viewer_inside(page, "844x390 Android after rotation", False)
         if SHOTS:
             page.screenshot(path=str(SHOTS / "palace_05_android_landscape_viewer.png"))
-        # iPad / tablet: never CSS-rotate, follow the real orientation
+        # iPad portrait is CSS-rotated to landscape; iPad landscape stays upright.
         page.set_viewport_size({"width": 820, "height": 1180})
         page.wait_for_timeout(300)
-        check_viewer_inside(page, "820x1180 iPad portrait (no CSS rotation)", False)
+        check_viewer_inside(page, "820x1180 iPad portrait (CSS landscape)", True)
         if SHOTS:
             page.screenshot(path=str(SHOTS / "palace_05_ipad_portrait_820x1180_viewer.png"))
         page.set_viewport_size({"width": 1180, "height": 820})
         page.wait_for_timeout(300)
         check_viewer_inside(page, "1180x820 iPad landscape (no CSS rotation)", False)
+        # Pinch: cannot shrink past the fit size; pinch-out zooms in; pinch-in returns to 1.
+        def pinch(start, end):
+            page.evaluate("""([start, end]) => {
+              const el = document.getElementById('palace-viewer');
+              function touch(id, x, y) {
+                return new Touch({identifier: id, target: el, clientX: x, clientY: y,
+                  pageX: x, pageY: y, screenX: x, screenY: y});
+              }
+              function fire(type, points) {
+                const touches = points.map(p => touch(p[0], p[1], p[2]));
+                el.dispatchEvent(new TouchEvent(type, {bubbles: true, cancelable: true,
+                  touches: type === 'touchend' ? [] : touches, targetTouches: type === 'touchend' ? [] : touches,
+                  changedTouches: touches}));
+              }
+              fire('touchstart', start);
+              fire('touchmove', end);
+              fire('touchend', end);
+            }""", [start, end])
+        pinch([[1, 500, 400], [2, 680, 400]], [[1, 560, 400], [2, 620, 400]])
+        shrunk = page.evaluate("() => __palaceZoom()")
+        assert shrunk["scale"] == 1 and shrunk["panX"] == 0, shrunk
+        pinch([[1, 560, 400], [2, 640, 400]], [[1, 200, 400], [2, 980, 400]])
+        zoomed = page.evaluate("() => __palaceZoom()")
+        assert zoomed["scale"] > 2, zoomed
+        assert page.locator("#palace-viewer").is_visible(), "pinch must not close the viewer"
+        pinch([[1, 200, 300], [2, 980, 300]], [[1, 560, 300], [2, 620, 300]])
+        back = page.evaluate("() => __palaceZoom()")
+        assert back["scale"] == 1, back
         if SHOTS:
             page.screenshot(path=str(SHOTS / "palace_05_ipad_landscape_1180x820_viewer.png"))
         page.set_viewport_size({"width": 390, "height": 844})
@@ -332,8 +366,9 @@ try:
         assert not page.locator("#palace-viewer").is_visible()
         assert not errors, errors
         browser.close()
-    print("PASS palace viewer: blank tap opens, only × closes, CSS landscape on portrait phones, "
-          "no CSS rotation on iPad/tablets or landscape viewports, collapse/expand control bar, "
+    print("PASS palace viewer: blank tap opens, only × closes (not back or Escape), "
+          "CSS landscape on every portrait viewport including iPad, upright on landscape, "
+          "pinch zoom min scale is the fit size, collapse/expand control bar, "
           "native landscape via Android bridge, cards/dots/chain/loop/hide in viewer, "
           "saved progress + hide/loop restored after reload, keep-awake on/off")
 finally:

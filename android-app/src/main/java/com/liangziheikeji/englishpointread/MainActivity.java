@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.content.pm.ActivityInfo;
 import android.os.Build;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -31,6 +32,8 @@ public final class MainActivity extends Activity {
     private android.widget.Button downloadButton;
     private boolean palaceViewerOpen = false;
     private boolean keepScreenOn = false;
+    /** API 33+ callback object. Kept as Object so older devices never resolve the class. */
+    private Object palaceBackCallback;
 
     /**
      * Small page bridge (window.EPAndroid): the memory-palace viewer asks for a
@@ -52,9 +55,38 @@ public final class MainActivity extends Activity {
 
     private void applyPalaceViewer(boolean open) {
         palaceViewerOpen = open;
+        // Sensor landscape stays landscape when the phone is turned, and still
+        // flips between the two landscape directions. UNSPECIFIED restores the
+        // previous free orientation when the viewer closes.
         setRequestedOrientation(open ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams attrs = getWindow().getAttributes();
+            attrs.layoutInDisplayCutoutMode = open
+                    ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            getWindow().setAttributes(attrs);
+        }
         applyImmersive(open);
+        syncPalaceBackLock(open);
+    }
+
+    /** While the viewer is open, predictive back and the system back gesture do nothing. */
+    private void syncPalaceBackLock(boolean open) {
+        if (Build.VERSION.SDK_INT < 33) return;
+        if (open) {
+            if (palaceBackCallback != null) return;
+            android.window.OnBackInvokedCallback callback = new android.window.OnBackInvokedCallback() {
+                @Override public void onBackInvoked() { /* viewer stays open; only × closes it */ }
+            };
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
+            palaceBackCallback = callback;
+        } else if (palaceBackCallback != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(
+                    (android.window.OnBackInvokedCallback) palaceBackCallback);
+            palaceBackCallback = null;
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -107,6 +139,11 @@ public final class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         // 连续朗读由网页内的播放按钮控制，不在页面启动时自动播放。
         settings.setMediaPlaybackRequiresUserGesture(false);
+        // Page pinch-zoom is off. The palace viewer handles two-finger zoom itself
+        // and refuses to shrink the picture below its fit size.
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
 
         webView.addJavascriptInterface(new PageBridge(), "EPAndroid");
         webView.setWebChromeClient(new WebChromeClient());
@@ -297,11 +334,19 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        // Hardware and gesture-navigation back must not leave the palace viewer.
+        if (palaceViewerOpen && event.getKeyCode() == KeyEvent.KEYCODE_BACK) return true;
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        // 优先关掉卡片翻页层，而不是误退出学习。
+        if (palaceViewerOpen) return;
+        // 优先关掉卡片翻页层，而不是误退出学习。记忆宫殿全屏不在这里关。
         webView.evaluateJavascript(
-                "(function(){if(typeof closePalaceViewer==='function'&&closePalaceViewer())return 'pager';" +
-                "var p=document.getElementById('pager');" +
+                "(function(){var p=document.getElementById('pager');" +
                 "if(p&&!p.hidden&&typeof closePager==='function'){closePager();return 'pager';}" +
                 "return 'none';})()",
                 result -> {

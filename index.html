@@ -1040,18 +1040,23 @@
       .topic-palace-resume[hidden]{display:none!important;}
       .palace-spot.palace-last .palace-dot::before{opacity:1;box-shadow:0 0 0 3px rgba(255,214,0,.95),0 3px 8px rgba(0,0,0,.36);}
       .palace-scroll .palace{cursor:zoom-in;}
-      /* fullscreen viewer: CSS-rotate the stage 90° only on phone-sized
-         portrait viewports (short side < 600px). Tablets/iPad and already-
-         landscape views stay upright and follow the device orientation.
-         Android app: native landscape. Only × closes. */
-      html.pv-open,html.pv-open body{overflow:hidden!important;}
-      .palace-viewer{position:fixed;left:0;top:0;right:0;bottom:0;z-index:10050;background:#0d0f0e;overflow:hidden;
-        touch-action:none;-webkit-user-select:none;user-select:none;}
+      /* fullscreen viewer: any portrait viewport (phone, Android tablet, iPad)
+         is CSS-rotated 90° so the picture is landscape and fills the screen.
+         An already-landscape viewport stays upright. Android also locks the
+         Activity to sensor landscape; WeChat asks the mini program to lock
+         landscape. Only the × closes. Pinch scales the picture from the fit
+         size upward; it cannot shrink past that fit. */
+      html.pv-open,html.pv-open body{overflow:hidden!important;overscroll-behavior:none;}
+      .palace-viewer{position:fixed;left:0;top:0;z-index:10050;width:100%;height:100%;
+        height:100dvh;background:#0d0f0e;overflow:hidden;touch-action:none;
+        overscroll-behavior:none;-webkit-user-select:none;user-select:none;
+        -webkit-touch-callout:none;}
       .palace-viewer[hidden]{display:none!important;}
-      .pv-stage{position:absolute;left:0;top:0;transform-origin:0 0;}
-      .pv-board-wrap{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;}
-      .palace-viewer .palace{min-width:0!important;flex:none;border-radius:0;box-shadow:none;}
-      .palace-viewer .palace-bg{border-radius:0;}
+      .pv-stage{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;}
+      .pv-board-wrap{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
+        overflow:hidden;touch-action:none;}
+      .palace-viewer .palace{min-width:0!important;flex:none;border-radius:0;box-shadow:none;touch-action:none;}
+      .palace-viewer .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
       .pv-bar{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center;z-index:20;
         padding:4px;border-radius:14px;background:rgba(20,22,21,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
       .pv-bar-toggle{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border:0;border-radius:10px;
@@ -3280,10 +3285,24 @@
         img.src = palaceShownSrc(review, background);
         img.addEventListener("load", function () { sizePalaces(); pvLayout(); });
         board.appendChild(img);
-        board.addEventListener("click", function (e) {
+        /* A still finger opens the viewer (or stops playback inside it).
+           Hotspot buttons keep their own click. A drag is a scroll, not a tap. */
+        board.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          board._tap = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        });
+        board.addEventListener("pointerup", function (e) {
+          var tap = board._tap;
+          board._tap = null;
+          if (!tap || e.pointerId !== tap.id) return;
+          if (e.target && e.target.closest && e.target.closest("button")) return;
+          var dx = e.clientX - tap.x, dy = e.clientY - tap.y;
+          if (dx * dx + dy * dy > 100) return;
           e.stopPropagation();
+          if (pvSuppressClick) return;
           onBlank();
         });
+        board.addEventListener("pointercancel", function () { board._tap = null; });
         scene.hotspots.forEach(function (h) {
           var spot = document.createElement("div");
           spot.className = "palace-spot";
@@ -3397,28 +3416,33 @@
       wireToggle(document.getElementById("topic-palace-loop"), "↻ 宫殿循环", function () { readTopicPalace(true); });
 
       /* ---- fullscreen landscape viewer ----
-         CSS-rotate the stage 90° only when the viewport is portrait AND
-         phone-sized (short side < 600px). That covers WeChat and mobile
-         browsers that cannot lock orientation (including with rotation lock
-         on). Tablets and iPad — including iPadOS that reports as Mac
-         (maxTouchPoints > 0, pointer may not be "coarse") — stay upright
-         and follow the real orientation; an already-landscape phone
-         viewport (Android after native rotation, or a landscape browser)
-         is also left unrotated. Re-evaluated on resize / orientationchange.
-         Browsers may still use Fullscreen API + orientation.lock.
-         Only × closes (Android back key too). */
+         Every portrait viewport, including iPad and Android tablets, is
+         CSS-rotated 90° so the picture is landscape and fills the screen.
+         A landscape viewport (Android after the Activity locks, a rotated
+         phone, or a desktop window) stays upright. Re-evaluated on resize,
+         orientationchange, and visualViewport changes.
+         Android: Activity sensor-landscape + immersive, back is swallowed.
+         WeChat mini program: pageOrientation auto + resizable (iPad) and a
+         best-effort setPageOrientation lock. Fullscreen API is not used
+         inside WeChat or the Android shell.
+         Only × closes. Pinch zooms from the fit size; scale cannot go below 1. */
       var palaceViewer = document.getElementById("palace-viewer");
       var pvStage = document.getElementById("pv-stage");
       var pvWrap = document.getElementById("pv-board-wrap");
       var pvHide = document.getElementById("pv-hide");
       var pvScenes = document.getElementById("pv-scenes");
       var pvRoute = [], pvBoard = null, pvSceneIndex = 0;
+      var PV_MAX_SCALE = 4;
+      var pvScale = 1, pvPanX = 0, pvPanY = 0, pvLayoutKey = "";
+      var pvTouches = {}, pvGesture = null, pvSuppressClick = false;
+      var pvTrapOn = false, pvSwallowPop = false;
       function androidBridge(name, arg) {
         var b = window.EPAndroid;
         if (!b || typeof b[name] !== "function") return false;
         try { b[name](arg); return true; } catch (e) { return false; }
       }
       function pvRender() {
+        pvScale = 1; pvPanX = 0; pvPanY = 0; pvGesture = null;
         pvWrap.textContent = "";
         pvRoute = []; pvBoard = null;
         pvScenes.textContent = "";
@@ -3452,33 +3476,188 @@
         pvLayout();
         showPalaceResume(palaceTopic);
       }
-      function pvShouldRotate(vw, vh) {
-        /* Phone-sized portrait only. Do not use pointer:coarse / UA alone:
-           iPadOS may report as a Mac, and a tablet's short side is ≥ 600px. */
-        return vh > vw * 1.05 && Math.min(vw, vh) < 600;
+      function pvViewportBox() {
+        var vv = window.visualViewport;
+        return {
+          w: vv && vv.width ? vv.width : window.innerWidth,
+          h: vv && vv.height ? vv.height : window.innerHeight,
+          x: vv ? vv.offsetLeft : 0,
+          y: vv ? vv.offsetTop : 0
+        };
       }
+      function pvShouldRotate(vw, vh) {
+        /* Any portrait frame, including iPad. Landscape stays upright. */
+        return vh > vw * 1.05;
+      }
+      function pvApplyZoom() {
+        var boards = pvWrap.querySelectorAll(".palace");
+        var on = pvScale > 1.001 || pvPanX || pvPanY;
+        var transform = on ? "translate(" + pvPanX + "px," + pvPanY + "px) scale(" + pvScale + ")" : "";
+        for (var i = 0; i < boards.length; i++) {
+          boards[i].style.transformOrigin = "center center";
+          boards[i].style.transform = transform;
+        }
+      }
+      function pvClampZoom() {
+        if (pvScale < 1) pvScale = 1;
+        if (pvScale > PV_MAX_SCALE) pvScale = PV_MAX_SCALE;
+        if (pvScale <= 1) { pvScale = 1; pvPanX = 0; pvPanY = 0; return; }
+        var board = pvWrap.querySelector(".palace:not([hidden])");
+        if (!board) return;
+        var maxX = Math.max(0, (board.offsetWidth * pvScale - pvStage.clientWidth) / 2);
+        var maxY = Math.max(0, (board.offsetHeight * pvScale - pvStage.clientHeight) / 2);
+        if (pvPanX > maxX) pvPanX = maxX;
+        if (pvPanX < -maxX) pvPanX = -maxX;
+        if (pvPanY > maxY) pvPanY = maxY;
+        if (pvPanY < -maxY) pvPanY = -maxY;
+      }
+      function pvResetZoom() {
+        pvScale = 1; pvPanX = 0; pvPanY = 0; pvGesture = null;
+        pvApplyZoom();
+      }
+      /* Screen movement → stage-local movement. CSS rotate(90deg) maps
+         local (dx, dy) onto screen (-dy, dx), so invert with (sy, -sx). */
+      function pvLocalDelta(sx, sy) {
+        if (palaceViewer.classList.contains("pv-rotated")) return { x: sy, y: -sx };
+        return { x: sx, y: sy };
+      }
+      function pvTouchPos(id) { return pvTouches[id] || null; }
+      function pvSpan(a, b) {
+        var dx = a.x - b.x, dy = a.y - b.y;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+      function pvBeginGesture(touches) {
+        if (!touches || touches.length >= 2) {
+          var list = touches || [];
+          if (list.length < 2) { pvGesture = null; return; }
+          var a = pvTouchPos(list[0].identifier), b = pvTouchPos(list[1].identifier);
+          if (!a || !b) { pvGesture = null; return; }
+          pvGesture = {
+            type: "pinch", dist: Math.max(1, pvSpan(a, b)), scale: pvScale,
+            panX: pvPanX, panY: pvPanY, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2
+          };
+        } else if (touches.length === 1 && pvScale > 1) {
+          var one = pvTouchPos(touches[0].identifier);
+          if (!one) { pvGesture = null; return; }
+          pvGesture = { type: "pan", x: one.x, y: one.y, panX: pvPanX, panY: pvPanY };
+        } else {
+          pvGesture = null;
+        }
+      }
+      function pvMoveGesture(touches) {
+        if (!pvGesture) { pvBeginGesture(touches); return; }
+        if (pvGesture.type === "pinch" && touches.length >= 2) {
+          var a = pvTouchPos(touches[0].identifier), b = pvTouchPos(touches[1].identifier);
+          if (!a || !b) return;
+          var dist = Math.max(1, pvSpan(a, b));
+          var next = pvGesture.scale * (dist / pvGesture.dist);
+          if (next < 1) next = 1;
+          if (next > PV_MAX_SCALE) next = PV_MAX_SCALE;
+          var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          var d = pvLocalDelta(mx - pvGesture.mx, my - pvGesture.my);
+          pvScale = next;
+          pvPanX = pvGesture.panX + d.x;
+          pvPanY = pvGesture.panY + d.y;
+          pvClampZoom();
+          pvApplyZoom();
+          if (Math.abs(dist - pvGesture.dist) > 6 || Math.abs(mx - pvGesture.mx) > 6 || Math.abs(my - pvGesture.my) > 6)
+            pvSuppressClick = true;
+        } else if (pvGesture.type === "pan" && touches.length === 1) {
+          var p = pvTouchPos(touches[0].identifier);
+          if (!p) return;
+          var delta = pvLocalDelta(p.x - pvGesture.x, p.y - pvGesture.y);
+          pvPanX = pvGesture.panX + delta.x;
+          pvPanY = pvGesture.panY + delta.y;
+          pvClampZoom();
+          pvApplyZoom();
+          if (Math.abs(p.x - pvGesture.x) > 6 || Math.abs(p.y - pvGesture.y) > 6) pvSuppressClick = true;
+        }
+      }
+      function pvNoteTouches(list) {
+        for (var i = 0; i < list.length; i++) {
+          pvTouches[list[i].identifier] = { x: list[i].clientX, y: list[i].clientY };
+        }
+      }
+      function pvDropTouches(list) {
+        for (var i = 0; i < list.length; i++) delete pvTouches[list[i].identifier];
+      }
+      palaceViewer.addEventListener("touchstart", function (e) {
+        if (palaceViewer.hidden) return;
+        pvNoteTouches(e.changedTouches);
+        pvBeginGesture(e.touches);
+      }, { passive: true });
+      palaceViewer.addEventListener("touchmove", function (e) {
+        if (palaceViewer.hidden) return;
+        if (e.cancelable) e.preventDefault();
+        pvNoteTouches(e.changedTouches);
+        pvMoveGesture(e.touches);
+      }, { passive: false });
+      function pvEndTouches(e) {
+        pvDropTouches(e.changedTouches);
+        if (!e.touches || e.touches.length === 0) pvGesture = null;
+        else pvBeginGesture(e.touches);
+        if (pvSuppressClick) setTimeout(function () { pvSuppressClick = false; }, 500);
+      }
+      palaceViewer.addEventListener("touchend", pvEndTouches, { passive: true });
+      palaceViewer.addEventListener("touchcancel", pvEndTouches, { passive: true });
+      palaceViewer.addEventListener("gesturestart", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+      palaceViewer.addEventListener("gesturechange", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
+      palaceViewer.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      palaceViewer.addEventListener("click", function (e) {
+        if (!pvSuppressClick) return;
+        /* A pinch or pan must not fire a hotspot, but × and the corner bar stay tappable. */
+        var keep = e.target && e.target.closest && e.target.closest("#pv-close, #pv-bar");
+        pvSuppressClick = false;
+        if (keep) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
+      palaceViewer.addEventListener("wheel", function (e) {
+        if (palaceViewer.hidden || (!e.ctrlKey && !e.metaKey)) return;
+        e.preventDefault();
+        var next = pvScale * (e.deltaY < 0 ? 1.08 : 0.92);
+        if (next < 1) next = 1;
+        if (next > PV_MAX_SCALE) next = PV_MAX_SCALE;
+        pvScale = next;
+        pvClampZoom();
+        pvApplyZoom();
+      }, { passive: false });
       function pvLayout() {
         if (palaceViewer.hidden) return;
-        var vw = window.innerWidth, vh = window.innerHeight;
+        var box = pvViewportBox();
+        var vw = box.w, vh = box.h;
+        palaceViewer.style.left = box.x + "px";
+        palaceViewer.style.top = box.y + "px";
+        palaceViewer.style.width = vw + "px";
+        palaceViewer.style.height = vh + "px";
         var rotate = pvShouldRotate(vw, vh);
         var lw = rotate ? vh : vw, lh = rotate ? vw : vh;
         var turn = rotate ? "translateX(" + vw + "px) rotate(90deg)" : "none";
+        var sizeKey = Math.round(vw) + "x" + Math.round(vh) + (rotate ? "r" : "");
+        if (sizeKey !== pvLayoutKey) {
+          pvLayoutKey = sizeKey;
+          pvScale = 1; pvPanX = 0; pvPanY = 0; pvGesture = null;
+        }
         pvStage.style.width = lw + "px";
         pvStage.style.height = lh + "px";
         palaceViewer.classList.toggle("pv-rotated", rotate);
         var boards = pvWrap.querySelectorAll(".palace");
         if (boards.length) {
           var bw = Math.floor(Math.min(lw, lh * 16 / 9));
+          var bh = Math.round(bw * 9 / 16);
           /* measure in the stage's own (unrotated) frame, then turn it */
           pvStage.style.transform = "none";
           pvBoard = null;
           for (var b = 0; b < boards.length; b++) {
             boards[b].style.width = bw + "px";
+            boards[b].style.height = bh + "px";
             sizePalaceBoard(boards[b], bw);
             if (!boards[b].hidden) pvBoard = boards[b];
           }
         }
         pvStage.style.transform = turn;
+        pvClampZoom();
+        pvApplyZoom();
       }
       function revealPalaceScene(el) {
         if (!el || palaceViewer.hidden) return;
@@ -3494,33 +3673,84 @@
         for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle("on", j === pvSceneIndex);
         pvLayout();
       }
-      function enterLandscape() {
-        if (androidBridge("setPalaceViewer", true)) return;
-        if (inWeChat) return; // web-view: CSS-rotated stage
-        var el = palaceViewer;
-        var req = el.requestFullscreen || el.webkitRequestFullscreen;
-        if (!req) return;
-        function lock() {
+      function wechatMiniProgram() {
+        if (!inWeChat) return false;
+        if (window.__wxjs_environment === "miniprogram") return true;
+        return /miniProgram/i.test(navigator.userAgent);
+      }
+      /* web-view cannot call wx.* directly. invokeMiniProgramAPI is how the
+         injected bridge reaches mini program APIs; setPageOrientation is
+         best-effort and a no-op when WeChat rejects it. CSS rotation still
+         keeps a portrait frame showing a landscape picture. */
+      function wechatSetOrientation(orientation) {
+        if (!wechatMiniProgram()) return;
+        function invoke() {
+          var bridge = window.WeixinJSBridge;
+          if (!bridge || typeof bridge.invoke !== "function") return;
           try {
-            if (screen.orientation && screen.orientation.lock) {
-              var q = screen.orientation.lock("landscape");
-              if (q && q.catch) q.catch(function () {});
-            }
+            bridge.invoke("invokeMiniProgramAPI", {
+              name: "setPageOrientation",
+              arg: { orientation: orientation }
+            }, function () {});
           } catch (e) {}
-          setTimeout(pvLayout, 150);
         }
-        try {
-          var p = req.call(el);
-          if (p && p.then) p.then(lock, function () {});
-          else lock();
-        } catch (e) {}
+        if (window.WeixinJSBridge) invoke();
+        else document.addEventListener("WeixinJSBridgeReady", invoke, false);
+      }
+      function pvRelayoutSoon() {
+        pvLayout();
+        setTimeout(pvLayout, 80);
+        setTimeout(pvLayout, 280);
+        setTimeout(pvLayout, 700);
+      }
+      function enterLandscape() {
+        var native = androidBridge("setPalaceViewer", true);
+        if (!native) wechatSetOrientation("landscape");
+        if (!native && !inWeChat) {
+          var el = palaceViewer;
+          var req = el.requestFullscreen || el.webkitRequestFullscreen;
+          if (req) {
+            function lock() {
+              try {
+                if (screen.orientation && screen.orientation.lock) {
+                  var q = screen.orientation.lock("landscape");
+                  if (q && q.catch) q.catch(function () {});
+                }
+              } catch (e) {}
+              pvRelayoutSoon();
+            }
+            try {
+              var p = req.call(el);
+              if (p && p.then) p.then(lock, function () { pvRelayoutSoon(); });
+              else lock();
+            } catch (e) {}
+          }
+        }
+        pvRelayoutSoon();
       }
       function leaveLandscape() {
-        if (androidBridge("setPalaceViewer", false)) return;
-        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
-        var fs = document.fullscreenElement || document.webkitFullscreenElement;
-        var exit = document.exitFullscreen || document.webkitExitFullscreen;
-        if (fs && exit) { try { var q = exit.call(document); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+        var native = androidBridge("setPalaceViewer", false);
+        if (!native) {
+          wechatSetOrientation("portrait");
+          try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+          var fs = document.fullscreenElement || document.webkitFullscreenElement;
+          var exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (fs && exit) { try { var q = exit.call(document); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
+        }
+      }
+      function pvArmBackTrap() {
+        if (pvTrapOn) return;
+        try {
+          history.pushState({ epPalaceViewer: 1 }, "", location.href);
+          pvTrapOn = true;
+        } catch (e) {}
+      }
+      function pvReleaseBackTrap() {
+        if (!pvTrapOn) return;
+        pvTrapOn = false;
+        pvSwallowPop = true;
+        try { history.back(); } catch (e) { pvSwallowPop = false; return; }
+        setTimeout(function () { pvSwallowPop = false; }, 600);
       }
       function setPvBarCollapsed(collapsed) {
         var bar = document.getElementById("pv-bar");
@@ -3534,11 +3764,13 @@
         if (!palaceTopic) return;
         stopPlayback();
         pvSceneIndex = sceneIndex || 0;
+        pvLayoutKey = "";
         setPvBarCollapsed(false);
         palaceViewer.hidden = false;
         document.documentElement.classList.add("pv-open");
         applyPalaceHide(topicPalaceHide.checked);
         pvRender();
+        pvArmBackTrap();
         enterLandscape();
         updateKeepAwake();
       }
@@ -3547,9 +3779,16 @@
         stopPlayback();
         palaceViewer.hidden = true;
         document.documentElement.classList.remove("pv-open");
+        pvResetZoom();
+        pvLayoutKey = "";
         pvWrap.textContent = "";
         pvRoute = []; pvBoard = null;
         pvStage.style.transform = "none";
+        palaceViewer.style.left = "";
+        palaceViewer.style.top = "";
+        palaceViewer.style.width = "";
+        palaceViewer.style.height = "";
+        pvReleaseBackTrap();
         leaveLandscape();
         setTimeout(sizePalaces, 60);
         showPalaceResume(palaceTopic);
@@ -3557,6 +3796,7 @@
         return true;
       }
       window.closePalaceViewer = closePalaceViewer;
+      window.__palaceZoom = function () { return { scale: pvScale, panX: pvPanX, panY: pvPanY }; };
       document.getElementById("pv-close").addEventListener("click", function (e) {
         e.stopPropagation();
         closePalaceViewer();
@@ -3565,7 +3805,7 @@
         e.stopPropagation();
         setPvBarCollapsed(!document.getElementById("pv-bar").classList.contains("collapsed"));
       });
-      palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // only × closes
+      palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // backdrop / picture tap does not close
       wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { readPalaceRoute(pvRoute, false); });
       wireToggle(document.getElementById("pv-loop"), "↻ 循环", function () { readPalaceRoute(pvRoute, true); });
       function onPalaceHideChange(e) {
@@ -3576,7 +3816,18 @@
       pvHide.addEventListener("change", onPalaceHideChange);
       pvHide.parentNode.addEventListener("click", function (e) { e.stopPropagation(); });
       window.addEventListener("resize", function () { sizePalaces(); pvLayout(); });
-      window.addEventListener("orientationchange", function () { setTimeout(pvLayout, 250); });
+      window.addEventListener("orientationchange", pvRelayoutSoon);
+      if (window.visualViewport) {
+        visualViewport.addEventListener("resize", pvLayout);
+        visualViewport.addEventListener("scroll", pvLayout);
+      }
+      window.addEventListener("popstate", function () {
+        if (pvSwallowPop) { pvSwallowPop = false; return; }
+        if (palaceViewer.hidden) { pvTrapOn = false; return; }
+        /* Back, swipe-back, and hardware back inside the web-view stay on the viewer. */
+        pvTrapOn = false;
+        pvArmBackTrap();
+      });
 
       /* ---- keep the screen on while the palace is on screen or anything is
          reading: Screen Wake Lock (re-acquired after returning to the page),
@@ -4523,6 +4774,7 @@
         }
       }, true);
       document.addEventListener("keydown", function (e) {
+        if (!palaceViewer.hidden) return;
         if (!pagerState) return;
         if (e.key === "Escape") closePager();
         else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {

@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "英说点读",
-  "enablePullDownRefresh": false
+  "enablePullDownRefresh": false,
+  "disableScroll": true,
+  "pageOrientation": "auto"
 }

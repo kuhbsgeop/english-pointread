@@ -967,8 +967,11 @@
       @media(max-width:345px){.topic-words-grid{grid-template-columns:minmax(0,1fr);}}
       @media(prefers-reduced-motion:reduce){.topic-detail-actions .ctl{transition:none;}}
 
-      /* 2026-11-14 memory palace (topics 1-6): clean background photo + HTML red
-         dots and word cards positioned by percentage; tap = playClip(wordId). */
+      /* 2026-11-28 memory palace (topics 1-34): the review photo already has the
+         frozen cards and red dots. HTML adds transparent hits only — card.boxPx,
+         a 44px labelDot, and an objectAnchor disc — so a second card is never drawn.
+         Hits are percentages of the 16:9 picture and stay put when it scales,
+         scrolls, or the fullscreen stage rotates. */
       .topic-palace{margin:16px 0 8px;padding:14px 0 12px;border-radius:18px;
         border:1px solid var(--line);background:var(--surface);}
       .topic-palace[hidden]{display:none!important;}
@@ -988,55 +991,35 @@
       .palace-caption b{color:var(--accent);font-variant-numeric:tabular-nums;flex:none;}
       .palace-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
         padding:0 14px 4px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;}
-      /* Cards hug their red dot (short connector); layoutPalaceCards() flips a card
-         below its dot near the top edge and nudges it inward at the side edges. */
+      /* Hits sit on the picture itself. The spot wrapper does not make a box,
+         so each hit's percentages resolve against .palace (the image frame). */
       .palace{position:relative;width:100%;min-width:0;border-radius:14px;
         background:#ece6d6;box-shadow:0 6px 18px rgba(29,36,33,.14);user-select:none;
-        -webkit-user-select:none;-webkit-tap-highlight-color:transparent;--pw:1000px;--ph:562px;
-        --dotr:calc(max(10px,calc(var(--pw) * .00586)) / 2 + max(2px,calc(var(--pw) * .00098)));--link:5px;}
+        -webkit-user-select:none;-webkit-tap-highlight-color:transparent;--pw:1000px;--ph:562px;}
       .palace-bg{display:block;width:100%;height:auto;pointer-events:none;border-radius:14px;}
-      .palace-spot{position:absolute;width:0;height:0;z-index:2;}
-      .palace-dot{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;
-        padding:0;border:0;background:transparent;cursor:pointer;z-index:3;}
-      .palace-dot::before{content:"";position:absolute;left:50%;top:50%;
+      .palace-spot{display:contents;}
+      .palace-object{position:absolute;z-index:2;margin:0;padding:0;border:0;border-radius:50%;
+        background:transparent;transform:translate(-50%,-50%);cursor:pointer;}
+      .palace-dot{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;
+        padding:0;border:0;background:transparent;cursor:pointer;}
+      .palace-dot::before{content:"";position:absolute;left:50%;top:50%;opacity:0;
         width:max(10px,calc(var(--pw) * .00586));height:max(10px,calc(var(--pw) * .00586));
         transform:translate(-50%,-50%);border-radius:50%;background:#E53935;
         border:max(2px,calc(var(--pw) * .00098)) solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.36);}
+      .topic-palace.hide-cards .palace-dot::before,
+      .palace-viewer.hide-cards .palace-dot::before{opacity:1;}
       .palace-spot.playing .palace-dot::after{content:"";position:absolute;left:50%;top:50%;
         width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
         border:3px solid #E53935;animation:palace-ping 1s ease-out infinite;}
       @keyframes palace-ping{from{transform:scale(.6);opacity:1;}to{transform:scale(1.8);opacity:0;}}
-      .palace-card{position:absolute;left:0;bottom:calc(var(--dotr) + var(--link));
-        transform:translateX(calc(-50% + var(--nx,0px)));z-index:2;cursor:pointer;
-        min-width:max(46px,calc(var(--pw) * .0594));padding:max(3px,calc(var(--pw) * .0047)) max(6px,calc(var(--pw) * .0074));
-        border-radius:max(8px,calc(var(--pw) * .0078));background:rgba(255,255,255,.96);
-        border:1px solid #ddd9cc;box-shadow:0 3px 10px rgba(29,36,33,.18);
-        display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
-        font:inherit;color:#1d2421;transition:transform .15s,box-shadow .15s,opacity .2s;}
-      .palace-card::after{content:"";position:absolute;left:calc(50% - var(--nx,0px));top:100%;
-        width:2px;height:var(--link);margin-left:-1px;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.45);}
-      .palace.measuring .palace-card{transition:none!important;}
-      .palace-spot.flip .palace-card{bottom:auto;top:calc(var(--dotr) + var(--link));}
-      .palace-spot.flip .palace-card::after{top:auto;bottom:100%;}
-      .palace-spot.side-r .palace-card,.palace-spot.side-l .palace-card{bottom:auto;top:0;transform:translateY(-50%);}
-      .palace-spot.side-r .palace-card{left:calc(var(--dotr) + var(--link));}
-      .palace-spot.side-l .palace-card{left:auto;right:calc(var(--dotr) + var(--link));}
-      .palace-spot.side-r .palace-card::after,.palace-spot.side-l .palace-card::after{top:50%;width:var(--link);height:2px;margin:-1px 0 0;}
-      .palace-spot.side-r .palace-card::after{left:auto;right:100%;}
-      .palace-spot.side-l .palace-card::after{left:100%;}
-      .palace-spot.playing.side-r .palace-card,.palace-spot.playing.side-l .palace-card{transform:translateY(-50%) scale(1.06);}
-      .palace-card .p-word{font-size:max(12px,calc(var(--pw) * .0133));font-weight:800;line-height:1.12;}
-      .palace-card .p-ipa{font-size:max(10px,calc(var(--pw) * .0082));font-weight:600;color:#0e7a5f;line-height:1.25;white-space:nowrap;
-        font-family:"Lucida Grande","Segoe UI","Noto Sans","DejaVu Sans",sans-serif;}
-      .palace-card .p-zh{font-size:max(10px,calc(var(--pw) * .0082));font-weight:500;color:#4f5851;line-height:1.28;white-space:nowrap;}
-      .palace-spot.playing .palace-card{border-color:#E53935;
-        box-shadow:0 0 0 3px rgba(229,57,53,.35),0 8px 22px rgba(29,36,33,.22);transform:translateX(calc(-50% + var(--nx,0px))) scale(1.06);z-index:4;}
-      .palace-spot.playing{z-index:5;}
+      .palace-card{position:absolute;z-index:4;margin:0;padding:0;border:0;border-radius:10px;
+        background:transparent;cursor:pointer;box-sizing:border-box;}
+      .palace-spot.playing .palace-card{box-shadow:inset 0 0 0 3px #E53935, 0 0 0 2px rgba(229,57,53,.45);}
       .topic-palace.hide-cards .palace-card,.palace-viewer.hide-cards .palace-card{opacity:0;pointer-events:none;}
       .topic-palace-resume{margin:-4px 14px 10px;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.45;
         color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);}
       .topic-palace-resume[hidden]{display:none!important;}
-      .palace-spot.palace-last .palace-dot::before{box-shadow:0 0 0 3px rgba(255,214,0,.95),0 3px 8px rgba(0,0,0,.36);}
+      .palace-spot.palace-last .palace-dot::before{opacity:1;box-shadow:0 0 0 3px rgba(255,214,0,.95),0 3px 8px rgba(0,0,0,.36);}
       .palace-scroll .palace{cursor:zoom-in;}
       /* fullscreen viewer: CSS-rotate the stage 90° only on phone-sized
          portrait viewports (short side < 600px). Tablets/iPad and already-
@@ -1050,11 +1033,6 @@
       .pv-board-wrap{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;}
       .palace-viewer .palace{min-width:0!important;flex:none;border-radius:0;box-shadow:none;}
       .palace-viewer .palace-bg{border-radius:0;}
-      /* phone-sized viewer picture (≈690px wide): slightly more compact cards so
-         15 cards fit without covering each other; still ≥ 9.5px text */
-      .palace-viewer .palace.compact .palace-card{min-width:40px;padding:2px 5px;border-radius:7px;}
-      .palace-viewer .palace.compact .p-word{font-size:11.5px;}
-      .palace-viewer .palace.compact .p-ipa,.palace-viewer .palace.compact .p-zh{font-size:9.5px;}
       .pv-bar{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center;z-index:20;
         padding:4px;border-radius:14px;background:rgba(20,22,21,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
       .pv-bar-toggle{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border:0;border-radius:10px;
@@ -1256,10 +1234,10 @@
           <section id="topic-palace" class="topic-palace" hidden aria-label="记忆宫殿看图点读">
             <div class="topic-palace-head"><h3>记忆宫殿 · 看图点读</h3>
               <label class="topic-palace-hide"><input type="checkbox" id="topic-palace-hide"> 隐藏词卡自测</label></div>
-            <p class="topic-palace-purpose">每个物品用中文意思或谐音提示一个词，点红点或词卡听发音；点图片空白处全屏横屏查看，右上角 × 关闭；按顺时针路线连读。</p>
+            <p class="topic-palace-purpose">每个物品用中文意思或谐音提示一个词。点词卡、红点或物品听发音；点开图片空白处全屏查看，右上角 × 关闭。顺序连读按词目录走，词与词之间停 1.5 秒。</p>
             <p id="topic-palace-resume" class="topic-palace-resume" hidden></p>
             <div class="topic-palace-actions">
-              <button id="topic-palace-once" class="ctl" type="button">▶ 顺时针连读</button>
+              <button id="topic-palace-once" class="ctl" type="button">▶ 顺序连读</button>
               <button id="topic-palace-loop" class="ctl" type="button">↻ 宫殿循环</button>
             </div>
             <div id="topic-palace-scenes"></div>
@@ -1285,7 +1263,7 @@
         <div class="pv-bar" id="pv-bar">
           <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="true" aria-controls="pv-bar-tools" aria-label="收起控件">«</button>
           <div class="pv-bar-tools" id="pv-bar-tools">
-            <button id="pv-once" class="pv-btn" type="button">▶ 连读</button>
+            <button id="pv-once" class="pv-btn" type="button">▶ 顺序连读</button>
             <button id="pv-loop" class="pv-btn" type="button">↻ 循环</button>
             <label class="pv-hide"><input type="checkbox" id="pv-hide"> 隐藏词卡</label>
             <span id="pv-scenes" class="pv-scenes"></span>
@@ -1326,7 +1304,7 @@
     <script src="assets/ielts45.js?v=20261115-palace-136"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261115-palace-136"></script>
+    <script src="assets/palace_scenes.js?v=20261128-palace-137"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3036,7 +3014,8 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261115-palace-136";
+      var PALACE_ASSET_REVISION = "20261128-palace-137";
+      var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
       var topicPalaceHide = document.getElementById("topic-palace-hide");
@@ -3096,17 +3075,27 @@
         savePalaceState(topic, {last: id, scene: sceneIndex, resume: true});
         if (WORD_CARD_BY_ID[id]) markWordVisited(WORD_CARD_BY_ID[id]);
       }
+      function palaceShownSrc(review, background) {
+        var hide = topicPalace.classList.contains("hide-cards") || palaceViewer.classList.contains("hide-cards");
+        return ((hide && background) ? background : (review || background)) + "?v=" + PALACE_ASSET_REVISION;
+      }
       function applyPalaceHide(on) {
         topicPalace.classList.toggle("hide-cards", on);
         palaceViewer.classList.toggle("hide-cards", on);
         topicPalaceHide.checked = on;
         pvHide.checked = on;
+        var imgs = document.querySelectorAll(".palace-bg");
+        for (var i = 0; i < imgs.length; i++) {
+          var review = imgs[i].getAttribute("data-review");
+          var background = imgs[i].getAttribute("data-bg");
+          if (!review || !background) continue;
+          imgs[i].src = palaceShownSrc(review, background);
+        }
       }
       function sizePalaceBoard(board, w) {
         if (!w) return;
         board.style.setProperty("--pw", w + "px");
         board.style.setProperty("--ph", (w * 9 / 16) + "px");
-        layoutPalaceCards(board);
       }
       function sizePalaces() {
         if (topicPalace.hidden) return;
@@ -3227,10 +3216,14 @@
         board.setAttribute("data-scene", scene.id);
         var img = document.createElement("img");
         img.className = "palace-bg";
-        img.alt = (scene.location || "记忆宫殿") + "（无文字底图）";
+        img.alt = (scene.location || "记忆宫殿") + "，词卡绘在图上";
         img.width = 2560; img.height = 1440;
         img.decoding = "async";
-        img.src = scene.bgImage + "?v=" + PALACE_ASSET_REVISION;
+        var review = scene.reviewImage || scene.bgImage;
+        var background = scene.bgImage;
+        img.setAttribute("data-review", review);
+        img.setAttribute("data-bg", background);
+        img.src = palaceShownSrc(review, background);
         img.addEventListener("load", function () { sizePalaces(); pvLayout(); });
         board.appendChild(img);
         board.addEventListener("click", function (e) {
@@ -3240,29 +3233,48 @@
         scene.hotspots.forEach(function (h) {
           var spot = document.createElement("div");
           spot.className = "palace-spot";
-          spot.style.left = h.x + "%";
-          spot.style.top = h.y + "%";
           spot.setAttribute("data-a", h.id);
-          if (h.cardPos) spot.setAttribute("data-card-pos", h.cardPos);
-          var card = document.createElement("button");
-          card.type = "button";
-          card.className = "palace-card";
-          var word = document.createElement("span"); word.className = "p-word"; word.textContent = h.word;
-          var ipa = document.createElement("span"); ipa.className = "p-ipa"; ipa.textContent = h.ipa ? "/" + h.ipa + "/" : "";
-          var zh = document.createElement("span"); zh.className = "p-zh"; zh.textContent = h.zh || "";
-          card.appendChild(word); if (h.ipa) card.appendChild(ipa); card.appendChild(zh);
-          card.setAttribute("aria-label", h.word + " " + (h.zh || ""));
-          var dot = document.createElement("button");
-          dot.type = "button";
-          dot.className = "palace-dot";
-          dot.setAttribute("aria-label", "红点 " + h.word);
-          if (h.propNote) { dot.title = h.propNote; card.title = h.propNote; }
-          spot.appendChild(card); spot.appendChild(dot);
-          spot.addEventListener("click", function (e) {
+          function play(e) {
             e.stopPropagation();
             playClip(h.id, spot);
             notePalaceWord(palaceTopic, h.id, sceneIndex);
-          });
+          }
+          var label = h.word + (h.ipa ? " /" + h.ipa + "/" : "") + (h.zh ? " " + h.zh : "");
+          if (h.object) {
+            var obj = document.createElement("button");
+            obj.type = "button";
+            obj.className = "palace-object";
+            obj.style.left = h.object.x + "%";
+            obj.style.top = h.object.y + "%";
+            obj.style.width = h.object.w + "%";
+            obj.style.height = h.object.h + "%";
+            obj.setAttribute("aria-label", "物品 " + label);
+            if (h.propNote) obj.title = h.propNote;
+            obj.addEventListener("click", play);
+            spot.appendChild(obj);
+          }
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "palace-card";
+          if (h.card) {
+            card.style.left = h.card.x + "%";
+            card.style.top = h.card.y + "%";
+            card.style.width = h.card.w + "%";
+            card.style.height = h.card.h + "%";
+          }
+          card.setAttribute("aria-label", "词卡 " + label);
+          if (h.propNote) card.title = h.propNote;
+          card.addEventListener("click", play);
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "palace-dot";
+          dot.style.left = h.x + "%";
+          dot.style.top = h.y + "%";
+          dot.setAttribute("aria-label", "红点 " + label);
+          if (h.propNote) dot.title = h.propNote;
+          dot.addEventListener("click", play);
+          spot.appendChild(card);
+          spot.appendChild(dot);
           board.appendChild(spot);
           route.push({id: h.id, el: spot, scene: sceneIndex});
         });
@@ -3318,15 +3330,16 @@
         savePalaceState(topic, {loop: !!loop});
         var ids = route.map(function (s) { return s.id; });
         var els = route.map(function (s) { return s.el; });
-        playChain(ids, els, 420, {loop: loop, start: start, onStep: function (i) {
+        playChain(ids, els, PALACE_WORD_GAP_MS, {loop: loop, start: start, onStep: function (i) {
           notePalaceWord(topic, route[i].id, route[i].scene);
           var el = els[i];
-          if (palaceViewer.contains(el)) return;
-          try { el.scrollIntoView({block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth"}); } catch (e) {}
+          if (palaceViewer.contains(el)) { revealPalaceScene(el); return; }
+          var card = el.querySelector && el.querySelector(".palace-card");
+          try { (card || el).scrollIntoView({block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth"}); } catch (e) {}
         }, onDone: function () { savePalaceState(topic, {resume: false}); }});
       }
       function readTopicPalace(loop) { readPalaceRoute(palaceSpots, loop); }
-      wireToggle(document.getElementById("topic-palace-once"), "▶ 顺时针连读", function () { readTopicPalace(false); });
+      wireToggle(document.getElementById("topic-palace-once"), "▶ 顺序连读", function () { readTopicPalace(false); });
       wireToggle(document.getElementById("topic-palace-loop"), "↻ 宫殿循环", function () { readTopicPalace(true); });
 
       /* ---- fullscreen landscape viewer ----
@@ -3359,8 +3372,12 @@
         if (!data) return;
         var scenes = data.scenes.slice(0, 2);
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
-        pvBoard = buildPalaceBoard(scenes[pvSceneIndex], pvSceneIndex, function () { stopPlayback(); }, pvRoute);
-        pvWrap.appendChild(pvBoard);
+        scenes.forEach(function (scene, i) {
+          var board = buildPalaceBoard(scene, i, function () { stopPlayback(); }, pvRoute);
+          board.hidden = i !== pvSceneIndex;
+          pvWrap.appendChild(board);
+          if (i === pvSceneIndex) pvBoard = board;
+        });
         sortPalaceRoute(pvRoute, palaceTopic);
         if (scenes.length > 1) {
           scenes.forEach(function (scene, i) {
@@ -3395,15 +3412,33 @@
         pvStage.style.width = lw + "px";
         pvStage.style.height = lh + "px";
         palaceViewer.classList.toggle("pv-rotated", rotate);
-        if (pvBoard) {
+        var boards = pvWrap.querySelectorAll(".palace");
+        if (boards.length) {
           var bw = Math.floor(Math.min(lw, lh * 16 / 9));
-          pvBoard.style.width = bw + "px";
-          pvBoard.classList.toggle("compact", bw < 820);
           /* measure in the stage's own (unrotated) frame, then turn it */
           pvStage.style.transform = "none";
-          sizePalaceBoard(pvBoard, bw);
+          pvBoard = null;
+          for (var b = 0; b < boards.length; b++) {
+            boards[b].style.width = bw + "px";
+            sizePalaceBoard(boards[b], bw);
+            if (!boards[b].hidden) pvBoard = boards[b];
+          }
         }
         pvStage.style.transform = turn;
+      }
+      function revealPalaceScene(el) {
+        if (!el || palaceViewer.hidden) return;
+        var board = el.closest ? el.closest(".palace") : null;
+        if (!board || !board.hidden) return;
+        var boards = pvWrap.querySelectorAll(".palace");
+        for (var i = 0; i < boards.length; i++) {
+          var show = boards[i] === board;
+          boards[i].hidden = !show;
+          if (show) pvSceneIndex = i;
+        }
+        var buttons = pvScenes.querySelectorAll("button");
+        for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle("on", j === pvSceneIndex);
+        pvLayout();
       }
       function enterLandscape() {
         if (androidBridge("setPalaceViewer", true)) return;
@@ -3477,7 +3512,7 @@
         setPvBarCollapsed(!document.getElementById("pv-bar").classList.contains("collapsed"));
       });
       palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // only × closes
-      wireToggle(document.getElementById("pv-once"), "▶ 连读", function () { readPalaceRoute(pvRoute, false); });
+      wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { readPalaceRoute(pvRoute, false); });
       wireToggle(document.getElementById("pv-loop"), "↻ 循环", function () { readPalaceRoute(pvRoute, true); });
       function onPalaceHideChange(e) {
         applyPalaceHide(e.target.checked);

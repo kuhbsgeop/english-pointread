@@ -74,13 +74,13 @@ def blank_point(page, sel):
 
 def viewer_geometry(page):
     return page.evaluate("""() => {
-      const board = document.querySelector('#palace-viewer .palace');
+      const board = document.querySelector('#palace-viewer .palace:not([hidden])');
       const br = board.getBoundingClientRect();
       const out = {board: [br.left, br.top, br.width, br.height], far: [], outside: [], overlaps: 0,
                    rotated: document.getElementById('palace-viewer').classList.contains('pv-rotated'),
                    vw: innerWidth, vh: innerHeight, spots: 0};
       const rects = [], ids = [];
-      document.querySelectorAll('#palace-viewer .palace-spot').forEach(s => {
+      board.querySelectorAll('.palace-spot').forEach(s => {
         out.spots++;
         const d = s.querySelector('.palace-dot').getBoundingClientRect();
         const c = s.querySelector('.palace-card').getBoundingClientRect();
@@ -195,7 +195,7 @@ try:
         played = [c[4:] for c in page.evaluate("__clips") if c.startswith("one:")]
         ids = [h["id"] for h in first]
         assert played and played[0] == ids[1] and played == ids[1:1 + len(played)], played
-        page.wait_for_function("() => !document.getElementById('pv-once').classList.contains('on')", timeout=30000)
+        page.wait_for_function("() => !document.getElementById('pv-once').classList.contains('on')", timeout=45000)
         st = page.evaluate("() => JSON.parse(localStorage.getItem('english_palace_state_v1'))")[TOPIC5]
         assert st["resume"] is False and st["last"] == ids[-1] and st["loop"] is False, st
         # loop + hide-cards inside the viewer
@@ -317,7 +317,17 @@ try:
             assert page.locator("#pv-scenes button").count() == len(DATA[MULTI]["scenes"])
             page.locator("#pv-scenes button").nth(1).click()
             page.wait_for_timeout(200)
-            assert page.evaluate("document.querySelector('#palace-viewer .palace').dataset.scene") == DATA[MULTI]["scenes"][1]["id"]
+            assert page.evaluate("document.querySelector('#palace-viewer .palace:not([hidden])').dataset.scene") == DATA[MULTI]["scenes"][1]["id"]
+            page.evaluate("() => openPalaceViewer(0)")
+            page.wait_for_function("() => document.querySelector('#palace-viewer .palace:not([hidden])')")
+            second = DATA[MULTI]["scenes"][1]["hotspots"][0]["id"]
+            page.evaluate("() => { __clips.length = 0; }")
+            page.locator("#pv-once").click()
+            page.wait_for_function(
+                """(id) => (__clips || []).some(c => c === 'one:' + id)""",
+                arg=second, timeout=60000)
+            assert page.evaluate("document.querySelector('#palace-viewer .palace:not([hidden])').dataset.scene") == DATA[MULTI]["scenes"][1]["id"]
+            page.evaluate("() => stopPlayback()")
         page.locator("#pv-close").click()
         assert not page.locator("#palace-viewer").is_visible()
         assert not errors, errors

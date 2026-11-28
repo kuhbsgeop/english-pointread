@@ -1,4 +1,6 @@
-# 英语点读 1.0.38 交接说明
+# 英说点读 1.0.38 交接说明
+
+网页标签图标已于 2026-11-28 换成英说点读官方图标（先前 `index.html` 使用空 favicon `data:,`）。备份：`C:\PayPal\codex\english-pointread-release-backups\before-favicon-202611282139`。此为 H5 热修，未升 Android 版本。
 
 日期：2026-11-28（Asia/Shanghai，UTC+8）
 仓库：https://github.com/kuhbsgeop/english-pointread

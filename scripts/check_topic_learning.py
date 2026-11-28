@@ -45,14 +45,15 @@ try:
         page.goto("http://127.0.0.1:%d/" % server.server_port, wait_until="domcontentloaded")
         info = page.evaluate("""() => ({
           topics: TOPIC_RECORDS.length,
-          valid: TOPIC_RECORDS.every((topic,i) =>
+          valid: TOPIC_RECORDS.slice(0, 57).every((topic,i) =>
             TOPIC_LEARNING[i].title === topic.group.name &&
             topic.practice.deck.length >= 9 &&
             topic.sceneHolder.children.length >= 7),
           voices: TOPIC_LEARNING.reduce((n,t) => n+t.choices.length*2,0),
-          missing: TOPIC_RECORDS.filter(t=>!t.practice || !t.sceneHolder.children.length).length,
+          missing: TOPIC_RECORDS.slice(0, 57).filter(t=>!t.practice || !t.sceneHolder.children.length).length,
+          expansion: TOPIC_RECORDS.length - TOPIC_LEARNING.length
         })""")
-        assert info["topics"] == 57 and info["valid"] and info["voices"] == 342 and not info["missing"], info
+        assert info["topics"] == 72 and info["expansion"] == 15 and info["valid"] and info["voices"] == 342 and not info["missing"], info
         page.locator("#entry-words").click()
         page.locator(".word-thumb").nth(620).click()
         assert page.locator('[data-pager-mode="dialogues"]').count() == 0

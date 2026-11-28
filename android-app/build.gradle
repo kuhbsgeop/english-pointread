@@ -9,6 +9,7 @@ tasks.register('syncDownloadedLearningAssets', Sync) {
     from(rootProject.file('index.html'))
     from(rootProject.file('assets/ielts45.js')) { into 'assets' }
     from(rootProject.file('assets/topic_learning.js')) { into 'assets' }
+    from(rootProject.file('assets/vocab60.js')) { into 'assets' }
     into downloadAssetDir
 }
 android.sourceSets.main.assets.setSrcDirs([downloadAssetDir.get().asFile])

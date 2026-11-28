@@ -782,6 +782,7 @@
       .theme-toggle::before {width:20px;height:20px;}
       .pager-head .theme-toggle {font-size:0!important;}
       .pager-tools .pager-mode-btn {display:inline-flex!important;gap:5px;align-items:center;justify-content:center;min-width:58px!important;width:auto!important;padding:8px 10px!important;border-radius:13px!important;font-size:12px!important;white-space:nowrap;}
+      .pager-tools .pager-mode-btn[hidden]{display:none!important;}
       .pager-tools .pager-mode-btn::before {width:17px;height:17px;}
       .pager-tools .pager-mode-btn.on {box-shadow:inset 0 0 0 1px var(--accent);}
       .pager-tools .pager-topic-actions {gap:6px;}
@@ -884,7 +885,7 @@
       }
 #tab-flashcards::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2010.5%2012%203l9%207.5V21h-7v-7H10v7H3z%22%2F%3E%3C%2Fsvg%3E");}
 
-      /* Two-level word navigation: compact 57-topic directory -> full word collection. */
+      /* Two-level word navigation: compact 72-topic directory -> full word collection. */
       #topic-directory[hidden],#topic-detail[hidden]{display:none!important;}
       .topic-detail{padding:8px 2px calc(80px + env(safe-area-inset-bottom));}
       .topic-detail-head{display:flex;align-items:flex-start;gap:10px;margin:3px 0 13px;}
@@ -961,7 +962,7 @@
           <button class="entry" id="entry-words" type="button">
             <span class="e-main">
               <h3>高频词</h3>
-              <p>1267 个基础与雅思 4–5 场景词 · 57 个主题直接展开，支持单词点读、例句与情景问答</p>
+              <p>1556 个基础与雅思场景词 · 72 个主题直接展开，支持单词点读、例句与情景问答</p>
             </span>
             <span class="e-go">进入 ›</span>
           </button>
@@ -978,7 +979,7 @@
       </section>
 
       <section id="flashcards">
-        <div class="sec-head"><h2>复习卡自测</h2><span class="tag">看中文，说英文 · 全部 1267 个词</span></div>
+        <div class="sec-head"><h2>复习卡自测</h2><span class="tag">看中文，说英文 · 全部 1556 个词</span></div>
         <div class="fc-stage">
           <div class="fc-card" id="fc-card" role="button" tabindex="0" aria-label="复习卡，点按翻开">
             <div class="fc-face fc-front">
@@ -998,7 +999,7 @@
         </div>
         <div class="fc-progress">
           <div class="bar"><i id="fc-bar"></i></div>
-          <p id="fc-status">本轮自评认识 0 / 1267</p>
+          <p id="fc-status">本轮自评认识 0 / 1556</p>
         </div>
       </section>
       </div>
@@ -1076,6 +1077,7 @@
 
     <script src="assets/ielts45.js?v=20261021-dialogues-2"></script>
     <script src="assets/topic_learning.js?v=20261021-topic-v1"></script>
+    <script src="assets/vocab60.js?v=20261128-vocab60"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -1229,6 +1231,8 @@
         if (ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id]) {
           return AUDIO + "answers/" + id + ".m4a?v=20261021-clean-1";
         }
+        /* Topics 60–74: word, example and dialogue A are AAC. Dialogue B is an answer clip. */
+        if (/^(?:ws|w|cwd)(?:6\d|7[0-4])_/.test(id)) return AUDIO + "vocab60/" + id + ".m4a";
         return /^i45[wd]_/.test(id) ? AUDIO + "ielts45/" + id + ".m4a" : AUDIO + id + ".mp3";
       }
       function playViaElement(id, finish) {
@@ -1795,6 +1799,27 @@
           });
         }
         supplement.dialogues.forEach(function (dialogue) { DIALOGUES.push(dialogue); });
+      }
+      /* Topics 60–74. Word lists already loaded above are not rewritten.
+         Cards carry the pack example and two-line dialogue. Topics without a
+         shared substitution frame keep word-card practice only. */
+      if (window.VOCAB60) {
+        var expansion = window.VOCAB60;
+        expansion.groups.forEach(function (group) {
+          group.words.forEach(function (word) {
+            WORD_AUDIO[word[0].toLowerCase()] = word[3];
+            ALL_WORDS.push(word);
+          });
+        });
+        Object.assign(WORD_SENTENCES, expansion.sentences);
+        Object.assign(WORD_DIALOGUES, expansion.wordDialogues);
+        for (var vx = 0; vx < expansion.groups.length; vx += 3) {
+          var slice = expansion.groups.slice(vx, vx + 3);
+          WORD_BATCHES.push({
+            name: "扩展 · 主题 " + slice[0].no + "–" + slice[slice.length - 1].no,
+            groups: slice
+          });
+        }
       }
       /* 每一张词卡的第二句使用独立重录、轻柔淡入淡出的回答音频。
          老音频保持原样存档，便于随时回退；完整对话的其他句子不受影响。 */
@@ -3352,6 +3377,9 @@
         var supported = !!(pagerState && pagerState.topic);
         pagerModes.hidden = !supported;
         pagerTopicLoop.hidden = active === "practice";
+        var practiceMode = pagerModes.querySelector("[data-pager-mode='practice']");
+        var hasPractice = !!(pagerState && pagerState.topic && pagerState.topic.practice);
+        if (practiceMode) practiceMode.hidden = !!(supported && !hasPractice);
         pagerModes.querySelectorAll("[data-pager-mode]").forEach(function (button) {
           button.classList.toggle("on", button.dataset.pagerMode === active);
           button.setAttribute("aria-pressed", String(button.dataset.pagerMode === active));

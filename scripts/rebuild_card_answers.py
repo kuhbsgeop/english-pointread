@@ -41,7 +41,7 @@ def dialogue_replies():
               .filter(lines => lines && lines.length >= 2)
               .map(lines => [lines[1][2], lines[1][0]])""")
             assert not errors, errors
-            assert len(reply_pairs) == 1267, len(reply_pairs)
+            assert len(reply_pairs) == 1556, len(reply_pairs)
         finally:
             browser.close()
     replies = {}

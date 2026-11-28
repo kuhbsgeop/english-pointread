@@ -19,8 +19,8 @@ with sync_playwright() as pw:
         page.goto(HTML.as_uri(), wait_until="domcontentloaded")
         page.locator("#tab-words").click()
         directory = page.locator("#topic-directory-list .topic-link")
-        assert directory.count() == 57
-        assert len(set(directory.all_inner_texts())) == 57
+        assert directory.count() == 72
+        assert len(set(directory.all_inner_texts())) == 72
         assert page.locator("#word-groups").is_hidden()
         assert page.locator("#view-words .words-globals").is_hidden()
         assert page.locator(".tabs").evaluate(
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         search = page.locator("#topic-search")
         search.fill("出行")
-        assert 0 < page.locator("#topic-directory-list .topic-link:visible").count() < 57
+        assert 0 < page.locator("#topic-directory-list .topic-link:visible").count() < 72
         search.fill("")
         directory.nth(5).click()
         assert page.locator("#pager").is_visible()

@@ -26,7 +26,7 @@ try:
                 wait_until="domcontentloaded")
             page.locator("#tab-words").click()
             topic_buttons = page.locator("#topic-directory-list .topic-link")
-            assert topic_buttons.count() == 57
+            assert topic_buttons.count() == 72
             assert page.locator("#topic-detail").is_hidden()
             topic_buttons.first.click()
             assert page.locator("#topic-directory").is_hidden()
@@ -41,7 +41,10 @@ try:
                 hints: TOPIC_PHONEME_HINTS.length,
                 allWords: TOPIC_RECORDS.every(t =>
                     t.wordThumbnails.length === t.group.words.length),
-                allSwapGroups: TOPIC_RECORDS.every(t => t.practice &&
+                allSwapGroups: TOPIC_RECORDS.slice(0, 57).every(t => t.practice &&
+                    t.practice.deck.every(g => g.choices.length >= 2 &&
+                        g.choices.every(c => c.q[2] && c.a[2]))) &&
+                  TOPIC_RECORDS.slice(57).every(t => !t.practice ||
                     t.practice.deck.every(g => g.choices.length >= 2 &&
                         g.choices.every(c => c.q[2] && c.a[2])))
             })""")

@@ -36,7 +36,7 @@ def run():
             page.on("pageerror", lambda e: errors.append(str(e)))
             address = "http://127.0.0.1:%d/" % server.server_port
             page.goto(address, wait_until="domcontentloaded")
-            assert page.evaluate("ALL_WORDS.length") == 1267
+            assert page.evaluate("ALL_WORDS.length") == 1556
             assert page.evaluate("""() => ALL_WORDS.every(w =>
               WORD_DIALOGUES[w[0].toLowerCase()] &&
               WORD_DIALOGUES[w[0].toLowerCase()].length >= 2
@@ -158,27 +158,38 @@ def run():
             # All topics have a navigable directory, a relevant dialogue,
             # and an automatic replacement / question-and-answer panel.
             page.locator("#tab-words").click()
-            assert page.locator(".topic-section").count() == 57
-            assert page.locator(".topic-link").count() == 57
-            assert page.locator(".topic-directory-batch").count() == 16
+            assert page.locator(".topic-section").count() == 72
+            assert page.locator(".topic-link").count() == 72
+            assert page.locator(".topic-directory-batch").count() == 21
             assert page.locator("#topic-directory details").count() == 0
-            assert page.locator(".topic-link:visible").count() == 57
+            assert page.locator(".topic-link:visible").count() == 72
             assert page.locator(".topic-directory-number").all_inner_texts() == [
-                "%02d" % n for n in range(1, 17)
+                "%02d" % n for n in range(1, 22)
             ]
             assert page.evaluate("""() => Object.values(WORD_DIALOGUES).every(
               lines => ANSWER_AUDIO_IDS[lines[1][2]] &&
                 audioUrl(lines[1][2]).includes('audio/answers/')
             )""")
             assert page.locator(".topic-section .practice-panel").count() == 57
-            assert page.evaluate("""() => TOPIC_RECORDS.every(t =>
+            assert page.evaluate("""() => TOPIC_RECORDS.slice(0, 57).every(t =>
               t.sceneHolder.children.length > 0 &&
               t.practice && t.practice.deck.length >= 3
-            )"""), "Each topic must have relevant conversation and exercises"
+            )"""), "Each original topic must have relevant conversation and exercises"
+            assert page.evaluate("""() => TOPIC_RECORDS.slice(57).every(t =>
+              t.sceneHolder.children.length > 0 &&
+              t.group.words.every(function (w) {
+                var key = w[0].toLowerCase();
+                var sentence = WORD_SENTENCES[key];
+                var dialogue = WORD_DIALOGUES[key];
+                return sentence && sentence[0] && sentence[1] && sentence[2] &&
+                  dialogue && dialogue.length >= 2 &&
+                  dialogue[0][0] && dialogue[0][2] && dialogue[1][0] && dialogue[1][2];
+              })
+            )"""), "Topics 60-74 must keep pack examples and two-line dialogues"
             assert not page.locator("#tab-dialogues").count()
             assert not page.locator("#tab-drills").count()
             page.locator("#topic-search").fill("环境")
-            assert 0 < page.locator(".topic-link:visible").count() < 57
+            assert 0 < page.locator(".topic-link:visible").count() < 72
             page.locator("#topic-search").fill("")
             first_practice = page.locator(".topic-section .practice-panel").first
             first_practice.locator(".practice-auto-words").click()

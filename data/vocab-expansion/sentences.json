@@ -1,0 +1,1447 @@
+{
+  "red": [
+    "The red car is new.",
+    "那辆红色的车是新的。",
+    "ws60_red"
+  ],
+  "yellow": [
+    "I like that yellow shirt.",
+    "我喜欢那件黄色的衬衫。",
+    "ws60_yellow"
+  ],
+  "blue": [
+    "She is wearing a blue dress today.",
+    "她今天穿着一条蓝色的连衣裙。",
+    "ws60_blue"
+  ],
+  "black": [
+    "He has a black hat for winter.",
+    "他有一顶冬天戴的黑帽子。",
+    "ws60_black"
+  ],
+  "white": [
+    "The white shirt is clean and new.",
+    "那件白衬衫干净又新。",
+    "ws60_white"
+  ],
+  "brown": [
+    "My brown shoes are old, but they are still good.",
+    "我的棕色鞋子旧了，但还很好。",
+    "ws60_brown"
+  ],
+  "grey": [
+    "The grey jacket is on the sofa.",
+    "那件灰色夹克在沙发上。",
+    "ws60_grey"
+  ],
+  "pink": [
+    "I bought pink socks on Saturday.",
+    "我周六买了粉色的袜子。",
+    "ws60_pink"
+  ],
+  "purple": [
+    "I want a purple umbrella for rainy days.",
+    "下雨天我想要一把紫色的伞。",
+    "ws60_purple"
+  ],
+  "gold": [
+    "The gold flowers look bright in the sun.",
+    "这些金色的花在阳光下显得很亮。",
+    "ws60_gold"
+  ],
+  "silver": [
+    "The silver car is near the house.",
+    "那辆银色的汽车在房子附近。",
+    "ws60_silver"
+  ],
+  "colour": [
+    "What colour are your new shoes?",
+    "你的新鞋是什么颜色的？",
+    "ws60_colour"
+  ],
+  "dark": [
+    "It is dark now, so I need a coat.",
+    "现在天黑了，所以我需要一件外套。",
+    "ws60_dark"
+  ],
+  "bright": [
+    "The bright yellow dress is nice for summer.",
+    "那条明亮的黄裙子很适合夏天。",
+    "ws60_bright"
+  ],
+  "pale": [
+    "She looks pale in this white shirt.",
+    "她穿着这件白衬衫显得脸色苍白。",
+    "ws60_pale"
+  ],
+  "pretty": [
+    "The pretty pink dress is for Saturday.",
+    "这条漂亮的粉色连衣裙是为周六准备的。",
+    "ws60_pretty"
+  ],
+  "colourful": [
+    "The colourful clothes are in the shop window.",
+    "那些色彩鲜艳的衣服在商店橱窗里。",
+    "ws60_colourful"
+  ],
+  "tall": [
+    "My brother is very tall, and he wears long trousers.",
+    "我哥哥个子很高，他穿长裤。",
+    "ws60_tall"
+  ],
+  "thin": [
+    "The thin jacket is not enough for winter.",
+    "这件薄夹克冬天不够穿。",
+    "ws60_thin"
+  ],
+  "handsome": [
+    "The handsome man in the black suit is my teacher.",
+    "那个穿黑色西装的英俊男士是我的老师。",
+    "ws60_handsome"
+  ],
+  "clothes": [
+    "I need to wash my clothes tomorrow.",
+    "我明天得洗衣服。",
+    "ws61_clothes"
+  ],
+  "shirt": [
+    "This white shirt is for Monday.",
+    "这件白衬衫是为星期一准备的。",
+    "ws61_shirt"
+  ],
+  "trousers": [
+    "These black trousers are too long.",
+    "这条黑裤子太长了。",
+    "ws61_trousers"
+  ],
+  "jeans": [
+    "My jeans are old, but they are comfortable.",
+    "我的牛仔裤旧了，但是很舒服。",
+    "ws61_jeans"
+  ],
+  "dress": [
+    "She wants a new dress for summer.",
+    "她夏天想要一条新连衣裙。",
+    "ws61_dress"
+  ],
+  "skirt": [
+    "The green skirt looks nice in spring.",
+    "这条绿裙子春天看起来很好看。",
+    "ws61_skirt"
+  ],
+  "coat": [
+    "Please wear a coat tomorrow. It is cold.",
+    "明天请穿外套，会很冷。",
+    "ws61_coat"
+  ],
+  "jacket": [
+    "This thin jacket is not warm enough for January.",
+    "这件薄夹克一月份不够暖和。",
+    "ws61_jacket"
+  ],
+  "sweater": [
+    "I wear a sweater when autumn nights are cold.",
+    "秋天夜里冷的时候我穿毛衣。",
+    "ws61_sweater"
+  ],
+  "socks": [
+    "My socks are dirty after the long walk.",
+    "走了那么远，我的袜子脏了。",
+    "ws61_socks"
+  ],
+  "shoes": [
+    "These shoes are cheap, but the quality is good.",
+    "这双鞋便宜，但质量很好。",
+    "ws61_shoes"
+  ],
+  "boots": [
+    "Winter boots are useful in the snow.",
+    "冬靴在雪天很有用。",
+    "ws61_boots"
+  ],
+  "hat": [
+    "I wear a hat on sunny summer days.",
+    "夏天晴天我会戴帽子。",
+    "ws61_hat"
+  ],
+  "suit": [
+    "He will wear a black suit on Friday.",
+    "他周五会穿一套黑色西装。",
+    "ws61_suit"
+  ],
+  "tie": [
+    "This tie looks good with your shirt.",
+    "这条领带配你的衬衫很好看。",
+    "ws61_tie"
+  ],
+  "fashion": [
+    "Fashion changes every season.",
+    "时尚每个季节都在变。",
+    "ws61_fashion"
+  ],
+  "cotton": [
+    "This cotton shirt is comfortable in summer.",
+    "这件棉衬衫夏天穿着很舒服。",
+    "ws61_cotton"
+  ],
+  "umbrella": [
+    "Take an umbrella tomorrow. It will rain.",
+    "明天带把伞，会下雨。",
+    "ws61_umbrella"
+  ],
+  "wear": [
+    "What will you wear on Saturday?",
+    "你周六穿什么？",
+    "ws61_wear"
+  ],
+  "scarf": [
+    "I wear a warm scarf in winter.",
+    "冬天我围一条暖和的围巾。",
+    "ws61_scarf"
+  ],
+  "monday": [
+    "I visit my grandmother every Monday.",
+    "我每个星期一去看奶奶。",
+    "ws62_monday"
+  ],
+  "tuesday": [
+    "We buy bread and milk on Tuesday.",
+    "我们星期二买面包和牛奶。",
+    "ws62_tuesday"
+  ],
+  "wednesday": [
+    "My mum makes soup on Wednesday night.",
+    "我妈妈星期三晚上做汤。",
+    "ws62_wednesday"
+  ],
+  "thursday": [
+    "I call my cousin every Thursday evening.",
+    "我每个星期四傍晚给我表亲打电话。",
+    "ws62_thursday"
+  ],
+  "friday": [
+    "I buy fruit and chocolate every Friday.",
+    "我每个星期五买水果和巧克力。",
+    "ws62_friday"
+  ],
+  "saturday": [
+    "On Saturday I help my grandfather in the garden.",
+    "星期六我在花园里帮爷爷干活。",
+    "ws62_saturday"
+  ],
+  "sunday": [
+    "We eat cake with the family on Sunday.",
+    "我们星期天和家人一起吃蛋糕。",
+    "ws62_sunday"
+  ],
+  "january": [
+    "January is cold, so we often eat hot soup.",
+    "一月很冷，所以我们常喝热汤。",
+    "ws62_january"
+  ],
+  "february": [
+    "In February I send a card to my aunt.",
+    "二月我会给阿姨寄一张卡片。",
+    "ws62_february"
+  ],
+  "march": [
+    "The flowers come out in March near my grandmother's house.",
+    "三月时，奶奶房子附近的花会开。",
+    "ws62_march"
+  ],
+  "april": [
+    "In April we often have rain and eat hot bread at home.",
+    "四月常常下雨，我们在家吃热面包。",
+    "ws62_april"
+  ],
+  "may": [
+    "The garden looks pretty in May, and we eat strawberries.",
+    "五月的花园很漂亮，我们还吃草莓。",
+    "ws62_may"
+  ],
+  "june": [
+    "June is warm, and my cousin comes for salad and fish.",
+    "六月很暖和，我表哥会来吃沙拉和鱼。",
+    "ws62_june"
+  ],
+  "july": [
+    "July is hot, so we eat fruit, like apple and grape.",
+    "七月很热，所以我们吃水果，比如苹果和葡萄。",
+    "ws62_july"
+  ],
+  "august": [
+    "In August we have a holiday with my grandparents.",
+    "八月我们和爷爷奶奶一起度假。",
+    "ws62_august"
+  ],
+  "september": [
+    "School starts in September, and mum makes lunch for us.",
+    "九月开学，妈妈给我们做午饭。",
+    "ws62_september"
+  ],
+  "october": [
+    "October is cool, and I like mushroom soup with my aunt.",
+    "十月很凉爽，我喜欢和阿姨一起喝蘑菇汤。",
+    "ws62_october"
+  ],
+  "november": [
+    "In November I wear a coat and eat chocolate at home.",
+    "十一月我穿着外套在家吃巧克力。",
+    "ws62_november"
+  ],
+  "december": [
+    "December nights are long, and we eat a big dinner with cake.",
+    "十二月的夜晚很长，我们会吃一顿有蛋糕的大餐。",
+    "ws62_december"
+  ],
+  "spring": [
+    "In spring we eat fresh salad and visit my aunt.",
+    "春天我们吃新鲜沙拉，还去看阿姨。",
+    "ws62_spring"
+  ],
+  "summer": [
+    "Summer is hot, so I eat yoghurt and fruit.",
+    "夏天很热，所以我吃酸奶和水果。",
+    "ws62_summer"
+  ],
+  "autumn": [
+    "In autumn my uncle gives us apples from his garden.",
+    "秋天，叔叔会把他园子里的苹果给我们。",
+    "ws62_autumn"
+  ],
+  "winter": [
+    "In winter we eat hot soup and stay with our grandparents.",
+    "冬天我们喝热汤，并住在爷爷奶奶家。",
+    "ws62_winter"
+  ],
+  "yesterday": [
+    "Yesterday I had bread and tea with my aunt.",
+    "昨天我和阿姨一起吃了面包、喝了茶。",
+    "ws62_yesterday"
+  ],
+  "tomorrow": [
+    "Tomorrow I will make pasta for my mum and dad.",
+    "明天我要给爸爸妈妈做意大利面。",
+    "ws62_tomorrow"
+  ],
+  "grandmother": [
+    "My grandmother makes the best bread in the family.",
+    "我家奶奶做的面包是最好吃的。",
+    "ws63_grandmother"
+  ],
+  "grandfather": [
+    "My grandfather eats bread and butter every morning.",
+    "我爷爷每天早上都吃面包和黄油。",
+    "ws63_grandfather"
+  ],
+  "grandparents": [
+    "My grandparents visit us on Sunday and bring apples.",
+    "爷爷奶奶星期天来看我们，还会带苹果来。",
+    "ws63_grandparents"
+  ],
+  "uncle": [
+    "My uncle brings apples and bread when he visits.",
+    "我叔叔来的时候会带苹果和面包。",
+    "ws63_uncle"
+  ],
+  "aunt": [
+    "My aunt makes lemon cake for the family.",
+    "我阿姨给家里人做柠檬蛋糕。",
+    "ws63_aunt"
+  ],
+  "cousin": [
+    "My cousin likes chocolate and cake.",
+    "我表妹喜欢巧克力和蛋糕。",
+    "ws63_cousin"
+  ],
+  "nephew": [
+    "My nephew ate all the biscuits on the table.",
+    "我侄子把桌上的饼干全吃完了。",
+    "ws63_nephew"
+  ],
+  "niece": [
+    "My niece helps me wash apples in the sink.",
+    "我外甥女帮我在水槽里洗苹果。",
+    "ws63_niece"
+  ],
+  "grandson": [
+    "Their grandson left his toothbrush in the bathroom.",
+    "他们的孙子把牙刷落在浴室了。",
+    "ws63_grandson"
+  ],
+  "granddaughter": [
+    "My granddaughter likes to help me make bread.",
+    "我孙女喜欢帮我做面包。",
+    "ws63_granddaughter"
+  ],
+  "grandchild": [
+    "We have one grandchild, and we make cake when he visits.",
+    "我们有一个孙子，他来的时候我们就做蛋糕。",
+    "ws63_grandchild"
+  ],
+  "twin": [
+    "My twin sister and I like the same soup.",
+    "我和我的双胞胎姐姐喜欢同样的汤。",
+    "ws63_twin"
+  ],
+  "stepmother": [
+    "My stepmother is kind, and she makes salad for dinner.",
+    "我继母人很好，晚餐她会做沙拉。",
+    "ws63_stepmother"
+  ],
+  "stepfather": [
+    "My stepfather repairs the roof when there is a problem.",
+    "屋顶有问题的时候，我继父会去修。",
+    "ws63_stepfather"
+  ],
+  "mother-in-law": [
+    "My mother-in-law brought cake and a new towel.",
+    "我婆婆带来了蛋糕和一条新毛巾。",
+    "ws63_mother_in_law"
+  ],
+  "father-in-law": [
+    "My father-in-law likes fish and a short bath in the evening.",
+    "我公公喜欢吃鱼，晚上还喜欢稍微泡个澡。",
+    "ws63_father_in_law"
+  ],
+  "mum": [
+    "Mum, can I have some chocolate, please?",
+    "妈妈，我能吃点巧克力吗？",
+    "ws63_mum"
+  ],
+  "dad": [
+    "Dad is in the kitchen, making pasta for dinner.",
+    "爸爸在厨房做晚饭的意大利面。",
+    "ws63_dad"
+  ],
+  "bread": [
+    "I keep the bread in the kitchen, near the sink.",
+    "我把面包放在厨房里，水槽附近。",
+    "ws64_bread"
+  ],
+  "soup": [
+    "Hot soup helps me feel relaxed on a cold night.",
+    "寒冷的夜里，热汤能让我放松下来。",
+    "ws64_soup"
+  ],
+  "salad": [
+    "I wash the salad in the sink before dinner.",
+    "晚饭前我在水槽里洗沙拉菜。",
+    "ws64_salad"
+  ],
+  "fish": [
+    "We cook fish and then clean the sink.",
+    "我们做好鱼后会把水槽清洗干净。",
+    "ws64_fish"
+  ],
+  "butter": [
+    "Do not leave the butter by the sink.",
+    "别把黄油放在水槽旁边。",
+    "ws64_butter"
+  ],
+  "apple": [
+    "I wash every apple in the sink.",
+    "每个苹果我都会在水槽里洗。",
+    "ws64_apple"
+  ],
+  "grape": [
+    "The grapes look bright; they make me feel cheerful.",
+    "这些葡萄看起来很鲜亮，让我心情变好。",
+    "ws64_grape"
+  ],
+  "strawberry": [
+    "The strawberries are in the fridge, next to the yoghurt.",
+    "草莓在冰箱里，就在酸奶旁边。",
+    "ws64_strawberry"
+  ],
+  "carrot": [
+    "I wash the carrots in the sink and then cook them.",
+    "我先在水槽里洗胡萝卜，然后再煮。",
+    "ws64_carrot"
+  ],
+  "onion": [
+    "I put the onion in the soup and then wash my hands with soap.",
+    "我把洋葱放进汤里，然后用肥皂洗手。",
+    "ws64_onion"
+  ],
+  "garlic": [
+    "Add some garlic to the fish, then clean the sink.",
+    "给鱼加点蒜，然后把水槽清理干净。",
+    "ws64_garlic"
+  ],
+  "pepper": [
+    "Add a little pepper to the salad.",
+    "往沙拉里稍加一点胡椒。",
+    "ws64_pepper"
+  ],
+  "noodle": [
+    "I cook noodles in hot water and feel relaxed when I eat them.",
+    "我用热水下面条，吃的时候会觉得很放松。",
+    "ws64_noodle"
+  ],
+  "pasta": [
+    "I cook pasta, and then I have a shower and feel relaxed.",
+    "我做好意大利面，然后洗个澡，感觉很放松。",
+    "ws64_pasta"
+  ],
+  "cake": [
+    "The cake is for my friend, and she will be delighted.",
+    "这个蛋糕是给朋友的，她一定会很高兴。",
+    "ws64_cake"
+  ],
+  "chocolate": [
+    "Chocolate makes me cheerful when I feel sad.",
+    "我难过的时候，巧克力能让我心情变好。",
+    "ws64_chocolate"
+  ],
+  "biscuit": [
+    "I eat a biscuit after my shower.",
+    "我洗完澡后会吃一块饼干。",
+    "ws64_biscuit"
+  ],
+  "yoghurt": [
+    "I eat yoghurt for breakfast and feel satisfied until lunch.",
+    "我早餐吃酸奶，到午饭前都会觉得很满足。",
+    "ws64_yoghurt"
+  ],
+  "lemon": [
+    "I wash the lemon in the sink and put it in my tea.",
+    "我在水槽里洗了柠檬，然后放进茶里。",
+    "ws64_lemon"
+  ],
+  "mushroom": [
+    "We cook mushroom soup on cold nights and feel relaxed.",
+    "寒冷的夜里我们煮蘑菇汤，感觉很放松。",
+    "ws64_mushroom"
+  ],
+  "toilet": [
+    "The toilet is clean, and I feel more relaxed at home.",
+    "厕所很干净，我在家会觉得更放松。",
+    "ws65_toilet"
+  ],
+  "shower": [
+    "I have a shower every morning and feel cheerful after it.",
+    "我每天早上都淋浴，洗完会心情很好。",
+    "ws65_shower"
+  ],
+  "bath": [
+    "A warm bath helps me feel less sad after a long day.",
+    "漫长的一天之后，泡个热水澡会让我不那么难过。",
+    "ws65_bath"
+  ],
+  "soap": [
+    "There is no soap, and I feel frustrated.",
+    "没有肥皂了，我觉得很无奈。",
+    "ws65_soap"
+  ],
+  "towel": [
+    "Please use a clean towel; the dirty one makes me annoyed.",
+    "请用干净毛巾，脏毛巾会让我很烦。",
+    "ws65_towel"
+  ],
+  "toothbrush": [
+    "My toothbrush is new, and I feel satisfied with my morning routine.",
+    "我的牙刷是新的，我对早上的这套习惯很满意。",
+    "ws65_toothbrush"
+  ],
+  "toothpaste": [
+    "We need toothpaste today, and I feel disappointed when we forget it.",
+    "今天得买牙膏了，忘记买的时候我会很失望。",
+    "ws65_toothpaste"
+  ],
+  "mirror": [
+    "She looked in the mirror and felt embarrassed about her hair.",
+    "她照了照镜子，对自己的头发感到尴尬。",
+    "ws65_mirror"
+  ],
+  "pillow": [
+    "A new pillow helps me sleep and feel less sad.",
+    "新枕头能让我睡得更好，也不那么难过。",
+    "ws65_pillow"
+  ],
+  "blanket": [
+    "This warm blanket makes me feel relaxed on winter nights.",
+    "冬天的夜里，这条暖和的毯子让我很放松。",
+    "ws65_blanket"
+  ],
+  "sheet": [
+    "I change the sheet every week and feel satisfied.",
+    "我每周换床单，换完会觉得很满意。",
+    "ws65_sheet"
+  ],
+  "curtain": [
+    "Please close the curtain; I feel embarrassed if people can see in.",
+    "请把窗帘拉上，被人看见里面我会很尴尬。",
+    "ws65_curtain"
+  ],
+  "carpet": [
+    "The new carpet looks nice, and I feel delighted with this room.",
+    "新地毯很好看，我对这个房间很满意。",
+    "ws65_carpet"
+  ],
+  "lock": [
+    "Please use the lock at night; theft is a problem in this neighbourhood.",
+    "晚上请把门锁好，这附近有过盗窃。",
+    "ws65_lock"
+  ],
+  "roof": [
+    "I feel frustrated about the damaged roof.",
+    "屋顶坏了，我觉得很烦。",
+    "ws65_roof"
+  ],
+  "sink": [
+    "Wash your hands in the sink and you will feel more relaxed before dinner.",
+    "在水槽里洗洗手，晚饭前你会觉得更放松。",
+    "ws65_sink"
+  ],
+  "tap": [
+    "The tap is too hot, and the child is frightened.",
+    "水龙头太烫了，孩子被吓到了。",
+    "ws65_tap"
+  ],
+  "shampoo": [
+    "I need shampoo, and I feel disappointed when there is no more in the bathroom.",
+    "我需要洗发水，浴室里没有了我会很失望。",
+    "ws65_shampoo"
+  ],
+  "wardrobe": [
+    "My clothes are in the wardrobe, and I feel satisfied when it is tidy.",
+    "我的衣服在衣柜里，整理整齐时我会很满意。",
+    "ws65_wardrobe"
+  ],
+  "bed": [
+    "I go to bed early and feel less frustrated in the morning.",
+    "我早早上床，第二天早上就不那么烦躁了。",
+    "ws65_bed"
+  ],
+  "sad": [
+    "I felt sad when I read about the victim in the news.",
+    "我在新闻里读到那位受害者的事，感到很难过。",
+    "ws66_sad"
+  ],
+  "excited": [
+    "I am excited about the new reform, and I support justice.",
+    "我对这项新改革感到兴奋，也支持公正。",
+    "ws66_excited"
+  ],
+  "embarrassed": [
+    "I felt embarrassed when the lawyer asked a simple question.",
+    "律师问了一个简单的问题，我感到很尴尬。",
+    "ws66_embarrassed"
+  ],
+  "bored": [
+    "I get bored when politicians talk for too long.",
+    "政治家讲得太久时，我会觉得无聊。",
+    "ws66_bored"
+  ],
+  "jealous": [
+    "Some people feel jealous of a rich politician.",
+    "有些人会嫉妒有钱的政治家。",
+    "ws66_jealous"
+  ],
+  "disappointed": [
+    "I was disappointed with the court decision.",
+    "我对法院的判决感到失望。",
+    "ws66_disappointed"
+  ],
+  "surprised": [
+    "I was surprised by the new legislation.",
+    "这项新立法让我感到惊讶。",
+    "ws66_surprised"
+  ],
+  "confused": [
+    "Many people feel confused about the new legislation.",
+    "很多人对这项新立法感到困惑。",
+    "ws66_confused"
+  ],
+  "grateful": [
+    "I am grateful that the victim received justice.",
+    "受害者得到了公正，我很感激。",
+    "ws66_grateful"
+  ],
+  "frightened": [
+    "People are frightened of violence in the street.",
+    "人们对街上的暴力感到害怕。",
+    "ws66_frightened"
+  ],
+  "annoyed": [
+    "I feel annoyed when politicians do not listen.",
+    "政治家不倾听的时候，我会感到恼火。",
+    "ws66_annoyed"
+  ],
+  "cheerful": [
+    "I feel cheerful when people can vote freely.",
+    "人们能自由投票时，我会感到愉快。",
+    "ws66_cheerful"
+  ],
+  "relaxed": [
+    "I feel relaxed when I trust the law and the court.",
+    "当我信任法律和法院时，我会感到放松。",
+    "ws66_relaxed"
+  ],
+  "delighted": [
+    "I was delighted when the innocent man left the court as a free man.",
+    "那个无辜的人作为自由人离开法庭时，我感到很高兴。",
+    "ws66_delighted"
+  ],
+  "satisfied": [
+    "I am satisfied only if the trial is fair and justice is clear.",
+    "只有审判公平、正义清楚，我才会满意。",
+    "ws66_satisfied"
+  ],
+  "ashamed": [
+    "The politician should feel ashamed of the corruption.",
+    "那个政治家应该为腐败感到羞愧。",
+    "ws66_ashamed"
+  ],
+  "curious": [
+    "I am curious about the new legislation on voting rights.",
+    "我对这项关于投票权的新立法很好奇。",
+    "ws66_curious"
+  ],
+  "frustrated": [
+    "I feel frustrated when justice is slow in court.",
+    "法院里正义来得太慢时，我会感到沮丧。",
+    "ws66_frustrated"
+  ],
+  "optimistic": [
+    "I am optimistic that the reform will protect people's rights.",
+    "我乐观地认为这项改革会保护人们的权利。",
+    "ws66_optimistic"
+  ],
+  "love": [
+    "I love a society that protects justice and rights.",
+    "我热爱一个保护正义与权利的社会。",
+    "ws66_love"
+  ],
+  "legal": [
+    "Some advertising is not legal in this country.",
+    "在这个国家，有些广告是不合法的。",
+    "ws67_legal"
+  ],
+  "illegal": [
+    "It is illegal to use violence during a protest.",
+    "在抗议中使用暴力是违法的。",
+    "ws67_illegal"
+  ],
+  "offender": [
+    "The offender may go to prison, but the politician wants reform.",
+    "这名违法者可能要进监狱，但那位政治家希望改革。",
+    "ws67_offender"
+  ],
+  "victim": [
+    "The victim wants justice, not a media campaign.",
+    "受害者要的是公正，而不是一场媒体宣传。",
+    "ws67_victim"
+  ],
+  "theft": [
+    "Theft is rising, and the mayor wants reform.",
+    "盗窃案在增加，市长希望改革。",
+    "ws67_theft"
+  ],
+  "violence": [
+    "The protest was peaceful, but some people used violence.",
+    "抗议本是和平的，但有些人使用了暴力。",
+    "ws67_violence"
+  ],
+  "court": [
+    "The court will decide after the election.",
+    "法院将在选举之后作出决定。",
+    "ws67_court"
+  ],
+  "lawyer": [
+    "My lawyer said the new legislation may follow a political campaign.",
+    "我的律师说，这项新立法可能会跟在一场政治宣传活动之后。",
+    "ws67_lawyer"
+  ],
+  "justice": [
+    "Justice should be equal in a democracy.",
+    "在民主制度里，正义应当是平等的。",
+    "ws67_justice"
+  ],
+  "legislation": [
+    "New legislation on advertising will go to parliament.",
+    "关于广告的新立法将提交议会。",
+    "ws67_legislation"
+  ],
+  "judge": [
+    "The judge will listen to the politician and the lawyer.",
+    "法官会听取政治家和律师的陈述。",
+    "ws67_judge"
+  ],
+  "jury": [
+    "The jury must not follow the advertising, only the law.",
+    "陪审团不能跟着广告走，只能依据法律。",
+    "ws67_jury"
+  ],
+  "guilty": [
+    "The court said he was guilty of fraud during the election.",
+    "法院认定他在选举期间犯有诈骗罪。",
+    "ws67_guilty"
+  ],
+  "innocent": [
+    "The innocent man thanked the official and the court.",
+    "那位无辜的人感谢了官方和法院。",
+    "ws67_innocent"
+  ],
+  "arrest": [
+    "The police may arrest people who use violence at a protest.",
+    "警方可能会逮捕在抗议中使用暴力的人。",
+    "ws67_arrest"
+  ],
+  "murder": [
+    "Murder is a serious crime, and every democracy has laws about it.",
+    "谋杀是严重的犯罪，每个民主国家都有相关法律。",
+    "ws67_murder"
+  ],
+  "burglary": [
+    "There was a burglary near the parliament building.",
+    "议会大楼附近发生了一起入室盗窃。",
+    "ws67_burglary"
+  ],
+  "fraud": [
+    "Bank fraud is a crime, and some advertising is in this crime.",
+    "银行诈骗是犯罪，有些广告也卷入了这种犯罪。",
+    "ws67_fraud"
+  ],
+  "witness": [
+    "The witness will speak in court before the election.",
+    "证人将在选举前出庭作证。",
+    "ws67_witness"
+  ],
+  "trial": [
+    "The trial of the politician will be in court this month.",
+    "对那位政治家的审判将在本月开庭。",
+    "ws67_trial"
+  ],
+  "democracy": [
+    "In a democracy, advertising should not control the vote.",
+    "在民主制度里，广告不应当左右投票。",
+    "ws68_democracy"
+  ],
+  "election": [
+    "The election campaign uses a lot of advertising.",
+    "这场选举宣传使用了大量广告。",
+    "ws68_election"
+  ],
+  "vote": [
+    "I will vote for the party that supports scientific research.",
+    "我会把票投给支持科学研究的政党。",
+    "ws68_vote"
+  ],
+  "parliament": [
+    "Parliament will receive a report from a scientist.",
+    "议会将收到一位科学家的报告。",
+    "ws68_parliament"
+  ],
+  "politician": [
+    "The politician used a simple slogan in the campaign.",
+    "那位政治家在宣传活动中用了一句简单的口号。",
+    "ws68_politician"
+  ],
+  "rights": [
+    "Education and science help people protect their rights.",
+    "教育和科学能帮助人们保护自己的权利。",
+    "ws68_rights"
+  ],
+  "reform": [
+    "This reform needs scientific evidence, not only advertising.",
+    "这项改革需要科学证据，而不仅仅是广告。",
+    "ws68_reform"
+  ],
+  "political": [
+    "Political advertising can persuade people without true science.",
+    "政治广告可以在没有真正科学的情况下说服人们。",
+    "ws68_political"
+  ],
+  "minister": [
+    "The minister will visit a laboratory this Friday.",
+    "部长这个星期五会去参观实验室。",
+    "ws68_minister"
+  ],
+  "president": [
+    "The president talked about a new science programme in the campaign.",
+    "总统在宣传活动中谈到了一个新的科学项目。",
+    "ws68_president"
+  ],
+  "protest": [
+    "The protest is about advertising, and many scientists support it.",
+    "这场抗议和广告有关，许多科学家都表示支持。",
+    "ws68_protest"
+  ],
+  "council": [
+    "The council will pay for a laboratory and reduce advertising near schools.",
+    "市政委员会将资助实验室，并减少学校附近的广告。",
+    "ws68_council"
+  ],
+  "mayor": [
+    "The mayor opened a science museum in the city centre.",
+    "市长在市中心开办了一座科学博物馆。",
+    "ws68_mayor"
+  ],
+  "official": [
+    "An official asked a scientist to explain the new policy.",
+    "一位官员请科学家解释这项新政策。",
+    "ws68_official"
+  ],
+  "constitution": [
+    "The constitution protects our rights, and it is more important than any slogan.",
+    "宪法保护我们的权利，它比任何口号都更重要。",
+    "ws68_constitution"
+  ],
+  "subsidy": [
+    "The subsidy will help scientific research, not luxury advertising.",
+    "这项补贴将帮助科学研究，而不是奢侈品广告。",
+    "ws68_subsidy"
+  ],
+  "liberty": [
+    "Liberty is more than a slogan in an advertising campaign.",
+    "自由不仅仅是广告宣传里的一句口号。",
+    "ws68_liberty"
+  ],
+  "corruption": [
+    "Corruption can use an advertising campaign, but science needs honest data.",
+    "腐败可能借助广告宣传，但科学需要诚实的数据。",
+    "ws68_corruption"
+  ],
+  "advertising": [
+    "Advertising can help a science book, and it can also support literature.",
+    "广告可以帮助一本科学书，也可以支持文学。",
+    "ws69_advertising"
+  ],
+  "consumer": [
+    "A careful consumer reads scientific information, not only a slogan.",
+    "谨慎的消费者会阅读科学信息，而不仅仅看口号。",
+    "ws69_consumer"
+  ],
+  "brand": [
+    "This brand sponsors a science museum and a poetry night.",
+    "这个品牌赞助了一座科学博物馆，还有一个诗歌之夜。",
+    "ws69_brand"
+  ],
+  "commercial": [
+    "This commercial uses a scientific discovery to sell a product.",
+    "这则广告用一项科学发现来推销产品。",
+    "ws69_commercial"
+  ],
+  "persuade": [
+    "Companies persuade people with science language and with poetry.",
+    "公司用科学语言和诗歌来说服人们。",
+    "ws69_persuade"
+  ],
+  "celebrity": [
+    "The celebrity is also an author, and she talks about science on the news.",
+    "这位名人同时也是作家，她在新闻里谈论科学。",
+    "ws69_celebrity"
+  ],
+  "campaign": [
+    "The campaign explains a new discovery and also supports local heritage.",
+    "这场活动解释了一项新发现，也支持当地遗产。",
+    "ws69_campaign"
+  ],
+  "slogan": [
+    "The slogan sounds like poetry, but we still need scientific evidence.",
+    "这句口号听起来像诗，但我们仍然需要科学证据。",
+    "ws69_slogan"
+  ],
+  "target": [
+    "The target of this campaign is young people who study biology.",
+    "这场活动的目标受众是学生物的年轻人。",
+    "ws69_target"
+  ],
+  "sponsor": [
+    "A bank will sponsor the laboratory and the new sculpture.",
+    "一家银行将赞助这座实验室和这件新雕塑。",
+    "ws69_sponsor"
+  ],
+  "logo": [
+    "The logo looks like a microscope, not like a flower.",
+    "这个标志看起来像显微镜，而不像花。",
+    "ws69_logo"
+  ],
+  "billboard": [
+    "The billboard has a picture of a laboratory and a short poem.",
+    "这块广告牌上有实验室的图片，还有一首短诗。",
+    "ws69_billboard"
+  ],
+  "luxury": [
+    "Luxury brands now talk about scientific research and cultural heritage.",
+    "奢侈品牌现在也谈论科学研究和文化遗产。",
+    "ws69_luxury"
+  ],
+  "retail": [
+    "Retail shops now sell science books and literature for children.",
+    "零售店现在也卖科学书和儿童文学作品。",
+    "ws69_retail"
+  ],
+  "bargain": [
+    "This bargain is a classic novel about a scientist.",
+    "这本很划算的书是一部关于科学家的经典小说。",
+    "ws69_bargain"
+  ],
+  "marketing": [
+    "Marketing for literature should also use scientific findings.",
+    "文学的市场营销也应该使用科学研究成果。",
+    "ws69_marketing"
+  ],
+  "purchase": [
+    "I will purchase a microscope and a book of poetry.",
+    "我要买一台显微镜和一本诗集。",
+    "ws69_purchase"
+  ],
+  "popularity": [
+    "The popularity of science programmes and of poetry is growing.",
+    "科学节目和诗歌都越来越受欢迎。",
+    "ws69_popularity"
+  ],
+  "science": [
+    "Science can protect biodiversity and also explain our heritage.",
+    "科学可以保护生物多样性，也可以解释我们的遗产。",
+    "ws70_science"
+  ],
+  "scientist": [
+    "The scientist studies an endangered species and also writes poetry.",
+    "这位科学家研究濒危物种，也写诗。",
+    "ws70_scientist"
+  ],
+  "laboratory": [
+    "The laboratory is in an old heritage building, and it studies the greenhouse effect.",
+    "这座实验室位于一栋古老的遗产建筑里，研究温室效应。",
+    "ws70_laboratory"
+  ],
+  "discovery": [
+    "This discovery may help endangered species and will appear in a new book of literature.",
+    "这项发现可能帮助濒危物种，也将出现在一本新的文学作品里。",
+    "ws70_discovery"
+  ],
+  "analyse": [
+    "We analyse the fossil data and also the history in our heritage records.",
+    "我们分析化石数据，也分析遗产记录中的历史。",
+    "ws70_analyse"
+  ],
+  "hypothesis": [
+    "My hypothesis is that greenhouse gases harm local biodiversity.",
+    "我的假设是，温室气体会伤害当地的生物多样性。",
+    "ws70_hypothesis"
+  ],
+  "principle": [
+    "A simple principle of sustainability also appears in old poetry.",
+    "一条简单的可持续性原则，也出现在古老的诗歌里。",
+    "ws70_principle"
+  ],
+  "physics": [
+    "Physics can explain the greenhouse effect, and it appears in modern architecture.",
+    "物理可以解释温室效应，它也出现在现代建筑中。",
+    "ws70_physics"
+  ],
+  "chemistry": [
+    "Chemistry can reduce toxic waste and also help the conservation of sculpture.",
+    "化学可以减少有毒废物，也有助于雕塑的保护。",
+    "ws70_chemistry"
+  ],
+  "biology": [
+    "Biology is the study of biodiversity, and it supports literature about the environment.",
+    "生物学研究生物多样性，也支持关于环境的文学。",
+    "ws70_biology"
+  ],
+  "observe": [
+    "We observe endangered birds near the heritage forest.",
+    "我们在遗产森林附近观察濒危鸟类。",
+    "ws70_observe"
+  ],
+  "invent": [
+    "She wants to invent a way to reduce fossil fuel use.",
+    "她想发明一种减少化石燃料使用的方法。",
+    "ws70_invent"
+  ],
+  "scientific": [
+    "Scientific work on extinction also appears in modern fiction.",
+    "关于灭绝的科学研究，也出现在现代小说里。",
+    "ws70_scientific"
+  ],
+  "formula": [
+    "The formula can reduce toxic waste, and the author explains it clearly.",
+    "这个配方可以减少有毒废物，作者解释得很清楚。",
+    "ws70_formula"
+  ],
+  "gene": [
+    "A gene may help an endangered plant, and this story is now literature for students.",
+    "一个基因可能帮助一种濒危植物，这个故事现在成了给学生读的文学。",
+    "ws70_gene"
+  ],
+  "sample": [
+    "We study a water sample from a marine habitat.",
+    "我们研究来自海洋栖息地的水样。",
+    "ws70_sample"
+  ],
+  "findings": [
+    "The findings describe a danger of extinction and a loss of heritage skills.",
+    "研究结果描述了灭绝的危险，以及遗产技艺的流失。",
+    "ws70_findings"
+  ],
+  "microscope": [
+    "The microscope is in the heritage museum, and students use it to study endangered plants.",
+    "这台显微镜在遗产博物馆里，学生们用它研究濒危植物。",
+    "ws70_microscope"
+  ],
+  "literature": [
+    "Literature about illness and recovery can also talk about sustainability.",
+    "关于疾病与康复的文学，也可以谈论可持续性。",
+    "ws71_literature"
+  ],
+  "poetry": [
+    "Her poetry is about recovery and about a warming greenhouse world.",
+    "她的诗写康复，也写正在变暖的温室世界。",
+    "ws71_poetry"
+  ],
+  "sculpture": [
+    "The sculpture uses recycled plastic and looks at extinction in a quiet way.",
+    "这件雕塑使用回收塑料，以平静的方式关注灭绝问题。",
+    "ws71_sculpture"
+  ],
+  "instrument": [
+    "Music from this instrument can help therapy and also describe marine animals.",
+    "这件乐器奏出的音乐有助于治疗，也可以描绘海洋动物。",
+    "ws71_instrument"
+  ],
+  "heritage": [
+    "This heritage forest protects biodiversity and helps community recovery.",
+    "这片遗产森林保护生物多样性，也帮助社区恢复。",
+    "ws71_heritage"
+  ],
+  "poet": [
+    "The poet wrote about extinction and about recovery after illness.",
+    "这位诗人写过灭绝，也写过病后康复。",
+    "ws71_poet"
+  ],
+  "author": [
+    "The author of this book had surgery, and she now writes about sustainability.",
+    "这本书的作者做过手术，现在她写可持续性。",
+    "ws71_author"
+  ],
+  "painter": [
+    "The painter uses natural, biodegradable colour, and her work helped her recovery.",
+    "这位画家使用天然的可生物降解颜料，她的作品也帮助了她的康复。",
+    "ws71_painter"
+  ],
+  "drama": [
+    "This drama is about depression and a town after a toxic flood.",
+    "这部戏讲的是抑郁，以及有毒洪水过后的一座小镇。",
+    "ws71_drama"
+  ],
+  "ballet": [
+    "The ballet is about an endangered bird, and it helped my recovery after a long illness.",
+    "这部芭蕾讲一只濒危的鸟，它在我久病之后帮助了我的康复。",
+    "ws71_ballet"
+  ],
+  "opera": [
+    "This opera is about a vaccine and a city under smog.",
+    "这部歌剧讲的是疫苗，以及一座笼罩在雾霾中的城市。",
+    "ws71_opera"
+  ],
+  "masterpiece": [
+    "This masterpiece describes extinction, but it also describes a way to recovery.",
+    "这部杰作描写了灭绝，但也描写了通往康复的路。",
+    "ws71_masterpiece"
+  ],
+  "classic": [
+    "This classic book is about infection and a greenhouse future.",
+    "这本经典著作讲的是感染，以及一个温室效应下的未来。",
+    "ws71_classic"
+  ],
+  "fiction": [
+    "This fiction story is about a vaccine that saves an endangered world.",
+    "这个虚构故事讲的是一种拯救濒危世界的疫苗。",
+    "ws71_fiction"
+  ],
+  "biography": [
+    "Her biography describes years of chronic illness and her work on sustainability.",
+    "她的传记描述了多年的慢性疾病，以及她在可持续性方面的工作。",
+    "ws71_biography"
+  ],
+  "architecture": [
+    "Green architecture can reduce a carbon footprint and support prevention of illness.",
+    "绿色建筑可以减少碳足迹，也有助于疾病预防。",
+    "ws71_architecture"
+  ],
+  "craft": [
+    "This craft uses biodegradable plastic, and making it can help therapy.",
+    "这门手工艺使用可生物降解塑料，制作过程也有助于治疗。",
+    "ws71_craft"
+  ],
+  "orchestra": [
+    "The orchestra gave a concert about an endangered forest for a hospital recovery programme.",
+    "这支管弦乐队为医院的康复项目举行了一场关于濒危森林的音乐会。",
+    "ws71_orchestra"
+  ],
+  "biodiversity": [
+    "Scientists study biodiversity to develop a new vaccine, but the work needs financial support.",
+    "科学家研究生物多样性以开发新疫苗，但这项工作需要资金支持。",
+    "ws72_biodiversity"
+  ],
+  "sustainability": [
+    "Sustainability needs money, insurance and the prevention of waste.",
+    "可持续性需要资金、保险，以及对浪费的预防。",
+    "ws72_sustainability"
+  ],
+  "greenhouse": [
+    "A greenhouse effect can increase insurance costs and also cause new infection.",
+    "温室效应可能推高保险费用，也可能带来新的感染。",
+    "ws72_greenhouse"
+  ],
+  "endangered": [
+    "This endangered plant may help a new vaccine, but people cannot afford to protect it.",
+    "这种濒危植物可能有助于新疫苗，但人们负担不起保护它的费用。",
+    "ws72_endangered"
+  ],
+  "fossil": [
+    "Fossil fuel use can increase infection in dirty cities and increase financial costs.",
+    "使用化石燃料可能增加肮脏城市里的感染，并推高财务成本。",
+    "ws72_fossil"
+  ],
+  "landfill": [
+    "The landfill may contaminate water and cause infection, and the town cannot afford a better plan.",
+    "垃圾填埋场可能污染水源并导致感染，而这座小镇负担不起更好的方案。",
+    "ws72_landfill"
+  ],
+  "ozone": [
+    "Ozone problems can increase allergy and the cost of insurance.",
+    "臭氧问题可能加重过敏，并提高保险费用。",
+    "ws72_ozone"
+  ],
+  "extinction": [
+    "Extinction of plants may slow vaccine research, and poorer countries cannot afford to wait.",
+    "植物的灭绝可能延缓疫苗研究，而较贫穷的国家等不起。",
+    "ws72_extinction"
+  ],
+  "compost": [
+    "Compost is cheap, and it can reduce the need for a loan to buy fertiliser.",
+    "堆肥很便宜，可以减少贷款买肥料的需要。",
+    "ws72_compost"
+  ],
+  "smog": [
+    "Smog can cause infection and also make health insurance more expensive.",
+    "雾霾可能导致感染，也会让健康保险更贵。",
+    "ws72_smog"
+  ],
+  "toxic": [
+    "Toxic rivers can cause chronic illness, and companies should pay, not the taxpayer.",
+    "有毒的河流可能导致慢性疾病，该付钱的是公司，而不是纳税人。",
+    "ws72_toxic"
+  ],
+  "biodegradable": [
+    "Biodegradable bags can reduce infection from waste, and they are a bargain people can afford.",
+    "可生物降解的袋子可以减少废物带来的感染，而且价格人们也负担得起。",
+    "ws72_biodegradable"
+  ],
+  "footprint": [
+    "A smaller carbon footprint can reduce energy debt and also support prevention of illness.",
+    "更小的碳足迹可以减少能源方面的债务，也有助于疾病预防。",
+    "ws72_footprint"
+  ],
+  "fertiliser": [
+    "This fertiliser may cause allergy, and poor families need a loan to buy safer food.",
+    "这种肥料可能导致过敏，贫困家庭需要贷款才能买到更安全的食物。",
+    "ws72_fertiliser"
+  ],
+  "pesticide": [
+    "Pesticide on food may cause allergy, and I cannot afford organic food every week.",
+    "食物上的农药可能导致过敏，而我无法每周都买得起有机食品。",
+    "ws72_pesticide"
+  ],
+  "pollutant": [
+    "This pollutant can cause chronic illness and a high financial cost.",
+    "这种污染物可能导致慢性疾病，并带来高昂的财务成本。",
+    "ws72_pollutant"
+  ],
+  "contaminate": [
+    "Dirty factories contaminate the river and cause infection, and people want insurance.",
+    "肮脏的工厂污染河流并导致感染，人们希望得到保险。",
+    "ws72_contaminate"
+  ],
+  "marine": [
+    "Marine pollution can cause infection in fish, and insurance may not pay.",
+    "海洋污染可能导致鱼受到感染，而保险不一定赔付。",
+    "ws72_marine"
+  ],
+  "vaccine": [
+    "A vaccine can be expensive, but insurance may pay for it if you cannot afford it now.",
+    "疫苗可能很贵，但如果你现在负担不起，保险也许会支付。",
+    "ws73_vaccine"
+  ],
+  "surgery": [
+    "I cannot afford this surgery without insurance and some savings.",
+    "没有保险和一些积蓄，我负担不起这次手术。",
+    "ws73_surgery"
+  ],
+  "allergy": [
+    "I cannot afford my allergy medicine without insurance.",
+    "没有保险，我负担不起过敏药。",
+    "ws73_allergy"
+  ],
+  "infection": [
+    "The infection treatment is expensive, so we may need a loan or our savings.",
+    "感染的治疗很贵，所以我们可能需要贷款或动用积蓄。",
+    "ws73_infection"
+  ],
+  "recovery": [
+    "Recovery took three months, and I used my savings because I had no insurance then.",
+    "康复花了三个月，那时我没有保险，只好动用积蓄。",
+    "ws73_recovery"
+  ],
+  "depression": [
+    "Depression can follow financial problems and a big debt.",
+    "抑郁可能随着财务问题和大额债务而来。",
+    "ws73_depression"
+  ],
+  "anxiety": [
+    "Money problems and inflation can increase anxiety in a family.",
+    "金钱问题和通货膨胀会增加一个家庭的焦虑。",
+    "ws73_anxiety"
+  ],
+  "prevention": [
+    "Prevention is cheaper than surgery, and it can save a family from debt.",
+    "预防比手术更便宜，也能让一个家庭免于债务。",
+    "ws73_prevention"
+  ],
+  "immune": [
+    "Good food can help you stay immune, even when financial stress is high.",
+    "良好的饮食能帮助你保持免疫力，即使财务压力很大。",
+    "ws73_immune"
+  ],
+  "virus": [
+    "The virus closed many shops, and some people could not repay a loan.",
+    "病毒使许多商店关闭，有些人无法偿还贷款。",
+    "ws73_virus"
+  ],
+  "bacteria": [
+    "Dangerous bacteria in food can be a financial problem for a restaurant if insurance will not pay.",
+    "如果保险不赔，食物中的危险细菌可能给餐馆带来财务问题。",
+    "ws73_bacteria"
+  ],
+  "specialist": [
+    "The specialist is very good, but I need insurance or a loan to see her.",
+    "这位专科医生非常好，但要看她，我需要保险或贷款。",
+    "ws73_specialist"
+  ],
+  "diagnosis": [
+    "The diagnosis was clear, but the treatment cost more than our savings.",
+    "诊断很明确，但治疗费用超过了我们的积蓄。",
+    "ws73_diagnosis"
+  ],
+  "chronic": [
+    "A chronic illness can damage a family's financial plan and increase debt.",
+    "慢性疾病可能损害一个家庭的财务计划，并增加债务。",
+    "ws73_chronic"
+  ],
+  "therapy": [
+    "Therapy helped me, but I can only afford one visit a month from my savings.",
+    "治疗对我有帮助，但我的积蓄每月只够负担一次就诊。",
+    "ws73_therapy"
+  ],
+  "diabetes": [
+    "People with diabetes need regular medicine, and they must afford it or have insurance.",
+    "糖尿病患者需要定期服药，他们必须负担得起，或者有保险。",
+    "ws73_diabetes"
+  ],
+  "antibiotic": [
+    "The antibiotic is not cheap, so I will use credit and repay it next month.",
+    "这种抗生素不便宜，所以我会用信贷，下个月再偿还。",
+    "ws73_antibiotic"
+  ],
+  "dose": [
+    "This dose is free for children, but adults must pay or use insurance.",
+    "这个剂量对儿童免费，但成人必须自费或使用保险。",
+    "ws73_dose"
+  ],
+  "afford": [
+    "I cannot afford a colourful new coat this winter.",
+    "这个冬天，我买不起一件色彩鲜艳的新外套。",
+    "ws74_afford"
+  ],
+  "credit": [
+    "I used credit to buy a bed, a carpet and a new wardrobe.",
+    "我用信贷买了一张床、一块地毯和一个新衣柜。",
+    "ws74_credit"
+  ],
+  "loan": [
+    "We need a loan to repair the roof and the lock after the storm.",
+    "暴风雨过后，我们需要贷款来修理屋顶和锁。",
+    "ws74_loan"
+  ],
+  "mortgage": [
+    "The mortgage on this property is high, but the house has a red door and a garden.",
+    "这处房产的房贷很高，但这栋房子有一扇红门，还有花园。",
+    "ws74_mortgage"
+  ],
+  "insurance": [
+    "Get insurance for the house, the car and for surgery or a serious infection.",
+    "给房子、汽车投保，也要为手术或严重感染投保。",
+    "ws74_insurance"
+  ],
+  "pension": [
+    "My grandfather lives on a pension, and he is cheerful when the family visits on Sunday.",
+    "我爷爷靠养老金生活，星期天家人来看他时，他总是很高兴。",
+    "ws74_pension"
+  ],
+  "bonus": [
+    "I got a bonus on Friday and bought chocolate and a blue scarf for my aunt.",
+    "我星期五拿到了奖金，给阿姨买了巧克力和一条蓝色围巾。",
+    "ws74_bonus"
+  ],
+  "currency": [
+    "I need to change currency before I travel in June.",
+    "六月旅行前，我需要兑换货币。",
+    "ws74_currency"
+  ],
+  "exchange": [
+    "The currency exchange is closed on Sunday, so I will go on Monday.",
+    "货币兑换处星期天关门，所以我星期一去。",
+    "ws74_exchange"
+  ],
+  "debt": [
+    "Credit card debt makes me ashamed, and I felt sad about it all winter.",
+    "信用卡债务让我感到羞愧，整个冬天我都为此难过。",
+    "ws74_debt"
+  ],
+  "property": [
+    "The property has a greenhouse and a blue roof, and the colour is very bright.",
+    "这处房产有一座温室和蓝色的屋顶，颜色非常鲜亮。",
+    "ws74_property"
+  ],
+  "taxpayer": [
+    "Taxpayers pay for public vaccines and also for heritage and science.",
+    "纳税人支付公共疫苗的费用，也支付遗产和科学方面的开支。",
+    "ws74_taxpayer"
+  ],
+  "savings": [
+    "I use my savings to buy organic bread and to pay insurance after my recovery.",
+    "我用积蓄买有机面包，并在康复后支付保险。",
+    "ws74_savings"
+  ],
+  "repay": [
+    "I will repay the loan tomorrow, after I sell the old yellow bicycle.",
+    "明天我卖掉那辆旧的黄色自行车后，就会偿还这笔贷款。",
+    "ws74_repay"
+  ],
+  "inflation": [
+    "Inflation makes bread, clothes and insurance more expensive every year.",
+    "通货膨胀让面包、衣服和保险一年比一年贵。",
+    "ws74_inflation"
+  ],
+  "financial": [
+    "Financial stress can cause depression and anxiety, even in a cheerful family in a pretty house.",
+    "财务压力可能导致抑郁和焦虑，即便是住在漂亮房子里、看起来快乐的家庭也不例外。",
+    "ws74_financial"
+  ],
+  "asset": [
+    "The house is our main asset, and the colourful paintings and the old sculpture are too.",
+    "房子是我们的主要资产，那些色彩鲜艳的画和旧雕塑也是。",
+    "ws74_asset"
+  ],
+  "overdue": [
+    "My rent is overdue, and I feel ashamed and a little frightened.",
+    "我的房租逾期了，我感到羞愧，也有点害怕。",
+    "ws74_overdue"
+  ]
+}

@@ -932,11 +932,24 @@
       /* Two-level word navigation: compact 57-topic directory -> full word collection. */
       #topic-directory[hidden],#topic-detail[hidden]{display:none!important;}
       .topic-detail{padding:8px 2px calc(80px + env(safe-area-inset-bottom));}
-      .topic-detail-head{display:flex;align-items:flex-start;gap:10px;margin:3px 0 13px;}
+      .topic-detail-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:3px 0 13px;}
       .topic-detail-head .mini-ctl{flex:none;min-height:44px;border-radius:13px;padding:8px 12px;}
-      .topic-detail-titles{min-width:0;flex:1;}
-      .topic-detail-titles h2{font-size:clamp(18px,4vw,23px);margin:0 0 5px;letter-spacing:-.025em;}
-      .topic-detail-titles p{margin:0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
+      .topic-detail-titles{min-width:7.5em;flex:1 1 7.5em;}
+      .topic-detail-titles h2{font-size:clamp(18px,4vw,23px);margin:0 0 5px;letter-spacing:-.025em;overflow-wrap:anywhere;}
+      .topic-detail-titles p{margin:0;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+      /* Previous / next theme sit in the header, just left of the broom.
+         They match that icon's dark chip and keep a 44px finger target. */
+      .topic-detail-tools{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;}
+      .topic-detail-head .record-clear{margin-left:0;}
+      .topic-detail-nav{display:flex;align-items:center;gap:6px;flex:none;}
+      .topic-step{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;
+        min-width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:11px;
+        background:var(--surface-2);color:var(--ink);cursor:pointer;touch-action:manipulation;}
+      .topic-step svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;
+        stroke-linecap:round;stroke-linejoin:round;}
+      .topic-step:active:not(:disabled){transform:scale(.94);}
+      .topic-step:disabled{opacity:.38;cursor:default;}
+      .topic-step:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
       .topic-detail-knowledge{border:1px solid var(--line);background:var(--surface-2);
         padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.6;margin:9px 0;}
       .topic-detail-actions{display:flex;gap:8px;margin:12px 0 16px;}
@@ -965,7 +978,8 @@
         color:var(--muted);font-variant-numeric:tabular-nums;}
       .topic-link.has-visited .topic-visited-label{color:var(--accent);}
       @media(max-width:345px){.topic-words-grid{grid-template-columns:minmax(0,1fr);}}
-      @media(prefers-reduced-motion:reduce){.topic-detail-actions .ctl{transition:none;}}
+      @media(prefers-reduced-motion:reduce){.topic-detail-actions .ctl,.topic-step{transition:none;}
+        .topic-step:active{transform:none;}}
 
       /* 2026-11-28 memory palace (topics 1-34): the review photo already has the
          frozen cards and red dots. HTML adds transparent hits only — card.boxPx,
@@ -1223,7 +1237,17 @@
               <h2 id="topic-detail-title"></h2>
               <p id="topic-detail-progress" role="status"></p>
             </div>
-            <button class="record-clear" id="clear-topic-visits" type="button" aria-label="清除本主题浏览记录" title="清除本主题浏览记录"></button>
+            <div class="topic-detail-tools">
+              <div class="topic-detail-nav" role="group" aria-label="切换主题">
+                <button id="topic-detail-prev" class="topic-step" type="button" aria-label="上一主题" title="上一主题" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg>
+                </button>
+                <button id="topic-detail-next" class="topic-step" type="button" aria-label="下一主题" title="下一主题" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 5.5 6-5.5 6"/></svg>
+                </button>
+              </div>
+              <button class="record-clear" id="clear-topic-visits" type="button" aria-label="清除本主题浏览记录" title="清除本主题浏览记录"></button>
+            </div>
           </header>
           <p id="topic-detail-knowledge" class="topic-detail-knowledge"></p>
           <div class="topic-detail-actions" aria-label="当前主题朗读">
@@ -3562,10 +3586,38 @@
       window.__keepAwake = function () { return {on: !!keepAwakeOn, lock: !!wakeLock}; };
       document.addEventListener("visibilitychange", function () { wakeLock = document.hidden ? null : wakeLock; updateKeepAwake(); });
       setInterval(updateKeepAwake, 4000);
+      /* Stay on this word catalog. Neighbors follow directory order and do not wrap. */
+      function topicStepTarget(delta) {
+        if (!activeCollectionTopic || (delta !== -1 && delta !== 1)) return null;
+        var index = TOPIC_RECORDS.indexOf(activeCollectionTopic);
+        if (index < 0) return null;
+        return TOPIC_RECORDS[index + delta] || null;
+      }
+      function syncTopicStepButtons() {
+        var prevBtn = document.getElementById("topic-detail-prev");
+        var nextBtn = document.getElementById("topic-detail-next");
+        var prevTopic = topicStepTarget(-1);
+        var nextTopic = topicStepTarget(1);
+        function label(topic, idle, edge) {
+          return topic ? idle + "：" + (topic._shortTitle || topic.group.name) : edge;
+        }
+        prevBtn.disabled = !prevTopic;
+        nextBtn.disabled = !nextTopic;
+        prevBtn.title = label(prevTopic, "上一主题", "已是第一个主题");
+        nextBtn.title = label(nextTopic, "下一主题", "已是最后一个主题");
+        prevBtn.setAttribute("aria-label", prevBtn.title);
+        nextBtn.setAttribute("aria-label", nextBtn.title);
+      }
+      function markActiveDirectoryTopic(topic) {
+        var links = topicDirectoryList.querySelectorAll(".topic-link.active");
+        for (var i = 0; i < links.length; i++) links[i].classList.remove("active");
+        if (topic && topic.directoryButton) topic.directoryButton.classList.add("active");
+      }
       function openTopicCollection(topic) {
         if (!topic) return;
         stopPlayback();
         activeCollectionTopic = topic;
+        markActiveDirectoryTopic(topic);
         topicDirectory.hidden = true;
         topicDetail.hidden = false;
         topicDetailTitle.textContent = topic._shortTitle || topic.group.name;
@@ -3585,8 +3637,24 @@
         topicDetailKnowledge.hidden = !points.length;
         renderTopicTransferScene(topic);
         renderTopicPalace(topic);
+        syncTopicStepButtons();
         window.scrollTo(0, 0);
       }
+      function stepTopicCollection(delta) {
+        var target = topicStepTarget(delta);
+        if (!target) return false;
+        /* Leave the card pager and the palace viewer; the catalog is the page that changes. */
+        if (palaceViewer && !palaceViewer.hidden) closePalaceViewer();
+        if (pagerEl && !pagerEl.hidden) closePager();
+        openTopicCollection(target);
+        return true;
+      }
+      document.getElementById("topic-detail-prev").addEventListener("click", function () {
+        stepTopicCollection(-1);
+      });
+      document.getElementById("topic-detail-next").addEventListener("click", function () {
+        stepTopicCollection(1);
+      });
       function closeTopicCollection() {
         stopPlayback();
         activeCollectionTopic = null;

@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "34",
+  "part": "34",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w9_webinar",
+      "word": "webinar",
+      "ipa": "ˈwebəˌnɑr",
+      "zh": "网络研讨会；在线课堂",
+      "objectAnchor": {
+        "xPct": 15,
+        "yPct": 73.5,
+        "xPx": 384,
+        "yPx": 1058,
+        "note": "木箱上屏幕显示多格色块的笔记本电脑"
+      },
+      "objectTop": {
+        "xPct": 15,
+        "yPct": 64
+      },
+      "labelDot": {
+        "xPct": 15.0,
+        "yPct": 63.097,
+        "xPx": 384,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          305.2,
+          814.7,
+          462.8,
+          892.6
+        ]
+      },
+      "propNote": "木箱上屏幕显示多格色块的笔记本电脑"
+    },
+    {
+      "wordId": "w9_breakout_room",
+      "word": "breakout room",
+      "ipa": "ˈbreɪkaʊt ruːm",
+      "zh": "分组讨论室",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 53.0,
+        "xPx": 205,
+        "yPx": 763,
+        "note": "矮架上隔成几间的小娃娃屋"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 44.5
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 43.597,
+        "xPx": 205,
+        "yPx": 628,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          111.2,
+          533.9,
+          298.4,
+          611.8
+        ]
+      },
+      "propNote": "矮架上隔成几间的小娃娃屋"
+    },
+    {
+      "wordId": "w9_discussion_board",
+      "word": "discussion board",
+      "ipa": "dɪˈskʌʃən bɔrd",
+      "zh": "讨论区",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 31.0,
+        "xPx": 243,
+        "yPx": 446,
+        "note": "墙上贴满彩色便利贴的小白板"
+      },
+      "objectTop": {
+        "xPct": 9.5,
+        "yPct": 21
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 20.097,
+        "xPx": 243,
+        "yPx": 289,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          140.5,
+          195.5,
+          345.9,
+          273.4
+        ]
+      },
+      "propNote": "墙上贴满彩色便利贴的小白板"
+    },
+    {
+      "wordId": "w9_microphone",
+      "word": "microphone",
+      "ipa": "ˈmaɪkrəˌfoʊn",
+      "zh": "麦克风",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 31.0,
+        "xPx": 563,
+        "yPx": 446,
+        "note": "墙架上带小支架的麦克风"
+      },
+      "objectTop": {
+        "xPct": 22,
+        "yPct": 25.5
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 24.597,
+        "xPx": 563,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          485.6,
+          260.3,
+          640.8,
+          338.2
+        ]
+      },
+      "propNote": "墙架上带小支架的麦克风"
+    },
+    {
+      "wordId": "w9_headset",
+      "word": "headset",
+      "ipa": "ˈhedset",
+      "zh": "耳机；耳麦",
+      "objectAnchor": {
+        "xPct": 31,
+        "yPct": 29.0,
+        "xPx": 794,
+        "yPx": 418,
+        "note": "挂在墙钩上的头戴耳麦"
+      },
+      "objectTop": {
+        "xPct": 31,
+        "yPct": 23
+      },
+      "labelDot": {
+        "xPct": 31.0,
+        "yPct": 22.097,
+        "xPx": 794,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          737.0,
+          224.3,
+          850.2,
+          302.2
+        ]
+      },
+      "propNote": "挂在墙钩上的头戴耳麦"
+    },
+    {
+      "wordId": "w9_mute",
+      "word": "mute",
+      "ipa": "mjuːt",
+      "zh": "静音；使静音",
+      "objectAnchor": {
+        "xPct": 43,
+        "yPct": 39.5,
+        "xPx": 1101,
+        "yPx": 569,
+        "note": "窗台上的一副耳罩"
+      },
+      "objectTop": {
+        "xPct": 43,
+        "yPct": 35.5
+      },
+      "labelDot": {
+        "xPct": 43.0,
+        "yPct": 34.597,
+        "xPx": 1101,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1048.0,
+          404.3,
+          1153.6,
+          482.2
+        ]
+      },
+      "propNote": "窗台上的一副耳罩"
+    },
+    {
+      "wordId": "w9_chat",
+      "word": "chat",
+      "ipa": "tʃæt",
+      "zh": "聊天；聊天框",
+      "objectAnchor": {
+        "xPct": 56,
+        "yPct": 42.0,
+        "xPx": 1434,
+        "yPx": 605,
+        "note": "窗台上用线连着的两个传声筒"
+      },
+      "objectTop": {
+        "xPct": 56,
+        "yPct": 39
+      },
+      "labelDot": {
+        "xPct": 56.0,
+        "yPct": 38.097,
+        "xPx": 1434,
+        "yPx": 549,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1380.8,
+          454.7,
+          1486.4,
+          532.6
+        ]
+      },
+      "propNote": "窗台上用线连着的两个传声筒"
+    },
+    {
+      "wordId": "w9_forum",
+      "word": "forum",
+      "ipa": "ˈfɔrəm",
+      "zh": "论坛；讨论区",
+      "objectAnchor": {
+        "xPct": 64.6,
+        "yPct": 38.5,
+        "xPx": 1654,
+        "yPx": 554,
+        "note": "木箱上的古罗马石柱小模型"
+      },
+      "objectTop": {
+        "xPct": 64.6,
+        "yPct": 33
+      },
+      "labelDot": {
+        "xPct": 64.6,
+        "yPct": 32.097,
+        "xPx": 1654,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1601.0,
+          368.3,
+          1706.5,
+          446.2
+        ]
+      },
+      "propNote": "木箱上的古罗马石柱小模型"
+    },
+    {
+      "wordId": "w9_link",
+      "word": "link",
+      "ipa": "lɪŋk",
+      "zh": "链接",
+      "objectAnchor": {
+        "xPct": 68.5,
+        "yPct": 33.5,
+        "xPx": 1754,
+        "yPx": 482,
+        "note": "挂钩上垂下的一小段铁链"
+      },
+      "objectTop": {
+        "xPct": 68.5,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 68.5,
+        "yPct": 18.597,
+        "xPx": 1754,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1706.5,
+          173.9,
+          1800.7,
+          251.8
+        ]
+      },
+      "propNote": "挂钩上垂下的一小段铁链"
+    },
+    {
+      "wordId": "w9_button",
+      "word": "button",
+      "ipa": "ˈbʌtən",
+      "zh": "按钮",
+      "objectAnchor": {
+        "xPct": 68,
+        "yPct": 54.0,
+        "xPx": 1741,
+        "yPx": 778,
+        "note": "小凳上的大红按钮"
+      },
+      "objectTop": {
+        "xPct": 68,
+        "yPct": 52
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 51.097,
+        "xPx": 1741,
+        "yPx": 736,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1690.5,
+          641.9,
+          1791.1,
+          719.8
+        ]
+      },
+      "propNote": "小凳上的大红按钮"
+    },
+    {
+      "wordId": "w9_file",
+      "word": "file",
+      "ipa": "faɪl",
+      "zh": "文件",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 65.5,
+        "xPx": 1946,
+        "yPx": 943,
+        "note": "地板上的牛皮纸档案盒"
+      },
+      "objectTop": {
+        "xPct": 76,
+        "yPct": 58
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 57.097,
+        "xPx": 1946,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1898.5,
+          728.3,
+          1992.7,
+          806.2
+        ]
+      },
+      "propNote": "地板上的牛皮纸档案盒"
+    },
+    {
+      "wordId": "w9_folder",
+      "word": "folder",
+      "ipa": "ˈfoʊldər",
+      "zh": "文件夹",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 52.0,
+        "xPx": 2125,
+        "yPx": 749,
+        "note": "懒人沙发上的牛皮纸文件夹"
+      },
+      "objectTop": {
+        "xPct": 83,
+        "yPct": 49
+      },
+      "labelDot": {
+        "xPct": 83.0,
+        "yPct": 48.097,
+        "xPx": 2125,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2077.5,
+          598.7,
+          2172.1,
+          676.6
+        ]
+      },
+      "propNote": "懒人沙发上的牛皮纸文件夹"
+    },
+    {
+      "wordId": "w9_document",
+      "word": "document",
+      "ipa": "ˈdɑkjəmənt",
+      "zh": "文档；文件",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 70.0,
+        "xPx": 2304,
+        "yPx": 1008,
+        "note": "吊床里用红绳系着的卷轴文档"
+      },
+      "objectTop": {
+        "xPct": 90,
+        "yPct": 66
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 65.097,
+        "xPx": 2304,
+        "yPx": 937,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2236.1,
+          843.5,
+          2371.9,
+          921.4
+        ]
+      },
+      "propNote": "吊床里用红绳系着的卷轴文档"
+    },
+    {
+      "wordId": "w9_page",
+      "word": "page",
+      "ipa": "peɪdʒ",
+      "zh": "页；页面",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 78.5,
+        "xPx": 2022,
+        "yPx": 1130,
+        "note": "地垫上翻到一半的书页"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 74.5
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 73.597,
+        "xPx": 2022,
+        "yPx": 1060,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1975.3,
+          965.9,
+          2069.5,
+          1043.8
+        ]
+      },
+      "propNote": "地垫上翻到一半的书页"
+    },
+    {
+      "wordId": "w9_reply",
+      "word": "reply",
+      "ipa": "rɪˈplaɪ",
+      "zh": "回复",
+      "objectAnchor": {
+        "xPct": 67,
+        "yPct": 91.0,
+        "xPx": 1715,
+        "yPx": 1310,
+        "note": "地板上的白色纸飞机"
+      },
+      "objectTop": {
+        "xPct": 67,
+        "yPct": 86.5
+      },
+      "labelDot": {
+        "xPct": 67.0,
+        "yPct": 85.597,
+        "xPx": 1715,
+        "yPx": 1233,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1668.1,
+          1138.7,
+          1762.3,
+          1216.6
+        ]
+      },
+      "propNote": "地板上的白色纸飞机"
+    }
+  ]
+}

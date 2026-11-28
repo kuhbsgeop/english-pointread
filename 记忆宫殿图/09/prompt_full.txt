@@ -1,0 +1,72 @@
+09 疑问 · 连接词 · v2: complete final reconstruction specification, not a claim of one untouched generation
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+河景拱窗的老宅器物角：落地沙漏、木箱、流水石泉、木凳、地炉、墙挂锁、香几、笔座、石座与坐垫等混合承载。
+
+SCENE/OBJECT GENERATION: Realistic painterly coherent daylight, natural perspective and materials. Unlabelled image; NO words, numbers, cards, red dots, arrows, diagram ovals, placeholders or people. Keep the exact distinct mnemonic object categories below. Do not replace varied furniture/ground placement with one table or a row of identical stands. Actual physical props/supports must follow the natural global arch, not merely later card positions.
+ORDERED PHYSICAL OBJECTS AND ACTUAL TOPS:
+1. when /wen/ 什么时候: 沙漏; highest-point(x%,y%)=(10,85.347), actual anchor=(10,91); 时间情境: 时间器具辅助什么时候；不是完整疑问句的直译。
+2. why /waɪ/ 为什么: 陶瓷胃部模型; highest-point(x%,y%)=(7,55.050000000000004), actual anchor=(7,63); 中文同音片段: 胃wèi=为什么中的为wèi，仅取为。
+3. who /huː/ 谁: 小清水喷泉; highest-point(x%,y%)=(15,38.85), actual anchor=(15,45); 中文近音/指定读音: 采用谁的规范另一读音shuí，水shuǐ只有声调不同；谁常读shéi，必须如实标明。
+4. because /bɪˈkɔz/ 因为: 音叉; highest-point(x%,y%)=(25,26.85), actual anchor=(25,33); 中文同音片段: 音yīn=因为的因yīn，仅取因。
+5. if /ɪf/ 如果: 红苹果; highest-point(x%,y%)=(35,24.85), actual anchor=(35,29); 中文同音片段: 果guǒ=如果的果guǒ，只取果，不是整个如果同音。
+6. or /ɔr/ 或者: 一小盆炭火; highest-point(x%,y%)=(45,21.25), actual anchor=(45,27); 中文近音片段: 火huǒ≈或huò，只有声调不同。
+7. so /soʊ/ 所以: 大挂锁; highest-point(x%,y%)=(55,18.950000000000003), actual anchor=(55,24); 中文同音片段: 锁suǒ=所以的所suǒ，仅取所。
+8. then /ðen/ 然后: 三支燃香; highest-point(x%,y%)=(65,21.35), actual anchor=(65,27); 中文同音片段: 燃rán=然后的然rán，仅取然。
+9. than /ðæn/ 比: 一支钢笔; highest-point(x%,y%)=(74,29.85), actual anchor=(74,35); 中文同音: 笔bǐ=比bǐ，完全同音。
+10. about /əˈbaʊt/ 关于；大约: 窄口透明罐中的金鱼; highest-point(x%,y%)=(82,38.15), actual anchor=(82,44); 中文组合近音: 罐guàn≈关guān仅声调不同，鱼yú=于yú；罐+鱼组合近音关于，非完整同音。
+11. over /ˈoʊvər/ 在……上方: 红气球悬在独立小木底台上方; highest-point(x%,y%)=(89,47.5), actual anchor=(89,52); 空间直义: 气球与木台的上方关系直接表达。
+12. under /ˈʌndər/ 在……下面: 浅水景中拱桥下的小船; highest-point(x%,y%)=(93.5,56.181), actual anchor=(93.5,60); 空间直义: 桥和船的上下关系。
+13. before /bɪˈfɔr/ 在……之前: 铜钱堆; highest-point(x%,y%)=(95,72.014), actual anchor=(95,73.5); 中文同音片段: 钱qián=之前的前qián，仅取前。
+14. after /ˈæftər/ 在……之后: 藤垫上的厚书; highest-point(x%,y%)=(92,82.986), actual anchor=(92,87); 中文同音片段: 厚hòu=之后的后hòu，仅取后。
+15. again /əˈɡen/ 再一次: 地上载货小推车; highest-point(x%,y%)=(83.5,91.042), actual anchor=(83.5,95); 中文同音片段: 载zài=再zài，取载货的zài读音，仅取再，不是整个再一次同音。
+
+ANNOTATION AFTER GENERATION: 2560x1440. Exactly three lines English/American IPA/official Chinese; above own object, close, no main-object obstruction, overlap or out-of-bounds. Red disk diameter15px, white outer diameter20px, card-bottom to ring-top6px, center16px below card. Ring bottom at least3px above measured prop top. objectAnchor and labelDot separate; no route line on review. Three independent route polylines on route_review only.
+
+ACTUAL PRODUCTION / REPRODUCTION PROVENANCE:
+1. Read actual topics directory and existing mappings; Read04/v3/review.jpg as the natural mixed-support visual reference.
+2. Earlier continuous-curved-bench candidates were rejected after user clarification; not selected as deliveries.
+3. Generated cohesive mixed-support scene and clean background plate, then physically reblocked same-scene photographic objects to reserve complete object+card heights. See physical_reblock.py, physical_units.json, *_physically_reblocked.jpg and *_reblocked_items.json.
+4. A whole-scene harmonization repaired edges, supports, lighting; *_harmonized_generated.jpg retains exact native generation.
+5. final_physical_clearances.py + finish_local_cleanup.py + last_patch_recipe.txt + finish_jiaozi.py (02_jiaozi_detail_generated.jpg restores true crescent dumplings) record final actual object shrink/moves, not label-only corrections. In02 original tea cup restored and duplicate bottle remnants removed. In09 original balloon/wood base restored, bridge/boat retained and hourglass physically moved below crate-card gap.
+6. Final background + items.json + spots.json are the authoritative exact overlay reproduction source, not the initial stochastic description. compose_curved.py uses existing compose_final_batch.py renderer; work files are box-only image processing, not application code.
+7. Old delivered revision files were kept byte-for-byte; no03–06/08 asset or01/Mac/app/audio/deployment was changed.
+
+HONEST REMAINING NOTES:
+以河景老宅为生活化空间，落地沙漏/载货车、木箱、流水石泉、木凳、地炉、墙挂锁、香几、笔座、石座、藤垫等混合承载，物件整体自然圆弧。
+保留原15词物类别和中文同/近音解释；气球与独立木底台的上下关系、小船在拱桥下的关系均真实可见，不用空标签代替。
+按真实物体尺寸缩放/移位最后几件器物，为词卡留出实体空隙；不是只挪卡片坐标。
+桥/船、铜钱与红气球偏小；桥较矮，小船部分伸出桥洞。上沿自然物高差和少量地面修饰纹理保留。
+
+# 09 疑问 · 连接词 · v2 自然弧线版
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+场景：河景拱窗的老宅器物角：落地沙漏、木箱、流水石泉、木凳、地炉、墙挂锁、香几、笔座、石座与坐垫等混合承载。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（沿用已核对美式来源）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|when|/wen/|什么时候|沙漏|时间情境|时间器具辅助什么时候；不是完整疑问句的直译。|10/91|10.0/84.444|
+|2|why|/waɪ/|为什么|陶瓷胃部模型|中文同音片段|胃wèi=为什么中的为wèi，仅取为。|7/63|7.0/54.147|
+|3|who|/huː/|谁|小清水喷泉|中文近音/指定读音|采用谁的规范另一读音shuí，水shuǐ只有声调不同；谁常读shéi，必须如实标明。|15/45|15.0/37.947|
+|4|because|/bɪˈkɔz/|因为|音叉|中文同音片段|音yīn=因为的因yīn，仅取因。|25/33|25.0/25.947|
+|5|if|/ɪf/|如果|红苹果|中文同音片段|果guǒ=如果的果guǒ，只取果，不是整个如果同音。|35/29|35.0/23.947|
+|6|or|/ɔr/|或者|一小盆炭火|中文近音片段|火huǒ≈或huò，只有声调不同。|45/27|45.0/20.347|
+|7|so|/soʊ/|所以|大挂锁|中文同音片段|锁suǒ=所以的所suǒ，仅取所。|55/24|55.0/18.047|
+|8|then|/ðen/|然后|三支燃香|中文同音片段|燃rán=然后的然rán，仅取然。|65/27|65.0/20.447|
+|9|than|/ðæn/|比|一支钢笔|中文同音|笔bǐ=比bǐ，完全同音。|74/35|74.0/28.947|
+|10|about|/əˈbaʊt/|关于；大约|窄口透明罐中的金鱼|中文组合近音|罐guàn≈关guān仅声调不同，鱼yú=于yú；罐+鱼组合近音关于，非完整同音。|82/44|82.0/37.247|
+|11|over|/ˈoʊvər/|在……上方|红气球悬在独立小木底台上方|空间直义|气球与木台的上方关系直接表达。|89/52|89.0/46.597|
+|12|under|/ˈʌndər/|在……下面|浅水景中拱桥下的小船|空间直义|桥和船的上下关系。|93.5/60|93.5/55.278|
+|13|before|/bɪˈfɔr/|在……之前|铜钱堆|中文同音片段|钱qián=之前的前qián，仅取前。|95/73.5|95.0/71.111|
+|14|after|/ˈæftər/|在……之后|藤垫上的厚书|中文同音片段|厚hòu=之后的后hòu，仅取后。|92/87|92.0/82.083|
+|15|again|/əˈɡen/|再一次|地上载货小推车|中文同音片段|载zài=再zài，取载货的zài读音，仅取再，不是整个再一次同音。|83.5/95|83.5/90.139|
+
+## 实际检查与保留
+- 以河景老宅为生活化空间，落地沙漏/载货车、木箱、流水石泉、木凳、地炉、墙挂锁、香几、笔座、石座、藤垫等混合承载，物件整体自然圆弧。
+- 保留原15词物类别和中文同/近音解释；气球与独立木底台的上下关系、小船在拱桥下的关系均真实可见，不用空标签代替。
+- 按真实物体尺寸缩放/移位最后几件器物，为词卡留出实体空隙；不是只挪卡片坐标。
+- 桥/船、铜钱与红气球偏小；桥较矮，小船部分伸出桥洞。上沿自然物高差和少量地面修饰纹理保留。
+

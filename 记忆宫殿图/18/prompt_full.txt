@@ -1,0 +1,62 @@
+18 核心动词 · 买、卖、付钱 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: small-town railway platform: low table, shoulder pole and postbox at left; counter, snack cart, benches and stool under the waiting-room windows at the back; suitcase, hand truck, potted plant, crate and chess table curling down the right; open platform paving in the centre (小城火车站站台：左侧小木桌、扁担与邮筒，后方候车室窗下的柜台、零食推车、长凳与小圆凳，右侧行李箱、手推车、盆栽、木箱与棋桌斜下内收，站台石板中央空旷。)
+
+RULES: distinct scene type from 01-14 and from the other 15-19 topics; every object sits on a support that naturally belongs in this scene, not exhibits on empty ground. Loose clockwise inverted U (up the left, along the back, down the right, end curls inward); NOT a regular circle; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. bring /brɪŋ/ 带来: 小木桌上端来的茶盘（茶壶茶杯） | wooden serving tray brought with a teapot and two cups; top(x%,y%)=(17,72); anchor=(17,81.5); 直义: 端来茶盘，带来之义。
+2. carry /ˈkæri/ 搬；提: 站台上的扁担挑筐 | bamboo shoulder pole with two loaded baskets; top(x%,y%)=(15.2,38.6); anchor=(15.2,51.1); 直义: 挑担搬运，直义。
+3. send /send/ 发送；寄: 站台上的绿色邮筒 | green postbox (mailbox) with no text; top(x%,y%)=(9.5,20.5); anchor=(9.5,29.0); 直义: 投信寄出，直义。
+4. pay /peɪ/ 付钱: 木柜上的刷卡付款机 | card payment terminal; top(x%,y%)=(21,17); anchor=(21,22.0); 直义: 刷卡付钱，直义。
+5. sell /sel/ 卖: 站台上的木轮零食小推车 | small wheeled snack vendor's cart; top(x%,y%)=(31.5,16); anchor=(31.5,23.0); 直义: 零食推车卖东西，直义。
+6. cost /kɔst/ 花费；要价: 长凳上的算盘 | wooden abacus; top(x%,y%)=(42,16); anchor=(42,22.0); 文化/汉字联想: 算价钱，要价联想。
+7. spend /spend/ 花（钱、时间）: 长凳上的两只购物纸袋 | two full shopping bags; top(x%,y%)=(53.5,15.5); anchor=(53.5,21.5); 直义: 买东西花钱，直义联想。
+8. save /seɪv/ 存；省: 小圆凳上的粉色存钱罐 | pink piggy bank; top(x%,y%)=(62.5,21); anchor=(62.5,25.0); 直义: 存钱，直义。
+9. meet /miːt/ 见面: 长凳上的接站鲜花 | bouquet of flowers for greeting an arriving friend; top(x%,y%)=(71,17); anchor=(71,22.0); 文化/汉字联想: 接站见面送花，情境联想。
+10. visit /ˈvɪzɪt/ 拜访；看望: 长凳上的探望果篮 | gift fruit basket wrapped in clear cellophane; top(x%,y%)=(80.5,16); anchor=(80.5,22.5); 文化/汉字联想: 中国探亲探病带果篮，拜访联想。
+11. travel /ˈtrævəl/ 旅行: 站台上的旅行箱 | travel suitcase with stickers (no text); top(x%,y%)=(89.5,20); anchor=(89.5,27.5); 直义: 旅行行李箱，直义。
+12. move /muːv/ 移动；搬家: 手推车上的搬家纸箱 | stack of taped moving boxes on a hand truck; top(x%,y%)=(94.2,41.3); anchor=(94.2,50.3); 直义: 搬家纸箱，直义。
+13. change /tʃeɪndʒ/ 改变；换: 盆栽枝上的变色龙 | green chameleon on a potted plant; top(x%,y%)=(83.5,57.3); anchor=(83.5,66.8); 直义: 变色龙改变颜色，直义。
+14. win /wɪn/ 赢: 木箱上的金奖杯 | gold trophy cup; top(x%,y%)=(75.2,70.3); anchor=(75.2,78.3); 直义: 赢得奖杯，直义。
+15. lose /luːz/ 输；丢: 小桌棋盘上倒下的黑国王 | chessboard with the black king toppled over; top(x%,y%)=(66.4,83.2); anchor=(66.4,91.2); 直义: 国王被将倒下=输，直义。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-15-19/gen/*: structured high-camera prompt prompts3.json), aligned object-removal plates generated from the same scene or patched from same-image ground, then same-scene photographic objects moved/scaled with work/batch-15-19/r15.py r15b.py r16a.py p16b.py r16b.py r17.py r18.py (comp.py helpers); final background (gen/18_comp.jpg) + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+小城火车站站台，物件在小木桌、站台地面、柜台、推车、长凳、小圆凳、手推车、盆栽、木箱、棋桌上。
+实际编辑：sell改为木轮零食小推车（原售货机过高越界）；茶盘小桌右移到(17%,72%)使bring卡不压扁担筐；右侧搬家纸箱→变色龙→奖杯→棋桌改为内收斜线（18_plate/18_plate2+r18.py）；棋盘局部编辑让黑国王倒下表示输。
+cost=算盘、meet=接站鲜花、visit=探望果篮为情境联想，已标注。
+右侧移位物件阴影为合成软阴影；棋盘局部编辑有轻微接缝。
+
+# 18 核心动词 · 买、卖、付钱 · v1 场景自然版
+
+场景：小城火车站站台：左侧小木桌、扁担与邮筒，后方候车室窗下的柜台、零食推车、长凳与小圆凳，右侧行李箱、手推车、盆栽、木箱与棋桌斜下内收，站台石板中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（15–19依CMU北美读音扩充，见work/batch-15-19/american_ipa_15-19_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|bring|/brɪŋ/|带来|小木桌上端来的茶盘（茶壶茶杯）|直义|端来茶盘，带来之义。|17/81.5|17.0/71.097|
+|2|carry|/ˈkæri/|搬；提|站台上的扁担挑筐|直义|挑担搬运，直义。|15.2/51.1|15.2/37.697|
+|3|send|/send/|发送；寄|站台上的绿色邮筒|直义|投信寄出，直义。|9.5/29.0|9.5/19.597|
+|4|pay|/peɪ/|付钱|木柜上的刷卡付款机|直义|刷卡付钱，直义。|21/22.0|21.0/16.097|
+|5|sell|/sel/|卖|站台上的木轮零食小推车|直义|零食推车卖东西，直义。|31.5/23.0|31.5/15.097|
+|6|cost|/kɔst/|花费；要价|长凳上的算盘|文化/汉字联想|算价钱，要价联想。|42/22.0|42.0/15.097|
+|7|spend|/spend/|花（钱、时间）|长凳上的两只购物纸袋|直义|买东西花钱，直义联想。|53.5/21.5|53.5/14.597|
+|8|save|/seɪv/|存；省|小圆凳上的粉色存钱罐|直义|存钱，直义。|62.5/25.0|62.5/20.097|
+|9|meet|/miːt/|见面|长凳上的接站鲜花|文化/汉字联想|接站见面送花，情境联想。|71/22.0|71.0/16.097|
+|10|visit|/ˈvɪzɪt/|拜访；看望|长凳上的探望果篮|文化/汉字联想|中国探亲探病带果篮，拜访联想。|80.5/22.5|80.5/15.097|
+|11|travel|/ˈtrævəl/|旅行|站台上的旅行箱|直义|旅行行李箱，直义。|89.5/27.5|89.5/19.097|
+|12|move|/muːv/|移动；搬家|手推车上的搬家纸箱|直义|搬家纸箱，直义。|94.2/50.3|94.2/40.397|
+|13|change|/tʃeɪndʒ/|改变；换|盆栽枝上的变色龙|直义|变色龙改变颜色，直义。|83.5/66.8|83.5/56.397|
+|14|win|/wɪn/|赢|木箱上的金奖杯|直义|赢得奖杯，直义。|75.2/78.3|75.2/69.397|
+|15|lose|/luːz/|输；丢|小桌棋盘上倒下的黑国王|直义|国王被将倒下=输，直义。|66.4/91.2|66.4/82.297|
+
+## 实际检查与保留
+- 小城火车站站台，物件在小木桌、站台地面、柜台、推车、长凳、小圆凳、手推车、盆栽、木箱、棋桌上。
+- 实际编辑：sell改为木轮零食小推车（原售货机过高越界）；茶盘小桌右移到(17%,72%)使bring卡不压扁担筐；右侧搬家纸箱→变色龙→奖杯→棋桌改为内收斜线（18_plate/18_plate2+r18.py）；棋盘局部编辑让黑国王倒下表示输。
+- cost=算盘、meet=接站鲜花、visit=探望果篮为情境联想，已标注。
+- 右侧移位物件阴影为合成软阴影；棋盘局部编辑有轻微接缝。
+

@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "19",
+  "part": "19",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w5_sun",
+      "word": "sun",
+      "ipa": "sʌn",
+      "zh": "太阳",
+      "objectAnchor": {
+        "xPct": 7.5,
+        "yPct": 72.5,
+        "xPx": 192,
+        "yPx": 1044,
+        "note": "碎石地上的太阳脸花园插饰"
+      },
+      "objectTop": {
+        "xPct": 7.5,
+        "yPct": 61.5
+      },
+      "labelDot": {
+        "xPct": 7.5,
+        "yPct": 60.597,
+        "xPx": 192,
+        "yPx": 873,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          144.9,
+          778.7,
+          239.1,
+          856.6
+        ]
+      },
+      "propNote": "碎石地上的太阳脸花园插饰"
+    },
+    {
+      "wordId": "w5_moon",
+      "word": "moon",
+      "ipa": "muːn",
+      "zh": "月亮",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 48.6,
+        "xPx": 371,
+        "yPx": 700,
+        "note": "小木凳上的月亮灯"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 39.6
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 38.697,
+        "xPx": 371,
+        "yPx": 557,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          324.1,
+          463.3,
+          418.3,
+          541.2
+        ]
+      },
+      "propNote": "小木凳上的月亮灯"
+    },
+    {
+      "wordId": "w5_rain",
+      "word": "rain",
+      "ipa": "reɪn",
+      "zh": "雨",
+      "objectAnchor": {
+        "xPct": 6.5,
+        "yPct": 29.0,
+        "xPx": 166,
+        "yPx": 418,
+        "note": "墙钩上的黄色雨衣"
+      },
+      "objectTop": {
+        "xPct": 6.5,
+        "yPct": 14
+      },
+      "labelDot": {
+        "xPct": 6.5,
+        "yPct": 13.097,
+        "xPx": 166,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          119.3,
+          94.7,
+          213.5,
+          172.6
+        ]
+      },
+      "propNote": "墙钩上的黄色雨衣"
+    },
+    {
+      "wordId": "w5_snow",
+      "word": "snow",
+      "ipa": "snoʊ",
+      "zh": "雪",
+      "objectAnchor": {
+        "xPct": 18.3,
+        "yPct": 32.0,
+        "xPx": 468,
+        "yPx": 461,
+        "note": "层架上的雪花水晶球"
+      },
+      "objectTop": {
+        "xPct": 18.3,
+        "yPct": 26
+      },
+      "labelDot": {
+        "xPct": 18.3,
+        "yPct": 25.097,
+        "xPx": 468,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          421.4,
+          267.5,
+          515.6,
+          345.4
+        ]
+      },
+      "propNote": "层架上的雪花水晶球"
+    },
+    {
+      "wordId": "w5_wind",
+      "word": "wind",
+      "ipa": "wɪnd",
+      "zh": "风",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 21.6,
+        "xPx": 768,
+        "yPx": 311,
+        "note": "花盆里的彩色风车"
+      },
+      "objectTop": {
+        "xPct": 30,
+        "yPct": 14.6
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 13.697,
+        "xPx": 768,
+        "yPx": 197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          720.9,
+          103.3,
+          815.1,
+          181.2
+        ]
+      },
+      "propNote": "花盆里的彩色风车"
+    },
+    {
+      "wordId": "w5_sea",
+      "word": "sea",
+      "ipa": "siː",
+      "zh": "海",
+      "objectAnchor": {
+        "xPct": 36.5,
+        "yPct": 27.6,
+        "xPx": 934,
+        "yPx": 397,
+        "note": "长台上的海星"
+      },
+      "objectTop": {
+        "xPct": 36.5,
+        "yPct": 22.6
+      },
+      "labelDot": {
+        "xPct": 36.5,
+        "yPct": 21.697,
+        "xPx": 934,
+        "yPx": 312,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          887.3,
+          218.5,
+          981.5,
+          296.4
+        ]
+      },
+      "propNote": "长台上的海星"
+    },
+    {
+      "wordId": "w5_river",
+      "word": "river",
+      "ipa": "ˈrɪvər",
+      "zh": "河",
+      "objectAnchor": {
+        "xPct": 44,
+        "yPct": 33.2,
+        "xPx": 1126,
+        "yPx": 478,
+        "note": "长台上的小木船（无桨）"
+      },
+      "objectTop": {
+        "xPct": 44,
+        "yPct": 29.2
+      },
+      "labelDot": {
+        "xPct": 44.0,
+        "yPct": 28.297,
+        "xPx": 1126,
+        "yPx": 407,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1079.3,
+          313.6,
+          1173.5,
+          391.5
+        ]
+      },
+      "propNote": "长台上的小木船（无桨）"
+    },
+    {
+      "wordId": "w5_mountain",
+      "word": "mountain",
+      "ipa": "ˈmaʊntən",
+      "zh": "山",
+      "objectAnchor": {
+        "xPct": 50.5,
+        "yPct": 25.8,
+        "xPx": 1293,
+        "yPx": 372,
+        "note": "长台小画架上的水墨山水小画"
+      },
+      "objectTop": {
+        "xPct": 50.5,
+        "yPct": 18.8
+      },
+      "labelDot": {
+        "xPct": 50.5,
+        "yPct": 17.897,
+        "xPx": 1293,
+        "yPx": 258,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1226.9,
+          163.8,
+          1358.7,
+          241.7
+        ]
+      },
+      "propNote": "长台小画架上的水墨山水小画"
+    },
+    {
+      "wordId": "w5_garden",
+      "word": "garden",
+      "ipa": "ˈɡɑrdən",
+      "zh": "花园",
+      "objectAnchor": {
+        "xPct": 60,
+        "yPct": 29.8,
+        "xPx": 1536,
+        "yPx": 429,
+        "note": "长台上的绿色浇花水壶"
+      },
+      "objectTop": {
+        "xPct": 60,
+        "yPct": 24.8
+      },
+      "labelDot": {
+        "xPct": 60.0,
+        "yPct": 23.897,
+        "xPx": 1536,
+        "yPx": 344,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1484.6,
+          250.2,
+          1587.4,
+          328.1
+        ]
+      },
+      "propNote": "长台上的绿色浇花水壶"
+    },
+    {
+      "wordId": "w5_flower",
+      "word": "flower",
+      "ipa": "ˈflaʊər",
+      "zh": "花",
+      "objectAnchor": {
+        "xPct": 67.3,
+        "yPct": 20.4,
+        "xPx": 1723,
+        "yPx": 294,
+        "note": "花台上的一盆红花"
+      },
+      "objectTop": {
+        "xPct": 67.3,
+        "yPct": 14.4
+      },
+      "labelDot": {
+        "xPct": 67.3,
+        "yPct": 13.497,
+        "xPx": 1723,
+        "yPx": 194,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1674.8,
+          100.4,
+          1771.0,
+          178.4
+        ]
+      },
+      "propNote": "花台上的一盆红花"
+    },
+    {
+      "wordId": "w5_grass",
+      "word": "grass",
+      "ipa": "ɡræs",
+      "zh": "草",
+      "objectAnchor": {
+        "xPct": 75.5,
+        "yPct": 31.4,
+        "xPx": 1933,
+        "yPx": 452,
+        "note": "花台上的一盘青草"
+      },
+      "objectTop": {
+        "xPct": 75.5,
+        "yPct": 26.4
+      },
+      "labelDot": {
+        "xPct": 75.5,
+        "yPct": 25.497,
+        "xPx": 1933,
+        "yPx": 367,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1885.7,
+          273.2,
+          1979.9,
+          351.2
+        ]
+      },
+      "propNote": "花台上的一盘青草"
+    },
+    {
+      "wordId": "w5_sky",
+      "word": "sky",
+      "ipa": "skaɪ",
+      "zh": "天空",
+      "objectAnchor": {
+        "xPct": 81,
+        "yPct": 42.2,
+        "xPx": 2074,
+        "yPx": 608,
+        "note": "斜靠花台端的蓝色菱形风筝"
+      },
+      "objectTop": {
+        "xPct": 81,
+        "yPct": 33.2
+      },
+      "labelDot": {
+        "xPct": 81.0,
+        "yPct": 32.297,
+        "xPx": 2074,
+        "yPx": 465,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2026.5,
+          371.2,
+          2120.7,
+          449.1
+        ]
+      },
+      "propNote": "斜靠花台端的蓝色菱形风筝"
+    },
+    {
+      "wordId": "w5_world",
+      "word": "world",
+      "ipa": "wɜrld",
+      "zh": "世界",
+      "objectAnchor": {
+        "xPct": 87.5,
+        "yPct": 30.6,
+        "xPx": 2240,
+        "yPx": 441,
+        "note": "工作桌上的地球仪"
+      },
+      "objectTop": {
+        "xPct": 87.5,
+        "yPct": 23.1
+      },
+      "labelDot": {
+        "xPct": 87.5,
+        "yPct": 22.197,
+        "xPx": 2240,
+        "yPx": 320,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2192.9,
+          225.7,
+          2287.1,
+          303.6
+        ]
+      },
+      "propNote": "工作桌上的地球仪"
+    },
+    {
+      "wordId": "w5_country",
+      "word": "country",
+      "ipa": "ˈkʌntri",
+      "zh": "国家",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 35.6,
+        "xPx": 2458,
+        "yPx": 513,
+        "note": "工作桌上的小国旗（旗座）"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 28.1
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 27.197,
+        "xPx": 2458,
+        "yPx": 392,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2402.2,
+          297.7,
+          2513.0,
+          375.6
+        ]
+      },
+      "propNote": "工作桌上的小国旗（旗座）"
+    },
+    {
+      "wordId": "w5_town",
+      "word": "town",
+      "ipa": "taʊn",
+      "zh": "小镇",
+      "objectAnchor": {
+        "xPct": 92,
+        "yPct": 66.0,
+        "xPx": 2355,
+        "yPx": 950,
+        "note": "地上木箱里的小镇模型"
+      },
+      "objectTop": {
+        "xPct": 92,
+        "yPct": 56
+      },
+      "labelDot": {
+        "xPct": 92.0,
+        "yPct": 55.097,
+        "xPx": 2355,
+        "yPx": 793,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2308.1,
+          699.5,
+          2402.3,
+          777.4
+        ]
+      },
+      "propNote": "地上木箱里的小镇模型"
+    }
+  ]
+}

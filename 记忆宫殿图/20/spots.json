@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "20",
+  "part": "20",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w5_thanks",
+      "word": "thanks",
+      "ipa": "θæŋks",
+      "zh": "谢谢",
+      "objectAnchor": {
+        "xPct": 6.1,
+        "yPct": 50.1,
+        "xPx": 156,
+        "yPx": 721,
+        "note": "接待台近端小碟里的陶瓷螃蟹"
+      },
+      "objectTop": {
+        "xPct": 6.1,
+        "yPct": 47.6
+      },
+      "labelDot": {
+        "xPct": 5.084,
+        "yPct": 46.697,
+        "xPx": 130,
+        "yPx": 672,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          79.4,
+          578.5,
+          180.9,
+          656.4
+        ]
+      },
+      "propNote": "接待台近端小碟里的陶瓷螃蟹"
+    },
+    {
+      "wordId": "w5_welcome",
+      "word": "welcome",
+      "ipa": "ˈwelkəm",
+      "zh": "欢迎",
+      "objectAnchor": {
+        "xPct": 12.5,
+        "yPct": 37.5,
+        "xPx": 320,
+        "yPx": 540,
+        "note": "接待台上的迎客松盆景"
+      },
+      "objectTop": {
+        "xPct": 12.5,
+        "yPct": 26
+      },
+      "labelDot": {
+        "xPct": 12.5,
+        "yPct": 25.097,
+        "xPx": 320,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          258.5,
+          267.5,
+          381.5,
+          345.4
+        ]
+      },
+      "propNote": "接待台上的迎客松盆景"
+    },
+    {
+      "wordId": "w5_goodbye",
+      "word": "goodbye",
+      "ipa": "ɡʊdˈbaɪ",
+      "zh": "再见",
+      "objectAnchor": {
+        "xPct": 20.7,
+        "yPct": 36.2,
+        "xPx": 530,
+        "yPx": 521,
+        "note": "接待台上插几枝短柳枝的小瓶"
+      },
+      "objectTop": {
+        "xPct": 20.7,
+        "yPct": 29.2
+      },
+      "labelDot": {
+        "xPct": 20.7,
+        "yPct": 28.297,
+        "xPx": 530,
+        "yPx": 407,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          470.5,
+          313.6,
+          589.3,
+          391.5
+        ]
+      },
+      "propNote": "接待台上插几枝短柳枝的小瓶"
+    },
+    {
+      "wordId": "w5_excuse_me",
+      "word": "excuse me",
+      "ipa": "ɪkˈskjuːz miː",
+      "zh": "打扰一下",
+      "objectAnchor": {
+        "xPct": 26.7,
+        "yPct": 38.6,
+        "xPx": 684,
+        "yPx": 556,
+        "note": "接待台远端的铜服务铃"
+      },
+      "objectTop": {
+        "xPct": 26.7,
+        "yPct": 36.1
+      },
+      "labelDot": {
+        "xPct": 26.7,
+        "yPct": 35.197,
+        "xPx": 684,
+        "yPx": 507,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          613.8,
+          412.9,
+          753.2,
+          490.8
+        ]
+      },
+      "propNote": "接待台远端的铜服务铃"
+    },
+    {
+      "wordId": "w5_ok",
+      "word": "ok",
+      "ipa": "ˌoʊˈkeɪ",
+      "zh": "好的",
+      "objectAnchor": {
+        "xPct": 34.4,
+        "yPct": 37.2,
+        "xPx": 881,
+        "yPx": 536,
+        "note": "后方矮柜上的竖拇指铜像"
+      },
+      "objectTop": {
+        "xPct": 34.4,
+        "yPct": 33.2
+      },
+      "labelDot": {
+        "xPct": 34.4,
+        "yPct": 32.297,
+        "xPx": 881,
+        "yPx": 465,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          833.5,
+          371.2,
+          927.8,
+          449.1
+        ]
+      },
+      "propNote": "后方矮柜上的竖拇指铜像"
+    },
+    {
+      "wordId": "w5_well",
+      "word": "well",
+      "ipa": "wel",
+      "zh": "好；身体好",
+      "objectAnchor": {
+        "xPct": 39.2,
+        "yPct": 36.3,
+        "xPx": 1004,
+        "yPx": 523,
+        "note": "矮柜上开盖盒里的一对保健球"
+      },
+      "objectTop": {
+        "xPct": 39.2,
+        "yPct": 31.3
+      },
+      "labelDot": {
+        "xPct": 39.2,
+        "yPct": 30.397,
+        "xPx": 1004,
+        "yPx": 438,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          956.4,
+          343.8,
+          1050.6,
+          421.7
+        ]
+      },
+      "propNote": "矮柜上开盖盒里的一对保健球"
+    },
+    {
+      "wordId": "w5_just",
+      "word": "just",
+      "ipa": "dʒʌst",
+      "zh": "只是；就",
+      "objectAnchor": {
+        "xPct": 44.9,
+        "yPct": 34.9,
+        "xPx": 1149,
+        "yPx": 503,
+        "note": "靠窗的红白救生圈"
+      },
+      "objectTop": {
+        "xPct": 44.9,
+        "yPct": 29.9
+      },
+      "labelDot": {
+        "xPct": 44.9,
+        "yPct": 28.997,
+        "xPx": 1149,
+        "yPx": 418,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1102.3,
+          323.6,
+          1196.6,
+          401.6
+        ]
+      },
+      "propNote": "靠窗的红白救生圈"
+    },
+    {
+      "wordId": "w5_only",
+      "word": "only",
+      "ipa": "ˈoʊnli",
+      "zh": "只；只有",
+      "objectAnchor": {
+        "xPct": 51,
+        "yPct": 38.3,
+        "xPx": 1306,
+        "yPx": 552,
+        "note": "矮柜上的白色纸鹤"
+      },
+      "objectTop": {
+        "xPct": 51,
+        "yPct": 35.8
+      },
+      "labelDot": {
+        "xPct": 51.0,
+        "yPct": 34.897,
+        "xPx": 1306,
+        "yPx": 503,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1258.5,
+          408.6,
+          1352.7,
+          486.5
+        ]
+      },
+      "propNote": "矮柜上的白色纸鹤"
+    },
+    {
+      "wordId": "w5_also",
+      "word": "also",
+      "ipa": "ˈɔlsoʊ",
+      "zh": "也",
+      "objectAnchor": {
+        "xPct": 56.3,
+        "yPct": 35.7,
+        "xPx": 1441,
+        "yPx": 514,
+        "note": "矮柜端的青椰子"
+      },
+      "objectTop": {
+        "xPct": 56.3,
+        "yPct": 32.2
+      },
+      "labelDot": {
+        "xPct": 56.3,
+        "yPct": 31.297,
+        "xPx": 1441,
+        "yPx": 451,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1394.2,
+          356.8,
+          1488.4,
+          434.7
+        ]
+      },
+      "propNote": "矮柜端的青椰子"
+    },
+    {
+      "wordId": "w5_too",
+      "word": "too",
+      "ipa": "tuː",
+      "zh": "也；太",
+      "objectAnchor": {
+        "xPct": 68.6,
+        "yPct": 47.0,
+        "xPx": 1756,
+        "yPx": 677,
+        "note": "后方墙角的雕花太师椅"
+      },
+      "objectTop": {
+        "xPct": 68.6,
+        "yPct": 28
+      },
+      "labelDot": {
+        "xPct": 68.6,
+        "yPct": 27.097,
+        "xPx": 1756,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1709.0,
+          296.3,
+          1803.3,
+          374.2
+        ]
+      },
+      "propNote": "后方墙角的雕花太师椅"
+    },
+    {
+      "wordId": "w5_always",
+      "word": "always",
+      "ipa": "ˈɔlweɪz",
+      "zh": "总是",
+      "objectAnchor": {
+        "xPct": 78.8,
+        "yPct": 43.6,
+        "xPx": 2017,
+        "yPx": 628,
+        "note": "右侧边柜远端的一盘粽子"
+      },
+      "objectTop": {
+        "xPct": 78.8,
+        "yPct": 40.1
+      },
+      "labelDot": {
+        "xPct": 78.8,
+        "yPct": 39.197,
+        "xPx": 2017,
+        "yPx": 564,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1966.7,
+          470.5,
+          2067.9,
+          548.4
+        ]
+      },
+      "propNote": "右侧边柜远端的一盘粽子"
+    },
+    {
+      "wordId": "w5_never",
+      "word": "never",
+      "ipa": "ˈnevər",
+      "zh": "从不",
+      "objectAnchor": {
+        "xPct": 84.5,
+        "yPct": 46.2,
+        "xPx": 2163,
+        "yPx": 665,
+        "note": "边柜上的玻璃罩永生玫瑰"
+      },
+      "objectTop": {
+        "xPct": 84.5,
+        "yPct": 40.7
+      },
+      "labelDot": {
+        "xPct": 84.5,
+        "yPct": 39.797,
+        "xPx": 2163,
+        "yPx": 573,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2116.1,
+          479.2,
+          2210.3,
+          557.1
+        ]
+      },
+      "propNote": "边柜上的玻璃罩永生玫瑰"
+    },
+    {
+      "wordId": "w5_often",
+      "word": "often",
+      "ipa": "ˈɔfən",
+      "zh": "经常",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 56.0,
+        "xPx": 2304,
+        "yPx": 806,
+        "note": "边柜上的蓝色鲸鱼摆件"
+      },
+      "objectTop": {
+        "xPct": 90,
+        "yPct": 53.5
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 52.597,
+        "xPx": 2304,
+        "yPx": 757,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2256.9,
+          663.5,
+          2351.1,
+          741.4
+        ]
+      },
+      "propNote": "边柜上的蓝色鲸鱼摆件"
+    },
+    {
+      "wordId": "w5_every",
+      "word": "every",
+      "ipa": "ˈevri",
+      "zh": "每一个",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 56.9,
+        "xPx": 2458,
+        "yPx": 819,
+        "note": "边柜近端瓶插的一束红玫瑰"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 47.9
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 46.997,
+        "xPx": 2458,
+        "yPx": 677,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2410.5,
+          582.8,
+          2504.7,
+          660.8
+        ]
+      },
+      "propNote": "边柜近端瓶插的一束红玫瑰"
+    },
+    {
+      "wordId": "w5_really",
+      "word": "really",
+      "ipa": "ˈrɪli",
+      "zh": "真的；非常",
+      "objectAnchor": {
+        "xPct": 79.2,
+        "yPct": 79.3,
+        "xPx": 2028,
+        "yPx": 1142,
+        "note": "皮墩上打开的珍珠项链盒"
+      },
+      "objectTop": {
+        "xPct": 79.2,
+        "yPct": 70.8
+      },
+      "labelDot": {
+        "xPct": 79.2,
+        "yPct": 69.897,
+        "xPx": 2028,
+        "yPx": 1007,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1980.4,
+          912.6,
+          2074.6,
+          990.5
+        ]
+      },
+      "propNote": "皮墩上打开的珍珠项链盒"
+    }
+  ]
+}

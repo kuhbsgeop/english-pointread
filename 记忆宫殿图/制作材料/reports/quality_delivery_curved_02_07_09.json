@@ -1,0 +1,97 @@
+{
+  "02": {
+    "topic": "02",
+    "revision": "v4",
+    "status": "deliverable_review",
+    "count": 20,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "actualObjectsGloballyCurved": true,
+    "variedGroundFurnitureWallSupports": true,
+    "notMerelyCurvedTable": true,
+    "notLabelOnlyCurvature": true,
+    "reference04Read": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T08:42:36.054811+08:00",
+    "notes": [
+      "真实物件总体为自然弧线：左下柿饼/木桶→针线箱→门边旅行箱/门垫，再经后方眼镜/知了等逐渐转向右侧地面；不再三边横平竖直。",
+      "按04自然融景参照，混用铺地、木桶、针线箱、门槛、木凳、木段、石座、树桩、短工作台；不是所有物件放同款小桌或一条弧展台。",
+      "原词物类别保留；make局部重新生成清楚的月牙饺子与面皮，未拿包子替代饺子。buy篮内纸钞、know知了均额外放大Read核验。",
+      "右下7个小静物和词卡偏小，需看2560全图；局部地面/木纹仍有轻微后期修饰质感。"
+    ]
+  },
+  "07": {
+    "topic": "07",
+    "revision": "v2",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "actualObjectsGloballyCurved": true,
+    "variedGroundFurnitureWallSupports": true,
+    "notMerelyCurvedTable": true,
+    "notLabelOnlyCurvature": true,
+    "reference04Read": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T08:42:36.054811+08:00",
+    "notes": [
+      "落地住宅、床房模型/收纳箱、独立门、小木桌、电话柜、阅读架、墙挂钥匙和书包、教具底座、小凳、落地建筑模型共同形成自然圆弧。",
+      "学校、道路、城市保持目录先后且是三件分开的真实模型；手、眼球、人头三件齐全，不再遗漏或合并。",
+      "并非把一整条桌子弯成U：没有连续展台；物品本身最高点沿左上→弧顶→右下连续变化，中心留大块空地。",
+      "右下校舍/道路/高楼为小比例模型；个别大小比例属记忆模型场景，不声称是真实全尺寸建筑。"
+    ]
+  },
+  "09": {
+    "topic": "09",
+    "revision": "v2",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "actualObjectsGloballyCurved": true,
+    "variedGroundFurnitureWallSupports": true,
+    "notMerelyCurvedTable": true,
+    "notLabelOnlyCurvature": true,
+    "reference04Read": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T08:42:36.054811+08:00",
+    "notes": [
+      "以河景老宅为生活化空间，落地沙漏/载货车、木箱、流水石泉、木凳、地炉、墙挂锁、香几、笔座、石座、藤垫等混合承载，物件整体自然圆弧。",
+      "保留原15词物类别和中文同/近音解释；气球与独立木底台的上下关系、小船在拱桥下的关系均真实可见，不用空标签代替。",
+      "按真实物体尺寸缩放/移位最后几件器物，为词卡留出实体空隙；不是只挪卡片坐标。",
+      "桥/船、铜钱与红气球偏小；桥较矮，小船部分伸出桥洞。上沿自然物高差和少量地面修饰纹理保留。"
+    ]
+  },
+  "frozenPriorSelectedFilesVerifiedUnchanged": 64,
+  "count": 50,
+  "scope": "02/07/09 natural-arc revisions only",
+  "pending10to14": "Actual directory read saved, no generated images or mappings yet",
+  "checkedAtShanghai": "2026-11-22T08:42:36.054811+08:00"
+}

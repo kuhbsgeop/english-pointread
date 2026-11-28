@@ -1,0 +1,66 @@
+16 数字 · 时间（第1张/共2张，第1–17词） · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: Lingnan qilou arcade old-street paving in front of the shops: barrel, stone block, crate and stove cart at left, small stools, crates, pots and a wine jar under the arcade at the back, plant stand, stone plinth and bamboo basket at right; open paving in the centre (岭南骑楼老街店铺前的青石街面：左侧木桶、石块、木箱与炉车，后方骑楼廊下一排小木凳、木箱、花盆与陶坛，右侧木几、石座与竹篮，街面中央空旷。)
+
+RULES: distinct scene type from 01-14 and from the other 15-19 topics; every object sits on a support that naturally belongs in this scene, not exhibits on empty ground. Loose clockwise inverted U (up the left, along the back, down the right, end curls inward); NOT a regular circle; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. zero /ˈzɪroʊ/ 零: 木桶上的铜铃铛 | brass bell; top(x%,y%)=(23,66); anchor=(23,75.5); 中文同音/近音: 零líng=铃líng，同音。
+2. one /wʌn/ 一: 石块上铜烛台里的一根红蜡烛 | one single red candle in a brass holder; top(x%,y%)=(14,53); anchor=(14,60.5); 直义: 一根，数量直义。
+3. two /tuː/ 二: 小木箱上白盘里的一对连梗樱桃 | pair of red cherries joined by one stem on a small saucer; top(x%,y%)=(7.5,38); anchor=(7.5,44.5); 直义: 两颗，数量直义。
+4. three /θriː/ 三: 小炉车上的三层竹蒸笼 | stack of three bamboo steamer baskets; top(x%,y%)=(15.6,18.2); anchor=(15.6,28.2); 直义: 三层，数量直义。
+5. four /fɔr/ 四: 小木凳上的盆栽四叶草 | four-leaf clover growing in a small clay pot; top(x%,y%)=(23.6,14.2); anchor=(23.6,21.7); 直义: 四叶，数量直义。
+6. five /faɪv/ 五: 支架上的红色五角星 | red five-pointed star ornament; top(x%,y%)=(31.3,17.7); anchor=(31.3,24.2); 直义: 五角，数量直义。
+7. six /sɪks/ 六: 小木凳上的六点木骰子 | large wooden die showing the six-pip face on top and front; top(x%,y%)=(39.8,17.4); anchor=(39.8,24.9); 直义: 六点，数量直义（点非文字）。
+8. seven /ˈsevən/ 七: 花盆上的七星瓢虫摆件 | big seven-spot ladybug figurine; top(x%,y%)=(46.9,20.5); anchor=(46.9,26.5); 直义: 七星瓢虫，名称与七个斑点直义。
+9. eight /eɪt/ 八: 木箱上的八爪章鱼玩偶 | octopus plush toy with eight tentacles; top(x%,y%)=(54.6,17.9); anchor=(54.6,24.9); 直义: 八条腕，数量直义。
+10. nine /naɪn/ 九: 街面上的陶酒坛（红布封口） | clay wine jar with red cloth lid; top(x%,y%)=(61.8,19.4); anchor=(61.8,25.9); 中文同音/近音: 九jiǔ=酒jiǔ，同音。
+11. ten /ten/ 十: 木托板上的十个保龄球瓶 | set of ten white bowling pins in a triangle; top(x%,y%)=(70.5,19.6); anchor=(70.5,26.6); 直义: 十个，数量直义。
+12. eleven /ɪˈlevən/ 十一: 街面上的小石凳（石椅） | grey stone stool (stone seat); top(x%,y%)=(78.5,22.6); anchor=(78.5,28.6); 中文同音/近音: 十一shíyī≈石椅shíyǐ，近音。
+13. twelve /twelv/ 十二: 木箱上的十二刻度座钟 | round wall clock with twelve hour marks and no numerals; top(x%,y%)=(87,17.4); anchor=(87,23.9); 直义: 钟面十二格，数量直义。
+14. thirteen /ˌθɜrˈtiːn/ 十三: 木几上的假山石盆景 | miniature rock-mountain penjing (scholar rock) on a tray; top(x%,y%)=(93.3,39); anchor=(93.3,46.0); 中文同音/近音: 十三shísān≈石山shíshān，近音。
+15. fourteen /ˌfɔrˈtiːn/ 十四: 石座上的小石狮 | small grey stone guardian lion statue; top(x%,y%)=(85,54.7); anchor=(85,62.2); 中文同音/近音: 十四shísì≈石狮shíshī，近音。
+16. fifteen /ˌfɪfˈtiːn/ 十五: 小木几上的一盘月饼 | plate of round Chinese mooncakes; top(x%,y%)=(76.2,68.6); anchor=(76.2,74.1); 文化/汉字联想: 八月十五中秋吃月饼，节日联想。
+17. sixteen /ˌsɪksˈtiːn/ 十六: 竹篮里的一篮石榴 | bamboo basket of red pomegranates; top(x%,y%)=(67.4,79); anchor=(67.4,85.5); 中文同音/近音: 十六shíliù≈石榴shíliu，近音。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-15-19/gen/*: structured high-camera prompt prompts3.json), aligned object-removal plates generated from the same scene or patched from same-image ground, then same-scene photographic objects moved/scaled with work/batch-15-19/r15.py r15b.py r16a.py p16b.py r16b.py r17.py r18.py (comp.py helpers); final background (gen/16a_comp.jpg) + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+数字前半0–16，骑楼老街前青石街面；物件在木桶、石块、木箱、炉车、小凳、木几、石座、竹篮上。
+实际编辑：左侧铃铛木桶/蜡烛石块/樱桃木箱与右侧盆景/石狮/月饼/石榴分别移成左侧上升斜线与右侧内收下行（16a_plate/16a_plate2去物板+r16a.py），消除原竖直堆叠的卡片压物。
+零=铃、九=酒、十一≈石椅、十三≈石山、十四≈石狮、十六≈石榴为中文同/近音；十五=月饼为节日联想，均已标注。
+后排高度±3%浅波；石块底边与月饼小几下沿为合成裁切，近看可见。
+
+# 16 数字 · 时间（第1张/共2张，第1–17词） · v1 场景自然版
+
+场景：岭南骑楼老街店铺前的青石街面：左侧木桶、石块、木箱与炉车，后方骑楼廊下一排小木凳、木箱、花盆与陶坛，右侧木几、石座与竹篮，街面中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（15–19依CMU北美读音扩充，见work/batch-15-19/american_ipa_15-19_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|zero|/ˈzɪroʊ/|零|木桶上的铜铃铛|中文同音/近音|零líng=铃líng，同音。|23/75.5|23.0/65.097|
+|2|one|/wʌn/|一|石块上铜烛台里的一根红蜡烛|直义|一根，数量直义。|14/60.5|14.0/52.097|
+|3|two|/tuː/|二|小木箱上白盘里的一对连梗樱桃|直义|两颗，数量直义。|7.5/44.5|7.5/37.097|
+|4|three|/θriː/|三|小炉车上的三层竹蒸笼|直义|三层，数量直义。|15.6/28.2|15.6/17.297|
+|5|four|/fɔr/|四|小木凳上的盆栽四叶草|直义|四叶，数量直义。|23.6/21.7|23.6/13.297|
+|6|five|/faɪv/|五|支架上的红色五角星|直义|五角，数量直义。|31.3/24.2|31.3/16.797|
+|7|six|/sɪks/|六|小木凳上的六点木骰子|直义|六点，数量直义（点非文字）。|39.8/24.9|39.8/16.497|
+|8|seven|/ˈsevən/|七|花盆上的七星瓢虫摆件|直义|七星瓢虫，名称与七个斑点直义。|46.9/26.5|46.9/19.597|
+|9|eight|/eɪt/|八|木箱上的八爪章鱼玩偶|直义|八条腕，数量直义。|54.6/24.9|54.6/16.997|
+|10|nine|/naɪn/|九|街面上的陶酒坛（红布封口）|中文同音/近音|九jiǔ=酒jiǔ，同音。|61.8/25.9|61.8/18.497|
+|11|ten|/ten/|十|木托板上的十个保龄球瓶|直义|十个，数量直义。|70.5/26.6|70.5/18.697|
+|12|eleven|/ɪˈlevən/|十一|街面上的小石凳（石椅）|中文同音/近音|十一shíyī≈石椅shíyǐ，近音。|78.5/28.6|78.5/21.697|
+|13|twelve|/twelv/|十二|木箱上的十二刻度座钟|直义|钟面十二格，数量直义。|87/23.9|87.0/16.497|
+|14|thirteen|/ˌθɜrˈtiːn/|十三|木几上的假山石盆景|中文同音/近音|十三shísān≈石山shíshān，近音。|93.3/46.0|93.3/38.097|
+|15|fourteen|/ˌfɔrˈtiːn/|十四|石座上的小石狮|中文同音/近音|十四shísì≈石狮shíshī，近音。|85/62.2|85.0/53.797|
+|16|fifteen|/ˌfɪfˈtiːn/|十五|小木几上的一盘月饼|文化/汉字联想|八月十五中秋吃月饼，节日联想。|76.2/74.1|76.2/67.697|
+|17|sixteen|/ˌsɪksˈtiːn/|十六|竹篮里的一篮石榴|中文同音/近音|十六shíliù≈石榴shíliu，近音。|67.4/85.5|67.4/78.097|
+
+## 实际检查与保留
+- 数字前半0–16，骑楼老街前青石街面；物件在木桶、石块、木箱、炉车、小凳、木几、石座、竹篮上。
+- 实际编辑：左侧铃铛木桶/蜡烛石块/樱桃木箱与右侧盆景/石狮/月饼/石榴分别移成左侧上升斜线与右侧内收下行（16a_plate/16a_plate2去物板+r16a.py），消除原竖直堆叠的卡片压物。
+- 零=铃、九=酒、十一≈石椅、十三≈石山、十四≈石狮、十六≈石榴为中文同/近音；十五=月饼为节日联想，均已标注。
+- 后排高度±3%浅波；石块底边与月饼小几下沿为合成裁切，近看可见。
+

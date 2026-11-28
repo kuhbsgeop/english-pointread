@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "18",
+  "part": "18",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w5_bring",
+      "word": "bring",
+      "ipa": "brɪŋ",
+      "zh": "带来",
+      "objectAnchor": {
+        "xPct": 17,
+        "yPct": 81.5,
+        "xPx": 435,
+        "yPx": 1174,
+        "note": "小木桌上端来的茶盘（茶壶茶杯）"
+      },
+      "objectTop": {
+        "xPct": 17,
+        "yPct": 72
+      },
+      "labelDot": {
+        "xPct": 17.0,
+        "yPct": 71.097,
+        "xPx": 435,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          388.1,
+          929.9,
+          482.3,
+          1007.8
+        ]
+      },
+      "propNote": "小木桌上端来的茶盘（茶壶茶杯）"
+    },
+    {
+      "wordId": "w5_carry",
+      "word": "carry",
+      "ipa": "ˈkæri",
+      "zh": "搬；提",
+      "objectAnchor": {
+        "xPct": 15.2,
+        "yPct": 51.1,
+        "xPx": 389,
+        "yPx": 736,
+        "note": "站台上的扁担挑筐"
+      },
+      "objectTop": {
+        "xPct": 15.2,
+        "yPct": 38.6
+      },
+      "labelDot": {
+        "xPct": 15.2,
+        "yPct": 37.697,
+        "xPx": 389,
+        "yPx": 543,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          342.0,
+          448.9,
+          436.2,
+          526.8
+        ]
+      },
+      "propNote": "站台上的扁担挑筐"
+    },
+    {
+      "wordId": "w5_send",
+      "word": "send",
+      "ipa": "send",
+      "zh": "发送；寄",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 29.0,
+        "xPx": 243,
+        "yPx": 418,
+        "note": "站台上的绿色邮筒"
+      },
+      "objectTop": {
+        "xPct": 9.5,
+        "yPct": 20.5
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 19.597,
+        "xPx": 243,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          196.1,
+          188.3,
+          290.3,
+          266.2
+        ]
+      },
+      "propNote": "站台上的绿色邮筒"
+    },
+    {
+      "wordId": "w5_pay",
+      "word": "pay",
+      "ipa": "peɪ",
+      "zh": "付钱",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 22.0,
+        "xPx": 538,
+        "yPx": 317,
+        "note": "木柜上的刷卡付款机"
+      },
+      "objectTop": {
+        "xPct": 21,
+        "yPct": 17
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 16.097,
+        "xPx": 538,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          490.5,
+          137.9,
+          584.7,
+          215.8
+        ]
+      },
+      "propNote": "木柜上的刷卡付款机"
+    },
+    {
+      "wordId": "w5_sell",
+      "word": "sell",
+      "ipa": "sel",
+      "zh": "卖",
+      "objectAnchor": {
+        "xPct": 31.5,
+        "yPct": 23.0,
+        "xPx": 806,
+        "yPx": 331,
+        "note": "站台上的木轮零食小推车"
+      },
+      "objectTop": {
+        "xPct": 31.5,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 31.5,
+        "yPct": 15.097,
+        "xPx": 806,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          759.3,
+          123.5,
+          853.5,
+          201.4
+        ]
+      },
+      "propNote": "站台上的木轮零食小推车"
+    },
+    {
+      "wordId": "w5_cost",
+      "word": "cost",
+      "ipa": "kɔst",
+      "zh": "花费；要价",
+      "objectAnchor": {
+        "xPct": 42,
+        "yPct": 22.0,
+        "xPx": 1075,
+        "yPx": 317,
+        "note": "长凳上的算盘"
+      },
+      "objectTop": {
+        "xPct": 42,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 15.097,
+        "xPx": 1075,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1028.1,
+          123.5,
+          1122.3,
+          201.4
+        ]
+      },
+      "propNote": "长凳上的算盘"
+    },
+    {
+      "wordId": "w5_spend",
+      "word": "spend",
+      "ipa": "spend",
+      "zh": "花（钱、时间）",
+      "objectAnchor": {
+        "xPct": 53.5,
+        "yPct": 21.5,
+        "xPx": 1370,
+        "yPx": 310,
+        "note": "长凳上的两只购物纸袋"
+      },
+      "objectTop": {
+        "xPct": 53.5,
+        "yPct": 15.5
+      },
+      "labelDot": {
+        "xPct": 53.5,
+        "yPct": 14.597,
+        "xPx": 1370,
+        "yPx": 210,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1310.3,
+          116.3,
+          1428.9,
+          194.2
+        ]
+      },
+      "propNote": "长凳上的两只购物纸袋"
+    },
+    {
+      "wordId": "w5_save",
+      "word": "save",
+      "ipa": "seɪv",
+      "zh": "存；省",
+      "objectAnchor": {
+        "xPct": 62.5,
+        "yPct": 25.0,
+        "xPx": 1600,
+        "yPx": 360,
+        "note": "小圆凳上的粉色存钱罐"
+      },
+      "objectTop": {
+        "xPct": 62.5,
+        "yPct": 21
+      },
+      "labelDot": {
+        "xPct": 62.5,
+        "yPct": 20.097,
+        "xPx": 1600,
+        "yPx": 289,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1552.9,
+          195.5,
+          1647.1,
+          273.4
+        ]
+      },
+      "propNote": "小圆凳上的粉色存钱罐"
+    },
+    {
+      "wordId": "w5_meet",
+      "word": "meet",
+      "ipa": "miːt",
+      "zh": "见面",
+      "objectAnchor": {
+        "xPct": 71,
+        "yPct": 22.0,
+        "xPx": 1818,
+        "yPx": 317,
+        "note": "长凳上的接站鲜花"
+      },
+      "objectTop": {
+        "xPct": 71,
+        "yPct": 17
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 16.097,
+        "xPx": 1818,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1770.5,
+          137.9,
+          1864.7,
+          215.8
+        ]
+      },
+      "propNote": "长凳上的接站鲜花"
+    },
+    {
+      "wordId": "w5_visit",
+      "word": "visit",
+      "ipa": "ˈvɪzɪt",
+      "zh": "拜访；看望",
+      "objectAnchor": {
+        "xPct": 80.5,
+        "yPct": 22.5,
+        "xPx": 2061,
+        "yPx": 324,
+        "note": "长凳上的探望果篮"
+      },
+      "objectTop": {
+        "xPct": 80.5,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 80.5,
+        "yPct": 15.097,
+        "xPx": 2061,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2013.7,
+          123.5,
+          2107.9,
+          201.4
+        ]
+      },
+      "propNote": "长凳上的探望果篮"
+    },
+    {
+      "wordId": "w5_travel",
+      "word": "travel",
+      "ipa": "ˈtrævəl",
+      "zh": "旅行",
+      "objectAnchor": {
+        "xPct": 89.5,
+        "yPct": 27.5,
+        "xPx": 2291,
+        "yPx": 396,
+        "note": "站台上的旅行箱"
+      },
+      "objectTop": {
+        "xPct": 89.5,
+        "yPct": 20
+      },
+      "labelDot": {
+        "xPct": 89.5,
+        "yPct": 19.097,
+        "xPx": 2291,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2244.1,
+          181.1,
+          2338.3,
+          259.0
+        ]
+      },
+      "propNote": "站台上的旅行箱"
+    },
+    {
+      "wordId": "w5_move",
+      "word": "move",
+      "ipa": "muːv",
+      "zh": "移动；搬家",
+      "objectAnchor": {
+        "xPct": 94.2,
+        "yPct": 50.3,
+        "xPx": 2412,
+        "yPx": 724,
+        "note": "手推车上的搬家纸箱"
+      },
+      "objectTop": {
+        "xPct": 94.2,
+        "yPct": 41.3
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 40.397,
+        "xPx": 2412,
+        "yPx": 582,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2364.4,
+          487.8,
+          2458.6,
+          565.7
+        ]
+      },
+      "propNote": "手推车上的搬家纸箱"
+    },
+    {
+      "wordId": "w5_change",
+      "word": "change",
+      "ipa": "tʃeɪndʒ",
+      "zh": "改变；换",
+      "objectAnchor": {
+        "xPct": 83.5,
+        "yPct": 66.8,
+        "xPx": 2138,
+        "yPx": 962,
+        "note": "盆栽枝上的变色龙"
+      },
+      "objectTop": {
+        "xPct": 83.5,
+        "yPct": 57.3
+      },
+      "labelDot": {
+        "xPct": 83.5,
+        "yPct": 56.397,
+        "xPx": 2138,
+        "yPx": 812,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2085.0,
+          718.2,
+          2190.2,
+          796.1
+        ]
+      },
+      "propNote": "盆栽枝上的变色龙"
+    },
+    {
+      "wordId": "w5_win",
+      "word": "win",
+      "ipa": "wɪn",
+      "zh": "赢",
+      "objectAnchor": {
+        "xPct": 75.2,
+        "yPct": 78.3,
+        "xPx": 1925,
+        "yPx": 1128,
+        "note": "木箱上的金奖杯"
+      },
+      "objectTop": {
+        "xPct": 75.2,
+        "yPct": 70.3
+      },
+      "labelDot": {
+        "xPct": 75.2,
+        "yPct": 69.397,
+        "xPx": 1925,
+        "yPx": 999,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1878.0,
+          905.4,
+          1972.2,
+          983.3
+        ]
+      },
+      "propNote": "木箱上的金奖杯"
+    },
+    {
+      "wordId": "w5_lose",
+      "word": "lose",
+      "ipa": "luːz",
+      "zh": "输；丢",
+      "objectAnchor": {
+        "xPct": 66.4,
+        "yPct": 91.2,
+        "xPx": 1700,
+        "yPx": 1313,
+        "note": "小桌棋盘上倒下的黑国王"
+      },
+      "objectTop": {
+        "xPct": 66.4,
+        "yPct": 83.2
+      },
+      "labelDot": {
+        "xPct": 66.4,
+        "yPct": 82.297,
+        "xPx": 1700,
+        "yPx": 1185,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1652.7,
+          1091.2,
+          1747.0,
+          1169.1
+        ]
+      },
+      "propNote": "小桌棋盘上倒下的黑国王"
+    }
+  ]
+}

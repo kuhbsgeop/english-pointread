@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "28",
+  "part": "28",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w7_train",
+      "word": "train",
+      "ipa": "treɪn",
+      "zh": "火车",
+      "objectAnchor": {
+        "xPct": 14,
+        "yPct": 60.0,
+        "xPx": 358,
+        "yPx": 864,
+        "note": "左铺上的玩具火车"
+      },
+      "objectTop": {
+        "xPct": 14,
+        "yPct": 53
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 52.097,
+        "xPx": 358,
+        "yPx": 750,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          311.3,
+          656.3,
+          405.5,
+          734.2
+        ]
+      },
+      "propNote": "左铺上的玩具火车"
+    },
+    {
+      "wordId": "w7_ship",
+      "word": "ship",
+      "ipa": "ʃɪp",
+      "zh": "船；轮船",
+      "objectAnchor": {
+        "xPct": 26,
+        "yPct": 53.5,
+        "xPx": 666,
+        "yPx": 770,
+        "note": "左铺上的轮船模型"
+      },
+      "objectTop": {
+        "xPct": 26,
+        "yPct": 47
+      },
+      "labelDot": {
+        "xPct": 26.0,
+        "yPct": 46.097,
+        "xPx": 666,
+        "yPx": 664,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          618.5,
+          569.9,
+          712.7,
+          647.8
+        ]
+      },
+      "propNote": "左铺上的轮船模型"
+    },
+    {
+      "wordId": "w7_taxi",
+      "word": "taxi",
+      "ipa": "ˈtæksi",
+      "zh": "出租车",
+      "objectAnchor": {
+        "xPct": 24.5,
+        "yPct": 22.0,
+        "xPx": 627,
+        "yPx": 317,
+        "note": "墙上小搁板上的黄色出租车模型"
+      },
+      "objectTop": {
+        "xPct": 24.5,
+        "yPct": 20
+      },
+      "labelDot": {
+        "xPct": 24.5,
+        "yPct": 19.097,
+        "xPx": 627,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          580.1,
+          181.1,
+          674.3,
+          259.0
+        ]
+      },
+      "propNote": "墙上小搁板上的黄色出租车模型"
+    },
+    {
+      "wordId": "w7_route",
+      "word": "route",
+      "ipa": "ruːt",
+      "zh": "路线",
+      "objectAnchor": {
+        "xPct": 43.5,
+        "yPct": 44.5,
+        "xPx": 1114,
+        "yPx": 641,
+        "note": "小桌上画了红线的地图"
+      },
+      "objectTop": {
+        "xPct": 43.5,
+        "yPct": 42
+      },
+      "labelDot": {
+        "xPct": 43.524,
+        "yPct": 41.097,
+        "xPx": 1114,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1067.1,
+          497.9,
+          1161.3,
+          575.8
+        ]
+      },
+      "propNote": "小桌上画了红线的地图"
+    },
+    {
+      "wordId": "w7_stay",
+      "word": "stay",
+      "ipa": "steɪ",
+      "zh": "停留；住",
+      "objectAnchor": {
+        "xPct": 49.4,
+        "yPct": 48.4,
+        "xPx": 1265,
+        "yPx": 697,
+        "note": "小桌上的木牌房间钥匙"
+      },
+      "objectTop": {
+        "xPct": 49.4,
+        "yPct": 46.9
+      },
+      "labelDot": {
+        "xPct": 49.424,
+        "yPct": 45.997,
+        "xPx": 1265,
+        "yPx": 662,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1218.1,
+          568.4,
+          1312.4,
+          646.4
+        ]
+      },
+      "propNote": "小桌上的木牌房间钥匙"
+    },
+    {
+      "wordId": "w7_arrive",
+      "word": "arrive",
+      "ipa": "əˈraɪv",
+      "zh": "到达",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 43.1,
+        "xPx": 1408,
+        "yPx": 621,
+        "note": "小桌上的迎宾花环"
+      },
+      "objectTop": {
+        "xPct": 55,
+        "yPct": 41.1
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 40.197,
+        "xPx": 1408,
+        "yPx": 579,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1360.9,
+          484.9,
+          1455.1,
+          562.8
+        ]
+      },
+      "propNote": "小桌上的迎宾花环"
+    },
+    {
+      "wordId": "w7_leave",
+      "word": "leave",
+      "ipa": "liːv",
+      "zh": "离开；出发",
+      "objectAnchor": {
+        "xPct": 61.3,
+        "yPct": 41.2,
+        "xPx": 1569,
+        "yPx": 593,
+        "note": "小桌上的一个梨"
+      },
+      "objectTop": {
+        "xPct": 61.3,
+        "yPct": 38.2
+      },
+      "labelDot": {
+        "xPct": 61.3,
+        "yPct": 37.297,
+        "xPx": 1569,
+        "yPx": 537,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1522.2,
+          443.2,
+          1616.4,
+          521.1
+        ]
+      },
+      "propNote": "小桌上的一个梨"
+    },
+    {
+      "wordId": "w7_return",
+      "word": "return",
+      "ipa": "rɪˈtɜrn",
+      "zh": "返回；归还",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 25.2,
+        "xPx": 1805,
+        "yPx": 363,
+        "note": "墙钩上的回旋镖"
+      },
+      "objectTop": {
+        "xPct": 70.5,
+        "yPct": 19.2
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 18.297,
+        "xPx": 1805,
+        "yPx": 263,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1756.7,
+          169.6,
+          1852.9,
+          247.5
+        ]
+      },
+      "propNote": "墙钩上的回旋镖"
+    },
+    {
+      "wordId": "w7_cheap",
+      "word": "cheap",
+      "ipa": "tʃiːp",
+      "zh": "便宜的",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 30.5,
+        "xPx": 2125,
+        "yPx": 439,
+        "note": "墙上小搁板上的粉色存钱罐"
+      },
+      "objectTop": {
+        "xPct": 83,
+        "yPct": 26
+      },
+      "labelDot": {
+        "xPct": 83.0,
+        "yPct": 25.097,
+        "xPx": 2125,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2077.7,
+          267.5,
+          2171.9,
+          345.4
+        ]
+      },
+      "propNote": "墙上小搁板上的粉色存钱罐"
+    },
+    {
+      "wordId": "w7_local",
+      "word": "local",
+      "ipa": "ˈloʊkəl",
+      "zh": "当地的",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 47.4,
+        "xPx": 2022,
+        "yPx": 683,
+        "note": "右铺上的一篮当地土特产"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 41.4
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 40.497,
+        "xPx": 2022,
+        "yPx": 583,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1975.3,
+          489.2,
+          2069.5,
+          567.2
+        ]
+      },
+      "propNote": "右铺上的一篮当地土特产"
+    },
+    {
+      "wordId": "w7_famous",
+      "word": "famous",
+      "ipa": "ˈfeɪməs",
+      "zh": "著名的",
+      "objectAnchor": {
+        "xPct": 86.5,
+        "yPct": 46.5,
+        "xPx": 2214,
+        "yPx": 670,
+        "note": "右铺上的埃菲尔铁塔小模型"
+      },
+      "objectTop": {
+        "xPct": 86.5,
+        "yPct": 37
+      },
+      "labelDot": {
+        "xPct": 86.5,
+        "yPct": 36.097,
+        "xPx": 2214,
+        "yPx": 520,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2160.8,
+          425.9,
+          2268.0,
+          503.8
+        ]
+      },
+      "propNote": "右铺上的埃菲尔铁塔小模型"
+    },
+    {
+      "wordId": "w7_view",
+      "word": "view",
+      "ipa": "vjuː",
+      "zh": "景色；风景",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 62.1,
+        "xPx": 2330,
+        "yPx": 894,
+        "note": "右铺上的双筒望远镜"
+      },
+      "objectTop": {
+        "xPct": 91,
+        "yPct": 58.6
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 57.697,
+        "xPx": 2330,
+        "yPx": 831,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2282.5,
+          736.9,
+          2376.7,
+          814.8
+        ]
+      },
+      "propNote": "右铺上的双筒望远镜"
+    },
+    {
+      "wordId": "w7_plan",
+      "word": "plan",
+      "ipa": "plæn",
+      "zh": "计划",
+      "objectAnchor": {
+        "xPct": 84.5,
+        "yPct": 75.6,
+        "xPx": 2163,
+        "yPx": 1089,
+        "note": "右铺上摊开的计划本与笔"
+      },
+      "objectTop": {
+        "xPct": 84.5,
+        "yPct": 68.6
+      },
+      "labelDot": {
+        "xPct": 84.5,
+        "yPct": 67.697,
+        "xPx": 2163,
+        "yPx": 975,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2116.1,
+          880.9,
+          2210.3,
+          958.8
+        ]
+      },
+      "propNote": "右铺上摊开的计划本与笔"
+    },
+    {
+      "wordId": "w7_pack",
+      "word": "pack",
+      "ipa": "pæk",
+      "zh": "打包；收拾行李",
+      "objectAnchor": {
+        "xPct": 65.2,
+        "yPct": 86.7,
+        "xPx": 1669,
+        "yPx": 1248,
+        "note": "地毯上装着叠好衣服的收纳袋"
+      },
+      "objectTop": {
+        "xPct": 65.2,
+        "yPct": 77.7
+      },
+      "labelDot": {
+        "xPct": 65.2,
+        "yPct": 76.797,
+        "xPx": 1669,
+        "yPx": 1106,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1609.8,
+          1012.0,
+          1728.4,
+          1089.9
+        ]
+      },
+      "propNote": "地毯上装着叠好衣服的收纳袋"
+    },
+    {
+      "wordId": "w7_season",
+      "word": "season",
+      "ipa": "ˈsiːzən",
+      "zh": "季节",
+      "objectAnchor": {
+        "xPct": 52.6,
+        "yPct": 87.2,
+        "xPx": 1347,
+        "yPx": 1256,
+        "note": "地毯上红绿叶相间的小枫树盆栽"
+      },
+      "objectTop": {
+        "xPct": 52.6,
+        "yPct": 78.7
+      },
+      "labelDot": {
+        "xPct": 52.6,
+        "yPct": 77.797,
+        "xPx": 1347,
+        "yPx": 1120,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1295.8,
+          1026.4,
+          1397.3,
+          1104.3
+        ]
+      },
+      "propNote": "地毯上红绿叶相间的小枫树盆栽"
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "06",
+  "revision": "v3",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "仅预览，未部署。objectAnchor与labelDot分开。",
+  "labelDotStyle": {
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w2_are",
+      "word": "are",
+      "ipa": "ɑr",
+      "zh": "是（复数）",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 80,
+        "xPx": 205,
+        "yPx": 1152,
+        "note": "太湖石"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 64
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 63.097,
+        "xPx": 205,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          148.56,
+          800.3846000000001,
+          261.04,
+          892.6
+        ]
+      },
+      "propNote": "太湖石"
+    },
+    {
+      "wordId": "w2_take",
+      "word": "take",
+      "ipa": "teɪk",
+      "zh": "拿；带",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 55,
+        "xPx": 243,
+        "yPx": 792,
+        "note": "拿铁"
+      },
+      "objectTop": {
+        "xPct": 9.5,
+        "yPct": 52
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 51.097,
+        "xPx": 243,
+        "yPx": 736,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          186.95999999999998,
+          627.5846000000001,
+          299.44,
+          719.8000000000001
+        ]
+      },
+      "propNote": "拿铁"
+    },
+    {
+      "wordId": "w2_give",
+      "word": "give",
+      "ipa": "ɡɪv",
+      "zh": "给",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 41,
+        "xPx": 371,
+        "yPx": 590,
+        "note": "郁金香花束"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 31.5
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 30.597,
+        "xPx": 371,
+        "yPx": 441,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          314.96,
+          332.38460000000003,
+          427.44,
+          424.6
+        ]
+      },
+      "propNote": "郁金香花束"
+    },
+    {
+      "wordId": "w2_put",
+      "word": "put",
+      "ipa": "pʊt",
+      "zh": "放",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 33,
+        "xPx": 563,
+        "yPx": 475,
+        "note": "风筝与线轴"
+      },
+      "objectTop": {
+        "xPct": 22,
+        "yPct": 24.5
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 23.597,
+        "xPx": 563,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          506.96000000000004,
+          231.58460000000002,
+          619.44,
+          323.8
+        ]
+      },
+      "propNote": "风筝与线轴"
+    },
+    {
+      "wordId": "w2_let",
+      "word": "let",
+      "ipa": "let",
+      "zh": "让",
+      "objectAnchor": {
+        "xPct": 32,
+        "yPct": 32,
+        "xPx": 819,
+        "yPx": 461,
+        "note": "切开西瓜"
+      },
+      "objectTop": {
+        "xPct": 32,
+        "yPct": 27.5
+      },
+      "labelDot": {
+        "xPct": 32.0,
+        "yPct": 26.597,
+        "xPx": 819,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          762.96,
+          274.78460000000007,
+          875.44,
+          367.00000000000006
+        ]
+      },
+      "propNote": "切开西瓜"
+    },
+    {
+      "wordId": "w2_think",
+      "word": "think",
+      "ipa": "θɪŋk",
+      "zh": "想；认为",
+      "objectAnchor": {
+        "xPct": 42,
+        "yPct": 31,
+        "xPx": 1075,
+        "yPx": 446,
+        "note": "打开的蓝色保温箱"
+      },
+      "objectTop": {
+        "xPct": 42,
+        "yPct": 23.5
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 22.597,
+        "xPx": 1075,
+        "yPx": 325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          1018.96,
+          217.1846,
+          1131.44,
+          309.4
+        ]
+      },
+      "propNote": "打开的蓝色保温箱"
+    },
+    {
+      "wordId": "w2_look",
+      "word": "look",
+      "ipa": "lʊk",
+      "zh": "看",
+      "objectAnchor": {
+        "xPct": 52.5,
+        "yPct": 32,
+        "xPx": 1344,
+        "yPx": 461,
+        "note": "展开报纸"
+      },
+      "objectTop": {
+        "xPct": 52.5,
+        "yPct": 26.5
+      },
+      "labelDot": {
+        "xPct": 52.5,
+        "yPct": 25.597,
+        "xPx": 1344,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          1287.76,
+          260.38460000000003,
+          1400.24,
+          352.6
+        ]
+      },
+      "propNote": "展开报纸"
+    },
+    {
+      "wordId": "w2_listen",
+      "word": "listen",
+      "ipa": "ˈlɪsn",
+      "zh": "听",
+      "objectAnchor": {
+        "xPct": 62.2,
+        "yPct": 32,
+        "xPx": 1592,
+        "yPx": 461,
+        "note": "收音机"
+      },
+      "objectTop": {
+        "xPct": 62.2,
+        "yPct": 26.2
+      },
+      "labelDot": {
+        "xPct": 62.2,
+        "yPct": 25.297,
+        "xPx": 1592,
+        "yPx": 364,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          1536.08,
+          256.06460000000004,
+          1648.56,
+          348.28000000000003
+        ]
+      },
+      "propNote": "收音机"
+    },
+    {
+      "wordId": "w2_speak",
+      "word": "speak",
+      "ipa": "spiːk",
+      "zh": "说（语言）",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 34,
+        "xPx": 1830,
+        "yPx": 490,
+        "note": "红喇叭"
+      },
+      "objectTop": {
+        "xPct": 71.5,
+        "yPct": 29.5
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 28.597,
+        "xPx": 1830,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          1774.1599999999999,
+          303.58459999999997,
+          1886.6399999999999,
+          395.79999999999995
+        ]
+      },
+      "propNote": "红喇叭"
+    },
+    {
+      "wordId": "w2_talk",
+      "word": "talk",
+      "ipa": "tɔk",
+      "zh": "说话；谈",
+      "objectAnchor": {
+        "xPct": 79.7,
+        "yPct": 33,
+        "xPx": 2040,
+        "yPx": 475,
+        "note": "青花瓷花坛"
+      },
+      "objectTop": {
+        "xPct": 79.7,
+        "yPct": 25.8
+      },
+      "labelDot": {
+        "xPct": 79.7,
+        "yPct": 24.897,
+        "xPx": 2040,
+        "yPx": 359,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.74,
+        "boxPx": [
+          1984.0800000000002,
+          250.3046,
+          2096.56,
+          342.52
+        ]
+      },
+      "propNote": "青花瓷花坛"
+    },
+    {
+      "wordId": "w2_wait",
+      "word": "wait",
+      "ipa": "weɪt",
+      "zh": "等",
+      "objectAnchor": {
+        "xPct": 86.3,
+        "yPct": 44,
+        "xPx": 2209,
+        "yPx": 634,
+        "note": "空木椅（凳≈等）"
+      },
+      "objectTop": {
+        "xPct": 86.3,
+        "yPct": 37.3
+      },
+      "labelDot": {
+        "xPct": 86.3,
+        "yPct": 36.397,
+        "xPx": 2209,
+        "yPx": 524,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.67,
+        "boxPx": [
+          2158.3599999999997,
+          424.2493,
+          2260.2,
+          508.12
+        ]
+      },
+      "propNote": "空木椅（凳≈等）"
+    },
+    {
+      "wordId": "w2_try",
+      "word": "try",
+      "ipa": "traɪ",
+      "zh": "试一试",
+      "objectAnchor": {
+        "xPct": 94.4,
+        "yPct": 43,
+        "xPx": 2417,
+        "yPx": 619,
+        "note": "小石狮"
+      },
+      "objectTop": {
+        "xPct": 94.4,
+        "yPct": 36.4
+      },
+      "labelDot": {
+        "xPct": 94.4,
+        "yPct": 35.497,
+        "xPx": 2417,
+        "yPx": 511,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.67,
+        "boxPx": [
+          2365.7200000000003,
+          411.28929999999997,
+          2467.5600000000004,
+          495.15999999999997
+        ]
+      },
+      "propNote": "小石狮"
+    },
+    {
+      "wordId": "w2_start",
+      "word": "start",
+      "ipa": "stɑrt",
+      "zh": "开始；启动",
+      "objectAnchor": {
+        "xPct": 88.9,
+        "yPct": 65,
+        "xPx": 2276,
+        "yPx": 936,
+        "note": "茶炉上的开水铜壶"
+      },
+      "objectTop": {
+        "xPct": 88.9,
+        "yPct": 60
+      },
+      "labelDot": {
+        "xPct": 88.9,
+        "yPct": 59.097,
+        "xPx": 2276,
+        "yPx": 851,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2228.7200000000003,
+          757.0898,
+          2322.96,
+          835.0
+        ]
+      },
+      "propNote": "茶炉上的开水铜壶"
+    },
+    {
+      "wordId": "w2_stop",
+      "word": "stop",
+      "ipa": "stɑp",
+      "zh": "停下",
+      "objectAnchor": {
+        "xPct": 93.3,
+        "yPct": 81,
+        "xPx": 2388,
+        "yPx": 1166,
+        "note": "已停住的木轮手推车"
+      },
+      "objectTop": {
+        "xPct": 93.3,
+        "yPct": 76.5
+      },
+      "labelDot": {
+        "xPct": 93.3,
+        "yPct": 75.597,
+        "xPx": 2388,
+        "yPx": 1089,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2344.4,
+          999.4581999999999,
+          2432.56,
+          1072.6
+        ]
+      },
+      "propNote": "已停住的木轮手推车"
+    },
+    {
+      "wordId": "w2_feel",
+      "word": "feel",
+      "ipa": "fiːl",
+      "zh": "感觉",
+      "objectAnchor": {
+        "xPct": 92.5,
+        "yPct": 95,
+        "xPx": 2368,
+        "yPx": 1368,
+        "note": "浅碗中的柑橘"
+      },
+      "objectTop": {
+        "xPct": 92.5,
+        "yPct": 90
+      },
+      "labelDot": {
+        "xPct": 92.5,
+        "yPct": 89.097,
+        "xPx": 2368,
+        "yPx": 1283,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2323.92,
+          1193.8582,
+          2412.08,
+          1267.0
+        ]
+      },
+      "propNote": "浅碗中的柑橘"
+    }
+  ]
+}

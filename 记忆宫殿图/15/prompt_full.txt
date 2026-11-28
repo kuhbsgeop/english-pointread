@@ -1,0 +1,62 @@
+15 身体 · 地点名词 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: sculpture and architectural-model studio: plaster body casts on crates, stool and low stands at left, plaster facial features on the long workbench at the back, architectural models on model tables and floor platforms at right, open plank floor in the centre (雕塑与建筑模型工作室：左前木箱、圆凳与矮木台上的石膏人体件，后窗下长工作台上的五官石膏，右侧模型桌与地板木台上的建筑模型，木地板中央空旷。)
+
+RULES: distinct scene type from 01-14 and from the other 15-19 topics; every object sits on a support that naturally belongs in this scene, not exhibits on empty ground. Loose clockwise inverted U (up the left, along the back, down the right, end curls inward); NOT a regular circle; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. face /feɪs/ 脸: 木箱上的石膏脸部像 | white plaster face cast (sculpture study of a face); top(x%,y%)=(20.5,70); anchor=(20.5,79.0); 直义: 脸=石膏脸部像，直义。
+2. arm /ɑrm/ 手臂: 圆木凳上的石膏手臂（前臂）像 | white plaster cast of a forearm and open hand; top(x%,y%)=(8.8,50); anchor=(8.8,53.0); 直义: 手臂=石膏手臂，直义。
+3. leg /leɡ/ 腿: 矮木台上的石膏小腿像 | white plaster cast of a lower leg standing upright; top(x%,y%)=(12.5,28); anchor=(12.5,37.0); 直义: 腿=石膏腿，直义。
+4. foot /fʊt/ 脚: 木台上的石膏脚像 | white plaster cast of a bare foot; top(x%,y%)=(22,22.5); anchor=(22,26.5); 直义: 脚=石膏脚，直义。
+5. tooth /tuːθ/ 牙齿: 木台上的大号牙齿模型 | giant white dental model of a molar tooth; top(x%,y%)=(31.5,11); anchor=(31.5,18.5); 直义: 牙齿=牙齿模型，直义。
+6. hair /her/ 头发: 木架上的长假发 | long brown wig of hair on a plain wooden wig stand (no face); top(x%,y%)=(41.5,10.5); anchor=(41.5,18.0); 直义: 头发=假发，直义。
+7. ear /ɪr/ 耳朵: 工作台上的石膏耳朵 | white plaster ear cast; top(x%,y%)=(50,13.5); anchor=(50,17.5); 直义: 耳朵=石膏耳朵（美术石膏五官），直义。
+8. nose /noʊz/ 鼻子: 工作台上的石膏鼻子 | white plaster nose cast; top(x%,y%)=(57,15); anchor=(57,18.5); 直义: 鼻子=石膏鼻子，直义。
+9. mouth /maʊθ/ 嘴: 工作台上的石膏嘴唇 | white plaster lips (mouth) cast; top(x%,y%)=(65,19); anchor=(65,22.5); 直义: 嘴=石膏嘴唇，直义。
+10. park /pɑrk/ 公园: 模型桌上的公园微缩模型 | miniature park diorama with lawn, tiny trees, pond and bench; top(x%,y%)=(76,16.5); anchor=(76,23.0); 直义: 公园=公园模型，直义。
+11. bank /bæŋk/ 银行: 模型桌上的柱廊银行模型（金币徽） | miniature classical bank building model with columns and a gold coin emblem; top(x%,y%)=(89,18); anchor=(89,27.0); 直义: 银行=柱廊银行模型，以金币徽表示，直义。
+12. hotel /hoʊˈtel/ 酒店: 模型桌上的酒店高楼模型与行李车 | tall hotel tower model with balconies and a small brass bellhop luggage cart in front; top(x%,y%)=(93,34.5); anchor=(93,45.5); 直义: 酒店=酒店楼模型+行李车，直义。
+13. station /ˈsteɪʃən/ 车站: 模型桌上的火车站模型 | train station model with a tiny train beside the platform; top(x%,y%)=(80.5,45); anchor=(80.5,51.0); 直义: 车站=火车站模型，直义。
+14. hospital /ˈhɑspɪtəl/ 医院: 地板上的医院模型底台（红十字、救护车） | white hospital building model with a red cross and a tiny ambulance; top(x%,y%)=(70.8,62.2); anchor=(70.8,70.2); 直义: 医院=红十字医院模型，直义。
+15. market /ˈmɑrkɪt/ 市场: 地板木台上的市场摊位微缩模型 | miniature market stalls with colourful awnings and fruit crates; top(x%,y%)=(61,80.4); anchor=(61,88.4); 直义: 市场=摊位模型，直义。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-15-19/gen/*: structured high-camera prompt prompts3.json), aligned object-removal plates generated from the same scene or patched from same-image ground, then same-scene photographic objects moved/scaled with work/batch-15-19/r15.py r15b.py r16a.py p16b.py r16b.py r17.py r18.py (comp.py helpers); final background (gen/15_comp2.jpg) + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+场景为雕塑/建筑模型工作室，与01–14不同；石膏人体件放木箱、圆凳、矮台，五官在工作台，建筑模型在模型桌/地台。
+实际编辑：原生成顶部物体过高，向上补边54px（镜像+货架纹理延续+墙面修补）并裁底；医院、市场模型从原右下堆叠处移到内收斜线（r15.py）；脸部像木箱从左下角右移到(20.5%,70%)，使face卡不压圆凳（15_plate2生成去除+r15b.py合成）。
+hotel卡水平右移58px以避开银行模型屋檐，仍在酒店楼正上方。
+后排五官较小；医院/市场为同图缩放0.75移位，近看有轻微合成感。
+
+# 15 身体 · 地点名词 · v1 场景自然版
+
+场景：雕塑与建筑模型工作室：左前木箱、圆凳与矮木台上的石膏人体件，后窗下长工作台上的五官石膏，右侧模型桌与地板木台上的建筑模型，木地板中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（15–19依CMU北美读音扩充，见work/batch-15-19/american_ipa_15-19_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|face|/feɪs/|脸|木箱上的石膏脸部像|直义|脸=石膏脸部像，直义。|20.5/79.0|20.5/69.097|
+|2|arm|/ɑrm/|手臂|圆木凳上的石膏手臂（前臂）像|直义|手臂=石膏手臂，直义。|8.8/53.0|8.8/49.097|
+|3|leg|/leɡ/|腿|矮木台上的石膏小腿像|直义|腿=石膏腿，直义。|12.5/37.0|12.5/27.097|
+|4|foot|/fʊt/|脚|木台上的石膏脚像|直义|脚=石膏脚，直义。|22/26.5|22.0/21.597|
+|5|tooth|/tuːθ/|牙齿|木台上的大号牙齿模型|直义|牙齿=牙齿模型，直义。|31.5/18.5|31.5/10.097|
+|6|hair|/her/|头发|木架上的长假发|直义|头发=假发，直义。|41.5/18.0|41.5/9.597|
+|7|ear|/ɪr/|耳朵|工作台上的石膏耳朵|直义|耳朵=石膏耳朵（美术石膏五官），直义。|50/17.5|50.0/12.597|
+|8|nose|/noʊz/|鼻子|工作台上的石膏鼻子|直义|鼻子=石膏鼻子，直义。|57/18.5|57.0/14.097|
+|9|mouth|/maʊθ/|嘴|工作台上的石膏嘴唇|直义|嘴=石膏嘴唇，直义。|65/22.5|65.0/18.097|
+|10|park|/pɑrk/|公园|模型桌上的公园微缩模型|直义|公园=公园模型，直义。|76/23.0|76.0/15.597|
+|11|bank|/bæŋk/|银行|模型桌上的柱廊银行模型（金币徽）|直义|银行=柱廊银行模型，以金币徽表示，直义。|89/27.0|89.0/17.097|
+|12|hotel|/hoʊˈtel/|酒店|模型桌上的酒店高楼模型与行李车|直义|酒店=酒店楼模型+行李车，直义。|93/45.5|95.266/33.597|
+|13|station|/ˈsteɪʃən/|车站|模型桌上的火车站模型|直义|车站=火车站模型，直义。|80.5/51.0|80.5/44.097|
+|14|hospital|/ˈhɑspɪtəl/|医院|地板上的医院模型底台（红十字、救护车）|直义|医院=红十字医院模型，直义。|70.8/70.2|70.8/61.297|
+|15|market|/ˈmɑrkɪt/|市场|地板木台上的市场摊位微缩模型|直义|市场=摊位模型，直义。|61/88.4|61.0/79.497|
+
+## 实际检查与保留
+- 场景为雕塑/建筑模型工作室，与01–14不同；石膏人体件放木箱、圆凳、矮台，五官在工作台，建筑模型在模型桌/地台。
+- 实际编辑：原生成顶部物体过高，向上补边54px（镜像+货架纹理延续+墙面修补）并裁底；医院、市场模型从原右下堆叠处移到内收斜线（r15.py）；脸部像木箱从左下角右移到(20.5%,70%)，使face卡不压圆凳（15_plate2生成去除+r15b.py合成）。
+- hotel卡水平右移58px以避开银行模型屋檐，仍在酒店楼正上方。
+- 后排五官较小；医院/市场为同图缩放0.75移位，近看有轻微合成感。
+

@@ -1,0 +1,389 @@
+{
+ "attend": [
+  [
+   "AH0 T EH1 N D"
+  ]
+ ],
+ "join": [
+  [
+   "JH OY1 N"
+  ]
+ ],
+ "participate": [
+  [
+   "P AA0 R T IH1 S AH0 P EY2 T"
+  ]
+ ],
+ "present": [
+  [
+   "P R EH1 Z AH0 N T",
+   "P R IY0 Z EH1 N T",
+   "P ER0 Z EH1 N T"
+  ]
+ ],
+ "review": [
+  [
+   "R IY2 V Y UW1"
+  ]
+ ],
+ "revise": [
+  [
+   "R IH0 V AY1 Z",
+   "R IY0 V AY1 Z"
+  ]
+ ],
+ "highlight": [
+  [
+   "HH AY1 L AY2 T"
+  ]
+ ],
+ "summarize": [
+  [
+   "S AH1 M ER0 AY2 Z"
+  ]
+ ],
+ "spell": [
+  [
+   "S P EH1 L"
+  ]
+ ],
+ "pronounce": [
+  [
+   "P R AH0 N AW1 N S"
+  ]
+ ],
+ "translate": [
+  [
+   "T R AE0 N Z L EY1 T",
+   "T R AE0 N S L EY1 T"
+  ]
+ ],
+ "copy": [
+  [
+   "K AA1 P IY0"
+  ]
+ ],
+ "paste": [
+  [
+   "P EY1 S T"
+  ]
+ ],
+ "drag": [
+  [
+   "D R AE1 G"
+  ]
+ ],
+ "scroll": [
+  [
+   "S K R OW1 L"
+  ]
+ ],
+ "schedule": [
+  [
+   "S K EH1 JH UH0 L",
+   "S K EH1 JH UW0 L"
+  ]
+ ],
+ "calendar": [
+  [
+   "K AE1 L AH0 N D ER0"
+  ]
+ ],
+ "weekly": [
+  [
+   "W IY1 K L IY0"
+  ]
+ ],
+ "daily": [
+  [
+   "D EY1 L IY0"
+  ]
+ ],
+ "due": [
+  [
+   "D UW1",
+   "D Y UW1"
+  ]
+ ],
+ "late": [
+  [
+   "L EY1 T"
+  ]
+ ],
+ "early": [
+  [
+   "ER1 L IY0"
+  ]
+ ],
+ "progress": [
+  [
+   "P R AA1 G R EH2 S",
+   "P R AH0 G R EH1 S",
+   "P R OW0 G R EH1 S"
+  ]
+ ],
+ "goal": [
+  [
+   "G OW1 L"
+  ]
+ ],
+ "step": [
+  [
+   "S T EH1 P"
+  ]
+ ],
+ "level": [
+  [
+   "L EH1 V AH0 L"
+  ]
+ ],
+ "hour": [
+  [
+   "AW1 ER0",
+   "AW1 R"
+  ]
+ ],
+ "month": [
+  [
+   "M AH1 N TH"
+  ]
+ ],
+ "year": [
+  [
+   "Y IH1 R"
+  ]
+ ],
+ "date": [
+  [
+   "D EY1 T"
+  ]
+ ],
+ "question": [
+  [
+   "K W EH1 S CH AH0 N",
+   "K W EH1 SH AH0 N"
+  ]
+ ],
+ "example": [
+  [
+   "IH0 G Z AE1 M P AH0 L"
+  ]
+ ],
+ "meaning": [
+  [
+   "M IY1 N IH0 NG"
+  ]
+ ],
+ "idea": [
+  [
+   "AY0 D IY1 AH0"
+  ]
+ ],
+ "point": [
+  [
+   "P OY1 N T"
+  ]
+ ],
+ "reason": [
+  [
+   "R IY1 Z AH0 N"
+  ]
+ ],
+ "way": [
+  [
+   "W EY1"
+  ]
+ ],
+ "mistake": [
+  [
+   "M IH0 S T EY1 K"
+  ]
+ ],
+ "correct": [
+  [
+   "K ER0 EH1 K T"
+  ]
+ ],
+ "clear": [
+  [
+   "K L IH1 R"
+  ]
+ ],
+ "loud": [
+  [
+   "L AW1 D"
+  ]
+ ],
+ "voice": [
+  [
+   "V OY1 S"
+  ]
+ ],
+ "sound": [
+  [
+   "S AW1 N D"
+  ]
+ ],
+ "picture": [
+  [
+   "P IH1 K CH ER0"
+  ]
+ ],
+ "word": [
+  [
+   "W ER1 D"
+  ]
+ ],
+ "team": [
+  [
+   "T IY1 M"
+  ]
+ ],
+ "partner": [
+  [
+   "P AA1 R T N ER0"
+  ]
+ ],
+ "member": [
+  [
+   "M EH1 M B ER0"
+  ]
+ ],
+ "leader": [
+  [
+   "L IY1 D ER0"
+  ]
+ ],
+ "role": [
+  [
+   "R OW1 L"
+  ]
+ ],
+ "turn": [
+  [
+   "T ER1 N"
+  ]
+ ],
+ "opinion": [
+  [
+   "AH0 P IH1 N Y AH0 N"
+  ]
+ ],
+ "comment": [
+  [
+   "K AA1 M EH0 N T"
+  ]
+ ],
+ "suggestion": [
+  [
+   "S AH0 JH EH1 S CH AH0 N"
+  ]
+ ],
+ "list": [
+  [
+   "L IH1 S T"
+  ]
+ ],
+ "order": [
+  [
+   "AO1 R D ER0"
+  ]
+ ],
+ "together": [
+  [
+   "T AH0 G EH1 DH ER0"
+  ]
+ ],
+ "everyone": [
+  [
+   "EH1 V R IY0 W AH2 N"
+  ]
+ ],
+ "someone": [
+  [
+   "S AH1 M W AH2 N"
+  ]
+ ],
+ "anyone": [
+  [
+   "EH1 N IY0 W AH2 N",
+   "EH1 N IY0 W AH0 N"
+  ]
+ ],
+ "wifi": [
+  [
+   "W AY1 F AY2",
+   "W IY1 F IY2"
+  ]
+ ],
+ "connection": [
+  [
+   "K AH0 N EH1 K SH AH0 N"
+  ]
+ ],
+ "signal": [
+  [
+   "S IH1 G N AH0 L"
+  ]
+ ],
+ "battery": [
+  [
+   "B AE1 T ER0 IY0"
+  ]
+ ],
+ "charger": [
+  [
+   "CH AA1 R JH ER0"
+  ]
+ ],
+ "keyboard": [
+  [
+   "K IY1 B AO2 R D"
+  ]
+ ],
+ "mouse": [
+  [
+   "M AW1 S"
+  ]
+ ],
+ "speaker": [
+  [
+   "S P IY1 K ER0"
+  ]
+ ],
+ "volume": [
+  [
+   "V AA1 L Y UW0 M"
+  ]
+ ],
+ "settings": [
+  [
+   "S EH1 T IH0 NG Z"
+  ]
+ ],
+ "account": [
+  [
+   "AH0 K AW1 N T"
+  ]
+ ],
+ "password": [
+  [
+   "P AE1 S W ER2 D"
+  ]
+ ],
+ "username": [
+  [
+   "Y UW1 Z ER0 N EY2 M"
+  ]
+ ],
+ "error": [
+  [
+   "EH1 R ER0"
+  ]
+ ],
+ "freeze": [
+  [
+   "F R IY1 Z"
+  ]
+ ]
+}

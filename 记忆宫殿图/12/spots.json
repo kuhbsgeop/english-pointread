@@ -1,0 +1,543 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "12",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w3_busy",
+      "word": "busy",
+      "ipa": "ˈbɪzi",
+      "zh": "忙的",
+      "objectAnchor": {
+        "xPct": 11.5,
+        "yPct": 82.5,
+        "xPx": 294,
+        "yPx": 1188,
+        "note": "草地上的一篮芒果"
+      },
+      "objectTop": {
+        "xPct": 11.5,
+        "yPct": 74.5
+      },
+      "labelDot": {
+        "xPct": 11.5,
+        "yPct": 73.597,
+        "xPx": 294,
+        "yPx": 1060,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          247.3,
+          965.9,
+          341.5,
+          1043.8
+        ]
+      },
+      "propNote": "草地上的一篮芒果"
+    },
+    {
+      "wordId": "w3_free",
+      "word": "free",
+      "ipa": "friː",
+      "zh": "有空的",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 57.5,
+        "xPx": 205,
+        "yPx": 828,
+        "note": "木架吊床"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 46.5
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 45.597,
+        "xPx": 205,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          157.7,
+          562.7,
+          251.9,
+          640.6
+        ]
+      },
+      "propNote": "木架吊床"
+    },
+    {
+      "wordId": "w3_tired",
+      "word": "tired",
+      "ipa": "ˈtaɪərd",
+      "zh": "累的",
+      "objectAnchor": {
+        "xPct": 12.5,
+        "yPct": 40.3,
+        "xPx": 320,
+        "yPx": 580,
+        "note": "大石上的叠石石垒"
+      },
+      "objectTop": {
+        "xPct": 12.5,
+        "yPct": 32.3
+      },
+      "labelDot": {
+        "xPct": 12.5,
+        "yPct": 31.397,
+        "xPx": 320,
+        "yPx": 452,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          272.9,
+          358.2,
+          367.1,
+          436.1
+        ]
+      },
+      "propNote": "大石上的叠石石垒"
+    },
+    {
+      "wordId": "w3_hungry",
+      "word": "hungry",
+      "ipa": "ˈhʌŋɡri",
+      "zh": "饿的",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 34,
+        "xPx": 563,
+        "yPx": 490,
+        "note": "草地上的白鹅"
+      },
+      "objectTop": {
+        "xPct": 22,
+        "yPct": 26
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 25.097,
+        "xPx": 563,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          511.0,
+          267.5,
+          615.4,
+          345.4
+        ]
+      },
+      "propNote": "草地上的白鹅"
+    },
+    {
+      "wordId": "w3_ready",
+      "word": "ready",
+      "ipa": "ˈredi",
+      "zh": "准备好的；修好的",
+      "objectAnchor": {
+        "xPct": 30.5,
+        "yPct": 24,
+        "xPx": 781,
+        "yPx": 346,
+        "note": "长木桌上的大扇贝壳"
+      },
+      "objectTop": {
+        "xPct": 30.5,
+        "yPct": 20
+      },
+      "labelDot": {
+        "xPct": 30.5,
+        "yPct": 19.097,
+        "xPx": 781,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          715.0,
+          181.1,
+          846.6,
+          259.0
+        ]
+      },
+      "propNote": "长木桌上的大扇贝壳"
+    },
+    {
+      "wordId": "w3_sure",
+      "word": "sure",
+      "ipa": "ʃʊr",
+      "zh": "确定的",
+      "objectAnchor": {
+        "xPct": 39,
+        "yPct": 26.5,
+        "xPx": 998,
+        "yPx": 382,
+        "note": "长木桌上的一盒钉子与锤子"
+      },
+      "objectTop": {
+        "xPct": 39,
+        "yPct": 23.5
+      },
+      "labelDot": {
+        "xPct": 39.0,
+        "yPct": 22.597,
+        "xPx": 998,
+        "yPx": 325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          951.3,
+          231.5,
+          1045.5,
+          309.4
+        ]
+      },
+      "propNote": "长木桌上的一盒钉子与锤子"
+    },
+    {
+      "wordId": "w3_fine",
+      "word": "fine",
+      "ipa": "faɪn",
+      "zh": "好的（身体）",
+      "objectAnchor": {
+        "xPct": 51,
+        "yPct": 27,
+        "xPx": 1306,
+        "yPx": 389,
+        "note": "木长凳上的哑铃"
+      },
+      "objectTop": {
+        "xPct": 51,
+        "yPct": 23
+      },
+      "labelDot": {
+        "xPct": 51.0,
+        "yPct": 22.097,
+        "xPx": 1306,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1252.8,
+          224.3,
+          1358.4,
+          302.2
+        ]
+      },
+      "propNote": "木长凳上的哑铃"
+    },
+    {
+      "wordId": "w3_nice",
+      "word": "nice",
+      "ipa": "naɪs",
+      "zh": "好的；友好的",
+      "objectAnchor": {
+        "xPct": 62.8,
+        "yPct": 23.5,
+        "xPx": 1608,
+        "yPx": 338,
+        "note": "石墩上的柚子"
+      },
+      "objectTop": {
+        "xPct": 62.8,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 62.8,
+        "yPct": 18.597,
+        "xPx": 1608,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1554.9,
+          173.9,
+          1660.5,
+          251.8
+        ]
+      },
+      "propNote": "石墩上的柚子"
+    },
+    {
+      "wordId": "w3_great",
+      "word": "great",
+      "ipa": "ɡreɪt",
+      "zh": "极好的",
+      "objectAnchor": {
+        "xPct": 71,
+        "yPct": 14.8,
+        "xPx": 1818,
+        "yPx": 213,
+        "note": "木桩上的公鸡"
+      },
+      "objectTop": {
+        "xPct": 71,
+        "yPct": 8.8
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 7.897,
+        "xPx": 1818,
+        "yPx": 114,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1770.5,
+          19.8,
+          1864.7,
+          97.7
+        ]
+      },
+      "propNote": "木桩上的公鸡"
+    },
+    {
+      "wordId": "w3_bad",
+      "word": "bad",
+      "ipa": "bæd",
+      "zh": "坏的；不好的",
+      "objectAnchor": {
+        "xPct": 73,
+        "yPct": 35.8,
+        "xPx": 1869,
+        "yPx": 516,
+        "note": "树桩上摔碎的盘子"
+      },
+      "objectTop": {
+        "xPct": 73,
+        "yPct": 30.8
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 29.897,
+        "xPx": 1869,
+        "yPx": 431,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1816.0,
+          336.6,
+          1921.6,
+          414.5
+        ]
+      },
+      "propNote": "树桩上摔碎的盘子"
+    },
+    {
+      "wordId": "w3_warm",
+      "word": "warm",
+      "ipa": "wɔrm",
+      "zh": "温暖的",
+      "objectAnchor": {
+        "xPct": 81,
+        "yPct": 36.8,
+        "xPx": 2074,
+        "yPx": 530,
+        "note": "门廊木椅上的红色热水袋"
+      },
+      "objectTop": {
+        "xPct": 81,
+        "yPct": 29.8
+      },
+      "labelDot": {
+        "xPct": 81.0,
+        "yPct": 28.897,
+        "xPx": 2074,
+        "yPx": 416,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2026.5,
+          322.2,
+          2120.7,
+          400.1
+        ]
+      },
+      "propNote": "门廊木椅上的红色热水袋"
+    },
+    {
+      "wordId": "w3_cool",
+      "word": "cool",
+      "ipa": "kuːl",
+      "zh": "凉爽的",
+      "objectAnchor": {
+        "xPct": 86.6,
+        "yPct": 48.2,
+        "xPx": 2217,
+        "yPx": 694,
+        "note": "门廊台阶上的一双凉鞋"
+      },
+      "objectTop": {
+        "xPct": 86.6,
+        "yPct": 45.2
+      },
+      "labelDot": {
+        "xPct": 86.6,
+        "yPct": 44.297,
+        "xPx": 2217,
+        "yPx": 638,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2169.8,
+          544.0,
+          2264.1,
+          621.9
+        ]
+      },
+      "propNote": "门廊台阶上的一双凉鞋"
+    },
+    {
+      "wordId": "w3_sunny",
+      "word": "sunny",
+      "ipa": "ˈsʌni",
+      "zh": "晴朗的",
+      "objectAnchor": {
+        "xPct": 92,
+        "yPct": 58.5,
+        "xPx": 2355,
+        "yPx": 842,
+        "note": "台阶旁花盆里的向日葵"
+      },
+      "objectTop": {
+        "xPct": 92,
+        "yPct": 51.5
+      },
+      "labelDot": {
+        "xPct": 92.0,
+        "yPct": 50.597,
+        "xPx": 2355,
+        "yPx": 729,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2308.1,
+          634.7,
+          2402.3,
+          712.6
+        ]
+      },
+      "propNote": "台阶旁花盆里的向日葵"
+    },
+    {
+      "wordId": "w3_rainy",
+      "word": "rainy",
+      "ipa": "ˈreɪni",
+      "zh": "下雨的",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 85.15,
+        "xPx": 2342,
+        "yPx": 1226,
+        "note": "草地上的一双雨靴"
+      },
+      "objectTop": {
+        "xPct": 91.5,
+        "yPct": 77.15
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 76.247,
+        "xPx": 2342,
+        "yPx": 1098,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2295.3,
+          1004.0,
+          2389.5,
+          1082.0
+        ]
+      },
+      "propNote": "草地上的一双雨靴"
+    },
+    {
+      "wordId": "w3_windy",
+      "word": "windy",
+      "ipa": "ˈwɪndi",
+      "zh": "刮风的",
+      "objectAnchor": {
+        "xPct": 81.5,
+        "yPct": 84.69,
+        "xPx": 2086,
+        "yPx": 1220,
+        "note": "铁艺牧羊钩支架上的风铃"
+      },
+      "objectTop": {
+        "xPct": 81.5,
+        "yPct": 75.69
+      },
+      "labelDot": {
+        "xPct": 81.5,
+        "yPct": 74.787,
+        "xPx": 2086,
+        "yPx": 1077,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2039.3,
+          983.0,
+          2133.5,
+          1060.9
+        ]
+      },
+      "propNote": "铁艺牧羊钩支架上的风铃"
+    }
+  ]
+}

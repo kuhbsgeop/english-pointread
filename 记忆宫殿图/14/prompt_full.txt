@@ -1,0 +1,62 @@
+14 动作动词 · 玩、学、问 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: school backyard lawn with classroom veranda, toy shelf, wading pool and wooden fence (学校后院草坪：教室外廊木平台、玩具木柜、充气水池、木栅栏，明亮日光，草坪中央空旷。)
+
+RULES: distinct scene type from 01-09 and from the other 10-14 topics; every object sits on a support that naturally belongs in this scene (stall, counter, step, bench, stool, wall, lawn), not exhibits on empty ground. Overall order follows a loose clockwise inverted U (up the left, along the back, down the right, end may curl inward); NOT a regular circle or smooth round boundary; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real painterly image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. play /pleɪ/ 玩: 草坪上的一堆积木 | pile of colorful toy blocks; top(x%,y%)=(19.92,74.93); anchor=(19.92,82.93); 情境直义: 玩的积木玩具。
+2. swim /swɪm/ 游泳: 充气水池里的游泳圈 | inflatable swim ring; top(x%,y%)=(10,56); anchor=(10,61); 用途直义: 游泳用的泳圈。
+3. jump /dʒʌmp/ 跳: 玩具木柜顶上的盘绕跳绳 | jump rope coiled; top(x%,y%)=(9.5,31.5); anchor=(9.5,34.5); 用途直义: 跳绳，表示跳。
+4. draw /drɔ/ 画画: 外廊边的画架、画作与调色板 | easel with painting and palette; top(x%,y%)=(24,16); anchor=(24,25); 用途直义: 画画用的画架和调色板。
+5. dance /dæns/ 跳舞: 外廊平台上的粉色芭蕾舞鞋 | pair of pink ballet shoes; top(x%,y%)=(35,25); anchor=(35,27); 用途直义: 跳舞穿的舞鞋。
+6. smile /smaɪl/ 微笑: 外廊长椅上的笑脸抱枕 | round yellow smiley-face cushion; top(x%,y%)=(48,16); anchor=(48,21); 情境直义: 笑脸图案，表示微笑（只有简单笑脸，不含文字）。
+7. laugh /læf/ 大笑: 外廊小凳上的弥勒佛摆件 | laughing Buddha figurine; top(x%,y%)=(57.5,17); anchor=(57.5,22); 情境直义: 笑口常开的弥勒摆件，表示大笑。
+8. cry /kraɪ/ 哭: 外廊篮子里的苦瓜 | bitter melon; top(x%,y%)=(65,21.5); anchor=(65,25.5); 中文近音: 苦kǔ≈哭kū，只有声调不同。
+9. learn /lɜrn/ 学习: 外廊木凳上的书包 | school backpack; top(x%,y%)=(75,16); anchor=(75,22); 情境联想: 上学学习背的书包。
+10. teach /tiːtʃ/ 教: 画架式空白小黑板（无字） | small chalkboard with pointer stick; top(x%,y%)=(84,17); anchor=(84,25); 用途直义: 老师教课用的黑板教鞭（黑板空白无字）。
+11. ask /æsk/ 问: 草坪上的绿色蚊香 | green mosquito coil on a holder; top(x%,y%)=(79.0,44.65); anchor=(79.0,47.65); 中文近音: 蚊wén≈问wèn，只有声调不同。
+12. answer /ˈænsər/ 回答: 草坪上的木回旋镖 | wooden boomerang; top(x%,y%)=(83.52,53.89); anchor=(83.52,55.89); 中文同字片段: 回旋镖会“回”来，回huí=回答的回，仅取回。
+13. remember /rɪˈmembər/ 记得: 栅栏边小圆凳上的记事本和铅笔 | notebook with a pencil; top(x%,y%)=(89.0,62.43); anchor=(89.0,68.43); 情境直义: 用记事本记下来，表示记得。
+14. forget /fərˈɡet/ 忘记: 斜靠栅栏的抄网（渔网） | fishing net; top(x%,y%)=(93.5,72.29); anchor=(93.5,81.29); 中文近音: 网wǎng≈忘wàng，只有声调不同。
+15. climb /klaɪm/ 爬: 草坪上的小木折梯 | small folding wooden step ladder; top(x%,y%)=(81.82,80.69); anchor=(81.82,88.69); 用途直义: 爬的梯子。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card, ring bottom ≥3px above object top. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-10-14/gen/*), aligned object-removal plates generated from the same scene, then same-scene photographic objects physically moved/scaled with r10.py/r11.py/r12.py/r13b.py/r14.py (reblock.py helpers); final background.jpg + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+学校后院（外廊、玩具柜、水池、栅栏），与01–09场景不同；积木、泳圈、跳绳、外廊物件都在校园后院合理位置。
+本轮实际重排右侧：蚊香、回旋镖、记事本小凳、抄网、折梯沿栅栏自然斜下并末端内收，原蚊香/回旋镖/凳子拥挤交错已消除；积木堆右下移，使play卡不压水池。
+后排外廊物品自然高低起伏，非规整圆弧。
+小黑板为画架式空白黑板，未见教鞭；抄网与折梯为原生成物缩放移位。
+
+# 14 动作动词 · 玩、学、问 · v1 场景自然版
+
+场景：学校后院草坪：教室外廊木平台、玩具木柜、充气水池、木栅栏，明亮日光，草坪中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（10–14依CMU北美读音扩充，见work/batch-10-14/american_ipa_10-14_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|play|/pleɪ/|玩|草坪上的一堆积木|情境直义|玩的积木玩具。|19.92/82.93|19.92/74.027|
+|2|swim|/swɪm/|游泳|充气水池里的游泳圈|用途直义|游泳用的泳圈。|10/61|10.0/55.097|
+|3|jump|/dʒʌmp/|跳|玩具木柜顶上的盘绕跳绳|用途直义|跳绳，表示跳。|9.5/34.5|9.5/30.597|
+|4|draw|/drɔ/|画画|外廊边的画架、画作与调色板|用途直义|画画用的画架和调色板。|24/25|24.0/15.097|
+|5|dance|/dæns/|跳舞|外廊平台上的粉色芭蕾舞鞋|用途直义|跳舞穿的舞鞋。|35/27|35.0/24.097|
+|6|smile|/smaɪl/|微笑|外廊长椅上的笑脸抱枕|情境直义|笑脸图案，表示微笑（只有简单笑脸，不含文字）。|48/21|48.0/15.097|
+|7|laugh|/læf/|大笑|外廊小凳上的弥勒佛摆件|情境直义|笑口常开的弥勒摆件，表示大笑。|57.5/22|57.5/16.097|
+|8|cry|/kraɪ/|哭|外廊篮子里的苦瓜|中文近音|苦kǔ≈哭kū，只有声调不同。|65/25.5|65.0/20.597|
+|9|learn|/lɜrn/|学习|外廊木凳上的书包|情境联想|上学学习背的书包。|75/22|75.0/15.097|
+|10|teach|/tiːtʃ/|教|画架式空白小黑板（无字）|用途直义|老师教课用的黑板教鞭（黑板空白无字）。|84/25|84.0/16.097|
+|11|ask|/æsk/|问|草坪上的绿色蚊香|中文近音|蚊wén≈问wèn，只有声调不同。|79.0/47.65|79.0/43.747|
+|12|answer|/ˈænsər/|回答|草坪上的木回旋镖|中文同字片段|回旋镖会“回”来，回huí=回答的回，仅取回。|83.52/55.89|83.52/52.987|
+|13|remember|/rɪˈmembər/|记得|栅栏边小圆凳上的记事本和铅笔|情境直义|用记事本记下来，表示记得。|89.0/68.43|89.0/61.527|
+|14|forget|/fərˈɡet/|忘记|斜靠栅栏的抄网（渔网）|中文近音|网wǎng≈忘wàng，只有声调不同。|93.5/81.29|93.5/71.387|
+|15|climb|/klaɪm/|爬|草坪上的小木折梯|用途直义|爬的梯子。|81.82/88.69|81.82/79.787|
+
+## 实际检查与保留
+- 学校后院（外廊、玩具柜、水池、栅栏），与01–09场景不同；积木、泳圈、跳绳、外廊物件都在校园后院合理位置。
+- 本轮实际重排右侧：蚊香、回旋镖、记事本小凳、抄网、折梯沿栅栏自然斜下并末端内收，原蚊香/回旋镖/凳子拥挤交错已消除；积木堆右下移，使play卡不压水池。
+- 后排外廊物品自然高低起伏，非规整圆弧。
+- 小黑板为画架式空白黑板，未见教鞭；抄网与折梯为原生成物缩放移位。
+

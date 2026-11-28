@@ -1,0 +1,69 @@
+08 形容词 · 新老快慢: complete final reconstruction brief (not a claim of a single untouched generation)
+
+A spacious warm wood comparison-object workshop, small coherent wooden platforms along a U, empty center and bottom.
+OUTPUT: one 16:9 unlabeled scene background; no text, numbers, placeholder rectangles, arrows, circles, card-like signs or people. Exception: right/wrong use simple physical check and cross symbols. Exactly the listed distinct mnemonic objects, in directory order. Clockwise inverted-U: lower left upward, back edge left-to-right, right edge downward. No center detour, crossing, major reversal or giant height peak. Reserve actual object-top + three-line-card height before generation. Use real perspective and common lighting, naturally grounded props; adjust physical prop size rather than merely shifting empty labels. Preserve generous empty central/bottom space.
+FINAL OVERLAY: 2560x1440; three lines English / American IPA / exact official Chinese meaning. Above the corresponding visible object, close but not covering it or any other object, no overlapping cards. Red disc diameter15px, white ring total diameter20px, card-bottom to ring-top6px, center16px below card; ring bottom at least3px above measured object top. objectAnchor and labelDot are separately measured and stored. No drawn route on deliverable review; routes only on route_review.
+
+ORDERED FINAL PHYSICAL LOCI:
+1. old /oʊld/ 旧的；老的: worn old leather suitcase; actual object top center x=10% y=76%, body anchor y=86%; 磨破的旧皮箱. 直义: 磨损破旧直观表示旧。
+2. young /jʌŋ/ 年轻的: young green seedling; actual object top center x=7.8% y=43.5%, body anchor y=54%; 嫩绿幼苗. 状态直义/类比: 幼小植物表示年轻、生长初期，不是年轻人的直译。
+3. long /lɔŋ/ 长的: long scarf draped lengthwise; actual object top center x=11% y=19.5%, body anchor y=31%; 拉长展开的长围巾. 直义: 长的形状。
+4. short /ʃɔrt/ 短的；矮的: short yellow pencil stub on a wooden block; actual object top center x=24.1% y=25.3%, body anchor y=26.3%; 短铅笔头. 直义: 很短的黄铅笔头，保留石墨笔尖和粉红橡皮；直义表示短。
+5. high /haɪ/ 高的: tall stem candlestick; actual object top center x=29% y=20.4%, body anchor y=28%; 细长高脚烛台. 直义: 高脚的形状。
+6. low /loʊ/ 低的: low floor cushion; actual object top center x=38% y=25.5%, body anchor y=30%; 低矮坐垫. 直义: 很低的坐具。
+7. fast /fæst/ 快的: rapidly spinning pinwheel; actual object top center x=48% y=20.5%, body anchor y=28%; 带轻微运动模糊的旋转风车. 状态直义: 快速转动的状态，非英文谐音。
+8. slow /sloʊ/ 慢的: snail; actual object top center x=58% y=22%, body anchor y=29%; 蜗牛. 情境直义: 缓慢爬行的典型动物。
+9. easy /ˈiːzi/ 容易的: simple four-piece jigsaw; actual object top center x=67% y=19.3%, body anchor y=27%; 四片简单木拼图. 情境直义: 只有四块的大块拼图，结构简单，表示容易；不是未生成的两片。
+10. hard /hɑrd/ 难的: complex unsolved puzzle cube; actual object top center x=76.4% y=20.5%, body anchor y=28%; 复杂未复原魔方. 情境联想: 有难度的益智物，不把硬石头误说成难。
+11. right /raɪt/ 对的: green checkmark wooden plaque; actual object top center x=85.5% y=20.5%, body anchor y=28%; 绿色对勾实体木牌. 符号直义: 对勾符号直接表达正确，不是字母。
+12. wrong /rɔŋ/ 错的: red cross wooden plaque; actual object top center x=93% y=44.3%, body anchor y=49%; 红色斜叉实体木牌. 符号直义: 叉号符号表示错误，不是英文X字母。
+13. first /fɜrst/ 第一: gold medal; actual object top center x=93% y=64%, body anchor y=67%; 金色奖牌. 名次情境: 第一名的金牌，情境表示第一；不用数字1。
+14. last /læst/ 最后的: small monkey carving; actual object top center x=93% y=77.6%, body anchor y=82%; 小猴木雕. 中文近音片段: 猴hóu≈后hòu，声母韵母相同、声调不同，仅取后。
+15. more /mɔr/ 更多的: overflowing jar of beans; actual object top center x=93% y=91.7%, body anchor y=96%; 装满溢出的豆子罐，旁小碟仅少量. 数量直义: 数量对比表示更多。
+
+FINAL PHYSICAL CORRECTIONS / HONEST REMAINING NOTES:
+15件不同物体沿U形工作坊排布；right为实体绿对勾，wrong为红叉，first金牌→last猴→more满豆容器依次下行。
+short补成可辨认的黄短铅笔头，有石墨尖、粉红橡皮，放在木块上；不是拿模糊木榫冒充铅笔。long围巾盘叠在桌上，不再垂入young卡。
+easy实际四片拼图，hard复杂魔方；more为满豆玻璃容器与两粒小碟对照。
+上沿short/high/low/fast有约5–6个百分点浅波；短铅笔较小，放大全尺寸更清楚。局部木纹/桌腿仍有轻微修饰质感。
+
+PROVENANCE AND REPRODUCTION:
+Initial actual plan and composition guide: /workspace/ep/palace-next-batch/work/batch-02-09/08_plan.json, /workspace/ep/palace-next-batch/work/batch-02-09/08_guide.png.
+Whole-scene generated intermediate retained in /workspace/ep/palace-next-batch/work/batch-02-09/harmonized/08_generated.jpg; final selected photo in /workspace/ep/palace-next-batch/work/batch-02-09/harmonized/08.jpg.
+02 additionally uses 02_topology_generated.jpg and 02_topology_final_guide.png; eat+drink moved to back row, only buy/help/say/fix on right.
+07 school object is vertically shortened on a verified real wood sample. 08 short pencil and coiled scarf use real generated photographic detail references, not vector objects; details retained in harmonized/. 09 removes excessive upper smoke.
+Processing order: post_final.py -> final_tidy.py -> last_cleanup.py -> render_batch.py. All are box-only image-processing scripts under this batch work folder; no application source or Mac was edited.
+The exact generated source photographs, actual measured final_measured.json, plans, detail images and final background are authoritative; the final reconstruction brief is more explicit than the initial stochastic generation and does not promise exact pixel replay.
+Overlay renderer: /workspace/ep/palace-next-batch/work/compose_final_batch.py.
+US IPA: /workspace/ep/palace-all/american_ipa.json; new07–09 entries independently checked against the North American CMU pronunciation dictionary, see american_ipa_07-09_provenance.md and american_ipa_cmu_checks.json; existing02–06 entries unchanged.
+
+CHINESE MAPPING / ACTUAL SPOTS:
+# 08 形容词 · 新老快慢 · v1
+
+场景：明亮温暖的手作玩具工坊，木地板、低工作台、浅色墙和右侧大窗，各种玩具与物件沿周边，中央空旷。目录与中文义来源：/workspace/ep/palace-all/topics.json。
+中文义优先，不能直接画的用下表明确的中文近/同音或情境；不使用英文谐音。
+
+|顺序|英文|美式 IPA|目录中文义|真实物品|类型|中文记忆桥|物品顶部 x/y%|物体锚点 x/y%|卡下红点 x/y%|
+|---|---|---|---|---|---|---|---|---|---|
+|1|old|/oʊld/|旧的；老的|磨破的旧皮箱|直义|磨损破旧直观表示旧。|10/76|10/86|10.0/75.097|
+|2|young|/jʌŋ/|年轻的|嫩绿幼苗|状态直义/类比|幼小植物表示年轻、生长初期，不是年轻人的直译。|7.8/43.5|7.8/54|7.8/42.597|
+|3|long|/lɔŋ/|长的|拉长展开的长围巾|直义|长的形状。|11/19.5|11/31|11.0/18.597|
+|4|short|/ʃɔrt/|短的；矮的|短铅笔头|直义|很短的黄铅笔头，保留石墨笔尖和粉红橡皮；直义表示短。|24.1/25.3|24.1/26.3|24.1/24.397|
+|5|high|/haɪ/|高的|细长高脚烛台|直义|高脚的形状。|29/20.4|29/28|29.0/19.497|
+|6|low|/loʊ/|低的|低矮坐垫|直义|很低的坐具。|38/25.5|38/30|38.0/24.597|
+|7|fast|/fæst/|快的|带轻微运动模糊的旋转风车|状态直义|快速转动的状态，非英文谐音。|48/20.5|48/28|48.0/19.597|
+|8|slow|/sloʊ/|慢的|蜗牛|情境直义|缓慢爬行的典型动物。|58/22|58/29|58.0/21.097|
+|9|easy|/ˈiːzi/|容易的|四片简单木拼图|情境直义|只有四块的大块拼图，结构简单，表示容易；不是未生成的两片。|67/19.3|67/27|67.0/18.397|
+|10|hard|/hɑrd/|难的|复杂未复原魔方|情境联想|有难度的益智物，不把硬石头误说成难。|76.4/20.5|76.4/28|76.4/19.597|
+|11|right|/raɪt/|对的|绿色对勾实体木牌|符号直义|对勾符号直接表达正确，不是字母。|85.5/20.5|85.5/28|85.5/19.597|
+|12|wrong|/rɔŋ/|错的|红色斜叉实体木牌|符号直义|叉号符号表示错误，不是英文X字母。|93/44.3|93/49|93.0/43.397|
+|13|first|/fɜrst/|第一|金色奖牌|名次情境|第一名的金牌，情境表示第一；不用数字1。|93/64|93/67|93.0/63.097|
+|14|last|/læst/|最后的|小猴木雕|中文近音片段|猴hóu≈后hòu，声母韵母相同、声调不同，仅取后。|93/77.6|93/82|93.0/76.697|
+|15|more|/mɔr/|更多的|装满溢出的豆子罐，旁小碟仅少量|数量直义|数量对比表示更多。|93/91.7|93/96|93.0/90.797|
+
+## 实际质检与保留说明
+- 15件不同物体沿U形工作坊排布；right为实体绿对勾，wrong为红叉，first金牌→last猴→more满豆容器依次下行。
+- short补成可辨认的黄短铅笔头，有石墨尖、粉红橡皮，放在木块上；不是拿模糊木榫冒充铅笔。long围巾盘叠在桌上，不再垂入young卡。
+- easy实际四片拼图，hard复杂魔方；more为满豆玻璃容器与两粒小碟对照。
+- 上沿short/high/low/fast有约5–6个百分点浅波；短铅笔较小，放大全尺寸更清楚。局部木纹/桌腿仍有轻微修饰质感。
+

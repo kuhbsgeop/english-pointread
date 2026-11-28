@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "23",
+  "part": "23",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w6_study",
+      "word": "study",
+      "ipa": "ˈstʌdi",
+      "zh": "学习；研究",
+      "objectAnchor": {
+        "xPct": 5,
+        "yPct": 43.0,
+        "xPx": 128,
+        "yPx": 619,
+        "note": "长书桌近端台灯下打开的书"
+      },
+      "objectTop": {
+        "xPct": 5,
+        "yPct": 28
+      },
+      "labelDot": {
+        "xPct": 5.0,
+        "yPct": 27.097,
+        "xPx": 128,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          80.9,
+          296.3,
+          175.1,
+          374.2
+        ]
+      },
+      "propNote": "长书桌近端台灯下打开的书"
+    },
+    {
+      "wordId": "w6_improve",
+      "word": "improve",
+      "ipa": "ɪmˈpruːv",
+      "zh": "提高；改善",
+      "objectAnchor": {
+        "xPct": 11.8,
+        "yPct": 33.2,
+        "xPx": 302,
+        "yPx": 478,
+        "note": "书桌上的竹子小盆栽"
+      },
+      "objectTop": {
+        "xPct": 11.8,
+        "yPct": 26.7
+      },
+      "labelDot": {
+        "xPct": 11.8,
+        "yPct": 25.797,
+        "xPx": 302,
+        "yPx": 371,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          244.4,
+          277.6,
+          359.7,
+          355.5
+        ]
+      },
+      "propNote": "书桌上的竹子小盆栽"
+    },
+    {
+      "wordId": "w6_understand",
+      "word": "understand",
+      "ipa": "ˌʌndərˈstænd",
+      "zh": "理解；懂",
+      "objectAnchor": {
+        "xPct": 17.5,
+        "yPct": 35.4,
+        "xPx": 448,
+        "yPx": 510,
+        "note": "书桌上立着的大灯泡"
+      },
+      "objectTop": {
+        "xPct": 17.5,
+        "yPct": 29.4
+      },
+      "labelDot": {
+        "xPct": 17.5,
+        "yPct": 28.497,
+        "xPx": 448,
+        "yPx": 410,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          372.5,
+          316.4,
+          523.5,
+          394.4
+        ]
+      },
+      "propNote": "书桌上立着的大灯泡"
+    },
+    {
+      "wordId": "w6_explain",
+      "word": "explain",
+      "ipa": "ɪkˈspleɪn",
+      "zh": "解释；说明",
+      "objectAnchor": {
+        "xPct": 23.8,
+        "yPct": 30.6,
+        "xPx": 609,
+        "yPx": 441,
+        "note": "书桌远端的九连环"
+      },
+      "objectTop": {
+        "xPct": 23.8,
+        "yPct": 22.6
+      },
+      "labelDot": {
+        "xPct": 23.8,
+        "yPct": 21.697,
+        "xPx": 609,
+        "yPx": 312,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          556.5,
+          218.5,
+          662.1,
+          296.4
+        ]
+      },
+      "propNote": "书桌远端的九连环"
+    },
+    {
+      "wordId": "w6_discuss",
+      "word": "discuss",
+      "ipa": "dɪˈskʌs",
+      "zh": "讨论",
+      "objectAnchor": {
+        "xPct": 38.6,
+        "yPct": 25.8,
+        "xPx": 988,
+        "yPx": 372,
+        "note": "矮书柜上的一碗桃子"
+      },
+      "objectTop": {
+        "xPct": 38.6,
+        "yPct": 22.8
+      },
+      "labelDot": {
+        "xPct": 38.6,
+        "yPct": 21.897,
+        "xPx": 988,
+        "yPx": 315,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          935.9,
+          221.4,
+          1040.4,
+          299.3
+        ]
+      },
+      "propNote": "矮书柜上的一碗桃子"
+    },
+    {
+      "wordId": "w6_prepare",
+      "word": "prepare",
+      "ipa": "prɪˈper",
+      "zh": "准备",
+      "objectAnchor": {
+        "xPct": 53.3,
+        "yPct": 48.8,
+        "xPx": 1364,
+        "yPx": 703,
+        "note": "地上收拾好的背包"
+      },
+      "objectTop": {
+        "xPct": 53.3,
+        "yPct": 37.8
+      },
+      "labelDot": {
+        "xPct": 50.8,
+        "yPct": 36.897,
+        "xPx": 1300,
+        "yPx": 531,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1245.0,
+          437.4,
+          1356.0,
+          515.3
+        ]
+      },
+      "propNote": "地上收拾好的背包"
+    },
+    {
+      "wordId": "w6_pass",
+      "word": "pass",
+      "ipa": "pæs",
+      "zh": "通过（考试）",
+      "objectAnchor": {
+        "xPct": 56.9,
+        "yPct": 28.8,
+        "xPx": 1457,
+        "yPx": 415,
+        "note": "长板上的玩具红绿灯（绿灯）"
+      },
+      "objectTop": {
+        "xPct": 56.9,
+        "yPct": 23.3
+      },
+      "labelDot": {
+        "xPct": 56.9,
+        "yPct": 22.397,
+        "xPx": 1457,
+        "yPx": 323,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1403.9,
+          228.6,
+          1509.4,
+          306.5
+        ]
+      },
+      "propNote": "长板上的玩具红绿灯（绿灯）"
+    },
+    {
+      "wordId": "w6_choose",
+      "word": "choose",
+      "ipa": "tʃuːz",
+      "zh": "选择",
+      "objectAnchor": {
+        "xPct": 61.4,
+        "yPct": 29.1,
+        "xPx": 1572,
+        "yPx": 419,
+        "note": "长板上的签筒"
+      },
+      "objectTop": {
+        "xPct": 61.4,
+        "yPct": 23.6
+      },
+      "labelDot": {
+        "xPct": 61.4,
+        "yPct": 22.697,
+        "xPx": 1572,
+        "yPx": 327,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1520.7,
+          232.9,
+          1623.0,
+          310.8
+        ]
+      },
+      "propNote": "长板上的签筒"
+    },
+    {
+      "wordId": "w6_decide",
+      "word": "decide",
+      "ipa": "dɪˈsaɪd",
+      "zh": "决定",
+      "objectAnchor": {
+        "xPct": 66,
+        "yPct": 30.4,
+        "xPx": 1690,
+        "yPx": 438,
+        "note": "长板上的大金币"
+      },
+      "objectTop": {
+        "xPct": 66,
+        "yPct": 26.4
+      },
+      "labelDot": {
+        "xPct": 65.492,
+        "yPct": 25.497,
+        "xPx": 1677,
+        "yPx": 367,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1627.9,
+          273.2,
+          1725.3,
+          351.2
+        ]
+      },
+      "propNote": "长板上的大金币"
+    },
+    {
+      "wordId": "w6_agree",
+      "word": "agree",
+      "ipa": "əˈɡriː",
+      "zh": "同意",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 29.5,
+        "xPx": 1805,
+        "yPx": 425,
+        "note": "长板上的点头娃娃"
+      },
+      "objectTop": {
+        "xPct": 70.5,
+        "yPct": 25
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 24.097,
+        "xPx": 1805,
+        "yPx": 347,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1757.7,
+          253.1,
+          1851.9,
+          331.0
+        ]
+      },
+      "propNote": "长板上的点头娃娃"
+    },
+    {
+      "wordId": "w6_follow",
+      "word": "follow",
+      "ipa": "ˈfɑloʊ",
+      "zh": "跟随；遵循",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 30.9,
+        "xPx": 1946,
+        "yPx": 445,
+        "note": "长板端的鸭妈妈带三只小鸭"
+      },
+      "objectTop": {
+        "xPct": 76,
+        "yPct": 25.9
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 24.997,
+        "xPx": 1946,
+        "yPx": 360,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1898.5,
+          266.0,
+          1992.7,
+          344.0
+        ]
+      },
+      "propNote": "长板端的鸭妈妈带三只小鸭"
+    },
+    {
+      "wordId": "w6_allow",
+      "word": "allow",
+      "ipa": "əˈlaʊ",
+      "zh": "允许",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 31.4,
+        "xPx": 2253,
+        "yPx": 452,
+        "note": "右墙上的云朵壁灯"
+      },
+      "objectTop": {
+        "xPct": 88,
+        "yPct": 26.9
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 25.997,
+        "xPx": 2253,
+        "yPx": 374,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2205.7,
+          280.4,
+          2299.9,
+          358.4
+        ]
+      },
+      "propNote": "右墙上的云朵壁灯"
+    },
+    {
+      "wordId": "w6_offer",
+      "word": "offer",
+      "ipa": "ˈɔfər",
+      "zh": "提供",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 47.7,
+        "xPx": 2304,
+        "yPx": 687,
+        "note": "五斗柜上的礼物盒"
+      },
+      "objectTop": {
+        "xPct": 90,
+        "yPct": 44.2
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 43.297,
+        "xPx": 2304,
+        "yPx": 623,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2256.9,
+          529.6,
+          2351.1,
+          607.5
+        ]
+      },
+      "propNote": "五斗柜上的礼物盒"
+    },
+    {
+      "wordId": "w6_receive",
+      "word": "receive",
+      "ipa": "rɪˈsiːv",
+      "zh": "收到；接收",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 56.3,
+        "xPx": 2458,
+        "yPx": 811,
+        "note": "五斗柜近端的快递纸箱"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 50.3
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 49.397,
+        "xPx": 2458,
+        "yPx": 711,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2405.1,
+          617.4,
+          2510.1,
+          695.3
+        ]
+      },
+      "propNote": "五斗柜近端的快递纸箱"
+    },
+    {
+      "wordId": "w6_report",
+      "word": "report",
+      "ipa": "rɪˈpɔrt",
+      "zh": "报告；汇报",
+      "objectAnchor": {
+        "xPct": 87.3,
+        "yPct": 69.6,
+        "xPx": 2235,
+        "yPx": 1002,
+        "note": "近处小凳上的老式话筒"
+      },
+      "objectTop": {
+        "xPct": 87.3,
+        "yPct": 60.6
+      },
+      "labelDot": {
+        "xPct": 87.3,
+        "yPct": 59.697,
+        "xPx": 2235,
+        "yPx": 860,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2187.4,
+          765.7,
+          2282.4,
+          843.6
+        ]
+      },
+      "propNote": "近处小凳上的老式话筒"
+    }
+  ]
+}

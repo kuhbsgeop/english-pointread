@@ -1,0 +1,543 @@
+{
+  "version": "natural-arc-mixed-supports",
+  "topic": "09",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w3_when",
+      "word": "when",
+      "ipa": "wen",
+      "zh": "什么时候",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 91,
+        "xPx": 256,
+        "yPx": 1310,
+        "note": "沙漏"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 85.347
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 84.444,
+        "xPx": 256,
+        "yPx": 1216,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          205.84,
+          1117.3182,
+          306.16,
+          1199.9968
+        ]
+      },
+      "propNote": "沙漏"
+    },
+    {
+      "wordId": "w3_why",
+      "word": "why",
+      "ipa": "waɪ",
+      "zh": "为什么",
+      "objectAnchor": {
+        "xPct": 7,
+        "yPct": 63,
+        "xPx": 179,
+        "yPx": 907,
+        "note": "陶瓷胃部模型"
+      },
+      "objectTop": {
+        "xPct": 7,
+        "yPct": 55.050000000000004
+      },
+      "labelDot": {
+        "xPct": 7.0,
+        "yPct": 54.147,
+        "xPx": 179,
+        "yPx": 780,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          129.04000000000002,
+          681.0414000000001,
+          229.36,
+          763.72
+        ]
+      },
+      "propNote": "陶瓷胃部模型"
+    },
+    {
+      "wordId": "w3_who",
+      "word": "who",
+      "ipa": "huː",
+      "zh": "谁",
+      "objectAnchor": {
+        "xPct": 15,
+        "yPct": 45,
+        "xPx": 384,
+        "yPx": 648,
+        "note": "小清水喷泉"
+      },
+      "objectTop": {
+        "xPct": 15,
+        "yPct": 38.85
+      },
+      "labelDot": {
+        "xPct": 15.0,
+        "yPct": 37.947,
+        "xPx": 384,
+        "yPx": 546,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          333.84,
+          447.76140000000004,
+          434.16,
+          530.44
+        ]
+      },
+      "propNote": "小清水喷泉"
+    },
+    {
+      "wordId": "w3_because",
+      "word": "because",
+      "ipa": "bɪˈkɔz",
+      "zh": "因为",
+      "objectAnchor": {
+        "xPct": 25,
+        "yPct": 33,
+        "xPx": 640,
+        "yPx": 475,
+        "note": "音叉"
+      },
+      "objectTop": {
+        "xPct": 25,
+        "yPct": 26.85
+      },
+      "labelDot": {
+        "xPct": 25.0,
+        "yPct": 25.947,
+        "xPx": 640,
+        "yPx": 374,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          579.74515625,
+          274.9614,
+          700.25484375,
+          357.64000000000004
+        ]
+      },
+      "propNote": "音叉"
+    },
+    {
+      "wordId": "w3_if",
+      "word": "if",
+      "ipa": "ɪf",
+      "zh": "如果",
+      "objectAnchor": {
+        "xPct": 35,
+        "yPct": 29,
+        "xPx": 896,
+        "yPx": 418,
+        "note": "红苹果"
+      },
+      "objectTop": {
+        "xPct": 35,
+        "yPct": 24.85
+      },
+      "labelDot": {
+        "xPct": 35.0,
+        "yPct": 23.947,
+        "xPx": 896,
+        "yPx": 345,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          845.84,
+          246.16140000000001,
+          946.16,
+          328.84000000000003
+        ]
+      },
+      "propNote": "红苹果"
+    },
+    {
+      "wordId": "w3_or",
+      "word": "or",
+      "ipa": "ɔr",
+      "zh": "或者",
+      "objectAnchor": {
+        "xPct": 45,
+        "yPct": 27,
+        "xPx": 1152,
+        "yPx": 389,
+        "note": "一小盆炭火"
+      },
+      "objectTop": {
+        "xPct": 45,
+        "yPct": 21.25
+      },
+      "labelDot": {
+        "xPct": 45.0,
+        "yPct": 20.347,
+        "xPx": 1152,
+        "yPx": 293,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1101.84,
+          194.32139999999998,
+          1202.16,
+          277.0
+        ]
+      },
+      "propNote": "一小盆炭火"
+    },
+    {
+      "wordId": "w3_so",
+      "word": "so",
+      "ipa": "soʊ",
+      "zh": "所以",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 24,
+        "xPx": 1408,
+        "yPx": 346,
+        "note": "大挂锁"
+      },
+      "objectTop": {
+        "xPct": 55,
+        "yPct": 18.950000000000003
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 18.047,
+        "xPx": 1408,
+        "yPx": 260,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1357.84,
+          161.20140000000004,
+          1458.16,
+          243.88000000000005
+        ]
+      },
+      "propNote": "大挂锁"
+    },
+    {
+      "wordId": "w3_then",
+      "word": "then",
+      "ipa": "ðen",
+      "zh": "然后",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 27,
+        "xPx": 1664,
+        "yPx": 389,
+        "note": "三支燃香"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 21.35
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 20.447,
+        "xPx": 1664,
+        "yPx": 294,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1613.84,
+          195.76140000000004,
+          1714.16,
+          278.44000000000005
+        ]
+      },
+      "propNote": "三支燃香"
+    },
+    {
+      "wordId": "w3_than",
+      "word": "than",
+      "ipa": "ðæn",
+      "zh": "比",
+      "objectAnchor": {
+        "xPct": 74,
+        "yPct": 35,
+        "xPx": 1894,
+        "yPx": 504,
+        "note": "一支钢笔"
+      },
+      "objectTop": {
+        "xPct": 74,
+        "yPct": 29.85
+      },
+      "labelDot": {
+        "xPct": 74.0,
+        "yPct": 28.947,
+        "xPx": 1894,
+        "yPx": 417,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1844.24,
+          318.16139999999996,
+          1944.5600000000002,
+          400.84
+        ]
+      },
+      "propNote": "一支钢笔"
+    },
+    {
+      "wordId": "w3_about",
+      "word": "about",
+      "ipa": "əˈbaʊt",
+      "zh": "关于；大约",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 44,
+        "xPx": 2099,
+        "yPx": 634,
+        "note": "窄口透明罐中的金鱼"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 38.15
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 37.247,
+        "xPx": 2099,
+        "yPx": 536,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          2049.04,
+          437.6814,
+          2149.3599999999997,
+          520.36
+        ]
+      },
+      "propNote": "窄口透明罐中的金鱼"
+    },
+    {
+      "wordId": "w3_over",
+      "word": "over",
+      "ipa": "ˈoʊvər",
+      "zh": "在……上方",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 52,
+        "xPx": 2278,
+        "yPx": 749,
+        "note": "红气球悬在独立小木底台上方"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 47.5
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 46.597,
+        "xPx": 2278,
+        "yPx": 671,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          2228.2400000000002,
+          572.3214,
+          2328.56,
+          655.0
+        ]
+      },
+      "propNote": "红气球悬在独立小木底台上方"
+    },
+    {
+      "wordId": "w3_under",
+      "word": "under",
+      "ipa": "ˈʌndər",
+      "zh": "在……下面",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 60,
+        "xPx": 2394,
+        "yPx": 864,
+        "note": "浅水景中拱桥下的小船"
+      },
+      "objectTop": {
+        "xPct": 93.5,
+        "yPct": 56.181
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 55.278,
+        "xPx": 2394,
+        "yPx": 796,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2348.0000000000005,
+          704.4803999999999,
+          2439.2000000000003,
+          780.0063999999999
+        ]
+      },
+      "propNote": "浅水景中拱桥下的小船"
+    },
+    {
+      "wordId": "w3_before",
+      "word": "before",
+      "ipa": "bɪˈfɔr",
+      "zh": "在……之前",
+      "objectAnchor": {
+        "xPct": 95,
+        "yPct": 73.5,
+        "xPx": 2432,
+        "yPx": 1058,
+        "note": "铜钱堆"
+      },
+      "objectTop": {
+        "xPct": 95,
+        "yPct": 72.014
+      },
+      "labelDot": {
+        "xPct": 95.0,
+        "yPct": 71.111,
+        "xPx": 2432,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2385.428125,
+          932.4756000000001,
+          2478.571875,
+          1008.0016
+        ]
+      },
+      "propNote": "铜钱堆"
+    },
+    {
+      "wordId": "w3_after",
+      "word": "after",
+      "ipa": "ˈæftər",
+      "zh": "在……之后",
+      "objectAnchor": {
+        "xPct": 92,
+        "yPct": 87,
+        "xPx": 2355,
+        "yPx": 1253,
+        "note": "藤垫上的厚书"
+      },
+      "objectTop": {
+        "xPct": 92,
+        "yPct": 82.986
+      },
+      "labelDot": {
+        "xPct": 92.0,
+        "yPct": 82.083,
+        "xPx": 2355,
+        "yPx": 1182,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2309.6000000000004,
+          1090.4723999999999,
+          2400.8,
+          1165.9984
+        ]
+      },
+      "propNote": "藤垫上的厚书"
+    },
+    {
+      "wordId": "w3_again",
+      "word": "again",
+      "ipa": "əˈɡen",
+      "zh": "再一次",
+      "objectAnchor": {
+        "xPct": 83.5,
+        "yPct": 95,
+        "xPx": 2138,
+        "yPx": 1368,
+        "note": "地上载货小推车"
+      },
+      "objectTop": {
+        "xPct": 83.5,
+        "yPct": 91.042
+      },
+      "labelDot": {
+        "xPct": 83.5,
+        "yPct": 90.139,
+        "xPx": 2138,
+        "yPx": 1298,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2092.0,
+          1206.4787999999999,
+          2183.2,
+          1282.0048
+        ]
+      },
+      "propNote": "地上载货小推车"
+    }
+  ]
+}

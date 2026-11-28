@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "30",
+  "part": "30",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w8_download",
+      "word": "download",
+      "ipa": "ˈdaʊnloʊd",
+      "zh": "下载",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 83.5,
+        "xPx": 282,
+        "yPx": 1202,
+        "note": "木地板上的玩具降落伞"
+      },
+      "objectTop": {
+        "xPct": 11,
+        "yPct": 76.5
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 75.597,
+        "xPx": 282,
+        "yPx": 1089,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          215.6,
+          994.7,
+          347.6,
+          1072.6
+        ]
+      },
+      "propNote": "木地板上的玩具降落伞"
+    },
+    {
+      "wordId": "w8_upload",
+      "word": "upload",
+      "ipa": "ˈʌploʊd",
+      "zh": "上传",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 22.5,
+        "xPx": 256,
+        "yPx": 324,
+        "note": "系在躺椅扶手上的红色氢气球"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 14.5
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 13.597,
+        "xPx": 256,
+        "yPx": 196,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          205.7,
+          101.9,
+          306.3,
+          179.8
+        ]
+      },
+      "propNote": "系在躺椅扶手上的红色氢气球"
+    },
+    {
+      "wordId": "w8_click",
+      "word": "click",
+      "ipa": "klɪk",
+      "zh": "点击",
+      "objectAnchor": {
+        "xPct": 19,
+        "yPct": 52.5,
+        "xPx": 486,
+        "yPx": 756,
+        "note": "花园小凳上的电脑鼠标"
+      },
+      "objectTop": {
+        "xPct": 19,
+        "yPct": 51
+      },
+      "labelDot": {
+        "xPct": 19.0,
+        "yPct": 50.097,
+        "xPx": 486,
+        "yPx": 721,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          439.3,
+          627.5,
+          533.5,
+          705.4
+        ]
+      },
+      "propNote": "花园小凳上的电脑鼠标"
+    },
+    {
+      "wordId": "w8_search",
+      "word": "search",
+      "ipa": "sɜrtʃ",
+      "zh": "搜索；寻找",
+      "objectAnchor": {
+        "xPct": 25.5,
+        "yPct": 56.5,
+        "xPx": 653,
+        "yPx": 814,
+        "note": "种植箱边上的放大镜"
+      },
+      "objectTop": {
+        "xPct": 25.5,
+        "yPct": 54
+      },
+      "labelDot": {
+        "xPct": 25.5,
+        "yPct": 53.097,
+        "xPx": 653,
+        "yPx": 765,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          603.9,
+          670.7,
+          701.7,
+          748.6
+        ]
+      },
+      "propNote": "种植箱边上的放大镜"
+    },
+    {
+      "wordId": "w8_connect",
+      "word": "connect",
+      "ipa": "kəˈnekt",
+      "zh": "连接",
+      "objectAnchor": {
+        "xPct": 36.5,
+        "yPct": 65.5,
+        "xPx": 934,
+        "yPx": 943,
+        "note": "地上一卷带插头的户外插线"
+      },
+      "objectTop": {
+        "xPct": 36.5,
+        "yPct": 62.5
+      },
+      "labelDot": {
+        "xPct": 36.5,
+        "yPct": 61.597,
+        "xPx": 934,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          878.0,
+          793.1,
+          990.8,
+          871.0
+        ]
+      },
+      "propNote": "地上一卷带插头的户外插线"
+    },
+    {
+      "wordId": "w8_share",
+      "word": "share",
+      "ipa": "ʃer",
+      "zh": "分享；共享",
+      "objectAnchor": {
+        "xPct": 45,
+        "yPct": 49.0,
+        "xPx": 1152,
+        "yPx": 706,
+        "note": "小圆桌上的一盘饼干"
+      },
+      "objectTop": {
+        "xPct": 45,
+        "yPct": 47
+      },
+      "labelDot": {
+        "xPct": 45.0,
+        "yPct": 46.097,
+        "xPx": 1152,
+        "yPx": 664,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1104.9,
+          569.9,
+          1199.1,
+          647.8
+        ]
+      },
+      "propNote": "小圆桌上的一盘饼干"
+    },
+    {
+      "wordId": "w8_post",
+      "word": "post",
+      "ipa": "poʊst",
+      "zh": "发布；发帖",
+      "objectAnchor": {
+        "xPct": 42,
+        "yPct": 26.0,
+        "xPx": 1075,
+        "yPx": 374,
+        "note": "花架柱上钉着空白便条的小软木板"
+      },
+      "objectTop": {
+        "xPct": 42,
+        "yPct": 19
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 18.097,
+        "xPx": 1075,
+        "yPx": 261,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1028.1,
+          166.7,
+          1122.3,
+          244.6
+        ]
+      },
+      "propNote": "花架柱上钉着空白便条的小软木板"
+    },
+    {
+      "wordId": "w8_type",
+      "word": "type",
+      "ipa": "taɪp",
+      "zh": "打字；输入",
+      "objectAnchor": {
+        "xPct": 57.5,
+        "yPct": 51.0,
+        "xPx": 1472,
+        "yPx": 734,
+        "note": "户外矮桌上的老式打字机"
+      },
+      "objectTop": {
+        "xPct": 57.5,
+        "yPct": 46
+      },
+      "labelDot": {
+        "xPct": 57.5,
+        "yPct": 45.097,
+        "xPx": 1472,
+        "yPx": 649,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1424.9,
+          555.5,
+          1519.1,
+          633.4
+        ]
+      },
+      "propNote": "户外矮桌上的老式打字机"
+    },
+    {
+      "wordId": "w8_print",
+      "word": "print",
+      "ipa": "prɪnt",
+      "zh": "打印",
+      "objectAnchor": {
+        "xPct": 68,
+        "yPct": 42.0,
+        "xPx": 1741,
+        "yPx": 605,
+        "note": "梯形花架上吐出纸的小打印机"
+      },
+      "objectTop": {
+        "xPct": 68,
+        "yPct": 37
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 36.097,
+        "xPx": 1741,
+        "yPx": 520,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1693.7,
+          425.9,
+          1787.9,
+          503.8
+        ]
+      },
+      "propNote": "梯形花架上吐出纸的小打印机"
+    },
+    {
+      "wordId": "w8_login",
+      "word": "login",
+      "ipa": "ˈlɔɡɪn",
+      "zh": "登录",
+      "objectAnchor": {
+        "xPct": 73,
+        "yPct": 47.5,
+        "xPx": 1869,
+        "yPx": 684,
+        "note": "花园小门上插着钥匙的铜挂锁"
+      },
+      "objectTop": {
+        "xPct": 73,
+        "yPct": 45
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 44.097,
+        "xPx": 1869,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1821.7,
+          541.1,
+          1915.9,
+          619.0
+        ]
+      },
+      "propNote": "花园小门上插着钥匙的铜挂锁"
+    },
+    {
+      "wordId": "w8_install",
+      "word": "install",
+      "ipa": "ɪnˈstɔl",
+      "zh": "安装",
+      "objectAnchor": {
+        "xPct": 92.5,
+        "yPct": 52.0,
+        "xPx": 2368,
+        "yPx": 749,
+        "note": "工具箱上的电钻"
+      },
+      "objectTop": {
+        "xPct": 92.5,
+        "yPct": 46
+      },
+      "labelDot": {
+        "xPct": 92.5,
+        "yPct": 45.097,
+        "xPx": 2368,
+        "yPx": 649,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2320.9,
+          555.5,
+          2415.1,
+          633.4
+        ]
+      },
+      "propNote": "工具箱上的电钻"
+    },
+    {
+      "wordId": "w8_update",
+      "word": "update",
+      "ipa": "ˌʌpˈdeɪt",
+      "zh": "更新",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 77.0,
+        "xPx": 2266,
+        "yPx": 1109,
+        "note": "漆盘里沾着新漆的滚筒"
+      },
+      "objectTop": {
+        "xPct": 88.5,
+        "yPct": 72
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 71.097,
+        "xPx": 2266,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2214.1,
+          929.9,
+          2317.1,
+          1007.8
+        ]
+      },
+      "propNote": "漆盘里沾着新漆的滚筒"
+    },
+    {
+      "wordId": "w8_delete",
+      "word": "delete",
+      "ipa": "dɪˈliːt",
+      "zh": "删除",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 71.0,
+        "xPx": 2099,
+        "yPx": 1022,
+        "note": "装着纸团的小铁皮垃圾桶"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 62.5
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 61.597,
+        "xPx": 2099,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2051.7,
+          793.1,
+          2146.7,
+          871.0
+        ]
+      },
+      "propNote": "装着纸团的小铁皮垃圾桶"
+    },
+    {
+      "wordId": "w8_record",
+      "word": "record",
+      "ipa": "rɪˈkɔrd",
+      "zh": "录制；记录",
+      "objectAnchor": {
+        "xPct": 72,
+        "yPct": 86.0,
+        "xPx": 1843,
+        "yPx": 1238,
+        "note": "户外沙发上的老式卡带录音机"
+      },
+      "objectTop": {
+        "xPct": 72,
+        "yPct": 80
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 79.097,
+        "xPx": 1843,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1795.0,
+          1045.1,
+          1891.4,
+          1123.0
+        ]
+      },
+      "propNote": "户外沙发上的老式卡带录音机"
+    },
+    {
+      "wordId": "w8_message",
+      "word": "message",
+      "ipa": "ˈmesɪdʒ",
+      "zh": "消息；留言",
+      "objectAnchor": {
+        "xPct": 59.5,
+        "yPct": 91.5,
+        "xPx": 1523,
+        "yPx": 1318,
+        "note": "户外地毯上的漂流瓶"
+      },
+      "objectTop": {
+        "xPct": 59.5,
+        "yPct": 86
+      },
+      "labelDot": {
+        "xPct": 59.5,
+        "yPct": 85.097,
+        "xPx": 1523,
+        "yPx": 1225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1462.5,
+          1131.5,
+          1583.9,
+          1209.4
+        ]
+      },
+      "propNote": "户外地毯上的漂流瓶"
+    }
+  ]
+}

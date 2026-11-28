@@ -1,0 +1,180 @@
+{
+  "30": {
+    "topic": "30",
+    "part": "30",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "wordRange": [
+      1,
+      15
+    ],
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "labelDot": [],
+      "objectAnchor_info": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "晴天城市屋顶花园露台",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T12:40:44.328176+08:00",
+    "objectAnchorNote": "objectAnchor = objectTop + approx. half visible object height (estimated)",
+    "notes": [
+      "按25–29 v2确立的场景差异标准：五张空间结构、材质、色调、视角互不相同，也不与01–29重复，没有白墙长台面房间；物件分布在地面、椅凳、架子、窗台、墙挂、推车、坐垫等多种承载物上，高低错落。",
+      "场景：晴天城市屋顶花园露台（蜂蜜色木甲板、白色花架爬藤、种植箱、玻璃栏杆外城市天际线），站立视角略俯。",
+      "实际编辑（r30.py，30_plate去物板局部修补）：油漆盘缩0.7移到工具箱下方的甲板；录音机连同原小边桌取下，录音机缩0.9放到地毯上（去物板在工具箱下补出一条木凳）；漂流瓶用多边形蒙版左移到地毯左缘，使结尾向左内收。",
+      "弱点：share→post→type中间有一个尖峰（软木板高挂在花架柱上）；update→delete有小幅上折（垃圾桶比油漆盘略高）；upload气球卡片靠近画面顶部。"
+    ]
+  },
+  "31": {
+    "topic": "31",
+    "part": "31",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "wordRange": [
+      1,
+      15
+    ],
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "labelDot": [],
+      "objectAnchor_info": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "阿尔卑斯高山小屋石板露台",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T12:40:45.399623+08:00",
+    "objectAnchorNote": "objectAnchor = objectTop + approx. half visible object height (estimated)",
+    "notes": [
+      "按25–29 v2确立的场景差异标准：五张空间结构、材质、色调、视角互不相同，也不与01–29重复，没有白墙长台面房间；物件分布在地面、椅凳、架子、窗台、墙挂、推车、坐垫等多种承载物上，高低错落。",
+      "场景：阿尔卑斯高山小屋石板露台（深色原木墙、红色天竺葵花箱、干砌石矮墙、雪山蓝天），低机位坐姿视角。",
+      "实际编辑（r31.py，31_plate局部修补）：睡猫连同羊皮垫缩0.95左移约14%、下移约5%，使结尾向左内收。其余为原生成。",
+      "弱点：nature→pollution一段向上较陡（脏水罐在窗台高处）；后排weather风向标、protect护树笼两张卡偏高，形成两个峰；earth地球球在画面右缘。"
+    ]
+  },
+  "32": {
+    "topic": "32",
+    "part": "32",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "wordRange": [
+      1,
+      15
+    ],
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "labelDot": [],
+      "objectAnchor_info": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "建筑工地（脚手架高处俯视）",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T12:40:46.398462+08:00",
+    "objectAnchorNote": "objectAnchor = objectTop + approx. half visible object height (estimated)",
+    "notes": [
+      "按25–29 v2确立的场景差异标准：五张空间结构、材质、色调、视角互不相同，也不与01–29重复，没有白墙长台面房间；物件分布在地面、椅凳、架子、窗台、墙挂、推车、坐垫等多种承载物上，高低错落。",
+      "场景：建筑工地（沙地车辙、左侧脚手架、蓝色集装箱板房、红砖垛、远处框架楼与塔吊），脚手架高处俯视约35°。",
+      "实际编辑（r32.py，32_plate局部修补）：装倒下多米诺的木箱缩0.95移到右下（原工具箱处）；马蹄磁铁从独轮车里取出放到沙地；工具箱缩0.8移到中下，使右侧顺次下行后向左内收；去掉木箱后的暗块与底边残迹。",
+      "弱点：throw飞盘在左上脚手架上，left一侧向上较陡；cause卡片压到工地桌右腿；effect磁铁较小。"
+    ]
+  },
+  "33": {
+    "topic": "33",
+    "part": "33",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "wordRange": [
+      1,
+      15
+    ],
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "labelDot": [],
+      "objectAnchor_info": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "日式和室榻榻米房间",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T12:40:47.345524+08:00",
+    "objectAnchorNote": "objectAnchor = objectTop + approx. half visible object height (estimated)",
+    "notes": [
+      "按25–29 v2确立的场景差异标准：五张空间结构、材质、色调、视角互不相同，也不与01–29重复，没有白墙长台面房间；物件分布在地面、椅凳、架子、窗台、墙挂、推车、坐垫等多种承载物上，高低错落。",
+      "场景：日式和室（榻榻米、左侧障子、后方敞开檐廊和竹石庭院、右侧床之间挂轴），跪坐低机位斜看。",
+      "实际编辑：33_edit1为在gen1上补出抢答器的同场景编辑（同时要求移动说明书未生效）；r33.py用33_plate局部修补后，把图示说明书缩0.85放到右侧扁纸盒上，并清掉两处小纸屑。",
+      "弱点：quiz→lecture→module→outline在中部来回小折（教鞭是高峰）；task→score向右上跳；说明书是后移物件，压在扁纸盒上。"
+    ]
+  },
+  "34": {
+    "topic": "34",
+    "part": "34",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "wordRange": [
+      1,
+      15
+    ],
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "labelDot": [],
+      "objectAnchor_info": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "林间大树屋",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T12:40:48.308798+08:00",
+    "objectAnchorNote": "objectAnchor = objectTop + approx. half visible object height (estimated)",
+    "notes": [
+      "按25–29 v2确立的场景差异标准：五张空间结构、材质、色调、视角互不相同，也不与01–29重复，没有白墙长台面房间；物件分布在地面、椅凳、架子、窗台、墙挂、推车、坐垫等多种承载物上，高低错落。",
+      "场景：林间大树屋（旧木板墙地、无玻璃大窗外绿叶、穿屋树枝、彩旗、吊床、懒人沙发），入口处站立视角。",
+      "实际编辑（r34.py，34_plate局部修补）：古罗马石柱模型从左侧木箱上取下，缩0.62放到窗台右端（传声筒右边），木箱留空，使后排从左到右顺次。",
+      "弱点：link铁链从高处垂下，button按钮卡片压到链条下端；breakout room卡片压到白板下缘；webinar卡片压到娃娃屋右下角；石柱模型较小。"
+    ]
+  },
+  "_summary": {
+    "count": 75,
+    "images": 5,
+    "scope": "30-34 first deliveries",
+    "frozen02to29Plus2529v1Verified": 272,
+    "frozenUnchanged": true,
+    "checkedAtShanghai": "2026-11-22T12:41:09.443942+08:00"
+  }
+}

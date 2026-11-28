@@ -1,0 +1,495 @@
+{
+  "version": "palace-01-final-overlay",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "本文件是主题01定稿预览的后期叠图层坐标，不是点读热点部署数据，也尚未写入 App。labelDot 是画在各词框底边中心正下方的指示红点，统一大小、白描边，不打在物品上。objectAnchor 是 v4 已核对的物品主体参考锚点，仅用于记录「这个词对应哪件物品、锚在主体何处」，定稿画面上不再绘制该点，不能把 labelDot 当成物品热点去部署。未部署、未改 Mac 仓库。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "color": "#e53935",
+    "outline": "#ffffff",
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w_i",
+      "word": "I",
+      "ipa": "aɪ",
+      "zh": "我",
+      "objectAnchor": {
+        "xPct": 14.0,
+        "yPct": 82.0,
+        "xPx": 358,
+        "yPx": 1181,
+        "note": "右侧那枚蛋上"
+      },
+      "labelDot": {
+        "xPct": 13.4,
+        "yPct": 73.9,
+        "xPx": 343,
+        "yPx": 1064,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": -15.4,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 132.7,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          274.6,
+          936.8,
+          411.4,
+          1048.1
+        ]
+      },
+      "propNote": "右侧那枚蛋上"
+    },
+    {
+      "wordId": "w_you",
+      "word": "you",
+      "ipa": "juː",
+      "zh": "你；你们",
+      "objectAnchor": {
+        "xPct": 4.9,
+        "yPct": 63.8,
+        "xPx": 125,
+        "yPx": 919,
+        "note": "陶盆里的湿黄泥表面"
+      },
+      "labelDot": {
+        "xPct": 4.9,
+        "yPct": 60.3,
+        "xPx": 125,
+        "yPx": 868,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 0.0,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 66.4,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          57.0,
+          741.0,
+          193.8,
+          852.3
+        ]
+      },
+      "propNote": "陶盆里的湿黄泥表面"
+    },
+    {
+      "wordId": "w_he",
+      "word": "he",
+      "ipa": "hiː",
+      "zh": "他",
+      "objectAnchor": {
+        "xPct": 11.8,
+        "yPct": 55.0,
+        "xPx": 302,
+        "yPx": 792,
+        "note": "吉他琴身护板处"
+      },
+      "labelDot": {
+        "xPct": 11.2,
+        "yPct": 35.1,
+        "xPx": 287,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": -15.4,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 302.6,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          218.3,
+          378.1,
+          355.1,
+          489.4
+        ]
+      },
+      "propNote": "吉他琴身护板处"
+    },
+    {
+      "wordId": "w_she",
+      "word": "she",
+      "ipa": "ʃiː",
+      "zh": "她",
+      "objectAnchor": {
+        "xPct": 19.2,
+        "yPct": 42.0,
+        "xPx": 492,
+        "yPx": 605,
+        "note": "绣花团扇扇面花纹上，不在墙上"
+      },
+      "labelDot": {
+        "xPct": 19.2,
+        "yPct": 33.4,
+        "xPx": 492,
+        "yPx": 481,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 0.0,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 139.9,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          423.1,
+          353.6,
+          559.9,
+          464.9
+        ]
+      },
+      "propNote": "绣花团扇扇面花纹上，不在墙上"
+    },
+    {
+      "wordId": "w_it",
+      "word": "it",
+      "ipa": "ɪt",
+      "zh": "它",
+      "objectAnchor": {
+        "xPct": 27.2,
+        "yPct": 41.0,
+        "xPx": 696,
+        "yPx": 590,
+        "note": "橘猫胸口/躯干，不在墙上、不在头上"
+      },
+      "labelDot": {
+        "xPct": 27.7,
+        "yPct": 30.5,
+        "xPx": 709,
+        "yPx": 439,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 12.8,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 167.2,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          640.7,
+          311.9,
+          777.5,
+          423.2
+        ]
+      },
+      "propNote": "橘猫胸口/躯干，不在墙上、不在头上"
+    },
+    {
+      "wordId": "w_we",
+      "word": "we",
+      "ipa": "wiː",
+      "zh": "我们",
+      "objectAnchor": {
+        "xPct": 36.0,
+        "yPct": 47.3,
+        "xPx": 922,
+        "yPx": 681,
+        "note": "左侧蜗牛壳身，一对蜗牛同一组只打一点"
+      },
+      "labelDot": {
+        "xPct": 37.7,
+        "yPct": 36.9,
+        "xPx": 965,
+        "yPx": 531,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 43.5,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 165.8,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          896.7,
+          404.0,
+          1033.5,
+          515.3
+        ]
+      },
+      "propNote": "左侧蜗牛壳身，一对蜗牛同一组只打一点"
+    },
+    {
+      "wordId": "w_they",
+      "word": "they",
+      "ipa": "ðeɪ",
+      "zh": "他们",
+      "objectAnchor": {
+        "xPct": 47.5,
+        "yPct": 43.8,
+        "xPx": 1216,
+        "yPx": 631,
+        "note": "左侧红灯笼球体"
+      },
+      "labelDot": {
+        "xPct": 50.4,
+        "yPct": 37.4,
+        "xPx": 1290,
+        "yPx": 539,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 74.2,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 108.2,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          1221.8,
+          411.2,
+          1358.6,
+          522.5
+        ]
+      },
+      "propNote": "左侧红灯笼球体"
+    },
+    {
+      "wordId": "w_my",
+      "word": "my",
+      "ipa": "maɪ",
+      "zh": "我的",
+      "objectAnchor": {
+        "xPct": 60.0,
+        "yPct": 43.8,
+        "xPx": 1536,
+        "yPx": 631,
+        "note": "棕色背包前面袋"
+      },
+      "labelDot": {
+        "xPct": 60.25,
+        "yPct": 33.9,
+        "xPx": 1542,
+        "yPx": 488,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 6.4,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 158.6,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          1474.0,
+          360.8,
+          1610.8,
+          472.1
+        ]
+      },
+      "propNote": "棕色背包前面袋"
+    },
+    {
+      "wordId": "w_this",
+      "word": "this",
+      "ipa": "ðɪs",
+      "zh": "这个",
+      "objectAnchor": {
+        "xPct": 67.8,
+        "yPct": 43.0,
+        "xPx": 1736,
+        "yPx": 619,
+        "note": "木桶里的甘蔗秆（紫褐/黄紫有节）"
+      },
+      "labelDot": {
+        "xPct": 67.9,
+        "yPct": 36.5,
+        "xPx": 1738,
+        "yPx": 526,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 2.6,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 109.6,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          1669.9,
+          398.3,
+          1806.7,
+          509.6
+        ]
+      },
+      "propNote": "木桶里的甘蔗秆（紫褐/黄紫有节）"
+    },
+    {
+      "wordId": "w_here",
+      "word": "here",
+      "ipa": "hɪr",
+      "zh": "这里",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 49.8,
+        "xPx": 1946,
+        "yPx": 717,
+        "note": "玻璃缸里鲤鱼的橙红身体"
+      },
+      "labelDot": {
+        "xPct": 75.6,
+        "yPct": 39.7,
+        "xPx": 1935,
+        "yPx": 572,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": -10.2,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 161.5,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          1867.0,
+          444.3,
+          2003.8,
+          555.6
+        ]
+      },
+      "propNote": "玻璃缸里鲤鱼的橙红身体"
+    },
+    {
+      "wordId": "w_there",
+      "word": "there",
+      "ipa": "ðɛr",
+      "zh": "那里",
+      "objectAnchor": {
+        "xPct": 85.0,
+        "yPct": 37.8,
+        "xPx": 2176,
+        "yPx": 544,
+        "note": "望远镜镜筒，不在三脚架"
+      },
+      "labelDot": {
+        "xPct": 85.1,
+        "yPct": 32.9,
+        "xPx": 2179,
+        "yPx": 474,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 2.6,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 86.6,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          2110.2,
+          346.4,
+          2247.0,
+          457.7
+        ]
+      },
+      "propNote": "望远镜镜筒，不在三脚架"
+    },
+    {
+      "wordId": "w_what",
+      "word": "what",
+      "ipa": "wʌt",
+      "zh": "什么",
+      "objectAnchor": {
+        "xPct": 92.0,
+        "yPct": 51.8,
+        "xPx": 2355,
+        "yPx": 746,
+        "note": "麻绳圈绳身上"
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 47.3,
+        "xPx": 2412,
+        "yPx": 681,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 56.3,
+        "cardScale": 0.9,
+        "gapFromAnchorPx": 80.8,
+        "raisedPxFromV4": 17.0,
+        "boxPx": [
+          2343.1,
+          553.8,
+          2479.9,
+          665.1
+        ]
+      },
+      "propNote": "麻绳圈绳身上"
+    },
+    {
+      "wordId": "w_where",
+      "word": "where",
+      "ipa": "wɛr",
+      "zh": "哪里",
+      "objectAnchor": {
+        "xPct": 95.1,
+        "yPct": 65.5,
+        "xPx": 2435,
+        "yPx": 943,
+        "note": "黄铜指南针盘面，在罗盘上不在桌沿"
+      },
+      "labelDot": {
+        "xPct": 96.4,
+        "yPct": 63.09,
+        "xPx": 2468,
+        "yPx": 908,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": 33.3,
+        "cardScale": 0.8,
+        "gapFromAnchorPx": 50.7,
+        "raisedPxFromV4": 7.5,
+        "boxPx": [
+          2407.1,
+          793.1,
+          2528.7,
+          892.5
+        ]
+      },
+      "propNote": "黄铜指南针盘面，在罗盘上不在桌沿"
+    },
+    {
+      "wordId": "w_how",
+      "word": "how",
+      "ipa": "haʊ",
+      "zh": "怎样；如何",
+      "objectAnchor": {
+        "xPct": 90.8,
+        "yPct": 80.2,
+        "xPx": 2324,
+        "yPx": 1155,
+        "note": "浅盆中荷花粉色花瓣上"
+      },
+      "labelDot": {
+        "xPct": 90.7,
+        "yPct": 75.89,
+        "xPx": 2322,
+        "yPx": 1093,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardDxPx": -2.6,
+        "cardScale": 0.85,
+        "gapFromAnchorPx": 78.0,
+        "raisedPxFromV4": 21.0,
+        "boxPx": [
+          2257.3,
+          971.6,
+          2386.5,
+          1076.9
+        ]
+      },
+      "propNote": "浅盆中荷花粉色花瓣上"
+    }
+  ]
+}

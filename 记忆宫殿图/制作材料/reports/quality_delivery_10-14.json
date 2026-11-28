@@ -1,0 +1,146 @@
+{
+  "10": {
+    "topic": "10",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "城市住宅楼下的生活后院：砖墙后门台阶、晾衣绳、砖砌长凳、靠墙自行车、户外灶台与洗手台，午后暖阳，中间铺地空旷。",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00",
+    "notes": [
+      "场景改为城市住宅后院；物件放在台阶、砖凳、灶台、洗手台、木箱、小凳和地面等后院本有承载上，不是空地展品。",
+      "本轮实际移动：枕头缩小，报纸移到枕头与笔砚之间，毛笔砚台右移并去掉多余黑托盘，使read卡不压枕头；右下雨伞→折扇木箱→手机小凳改成向内收的自然下行，消除close卡压伞和末端左右来回。",
+      "左侧手杖、跑鞋为前景低位；bike在后墙最高，形成自然浅波，非规整圆弧。",
+      "右下小凳物件比例较小；砖凳/灶台个别边缘为后期合成。"
+    ]
+  },
+  "11": {
+    "topic": "11",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "傍晚的家庭厨房餐厅：左侧矮柜与边柜、后窗与地垫、右侧厨房台面和小圆凳，木地板中央空旷。",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00",
+    "notes": [
+      "场景为家庭厨房餐厅，与01–09的空房间不同：边柜、矮柜、窗下、地垫、厨房台面、小圆凳承载。",
+      "本轮重排左侧与后排实物：木马移到边柜旁、箭靶倚在左矮柜顶、泰迪熊椅子左移、梅花瓶与海螺放到窗下墙角，摇篮略缩，使family→mother→father→brother→sister→child→baby无回折。",
+      "鸟笼支架下移使卡片不越上界；新增与牛奶凳同款的小圆凳承载米饭；夜灯左移，night卡不压茶凳。",
+      "梅花瓶、海螺较小；米饭小凳为单独生成后合成，光线已匹配但近看仍有轻微合成感。"
+    ]
+  },
+  "12": {
+    "topic": "12",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "山间小木屋门廊与菜园草地：木栅栏、长木桌、木长凳、树桩、门廊台阶与椅子，远山晴空。",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00",
+    "notes": [
+      "山间木屋门廊与菜园，物件放在长木桌、长凳、石墩、树桩、门廊椅、台阶和草地上。",
+      "本轮实际交换右下雨靴与风铃位置：sunny→rainy→windy末端向内收，不再左右往返；风铃带铁艺支架整体移动。",
+      "rooster在后排木桩上略高（上沿浅峰约10%），属场景自然高低，未为几像素重做。",
+      "bad卡位于公鸡木桩上方空处，不压公鸡与碎盘本体。"
+    ]
+  },
+  "13": {
+    "topic": "13",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "古镇周末旧货集市：青石板巷道两侧和后方店铺摊位、木箱、长条摊桌、挂物木柱、地摊油布，阴天柔光，巷道中央空。",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00",
+    "notes": [
+      "按用户t69u把原庭院改为古镇旧货集市；物件放在摊桌、木箱、店门、木柱、地摊油布、矮凳等集市本有承载上。",
+      "生成后实物重排：踏脚凳移到摊位右侧后方，拳击手套挂到店铺木柱，布鞋木箱、荷花缸、弹珠木箱、沙堆油布、印章矮凳沿右侧自然下行并向前内收；鸟窝木箱略下移给me卡留空。",
+      "印章、沙堆和弹珠为前景小件；右侧木箱/缸边缘为生成补全后合成。",
+      "巷道中央和前中部留空；石板与店铺光线统一。"
+    ]
+  },
+  "14": {
+    "topic": "14",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "distinctSceneType": "学校后院草坪：教室外廊木平台、玩具木柜、充气水池、木栅栏，明亮日光，草坪中央空旷。",
+    "objectsOnSceneNativeSupports": true,
+    "notPerfectCircle": true,
+    "visualReadPerformed": true,
+    "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00",
+    "notes": [
+      "学校后院（外廊、玩具柜、水池、栅栏），与01–09场景不同；积木、泳圈、跳绳、外廊物件都在校园后院合理位置。",
+      "本轮实际重排右侧：蚊香、回旋镖、记事本小凳、抄网、折梯沿栅栏自然斜下并末端内收，原蚊香/回旋镖/凳子拥挤交错已消除；积木堆右下移，使play卡不压水池。",
+      "后排外廊物品自然高低起伏，非规整圆弧。",
+      "小黑板为画架式空白黑板，未见教鞭；抄网与折梯为原生成物缩放移位。"
+    ]
+  },
+  "count": 75,
+  "scope": "10-14 first deliveries",
+  "frozen02to09Verified": 64,
+  "checkedAtShanghai": "2026-11-22T09:28:12.684358+08:00"
+}

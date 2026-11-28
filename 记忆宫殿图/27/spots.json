@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "27",
+  "part": "27",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w7_trip",
+      "word": "trip",
+      "ipa": "trɪp",
+      "zh": "旅行；出行",
+      "objectAnchor": {
+        "xPct": 9,
+        "yPct": 64.1,
+        "xPx": 230,
+        "yPx": 923,
+        "note": "座椅上的遮阳草帽"
+      },
+      "objectTop": {
+        "xPct": 9,
+        "yPct": 58.6
+      },
+      "labelDot": {
+        "xPct": 9.0,
+        "yPct": 57.697,
+        "xPx": 230,
+        "yPx": 831,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          183.3,
+          736.9,
+          277.5,
+          814.8
+        ]
+      },
+      "propNote": "座椅上的遮阳草帽"
+    },
+    {
+      "wordId": "w7_journey",
+      "word": "journey",
+      "ipa": "ˈdʒɜrni",
+      "zh": "旅程",
+      "objectAnchor": {
+        "xPct": 18,
+        "yPct": 56.6,
+        "xPx": 461,
+        "yPx": 815,
+        "note": "座椅上的黄铜指南针"
+      },
+      "objectTop": {
+        "xPct": 18,
+        "yPct": 54.6
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 53.697,
+        "xPx": 461,
+        "yPx": 773,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          406.2,
+          679.3,
+          515.4,
+          757.2
+        ]
+      },
+      "propNote": "座椅上的黄铜指南针"
+    },
+    {
+      "wordId": "w7_flight",
+      "word": "flight",
+      "ipa": "flaɪt",
+      "zh": "航班；飞行",
+      "objectAnchor": {
+        "xPct": 13,
+        "yPct": 23.6,
+        "xPx": 333,
+        "yPx": 340,
+        "note": "登机口柜台上的飞机模型"
+      },
+      "objectTop": {
+        "xPct": 13,
+        "yPct": 18.6
+      },
+      "labelDot": {
+        "xPct": 13.0,
+        "yPct": 17.697,
+        "xPx": 333,
+        "yPx": 255,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          285.7,
+          160.9,
+          379.9,
+          238.8
+        ]
+      },
+      "propNote": "登机口柜台上的飞机模型"
+    },
+    {
+      "wordId": "w7_ticket",
+      "word": "ticket",
+      "ipa": "ˈtɪkɪt",
+      "zh": "票",
+      "objectAnchor": {
+        "xPct": 18.8,
+        "yPct": 27.4,
+        "xPx": 481,
+        "yPx": 395,
+        "note": "柜台上的登机牌"
+      },
+      "objectTop": {
+        "xPct": 18.8,
+        "yPct": 26.4
+      },
+      "labelDot": {
+        "xPct": 18.8,
+        "yPct": 25.497,
+        "xPx": 481,
+        "yPx": 367,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          434.2,
+          273.2,
+          528.4,
+          351.2
+        ]
+      },
+      "propNote": "柜台上的登机牌"
+    },
+    {
+      "wordId": "w7_beach",
+      "word": "beach",
+      "ipa": "biːtʃ",
+      "zh": "海滩",
+      "objectAnchor": {
+        "xPct": 31,
+        "yPct": 43.6,
+        "xPx": 794,
+        "yPx": 628,
+        "note": "地上一桶贝壳"
+      },
+      "objectTop": {
+        "xPct": 31,
+        "yPct": 38.6
+      },
+      "labelDot": {
+        "xPct": 31.0,
+        "yPct": 37.697,
+        "xPx": 794,
+        "yPx": 543,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          746.5,
+          448.9,
+          840.7,
+          526.8
+        ]
+      },
+      "propNote": "地上一桶贝壳"
+    },
+    {
+      "wordId": "w7_tour",
+      "word": "tour",
+      "ipa": "tʊr",
+      "zh": "游览；旅游",
+      "objectAnchor": {
+        "xPct": 37,
+        "yPct": 33.6,
+        "xPx": 947,
+        "yPx": 484,
+        "note": "背包上的导游小旗"
+      },
+      "objectTop": {
+        "xPct": 37,
+        "yPct": 29.6
+      },
+      "labelDot": {
+        "xPct": 37.0,
+        "yPct": 28.697,
+        "xPx": 947,
+        "yPx": 413,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          900.1,
+          319.3,
+          994.3,
+          397.2
+        ]
+      },
+      "propNote": "背包上的导游小旗"
+    },
+    {
+      "wordId": "w7_guide",
+      "word": "guide",
+      "ipa": "ɡaɪd",
+      "zh": "导游；指南",
+      "objectAnchor": {
+        "xPct": 49.5,
+        "yPct": 42.7,
+        "xPx": 1267,
+        "yPx": 615,
+        "note": "窗台上的旅游指南"
+      },
+      "objectTop": {
+        "xPct": 49.5,
+        "yPct": 39.2
+      },
+      "labelDot": {
+        "xPct": 49.5,
+        "yPct": 38.297,
+        "xPx": 1267,
+        "yPx": 551,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1220.1,
+          457.6,
+          1314.3,
+          535.5
+        ]
+      },
+      "propNote": "窗台上的旅游指南"
+    },
+    {
+      "wordId": "w7_camera",
+      "word": "camera",
+      "ipa": "ˈkæmərə",
+      "zh": "相机",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 41.2,
+        "xPx": 1562,
+        "yPx": 593,
+        "note": "窗台上的相机"
+      },
+      "objectTop": {
+        "xPct": 61,
+        "yPct": 38.2
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 37.297,
+        "xPx": 1562,
+        "yPx": 537,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1508.2,
+          443.2,
+          1615.0,
+          521.1
+        ]
+      },
+      "propNote": "窗台上的相机"
+    },
+    {
+      "wordId": "w7_photo",
+      "word": "photo",
+      "ipa": "ˈfoʊtoʊ",
+      "zh": "照片",
+      "objectAnchor": {
+        "xPct": 67,
+        "yPct": 43.1,
+        "xPx": 1715,
+        "yPx": 621,
+        "note": "窗台上的一叠照片"
+      },
+      "objectTop": {
+        "xPct": 67,
+        "yPct": 40.6
+      },
+      "labelDot": {
+        "xPct": 67.0,
+        "yPct": 39.697,
+        "xPx": 1715,
+        "yPx": 572,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1668.1,
+          477.7,
+          1762.3,
+          555.6
+        ]
+      },
+      "propNote": "窗台上的一叠照片"
+    },
+    {
+      "wordId": "w7_holiday",
+      "word": "holiday",
+      "ipa": "ˈhɑləˌdeɪ",
+      "zh": "假期",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 36.6,
+        "xPx": 1958,
+        "yPx": 527,
+        "note": "小圆桌上插小伞的椰子饮料"
+      },
+      "objectTop": {
+        "xPct": 76.5,
+        "yPct": 32.6
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 31.697,
+        "xPx": 1958,
+        "yPx": 456,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1905.3,
+          362.5,
+          2011.5,
+          440.4
+        ]
+      },
+      "propNote": "小圆桌上插小伞的椰子饮料"
+    },
+    {
+      "wordId": "w7_abroad",
+      "word": "abroad",
+      "ipa": "əˈbrɔd",
+      "zh": "到国外",
+      "objectAnchor": {
+        "xPct": 84.2,
+        "yPct": 42.1,
+        "xPx": 2156,
+        "yPx": 606,
+        "note": "充电桩上的地球仪"
+      },
+      "objectTop": {
+        "xPct": 84.2,
+        "yPct": 37.6
+      },
+      "labelDot": {
+        "xPct": 84.2,
+        "yPct": 36.697,
+        "xPx": 2156,
+        "yPx": 528,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2104.4,
+          434.5,
+          2206.7,
+          512.4
+        ]
+      },
+      "propNote": "充电桩上的地球仪"
+    },
+    {
+      "wordId": "w7_passenger",
+      "word": "passenger",
+      "ipa": "ˈpæsəndʒər",
+      "zh": "乘客",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 55.0,
+        "xPx": 2394,
+        "yPx": 792,
+        "note": "座椅上的旅行颈枕"
+      },
+      "objectTop": {
+        "xPct": 93.5,
+        "yPct": 49
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 48.097,
+        "xPx": 2394,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2324.9,
+          598.7,
+          2462.3,
+          676.6
+        ]
+      },
+      "propNote": "座椅上的旅行颈枕"
+    },
+    {
+      "wordId": "w7_luggage",
+      "word": "luggage",
+      "ipa": "ˈlʌɡɪdʒ",
+      "zh": "行李",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 77.5,
+        "xPx": 2278,
+        "yPx": 1116,
+        "note": "行李推车上的硬壳行李箱"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 70
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 69.097,
+        "xPx": 2278,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2221.6,
+          901.1,
+          2335.2,
+          979.0
+        ]
+      },
+      "propNote": "行李推车上的硬壳行李箱"
+    },
+    {
+      "wordId": "w7_airport",
+      "word": "airport",
+      "ipa": "ˈerpɔrt",
+      "zh": "机场",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 76.1,
+        "xPx": 1958,
+        "yPx": 1096,
+        "note": "地上的机场塔台模型"
+      },
+      "objectTop": {
+        "xPct": 76.5,
+        "yPct": 65.6
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 64.697,
+        "xPx": 1958,
+        "yPx": 932,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1907.4,
+          837.7,
+          2009.4,
+          915.6
+        ]
+      },
+      "propNote": "地上的机场塔台模型"
+    },
+    {
+      "wordId": "w7_museum",
+      "word": "museum",
+      "ipa": "mjuˈziːəm",
+      "zh": "博物馆",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 76.0,
+        "xPx": 1702,
+        "yPx": 1094,
+        "note": "纸袋里的古典博物馆模型"
+      },
+      "objectTop": {
+        "xPct": 66.5,
+        "yPct": 65
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 64.097,
+        "xPx": 1702,
+        "yPx": 923,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1642.4,
+          829.1,
+          1762.4,
+          907.0
+        ]
+      },
+      "propNote": "纸袋里的古典博物馆模型"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+补充35–39共75词：逐词取cmudict包CMU北美英语ARPAbet（american_ipa_cmu_checks_35-39.json），用ipa.py按既有american_ipa.json宽式风格转写，未用topics.json英式音标。原529条不变，扩充后604条（备份american_ipa_before_35-39.json）。
+人工取舍（ipa_manual_fixes_35-39.json，11条）：present按目录义“展示”取动词prɪˈzent；review rɪˈvjuː、correct kəˈrekt（修正CMU切分）；participate pɑrˈtɪsəˌpeɪt、summarize ˈsʌməˌraɪz补次重音；translate trænsˈleɪt；schedule ˈskedʒuːl；everyone/someone/anyone末音节写ʌn（ˈevriwʌn等）；password ˈpæswɜrd。

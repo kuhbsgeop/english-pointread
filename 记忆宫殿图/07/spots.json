@@ -1,0 +1,543 @@
+{
+  "version": "natural-arc-mixed-supports",
+  "topic": "07",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w2_home",
+      "word": "home",
+      "ipa": "hoʊm",
+      "zh": "家",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 89,
+        "xPx": 282,
+        "yPx": 1282,
+        "note": "温馨住宅模型"
+      },
+      "objectTop": {
+        "xPct": 11,
+        "yPct": 81.319
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 80.416,
+        "xPx": 282,
+        "yPx": 1158,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          231.44000000000003,
+          1059.315,
+          331.76000000000005,
+          1141.9936
+        ]
+      },
+      "propNote": "温馨住宅模型"
+    },
+    {
+      "wordId": "w2_room",
+      "word": "room",
+      "ipa": "ruːm",
+      "zh": "房间",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 60,
+        "xPx": 205,
+        "yPx": 864,
+        "note": "三面敞开的卧室模型"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 51.35
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 50.447,
+        "xPx": 205,
+        "yPx": 726,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          154.64000000000001,
+          627.7614000000001,
+          254.96,
+          710.44
+        ]
+      },
+      "propNote": "三面敞开的卧室模型"
+    },
+    {
+      "wordId": "w2_door",
+      "word": "door",
+      "ipa": "dɔr",
+      "zh": "门",
+      "objectAnchor": {
+        "xPct": 14,
+        "yPct": 40,
+        "xPx": 358,
+        "yPx": 576,
+        "note": "独立小木门模型"
+      },
+      "objectTop": {
+        "xPct": 14,
+        "yPct": 33.45
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 32.547,
+        "xPx": 358,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          308.24,
+          370.0014,
+          408.56000000000006,
+          452.68
+        ]
+      },
+      "propNote": "独立小木门模型"
+    },
+    {
+      "wordId": "w2_table",
+      "word": "table",
+      "ipa": "ˈteɪbəl",
+      "zh": "桌子",
+      "objectAnchor": {
+        "xPct": 25,
+        "yPct": 28.8,
+        "xPx": 640,
+        "yPx": 415,
+        "note": "小木桌"
+      },
+      "objectTop": {
+        "xPct": 25,
+        "yPct": 26.450000000000003
+      },
+      "labelDot": {
+        "xPct": 25.0,
+        "yPct": 25.547,
+        "xPx": 640,
+        "yPx": 368,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          589.84,
+          269.2014,
+          690.16,
+          351.88
+        ]
+      },
+      "propNote": "小木桌"
+    },
+    {
+      "wordId": "w2_phone",
+      "word": "phone",
+      "ipa": "foʊn",
+      "zh": "电话",
+      "objectAnchor": {
+        "xPct": 35,
+        "yPct": 25,
+        "xPx": 896,
+        "yPx": 360,
+        "note": "老式转盘电话"
+      },
+      "objectTop": {
+        "xPct": 35,
+        "yPct": 21.75
+      },
+      "labelDot": {
+        "xPct": 35.0,
+        "yPct": 20.847,
+        "xPx": 896,
+        "yPx": 300,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          845.84,
+          201.52139999999997,
+          946.16,
+          284.2
+        ]
+      },
+      "propNote": "老式转盘电话"
+    },
+    {
+      "wordId": "w2_book",
+      "word": "book",
+      "ipa": "bʊk",
+      "zh": "书",
+      "objectAnchor": {
+        "xPct": 45,
+        "yPct": 22,
+        "xPx": 1152,
+        "yPx": 317,
+        "note": "摊开的书"
+      },
+      "objectTop": {
+        "xPct": 45,
+        "yPct": 17.950000000000003
+      },
+      "labelDot": {
+        "xPct": 45.0,
+        "yPct": 17.047,
+        "xPx": 1152,
+        "yPx": 245,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1101.84,
+          146.8014,
+          1202.16,
+          229.48000000000002
+        ]
+      },
+      "propNote": "摊开的书"
+    },
+    {
+      "wordId": "w2_key",
+      "word": "key",
+      "ipa": "kiː",
+      "zh": "钥匙",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 21,
+        "xPx": 1408,
+        "yPx": 302,
+        "note": "一把铜钥匙"
+      },
+      "objectTop": {
+        "xPct": 55,
+        "yPct": 15.549999999999999
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 14.647,
+        "xPx": 1408,
+        "yPx": 211,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1357.84,
+          112.24139999999998,
+          1458.16,
+          194.92
+        ]
+      },
+      "propNote": "一把铜钥匙"
+    },
+    {
+      "wordId": "w2_bag",
+      "word": "bag",
+      "ipa": "bæɡ",
+      "zh": "包；袋子",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 31,
+        "xPx": 1664,
+        "yPx": 446,
+        "note": "棕色皮包"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 19.650000000000002
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 18.747,
+        "xPx": 1664,
+        "yPx": 270,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1613.84,
+          171.28140000000002,
+          1714.16,
+          253.96000000000004
+        ]
+      },
+      "propNote": "棕色皮包"
+    },
+    {
+      "wordId": "w2_hand",
+      "word": "hand",
+      "ipa": "hænd",
+      "zh": "手",
+      "objectAnchor": {
+        "xPct": 74,
+        "yPct": 34,
+        "xPx": 1894,
+        "yPx": 490,
+        "note": "石膏手部模型"
+      },
+      "objectTop": {
+        "xPct": 74,
+        "yPct": 27.150000000000002
+      },
+      "labelDot": {
+        "xPct": 74.0,
+        "yPct": 26.247,
+        "xPx": 1894,
+        "yPx": 378,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          1844.24,
+          279.2814,
+          1944.5600000000002,
+          361.96000000000004
+        ]
+      },
+      "propNote": "石膏手部模型"
+    },
+    {
+      "wordId": "w2_eye",
+      "word": "eye",
+      "ipa": "aɪ",
+      "zh": "眼睛",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 42.5,
+        "xPx": 2099,
+        "yPx": 612,
+        "note": "带虹膜的眼球教具"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 38.85
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 37.947,
+        "xPx": 2099,
+        "yPx": 546,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          2049.04,
+          447.76140000000004,
+          2149.3599999999997,
+          530.44
+        ]
+      },
+      "propNote": "带虹膜的眼球教具"
+    },
+    {
+      "wordId": "w2_head",
+      "word": "head",
+      "ipa": "hed",
+      "zh": "头",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 55.8,
+        "xPx": 2253,
+        "yPx": 804,
+        "note": "石膏头像"
+      },
+      "objectTop": {
+        "xPct": 88,
+        "yPct": 52.15
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 51.247,
+        "xPx": 2253,
+        "yPx": 738,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.66,
+        "boxPx": [
+          2202.6400000000003,
+          639.2814,
+          2302.96,
+          721.9599999999999
+        ]
+      },
+      "propNote": "石膏头像"
+    },
+    {
+      "wordId": "w2_school",
+      "word": "school",
+      "ipa": "skuːl",
+      "zh": "学校",
+      "objectAnchor": {
+        "xPct": 94,
+        "yPct": 69.8,
+        "xPx": 2406,
+        "yPx": 1005,
+        "note": "落地校舍与操场模型"
+      },
+      "objectTop": {
+        "xPct": 94,
+        "yPct": 67.64999999999999
+      },
+      "labelDot": {
+        "xPct": 94.0,
+        "yPct": 66.747,
+        "xPx": 2406,
+        "yPx": 961,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2360.3593749999995,
+          869.6339999999999,
+          2452.4406249999997,
+          945.1599999999999
+        ]
+      },
+      "propNote": "落地校舍与操场模型"
+    },
+    {
+      "wordId": "w2_street",
+      "word": "street",
+      "ipa": "striːt",
+      "zh": "街道",
+      "objectAnchor": {
+        "xPct": 95,
+        "yPct": 82,
+        "xPx": 2432,
+        "yPx": 1181,
+        "note": "落地道路与街灯模型"
+      },
+      "objectTop": {
+        "xPct": 95,
+        "yPct": 79.05
+      },
+      "labelDot": {
+        "xPct": 95.0,
+        "yPct": 78.147,
+        "xPx": 2432,
+        "yPx": 1125,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2386.4,
+          1033.7939999999999,
+          2477.6,
+          1109.32
+        ]
+      },
+      "propNote": "落地道路与街灯模型"
+    },
+    {
+      "wordId": "w2_city",
+      "word": "city",
+      "ipa": "ˈsɪti",
+      "zh": "城市",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 92,
+        "xPx": 2278,
+        "yPx": 1325,
+        "note": "落地高楼群模型"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 89.44999999999999
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 88.547,
+        "xPx": 2278,
+        "yPx": 1275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2232.8,
+          1183.5539999999996,
+          2324.0,
+          1259.0799999999997
+        ]
+      },
+      "propNote": "落地高楼群模型"
+    },
+    {
+      "wordId": "w2_morning",
+      "word": "morning",
+      "ipa": "ˈmɔrnɪŋ",
+      "zh": "早上",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 95.6,
+        "xPx": 2099,
+        "yPx": 1377,
+        "note": "一小碟红枣"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 92.94999999999999
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 92.047,
+        "xPx": 2099,
+        "yPx": 1325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2042.4093749999997,
+          1233.9539999999997,
+          2155.990625,
+          1309.4799999999998
+        ]
+      },
+      "propNote": "一小碟红枣"
+    }
+  ]
+}

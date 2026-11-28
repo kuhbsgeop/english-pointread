@@ -1,0 +1,66 @@
+16 数字 · 时间（第2张/共2张，第18–34词） · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: rural farmhouse threshing yard: chopping stump, small weapons rack and stone mortar at left, a row of small wooden stands and stools in front of the farmhouse at the back, big tree, A-frame swing, stumps and stools at right; open packed-earth ground in the centre (乡村农舍晒谷场：左侧木桩、兵器小架与石臼，后方农舍檐下一排小木台与木凳，右侧大树、A字秋千与木桩小凳，泥土场地中央空旷。)
+
+RULES: distinct scene type from 01-14 and from the other 15-19 topics; every object sits on a support that naturally belongs in this scene, not exhibits on empty ground. Loose clockwise inverted U (up the left, along the back, down the right, end curls inward); NOT a regular circle; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+18. seventeen /ˌsevənˈtiːn/ 十七: 木桩上的石斧（石器） | prehistoric stone axe with wooden handle; top(x%,y%)=(24.5,72); anchor=(24.5,81.0); 中文同音/近音: 十七shíqī≈石器shíqì，近音。
+19. eighteen /ˌeɪˈtiːn/ 十八: 地上的兵器小木架（矛与刀） | wooden weapons rack with spears, halberd and broadsword (kung-fu weapons); top(x%,y%)=(14.5,57.5); anchor=(14.5,67.5); 文化/汉字联想: 俗语“十八般兵器”联想。
+20. nineteen /ˌnaɪnˈtiːn/ 十九: 地上的石臼与木杵 | stone mortar with wooden pestle; top(x%,y%)=(8,41); anchor=(8,48.5); 中文同音/近音: 十九shíjiǔ≈石臼shíjiù，近音。
+21. twenty /ˈtwenti/ 二十: 小凳上首饰盒里的一对耳饰 | pair of gold earrings on a small dish; top(x%,y%)=(14.5,25.7); anchor=(14.5,33.2); 中文同音/近音: 二十èrshí≈耳饰ěrshì，近音。
+22. thirty /ˈθɜrti/ 三十: 地上的蓝色三轮车 | blue cargo tricycle; top(x%,y%)=(24.2,23.1); anchor=(24.2,29.1); 中文同音/近音: 三十→数字编码“三零”三轮sānlún≈sānlíng，近音。
+23. forty /ˈfɔrti/ 四十: 小木台上的四个柿子 | four orange persimmons on a bamboo tray; top(x%,y%)=(33.5,25.2); anchor=(33.5,29.2); 中文同音/近音: 四柿sì shì≈四十sìshí，近音+数量四。
+24. fifty /ˈfɪfti/ 五十: 小木台上的舞狮头 | red and gold Chinese lion-dance head; top(x%,y%)=(41.4,17.7); anchor=(41.4,22.7); 中文同音/近音: 五十wǔshí≈舞狮wǔshī，近音。
+25. sixty /ˈsɪksti/ 六十: 小木台上的榴莲 | spiky durian fruit; top(x%,y%)=(49,17.4); anchor=(49,22.4); 中文同音/近音: 六十→数字编码“六零”榴莲liúlián≈liùlíng，近音。
+26. seventy /ˈsevənti/ 七十: 小木台上的红漆食盒 | red lacquered tiered food box; top(x%,y%)=(57.2,17.9); anchor=(57.2,23.9); 中文同音/近音: 七十qīshí=漆食qīshí，同音。
+27. eighty /ˈeɪti/ 八十: 地上的黄色巴士玩具模型 | toy model of a city bus; top(x%,y%)=(63.8,23.1); anchor=(63.8,27.1); 中文同音/近音: 八十bāshí≈巴士bāshì，近音。
+28. ninety /ˈnaɪnti/ 九十: 小木台上的旧时留声机 | antique gramophone with brass horn; top(x%,y%)=(71.1,17); anchor=(71.1,25.0); 中文同音/近音: 九十jiǔshí≈旧时jiùshí，近音。
+29. hundred /ˈhʌndrəd/ 一百: 地上的百宝箱 | wooden treasure chest with brass fittings; top(x%,y%)=(79,27.4); anchor=(79,32.4); 文化/汉字联想: 一百→“百宝箱”同字“百”。
+30. thousand /ˈθaʊzənd/ 一千: 树下的A字木架秋千 | small freestanding wooden A-frame garden swing; top(x%,y%)=(88,15.6); anchor=(88,26.1); 中文同音/近音: 一千yìqiān→秋千qiūqiān的“千”同音。
+31. million /ˈmɪljən/ 一百万: 木桩上的铜万花筒 | brass kaleidoscope; top(x%,y%)=(95.7,38.5); anchor=(95.7,45.0); 文化/汉字联想: 一百万→“万花筒”同字“万”。
+32. second /ˈsekənd/ 第二: 木桩上挂着的银牌 | silver medal on a ribbon; top(x%,y%)=(87.9,52); anchor=(87.9,57.0); 直义: 第二名=银牌，直义。
+33. third /θɜrd/ 第三: 小木凳上的铜牌 | bronze medal on a ribbon; top(x%,y%)=(79.6,64); anchor=(79.6,70.0); 直义: 第三名=铜牌，直义。
+34. week /wiːk/ 星期；周: 木箱上的七格周药盒 | seven-compartment weekly pill organizer; top(x%,y%)=(70.3,77); anchor=(70.3,84.0); 直义: 一周七天七格，直义。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-15-19/gen/*: structured high-camera prompt prompts3.json), aligned object-removal plates generated from the same scene or patched from same-image ground, then same-scene photographic objects moved/scaled with work/batch-15-19/r15.py r15b.py r16a.py p16b.py r16b.py r17.py r18.py (comp.py helpers); final background (gen/16b_comp.jpg) + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+数字后半17–week，乡村晒谷场；物件在木桩、小木台、小凳、木箱、地面和秋千上。
+实际编辑：左侧石臼/兵器架/石斧与右侧万花筒/银牌/铜牌/药盒重排为左侧上升斜线与右侧内收下行（p16b.py泥地修补去物+r16b.py）。
+三十（三零≈三轮）、六十（六零≈榴莲）为数字编码近音，十八为“十八般兵器”俗语联想，百/万为同字联想，均诚实标注。
+后排有约±5–10%浅波（柿子、巴士、百宝箱较低）；兵器架矛尖较短；耳饰在首饰盒内较小。
+
+# 16 数字 · 时间（第2张/共2张，第18–34词） · v1 场景自然版
+
+场景：乡村农舍晒谷场：左侧木桩、兵器小架与石臼，后方农舍檐下一排小木台与木凳，右侧大树、A字秋千与木桩小凳，泥土场地中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（15–19依CMU北美读音扩充，见work/batch-15-19/american_ipa_15-19_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|18|seventeen|/ˌsevənˈtiːn/|十七|木桩上的石斧（石器）|中文同音/近音|十七shíqī≈石器shíqì，近音。|24.5/81.0|24.5/71.097|
+|19|eighteen|/ˌeɪˈtiːn/|十八|地上的兵器小木架（矛与刀）|文化/汉字联想|俗语“十八般兵器”联想。|14.5/67.5|14.5/56.597|
+|20|nineteen|/ˌnaɪnˈtiːn/|十九|地上的石臼与木杵|中文同音/近音|十九shíjiǔ≈石臼shíjiù，近音。|8/48.5|8.0/40.097|
+|21|twenty|/ˈtwenti/|二十|小凳上首饰盒里的一对耳饰|中文同音/近音|二十èrshí≈耳饰ěrshì，近音。|14.5/33.2|14.5/24.797|
+|22|thirty|/ˈθɜrti/|三十|地上的蓝色三轮车|中文同音/近音|三十→数字编码“三零”三轮sānlún≈sānlíng，近音。|24.2/29.1|24.2/22.197|
+|23|forty|/ˈfɔrti/|四十|小木台上的四个柿子|中文同音/近音|四柿sì shì≈四十sìshí，近音+数量四。|33.5/29.2|33.5/24.297|
+|24|fifty|/ˈfɪfti/|五十|小木台上的舞狮头|中文同音/近音|五十wǔshí≈舞狮wǔshī，近音。|41.4/22.7|41.4/16.797|
+|25|sixty|/ˈsɪksti/|六十|小木台上的榴莲|中文同音/近音|六十→数字编码“六零”榴莲liúlián≈liùlíng，近音。|49/22.4|49.0/16.497|
+|26|seventy|/ˈsevənti/|七十|小木台上的红漆食盒|中文同音/近音|七十qīshí=漆食qīshí，同音。|57.2/23.9|57.2/16.997|
+|27|eighty|/ˈeɪti/|八十|地上的黄色巴士玩具模型|中文同音/近音|八十bāshí≈巴士bāshì，近音。|63.8/27.1|63.8/22.197|
+|28|ninety|/ˈnaɪnti/|九十|小木台上的旧时留声机|中文同音/近音|九十jiǔshí≈旧时jiùshí，近音。|71.1/25.0|71.1/16.097|
+|29|hundred|/ˈhʌndrəd/|一百|地上的百宝箱|文化/汉字联想|一百→“百宝箱”同字“百”。|79/32.4|79.0/26.497|
+|30|thousand|/ˈθaʊzənd/|一千|树下的A字木架秋千|中文同音/近音|一千yìqiān→秋千qiūqiān的“千”同音。|88/26.1|88.0/14.697|
+|31|million|/ˈmɪljən/|一百万|木桩上的铜万花筒|文化/汉字联想|一百万→“万花筒”同字“万”。|95.7/45.0|95.7/37.597|
+|32|second|/ˈsekənd/|第二|木桩上挂着的银牌|直义|第二名=银牌，直义。|87.9/57.0|87.9/51.097|
+|33|third|/θɜrd/|第三|小木凳上的铜牌|直义|第三名=铜牌，直义。|79.6/70.0|79.6/63.097|
+|34|week|/wiːk/|星期；周|木箱上的七格周药盒|直义|一周七天七格，直义。|70.3/84.0|70.3/76.097|
+
+## 实际检查与保留
+- 数字后半17–week，乡村晒谷场；物件在木桩、小木台、小凳、木箱、地面和秋千上。
+- 实际编辑：左侧石臼/兵器架/石斧与右侧万花筒/银牌/铜牌/药盒重排为左侧上升斜线与右侧内收下行（p16b.py泥地修补去物+r16b.py）。
+- 三十（三零≈三轮）、六十（六零≈榴莲）为数字编码近音，十八为“十八般兵器”俗语联想，百/万为同字联想，均诚实标注。
+- 后排有约±5–10%浅波（柿子、巴士、百宝箱较低）；兵器架矛尖较短；耳饰在首饰盒内较小。
+

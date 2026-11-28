@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "21",
+  "part": "21",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w6_education",
+      "word": "education",
+      "ipa": "ˌedʒəˈkeɪʃən",
+      "zh": "教育",
+      "objectAnchor": {
+        "xPct": 5,
+        "yPct": 55.0,
+        "xPx": 128,
+        "yPx": 792,
+        "note": "借阅台近端的孔子铜像"
+      },
+      "objectTop": {
+        "xPct": 5,
+        "yPct": 46.5
+      },
+      "labelDot": {
+        "xPct": 5.0,
+        "yPct": 45.597,
+        "xPx": 128,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          60.8,
+          562.7,
+          195.2,
+          640.6
+        ]
+      },
+      "propNote": "借阅台近端的孔子铜像"
+    },
+    {
+      "wordId": "w6_university",
+      "word": "university",
+      "ipa": "ˌjuːnəˈvɜrsəti",
+      "zh": "大学",
+      "objectAnchor": {
+        "xPct": 12.4,
+        "yPct": 46.3,
+        "xPx": 317,
+        "yPx": 667,
+        "note": "借阅台上的大学钟楼模型"
+      },
+      "objectTop": {
+        "xPct": 12.4,
+        "yPct": 35.8
+      },
+      "labelDot": {
+        "xPct": 12.4,
+        "yPct": 34.897,
+        "xPx": 317,
+        "yPx": 503,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          249.7,
+          408.6,
+          385.2,
+          486.5
+        ]
+      },
+      "propNote": "借阅台上的大学钟楼模型"
+    },
+    {
+      "wordId": "w6_college",
+      "word": "college",
+      "ipa": "ˈkɑlɪdʒ",
+      "zh": "学院；大学",
+      "objectAnchor": {
+        "xPct": 20.3,
+        "yPct": 47.5,
+        "xPx": 520,
+        "yPx": 684,
+        "note": "借阅台上的书院微缩模型"
+      },
+      "objectTop": {
+        "xPct": 20.3,
+        "yPct": 41
+      },
+      "labelDot": {
+        "xPct": 20.3,
+        "yPct": 40.097,
+        "xPx": 520,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          467.8,
+          483.5,
+          571.5,
+          561.4
+        ]
+      },
+      "propNote": "借阅台上的书院微缩模型"
+    },
+    {
+      "wordId": "w6_subject",
+      "word": "subject",
+      "ipa": "ˈsʌbdʒɪkt",
+      "zh": "科目；学科",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 44.7,
+        "xPx": 768,
+        "yPx": 644,
+        "note": "借阅台上的一罐蝌蚪"
+      },
+      "objectTop": {
+        "xPct": 30,
+        "yPct": 39.2
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 38.297,
+        "xPx": 768,
+        "yPx": 551,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          714.9,
+          457.6,
+          821.1,
+          535.5
+        ]
+      },
+      "propNote": "借阅台上的一罐蝌蚪"
+    },
+    {
+      "wordId": "w6_course",
+      "word": "course",
+      "ipa": "kɔrs",
+      "zh": "课程",
+      "objectAnchor": {
+        "xPct": 39,
+        "yPct": 43.5,
+        "xPx": 998,
+        "yPx": 626,
+        "note": "阅览长桌上的一碗橙子"
+      },
+      "objectTop": {
+        "xPct": 39,
+        "yPct": 40.5
+      },
+      "labelDot": {
+        "xPct": 39.0,
+        "yPct": 39.597,
+        "xPx": 998,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          949.0,
+          476.3,
+          1047.8,
+          554.2
+        ]
+      },
+      "propNote": "阅览长桌上的一碗橙子"
+    },
+    {
+      "wordId": "w6_exam",
+      "word": "exam",
+      "ipa": "ɪɡˈzæm",
+      "zh": "考试",
+      "objectAnchor": {
+        "xPct": 44.6,
+        "yPct": 46.1,
+        "xPx": 1142,
+        "yPx": 664,
+        "note": "长桌上的空白答题卡与铅笔"
+      },
+      "objectTop": {
+        "xPct": 44.6,
+        "yPct": 44.6
+      },
+      "labelDot": {
+        "xPct": 44.6,
+        "yPct": 43.697,
+        "xPx": 1142,
+        "yPx": 629,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1094.6,
+          535.3,
+          1188.9,
+          613.2
+        ]
+      },
+      "propNote": "长桌上的空白答题卡与铅笔"
+    },
+    {
+      "wordId": "w6_grade",
+      "word": "grade",
+      "ipa": "ɡreɪd",
+      "zh": "成绩；分数",
+      "objectAnchor": {
+        "xPct": 51.2,
+        "yPct": 45.6,
+        "xPx": 1311,
+        "yPx": 657,
+        "note": "长桌上的小红花"
+      },
+      "objectTop": {
+        "xPct": 51.2,
+        "yPct": 43.6
+      },
+      "labelDot": {
+        "xPct": 51.2,
+        "yPct": 42.697,
+        "xPx": 1311,
+        "yPx": 615,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1263.6,
+          520.9,
+          1357.8,
+          598.8
+        ]
+      },
+      "propNote": "长桌上的小红花"
+    },
+    {
+      "wordId": "w6_homework",
+      "word": "homework",
+      "ipa": "ˈhoʊmwɜrk",
+      "zh": "家庭作业",
+      "objectAnchor": {
+        "xPct": 57.5,
+        "yPct": 47.5,
+        "xPx": 1472,
+        "yPx": 684,
+        "note": "长桌上打开的作业本与橡皮"
+      },
+      "objectTop": {
+        "xPct": 57.5,
+        "yPct": 45
+      },
+      "labelDot": {
+        "xPct": 56.016,
+        "yPct": 44.097,
+        "xPx": 1434,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1362.8,
+          541.1,
+          1505.2,
+          619.0
+        ]
+      },
+      "propNote": "长桌上打开的作业本与橡皮"
+    },
+    {
+      "wordId": "w6_practice",
+      "word": "practice",
+      "ipa": "ˈpræktɪs",
+      "zh": "练习",
+      "objectAnchor": {
+        "xPct": 61.2,
+        "yPct": 40.5,
+        "xPx": 1567,
+        "yPx": 583,
+        "note": "书柜台沿上的木节拍器"
+      },
+      "objectTop": {
+        "xPct": 61.2,
+        "yPct": 35
+      },
+      "labelDot": {
+        "xPct": 61.2,
+        "yPct": 34.097,
+        "xPx": 1567,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1509.9,
+          397.1,
+          1623.6,
+          475.0
+        ]
+      },
+      "propNote": "书柜台沿上的木节拍器"
+    },
+    {
+      "wordId": "w6_degree",
+      "word": "degree",
+      "ipa": "dɪˈɡriː",
+      "zh": "学位",
+      "objectAnchor": {
+        "xPct": 68.2,
+        "yPct": 39.0,
+        "xPx": 1746,
+        "yPx": 562,
+        "note": "台沿上的学士帽"
+      },
+      "objectTop": {
+        "xPct": 68.2,
+        "yPct": 34
+      },
+      "labelDot": {
+        "xPct": 68.2,
+        "yPct": 33.097,
+        "xPx": 1746,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1695.1,
+          382.7,
+          1796.8,
+          460.6
+        ]
+      },
+      "propNote": "台沿上的学士帽"
+    },
+    {
+      "wordId": "w6_knowledge",
+      "word": "knowledge",
+      "ipa": "ˈnɑlɪdʒ",
+      "zh": "知识",
+      "objectAnchor": {
+        "xPct": 73.6,
+        "yPct": 37.6,
+        "xPx": 1884,
+        "yPx": 541,
+        "note": "台沿上木板上的一块芝士"
+      },
+      "objectTop": {
+        "xPct": 73.6,
+        "yPct": 35.6
+      },
+      "labelDot": {
+        "xPct": 73.6,
+        "yPct": 34.697,
+        "xPx": 1884,
+        "yPx": 500,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1811.7,
+          405.7,
+          1956.6,
+          483.6
+        ]
+      },
+      "propNote": "台沿上木板上的一块芝士"
+    },
+    {
+      "wordId": "w6_skill",
+      "word": "skill",
+      "ipa": "skɪl",
+      "zh": "技能",
+      "objectAnchor": {
+        "xPct": 85.3,
+        "yPct": 47.1,
+        "xPx": 2184,
+        "yPx": 678,
+        "note": "右侧学习桌上的魔方"
+      },
+      "objectTop": {
+        "xPct": 85.3,
+        "yPct": 44.6
+      },
+      "labelDot": {
+        "xPct": 85.3,
+        "yPct": 43.697,
+        "xPx": 2184,
+        "yPx": 629,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2136.6,
+          535.3,
+          2230.8,
+          613.2
+        ]
+      },
+      "propNote": "右侧学习桌上的魔方"
+    },
+    {
+      "wordId": "w6_language",
+      "word": "language",
+      "ipa": "ˈlæŋɡwɪdʒ",
+      "zh": "语言",
+      "objectAnchor": {
+        "xPct": 94,
+        "yPct": 47.4,
+        "xPx": 2406,
+        "yPx": 683,
+        "note": "学习桌端的金鱼缸"
+      },
+      "objectTop": {
+        "xPct": 94,
+        "yPct": 42.4
+      },
+      "labelDot": {
+        "xPct": 94.0,
+        "yPct": 41.497,
+        "xPx": 2406,
+        "yPx": 598,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2343.0,
+          503.6,
+          2469.8,
+          581.6
+        ]
+      },
+      "propNote": "学习桌端的金鱼缸"
+    },
+    {
+      "wordId": "w6_library",
+      "word": "library",
+      "ipa": "ˈlaɪbreri",
+      "zh": "图书馆",
+      "objectAnchor": {
+        "xPct": 88.6,
+        "yPct": 61.0,
+        "xPx": 2268,
+        "yPx": 878,
+        "note": "阅读凳上的卡片目录柜"
+      },
+      "objectTop": {
+        "xPct": 88.6,
+        "yPct": 54
+      },
+      "labelDot": {
+        "xPct": 88.6,
+        "yPct": 53.097,
+        "xPx": 2268,
+        "yPx": 765,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2219.2,
+          670.7,
+          2317.1,
+          748.6
+        ]
+      },
+      "propNote": "阅读凳上的卡片目录柜"
+    },
+    {
+      "wordId": "w6_research",
+      "word": "research",
+      "ipa": "rɪˈsɜrtʃ",
+      "zh": "研究",
+      "objectAnchor": {
+        "xPct": 68.6,
+        "yPct": 58.0,
+        "xPx": 1756,
+        "yPx": 835,
+        "note": "书车上的黄铜显微镜"
+      },
+      "objectTop": {
+        "xPct": 68.6,
+        "yPct": 47
+      },
+      "labelDot": {
+        "xPct": 66.647,
+        "yPct": 46.097,
+        "xPx": 1706,
+        "yPx": 664,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1646.3,
+          569.9,
+          1766.1,
+          647.8
+        ]
+      },
+      "propNote": "书车上的黄铜显微镜"
+    }
+  ]
+}

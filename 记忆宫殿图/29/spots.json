@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "29",
+  "part": "29",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w8_computer",
+      "word": "computer",
+      "ipa": "kəmˈpjuːtər",
+      "zh": "电脑",
+      "objectAnchor": {
+        "xPct": 24.5,
+        "yPct": 76.5,
+        "xPx": 627,
+        "yPx": 1102,
+        "note": "纸箱上的笔记本电脑"
+      },
+      "objectTop": {
+        "xPct": 24.5,
+        "yPct": 65.5
+      },
+      "labelDot": {
+        "xPct": 24.5,
+        "yPct": 64.597,
+        "xPx": 627,
+        "yPx": 930,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          561.5,
+          836.3,
+          692.9,
+          914.2
+        ]
+      },
+      "propNote": "纸箱上的笔记本电脑"
+    },
+    {
+      "wordId": "w8_internet",
+      "word": "internet",
+      "ipa": "ˈɪntərˌnet",
+      "zh": "互联网",
+      "objectAnchor": {
+        "xPct": 6,
+        "yPct": 53.0,
+        "xPx": 154,
+        "yPx": 763,
+        "note": "铁架上的路由器"
+      },
+      "objectTop": {
+        "xPct": 6,
+        "yPct": 46
+      },
+      "labelDot": {
+        "xPct": 6.0,
+        "yPct": 45.097,
+        "xPx": 154,
+        "yPx": 649,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          95.8,
+          555.5,
+          211.4,
+          633.4
+        ]
+      },
+      "propNote": "铁架上的路由器"
+    },
+    {
+      "wordId": "w8_online",
+      "word": "online",
+      "ipa": "ˌɑnˈlaɪn",
+      "zh": "在线的；在线",
+      "objectAnchor": {
+        "xPct": 4.5,
+        "yPct": 31.0,
+        "xPx": 115,
+        "yPx": 446,
+        "note": "铁架上亮绿灯的摄像头"
+      },
+      "objectTop": {
+        "xPct": 4.5,
+        "yPct": 27
+      },
+      "labelDot": {
+        "xPct": 4.5,
+        "yPct": 26.097,
+        "xPx": 115,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          62.4,
+          281.9,
+          168.0,
+          359.8
+        ]
+      },
+      "propNote": "铁架上亮绿灯的摄像头"
+    },
+    {
+      "wordId": "w8_website",
+      "word": "website",
+      "ipa": "ˈwebˌsaɪt",
+      "zh": "网站",
+      "objectAnchor": {
+        "xPct": 14,
+        "yPct": 22.5,
+        "xPx": 358,
+        "yPx": 324,
+        "note": "铁架上显示网页版面的平板"
+      },
+      "objectTop": {
+        "xPct": 14,
+        "yPct": 17.5
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 16.597,
+        "xPx": 358,
+        "yPx": 239,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          302.6,
+          145.1,
+          414.2,
+          223.0
+        ]
+      },
+      "propNote": "铁架上显示网页版面的平板"
+    },
+    {
+      "wordId": "w8_email",
+      "word": "email",
+      "ipa": "ˈiːmeɪl",
+      "zh": "电子邮件",
+      "objectAnchor": {
+        "xPct": 28.5,
+        "yPct": 31.0,
+        "xPx": 730,
+        "yPx": 446,
+        "note": "工作台上的纸信封"
+      },
+      "objectTop": {
+        "xPct": 28.5,
+        "yPct": 28.5
+      },
+      "labelDot": {
+        "xPct": 28.5,
+        "yPct": 27.597,
+        "xPx": 730,
+        "yPx": 397,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          682.5,
+          303.5,
+          776.7,
+          381.4
+        ]
+      },
+      "propNote": "工作台上的纸信封"
+    },
+    {
+      "wordId": "w8_app",
+      "word": "app",
+      "ipa": "æp",
+      "zh": "应用；软件",
+      "objectAnchor": {
+        "xPct": 37.5,
+        "yPct": 25.5,
+        "xPx": 960,
+        "yPx": 367,
+        "note": "支架上显示应用图标的手机"
+      },
+      "objectTop": {
+        "xPct": 37.5,
+        "yPct": 21.5
+      },
+      "labelDot": {
+        "xPct": 37.5,
+        "yPct": 20.597,
+        "xPx": 960,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          912.9,
+          202.7,
+          1007.1,
+          280.6
+        ]
+      },
+      "propNote": "支架上显示应用图标的手机"
+    },
+    {
+      "wordId": "w8_screen",
+      "word": "screen",
+      "ipa": "skriːn",
+      "zh": "屏幕",
+      "objectAnchor": {
+        "xPct": 45.5,
+        "yPct": 22.0,
+        "xPx": 1165,
+        "yPx": 317,
+        "note": "工作台上的小显示屏"
+      },
+      "objectTop": {
+        "xPct": 45.5,
+        "yPct": 18
+      },
+      "labelDot": {
+        "xPct": 45.5,
+        "yPct": 17.097,
+        "xPx": 1165,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1115.9,
+          152.3,
+          1213.7,
+          230.2
+        ]
+      },
+      "propNote": "工作台上的小显示屏"
+    },
+    {
+      "wordId": "w8_video",
+      "word": "video",
+      "ipa": "ˈvɪdioʊ",
+      "zh": "视频",
+      "objectAnchor": {
+        "xPct": 53.5,
+        "yPct": 21.0,
+        "xPx": 1370,
+        "yPx": 302,
+        "note": "小三脚架上的摄像机"
+      },
+      "objectTop": {
+        "xPct": 53.5,
+        "yPct": 15
+      },
+      "labelDot": {
+        "xPct": 53.5,
+        "yPct": 14.097,
+        "xPx": 1370,
+        "yPx": 203,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1322.5,
+          109.1,
+          1416.7,
+          187.0
+        ]
+      },
+      "propNote": "小三脚架上的摄像机"
+    },
+    {
+      "wordId": "w8_machine",
+      "word": "machine",
+      "ipa": "məˈʃiːn",
+      "zh": "机器",
+      "objectAnchor": {
+        "xPct": 63.5,
+        "yPct": 20.0,
+        "xPx": 1626,
+        "yPx": 288,
+        "note": "台面上的3D打印机"
+      },
+      "objectTop": {
+        "xPct": 63.5,
+        "yPct": 14
+      },
+      "labelDot": {
+        "xPct": 63.5,
+        "yPct": 13.097,
+        "xPx": 1626,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1566.1,
+          94.7,
+          1685.1,
+          172.6
+        ]
+      },
+      "propNote": "台面上的3D打印机"
+    },
+    {
+      "wordId": "w8_robot",
+      "word": "robot",
+      "ipa": "ˈroʊbɑt",
+      "zh": "机器人",
+      "objectAnchor": {
+        "xPct": 60.5,
+        "yPct": 31.5,
+        "xPx": 1549,
+        "yPx": 454,
+        "note": "工具柜上的小白机器人"
+      },
+      "objectTop": {
+        "xPct": 60.5,
+        "yPct": 27.5
+      },
+      "labelDot": {
+        "xPct": 60.5,
+        "yPct": 26.597,
+        "xPx": 1549,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1501.7,
+          289.1,
+          1595.9,
+          367.0
+        ]
+      },
+      "propNote": "工具柜上的小白机器人"
+    },
+    {
+      "wordId": "w8_technology",
+      "word": "technology",
+      "ipa": "tekˈnɑlədʒi",
+      "zh": "技术；科技",
+      "objectAnchor": {
+        "xPct": 64.5,
+        "yPct": 43.5,
+        "xPx": 1651,
+        "yPx": 626,
+        "note": "凳子上的绿色电路板"
+      },
+      "objectTop": {
+        "xPct": 64.5,
+        "yPct": 41.5
+      },
+      "labelDot": {
+        "xPct": 64.5,
+        "yPct": 40.597,
+        "xPx": 1651,
+        "yPx": 585,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1577.6,
+          490.7,
+          1724.8,
+          568.6
+        ]
+      },
+      "propNote": "凳子上的绿色电路板"
+    },
+    {
+      "wordId": "w8_digital",
+      "word": "digital",
+      "ipa": "ˈdɪdʒɪtəl",
+      "zh": "数字的；电子的",
+      "objectAnchor": {
+        "xPct": 84.5,
+        "yPct": 50.5,
+        "xPx": 2163,
+        "yPx": 727,
+        "note": "推车上的电子手表"
+      },
+      "objectTop": {
+        "xPct": 84.5,
+        "yPct": 48.5
+      },
+      "labelDot": {
+        "xPct": 84.5,
+        "yPct": 47.597,
+        "xPx": 2163,
+        "yPx": 685,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2103.9,
+          591.5,
+          2222.5,
+          669.4
+        ]
+      },
+      "propNote": "推车上的电子手表"
+    },
+    {
+      "wordId": "w8_information",
+      "word": "information",
+      "ipa": "ˌɪnfərˈmeɪʃən",
+      "zh": "信息",
+      "objectAnchor": {
+        "xPct": 90.5,
+        "yPct": 74.5,
+        "xPx": 2317,
+        "yPx": 1073,
+        "note": "蓝色周转箱里的彩色文件夹"
+      },
+      "objectTop": {
+        "xPct": 90.5,
+        "yPct": 68.5
+      },
+      "labelDot": {
+        "xPct": 90.5,
+        "yPct": 67.597,
+        "xPx": 2317,
+        "yPx": 973,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2239.0,
+          879.5,
+          2394.6,
+          957.4
+        ]
+      },
+      "propNote": "蓝色周转箱里的彩色文件夹"
+    },
+    {
+      "wordId": "w8_device",
+      "word": "device",
+      "ipa": "dɪˈvaɪs",
+      "zh": "设备",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 70.0,
+        "xPx": 2048,
+        "yPx": 1008,
+        "note": "木凳上的圆形智能音箱"
+      },
+      "objectTop": {
+        "xPct": 80,
+        "yPct": 67
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 66.097,
+        "xPx": 2048,
+        "yPx": 952,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2000.0,
+          857.9,
+          2096.0,
+          935.8
+        ]
+      },
+      "propNote": "木凳上的圆形智能音箱"
+    },
+    {
+      "wordId": "w8_software",
+      "word": "software",
+      "ipa": "ˈsɔftwer",
+      "zh": "软件",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 87.5,
+        "xPx": 1702,
+        "yPx": 1260,
+        "note": "纸箱上打开盒子的光盘"
+      },
+      "objectTop": {
+        "xPct": 66.5,
+        "yPct": 84
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 83.097,
+        "xPx": 1702,
+        "yPx": 1197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1641.2,
+          1102.7,
+          1763.6,
+          1180.6
+        ]
+      },
+      "propNote": "纸箱上打开盒子的光盘"
+    }
+  ]
+}

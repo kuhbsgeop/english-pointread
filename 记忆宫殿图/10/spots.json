@@ -1,0 +1,543 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "10",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w3_run",
+      "word": "run",
+      "ipa": "rʌn",
+      "zh": "跑",
+      "objectAnchor": {
+        "xPct": 10.3,
+        "yPct": 83,
+        "xPx": 264,
+        "yPx": 1195,
+        "note": "墙角地面上的一双跑鞋"
+      },
+      "objectTop": {
+        "xPct": 10.3,
+        "yPct": 80
+      },
+      "labelDot": {
+        "xPct": 10.3,
+        "yPct": 79.097,
+        "xPx": 264,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          216.6,
+          1045.1,
+          310.8,
+          1123.0
+        ]
+      },
+      "propNote": "墙角地面上的一双跑鞋"
+    },
+    {
+      "wordId": "w3_walk",
+      "word": "walk",
+      "ipa": "wɔk",
+      "zh": "走路",
+      "objectAnchor": {
+        "xPct": 11.5,
+        "yPct": 64,
+        "xPx": 294,
+        "yPx": 922,
+        "note": "斜靠花池的木手杖"
+      },
+      "objectTop": {
+        "xPct": 11.5,
+        "yPct": 54
+      },
+      "labelDot": {
+        "xPct": 11.5,
+        "yPct": 53.097,
+        "xPx": 294,
+        "yPx": 765,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          247.3,
+          670.7,
+          341.5,
+          748.6
+        ]
+      },
+      "propNote": "斜靠花池的木手杖"
+    },
+    {
+      "wordId": "w3_sit",
+      "word": "sit",
+      "ipa": "sɪt",
+      "zh": "坐",
+      "objectAnchor": {
+        "xPct": 19,
+        "yPct": 36.8,
+        "xPx": 486,
+        "yPx": 530,
+        "note": "后门台阶上的木椅"
+      },
+      "objectTop": {
+        "xPct": 19,
+        "yPct": 27.8
+      },
+      "labelDot": {
+        "xPct": 19.0,
+        "yPct": 26.897,
+        "xPx": 486,
+        "yPx": 387,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          439.3,
+          293.4,
+          533.5,
+          371.3
+        ]
+      },
+      "propNote": "后门台阶上的木椅"
+    },
+    {
+      "wordId": "w3_stand",
+      "word": "stand",
+      "ipa": "stænd",
+      "zh": "站",
+      "objectAnchor": {
+        "xPct": 31.5,
+        "yPct": 37,
+        "xPx": 806,
+        "yPx": 533,
+        "note": "台阶旁单腿站立的火烈鸟摆件"
+      },
+      "objectTop": {
+        "xPct": 31.5,
+        "yPct": 27
+      },
+      "labelDot": {
+        "xPct": 31.5,
+        "yPct": 26.097,
+        "xPx": 806,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          759.3,
+          281.9,
+          853.5,
+          359.8
+        ]
+      },
+      "propNote": "台阶旁单腿站立的火烈鸟摆件"
+    },
+    {
+      "wordId": "w3_sleep",
+      "word": "sleep",
+      "ipa": "sliːp",
+      "zh": "睡觉",
+      "objectAnchor": {
+        "xPct": 36.02,
+        "yPct": 27.19,
+        "xPx": 922,
+        "yPx": 392,
+        "note": "砖砌长凳上的白枕头"
+      },
+      "objectTop": {
+        "xPct": 36.02,
+        "yPct": 23.19
+      },
+      "labelDot": {
+        "xPct": 36.02,
+        "yPct": 22.287,
+        "xPx": 922,
+        "yPx": 321,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          875.0,
+          227.0,
+          969.2,
+          304.9
+        ]
+      },
+      "propNote": "砖砌长凳上的白枕头"
+    },
+    {
+      "wordId": "w3_read",
+      "word": "read",
+      "ipa": "riːd",
+      "zh": "读",
+      "objectAnchor": {
+        "xPct": 43.01,
+        "yPct": 33.69,
+        "xPx": 1101,
+        "yPx": 485,
+        "note": "长凳上的折叠报纸（无可读文字）"
+      },
+      "objectTop": {
+        "xPct": 43.01,
+        "yPct": 30.69
+      },
+      "labelDot": {
+        "xPct": 43.01,
+        "yPct": 29.787,
+        "xPx": 1101,
+        "yPx": 429,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1053.9,
+          335.0,
+          1148.2,
+          412.9
+        ]
+      },
+      "propNote": "长凳上的折叠报纸（无可读文字）"
+    },
+    {
+      "wordId": "w3_write",
+      "word": "write",
+      "ipa": "raɪt",
+      "zh": "写",
+      "objectAnchor": {
+        "xPct": 49.61,
+        "yPct": 29.35,
+        "xPx": 1270,
+        "yPx": 423,
+        "note": "长凳上的毛笔和砚台（笔穗垂在凳边）"
+      },
+      "objectTop": {
+        "xPct": 49.61,
+        "yPct": 25.35
+      },
+      "labelDot": {
+        "xPct": 49.61,
+        "yPct": 24.447,
+        "xPx": 1270,
+        "yPx": 352,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1222.9,
+          258.1,
+          1317.1,
+          336.0
+        ]
+      },
+      "propNote": "长凳上的毛笔和砚台（笔穗垂在凳边）"
+    },
+    {
+      "wordId": "w3_drive",
+      "word": "drive",
+      "ipa": "draɪv",
+      "zh": "开车",
+      "objectAnchor": {
+        "xPct": 54.3,
+        "yPct": 23.3,
+        "xPx": 1390,
+        "yPx": 336,
+        "note": "长凳端头的黄色玩具小汽车"
+      },
+      "objectTop": {
+        "xPct": 54.3,
+        "yPct": 21.3
+      },
+      "labelDot": {
+        "xPct": 54.3,
+        "yPct": 20.397,
+        "xPx": 1390,
+        "yPx": 294,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1343.0,
+          199.8,
+          1437.2,
+          277.7
+        ]
+      },
+      "propNote": "长凳端头的黄色玩具小汽车"
+    },
+    {
+      "wordId": "w3_ride",
+      "word": "ride",
+      "ipa": "raɪd",
+      "zh": "骑",
+      "objectAnchor": {
+        "xPct": 71.3,
+        "yPct": 22.4,
+        "xPx": 1825,
+        "yPx": 323,
+        "note": "靠后墙停放的自行车"
+      },
+      "objectTop": {
+        "xPct": 71.3,
+        "yPct": 13.4
+      },
+      "labelDot": {
+        "xPct": 71.3,
+        "yPct": 12.497,
+        "xPx": 1825,
+        "yPx": 180,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1778.2,
+          86.0,
+          1872.4,
+          164.0
+        ]
+      },
+      "propNote": "靠后墙停放的自行车"
+    },
+    {
+      "wordId": "w3_cook",
+      "word": "cook",
+      "ipa": "kʊk",
+      "zh": "做饭",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 38,
+        "xPx": 2253,
+        "yPx": 547,
+        "note": "户外灶台上的炒锅"
+      },
+      "objectTop": {
+        "xPct": 88,
+        "yPct": 34
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 33.097,
+        "xPx": 2253,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2205.7,
+          382.7,
+          2299.9,
+          460.6
+        ]
+      },
+      "propNote": "户外灶台上的炒锅"
+    },
+    {
+      "wordId": "w3_wash",
+      "word": "wash",
+      "ipa": "wɑʃ",
+      "zh": "洗",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 47.4,
+        "xPx": 2458,
+        "yPx": 683,
+        "note": "洗手台上装着肥皂的脸盆"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 43.4
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 42.497,
+        "xPx": 2458,
+        "yPx": 612,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2410.5,
+          518.0,
+          2504.7,
+          596.0
+        ]
+      },
+      "propNote": "洗手台上装着肥皂的脸盆"
+    },
+    {
+      "wordId": "w3_clean",
+      "word": "clean",
+      "ipa": "kliːn",
+      "zh": "打扫；弄干净",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 68,
+        "xPx": 2381,
+        "yPx": 979,
+        "note": "靠台柜的扫帚和簸箕"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 59
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 58.097,
+        "xPx": 2381,
+        "yPx": 837,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2328.0,
+          742.7,
+          2433.6,
+          820.6
+        ]
+      },
+      "propNote": "靠台柜的扫帚和簸箕"
+    },
+    {
+      "wordId": "w3_open",
+      "word": "open",
+      "ipa": "ˈoʊpən",
+      "zh": "打开",
+      "objectAnchor": {
+        "xPct": 86.48,
+        "yPct": 71.25,
+        "xPx": 2214,
+        "yPx": 1026,
+        "note": "铺地上撑开的灰色雨伞"
+      },
+      "objectTop": {
+        "xPct": 86.48,
+        "yPct": 66.25
+      },
+      "labelDot": {
+        "xPct": 86.48,
+        "yPct": 65.347,
+        "xPx": 2214,
+        "yPx": 941,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2166.8,
+          847.1,
+          2261.0,
+          925.0
+        ]
+      },
+      "propNote": "铺地上撑开的灰色雨伞"
+    },
+    {
+      "wordId": "w3_close",
+      "word": "close",
+      "ipa": "kloʊz",
+      "zh": "关上",
+      "objectAnchor": {
+        "xPct": 73.52,
+        "yPct": 83.29,
+        "xPx": 1882,
+        "yPx": 1199,
+        "note": "木箱上的合拢折扇"
+      },
+      "objectTop": {
+        "xPct": 73.52,
+        "yPct": 77.29
+      },
+      "labelDot": {
+        "xPct": 73.52,
+        "yPct": 76.387,
+        "xPx": 1882,
+        "yPx": 1100,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1835.0,
+          1006.1,
+          1929.2,
+          1084.0
+        ]
+      },
+      "propNote": "木箱上的合拢折扇"
+    },
+    {
+      "wordId": "w3_call",
+      "word": "call",
+      "ipa": "kɔl",
+      "zh": "打电话",
+      "objectAnchor": {
+        "xPct": 62.03,
+        "yPct": 88.31,
+        "xPx": 1588,
+        "yPx": 1272,
+        "note": "小木凳上的手机"
+      },
+      "objectTop": {
+        "xPct": 62.03,
+        "yPct": 84.31
+      },
+      "labelDot": {
+        "xPct": 62.03,
+        "yPct": 83.407,
+        "xPx": 1588,
+        "yPx": 1201,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1540.8,
+          1107.2,
+          1635.1,
+          1185.1
+        ]
+      },
+      "propNote": "小木凳上的手机"
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+{
+  "version": "palace-batch2-overlay",
+  "topic": "08",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w2_old",
+      "word": "old",
+      "ipa": "oʊld",
+      "zh": "旧的；老的",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 86,
+        "xPx": 256,
+        "yPx": 1238,
+        "note": "磨破的旧皮箱"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 76
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 75.097,
+        "xPx": 256,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          203.56,
+          979.1451000000001,
+          308.44,
+          1065.4
+        ]
+      },
+      "propNote": "磨破的旧皮箱"
+    },
+    {
+      "wordId": "w2_young",
+      "word": "young",
+      "ipa": "jʌŋ",
+      "zh": "年轻的",
+      "objectAnchor": {
+        "xPct": 7.8,
+        "yPct": 54,
+        "xPx": 200,
+        "yPx": 778,
+        "note": "嫩绿幼苗"
+      },
+      "objectTop": {
+        "xPct": 7.8,
+        "yPct": 43.5
+      },
+      "labelDot": {
+        "xPct": 7.8,
+        "yPct": 42.597,
+        "xPx": 200,
+        "yPx": 613,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          147.24,
+          511.14509999999996,
+          252.12,
+          597.4
+        ]
+      },
+      "propNote": "嫩绿幼苗"
+    },
+    {
+      "wordId": "w2_long",
+      "word": "long",
+      "ipa": "lɔŋ",
+      "zh": "长的",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 31,
+        "xPx": 282,
+        "yPx": 446,
+        "note": "拉长展开的长围巾"
+      },
+      "objectTop": {
+        "xPct": 11,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 18.597,
+        "xPx": 282,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          229.16000000000003,
+          165.5451,
+          334.04,
+          251.8
+        ]
+      },
+      "propNote": "拉长展开的长围巾"
+    },
+    {
+      "wordId": "w2_short",
+      "word": "short",
+      "ipa": "ʃɔrt",
+      "zh": "短的；矮的",
+      "objectAnchor": {
+        "xPct": 24.1,
+        "yPct": 26.3,
+        "xPx": 617,
+        "yPx": 379,
+        "note": "短铅笔头"
+      },
+      "objectTop": {
+        "xPct": 24.1,
+        "yPct": 25.3
+      },
+      "labelDot": {
+        "xPct": 24.1,
+        "yPct": 24.397,
+        "xPx": 617,
+        "yPx": 351,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          564.52,
+          249.06509999999997,
+          669.4000000000001,
+          335.32
+        ]
+      },
+      "propNote": "短铅笔头"
+    },
+    {
+      "wordId": "w2_high",
+      "word": "high",
+      "ipa": "haɪ",
+      "zh": "高的",
+      "objectAnchor": {
+        "xPct": 29,
+        "yPct": 28,
+        "xPx": 742,
+        "yPx": 403,
+        "note": "细长高脚烛台"
+      },
+      "objectTop": {
+        "xPct": 29,
+        "yPct": 20.4
+      },
+      "labelDot": {
+        "xPct": 29.0,
+        "yPct": 19.497,
+        "xPx": 742,
+        "yPx": 281,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          689.96,
+          178.50509999999997,
+          794.8399999999999,
+          264.76
+        ]
+      },
+      "propNote": "细长高脚烛台"
+    },
+    {
+      "wordId": "w2_low",
+      "word": "low",
+      "ipa": "loʊ",
+      "zh": "低的",
+      "objectAnchor": {
+        "xPct": 38,
+        "yPct": 30,
+        "xPx": 973,
+        "yPx": 432,
+        "note": "低矮坐垫"
+      },
+      "objectTop": {
+        "xPct": 38,
+        "yPct": 25.5
+      },
+      "labelDot": {
+        "xPct": 38.0,
+        "yPct": 24.597,
+        "xPx": 973,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          920.3599999999999,
+          251.94509999999997,
+          1025.24,
+          338.2
+        ]
+      },
+      "propNote": "低矮坐垫"
+    },
+    {
+      "wordId": "w2_fast",
+      "word": "fast",
+      "ipa": "fæst",
+      "zh": "快的",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 28,
+        "xPx": 1229,
+        "yPx": 403,
+        "note": "带轻微运动模糊的旋转风车"
+      },
+      "objectTop": {
+        "xPct": 48,
+        "yPct": 20.5
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 19.597,
+        "xPx": 1229,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          1176.36,
+          179.94509999999997,
+          1281.24,
+          266.2
+        ]
+      },
+      "propNote": "带轻微运动模糊的旋转风车"
+    },
+    {
+      "wordId": "w2_slow",
+      "word": "slow",
+      "ipa": "sloʊ",
+      "zh": "慢的",
+      "objectAnchor": {
+        "xPct": 58,
+        "yPct": 29,
+        "xPx": 1485,
+        "yPx": 418,
+        "note": "蜗牛"
+      },
+      "objectTop": {
+        "xPct": 58,
+        "yPct": 22
+      },
+      "labelDot": {
+        "xPct": 58.0,
+        "yPct": 21.097,
+        "xPx": 1485,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          1432.36,
+          201.5451,
+          1537.24,
+          287.8
+        ]
+      },
+      "propNote": "蜗牛"
+    },
+    {
+      "wordId": "w2_easy",
+      "word": "easy",
+      "ipa": "ˈiːzi",
+      "zh": "容易的",
+      "objectAnchor": {
+        "xPct": 67,
+        "yPct": 27,
+        "xPx": 1715,
+        "yPx": 389,
+        "note": "四片简单木拼图"
+      },
+      "objectTop": {
+        "xPct": 67,
+        "yPct": 19.3
+      },
+      "labelDot": {
+        "xPct": 67.0,
+        "yPct": 18.397,
+        "xPx": 1715,
+        "yPx": 265,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          1662.76,
+          162.6651,
+          1767.64,
+          248.92000000000002
+        ]
+      },
+      "propNote": "四片简单木拼图"
+    },
+    {
+      "wordId": "w2_hard",
+      "word": "hard",
+      "ipa": "hɑrd",
+      "zh": "难的",
+      "objectAnchor": {
+        "xPct": 76.4,
+        "yPct": 28,
+        "xPx": 1956,
+        "yPx": 403,
+        "note": "复杂未复原魔方"
+      },
+      "objectTop": {
+        "xPct": 76.4,
+        "yPct": 20.5
+      },
+      "labelDot": {
+        "xPct": 76.4,
+        "yPct": 19.597,
+        "xPx": 1956,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          1903.4,
+          179.94509999999997,
+          2008.2800000000002,
+          266.2
+        ]
+      },
+      "propNote": "复杂未复原魔方"
+    },
+    {
+      "wordId": "w2_right",
+      "word": "right",
+      "ipa": "raɪt",
+      "zh": "对的",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 28,
+        "xPx": 2189,
+        "yPx": 403,
+        "note": "绿色对勾实体木牌"
+      },
+      "objectTop": {
+        "xPct": 85.5,
+        "yPct": 20.5
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 19.597,
+        "xPx": 2189,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          2136.36,
+          179.94509999999997,
+          2241.2400000000002,
+          266.2
+        ]
+      },
+      "propNote": "绿色对勾实体木牌"
+    },
+    {
+      "wordId": "w2_wrong",
+      "word": "wrong",
+      "ipa": "rɔŋ",
+      "zh": "错的",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 49,
+        "xPx": 2381,
+        "yPx": 706,
+        "note": "红色斜叉实体木牌"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 44.3
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 43.397,
+        "xPx": 2381,
+        "yPx": 625,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          2328.36,
+          522.6650999999999,
+          2433.2400000000002,
+          608.92
+        ]
+      },
+      "propNote": "红色斜叉实体木牌"
+    },
+    {
+      "wordId": "w2_first",
+      "word": "first",
+      "ipa": "fɜrst",
+      "zh": "第一",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 67,
+        "xPx": 2381,
+        "yPx": 965,
+        "note": "金色奖牌"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 64
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 63.097,
+        "xPx": 2381,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          2328.36,
+          806.3451,
+          2433.2400000000002,
+          892.6
+        ]
+      },
+      "propNote": "金色奖牌"
+    },
+    {
+      "wordId": "w2_last",
+      "word": "last",
+      "ipa": "læst",
+      "zh": "最后的",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 82,
+        "xPx": 2381,
+        "yPx": 1181,
+        "note": "小猴木雕"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 77.6
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 76.697,
+        "xPx": 2381,
+        "yPx": 1104,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.69,
+        "boxPx": [
+          2328.36,
+          1002.1850999999998,
+          2433.2400000000002,
+          1088.4399999999998
+        ]
+      },
+      "propNote": "小猴木雕"
+    },
+    {
+      "wordId": "w2_more",
+      "word": "more",
+      "ipa": "mɔr",
+      "zh": "更多的",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 96,
+        "xPx": 2381,
+        "yPx": 1382,
+        "note": "装满溢出的豆子罐，旁小碟仅少量"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 91.7
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 90.797,
+        "xPx": 2381,
+        "yPx": 1307,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2333.6800000000003,
+          1213.5698,
+          2427.92,
+          1291.48
+        ]
+      },
+      "propNote": "装满溢出的豆子罐，旁小碟仅少量"
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "16",
+  "part": "16-2",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w4_seventeen",
+      "word": "seventeen",
+      "ipa": "ˌsevənˈtiːn",
+      "zh": "十七",
+      "objectAnchor": {
+        "xPct": 24.5,
+        "yPct": 81.0,
+        "xPx": 627,
+        "yPx": 1166,
+        "note": "木桩上的石斧（石器）"
+      },
+      "objectTop": {
+        "xPct": 24.5,
+        "yPct": 72
+      },
+      "labelDot": {
+        "xPct": 24.5,
+        "yPct": 71.097,
+        "xPx": 627,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          558.1,
+          929.9,
+          696.3,
+          1007.8
+        ]
+      },
+      "propNote": "木桩上的石斧（石器）"
+    },
+    {
+      "wordId": "w4_eighteen",
+      "word": "eighteen",
+      "ipa": "ˌeɪˈtiːn",
+      "zh": "十八",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 67.5,
+        "xPx": 371,
+        "yPx": 972,
+        "note": "地上的兵器小木架（矛与刀）"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 57.5
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 56.597,
+        "xPx": 371,
+        "yPx": 815,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          309.8,
+          721.1,
+          432.6,
+          799.0
+        ]
+      },
+      "propNote": "地上的兵器小木架（矛与刀）"
+    },
+    {
+      "wordId": "w4_nineteen",
+      "word": "nineteen",
+      "ipa": "ˌnaɪnˈtiːn",
+      "zh": "十九",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 48.5,
+        "xPx": 205,
+        "yPx": 698,
+        "note": "地上的石臼与木杵"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 41
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 40.097,
+        "xPx": 205,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          143.2,
+          483.5,
+          266.4,
+          561.4
+        ]
+      },
+      "propNote": "地上的石臼与木杵"
+    },
+    {
+      "wordId": "w4_twenty",
+      "word": "twenty",
+      "ipa": "ˈtwenti",
+      "zh": "二十",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 33.2,
+        "xPx": 371,
+        "yPx": 478,
+        "note": "小凳上首饰盒里的一对耳饰"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 25.7
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 24.797,
+        "xPx": 371,
+        "yPx": 357,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          319.3,
+          263.2,
+          423.1,
+          341.1
+        ]
+      },
+      "propNote": "小凳上首饰盒里的一对耳饰"
+    },
+    {
+      "wordId": "w4_thirty",
+      "word": "thirty",
+      "ipa": "ˈθɜrti",
+      "zh": "三十",
+      "objectAnchor": {
+        "xPct": 24.2,
+        "yPct": 29.1,
+        "xPx": 620,
+        "yPx": 419,
+        "note": "地上的蓝色三轮车"
+      },
+      "objectTop": {
+        "xPct": 24.2,
+        "yPct": 23.1
+      },
+      "labelDot": {
+        "xPct": 24.2,
+        "yPct": 22.197,
+        "xPx": 620,
+        "yPx": 320,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          572.4,
+          225.7,
+          666.6,
+          303.6
+        ]
+      },
+      "propNote": "地上的蓝色三轮车"
+    },
+    {
+      "wordId": "w4_forty",
+      "word": "forty",
+      "ipa": "ˈfɔrti",
+      "zh": "四十",
+      "objectAnchor": {
+        "xPct": 33.5,
+        "yPct": 29.2,
+        "xPx": 858,
+        "yPx": 420,
+        "note": "小木台上的四个柿子"
+      },
+      "objectTop": {
+        "xPct": 33.5,
+        "yPct": 25.2
+      },
+      "labelDot": {
+        "xPct": 33.5,
+        "yPct": 24.297,
+        "xPx": 858,
+        "yPx": 350,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          810.5,
+          256.0,
+          904.7,
+          333.9
+        ]
+      },
+      "propNote": "小木台上的四个柿子"
+    },
+    {
+      "wordId": "w4_fifty",
+      "word": "fifty",
+      "ipa": "ˈfɪfti",
+      "zh": "五十",
+      "objectAnchor": {
+        "xPct": 41.4,
+        "yPct": 22.7,
+        "xPx": 1060,
+        "yPx": 327,
+        "note": "小木台上的舞狮头"
+      },
+      "objectTop": {
+        "xPct": 41.4,
+        "yPct": 17.7
+      },
+      "labelDot": {
+        "xPct": 41.4,
+        "yPct": 16.797,
+        "xPx": 1060,
+        "yPx": 242,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1012.7,
+          148.0,
+          1107.0,
+          225.9
+        ]
+      },
+      "propNote": "小木台上的舞狮头"
+    },
+    {
+      "wordId": "w4_sixty",
+      "word": "sixty",
+      "ipa": "ˈsɪksti",
+      "zh": "六十",
+      "objectAnchor": {
+        "xPct": 49,
+        "yPct": 22.4,
+        "xPx": 1254,
+        "yPx": 323,
+        "note": "小木台上的榴莲"
+      },
+      "objectTop": {
+        "xPct": 49,
+        "yPct": 17.4
+      },
+      "labelDot": {
+        "xPct": 49.0,
+        "yPct": 16.497,
+        "xPx": 1254,
+        "yPx": 238,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1207.3,
+          143.6,
+          1301.5,
+          221.6
+        ]
+      },
+      "propNote": "小木台上的榴莲"
+    },
+    {
+      "wordId": "w4_seventy",
+      "word": "seventy",
+      "ipa": "ˈsevənti",
+      "zh": "七十",
+      "objectAnchor": {
+        "xPct": 57.2,
+        "yPct": 23.9,
+        "xPx": 1464,
+        "yPx": 344,
+        "note": "小木台上的红漆食盒"
+      },
+      "objectTop": {
+        "xPct": 57.2,
+        "yPct": 17.9
+      },
+      "labelDot": {
+        "xPct": 57.2,
+        "yPct": 16.997,
+        "xPx": 1464,
+        "yPx": 245,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1408.7,
+          150.8,
+          1520.0,
+          228.8
+        ]
+      },
+      "propNote": "小木台上的红漆食盒"
+    },
+    {
+      "wordId": "w4_eighty",
+      "word": "eighty",
+      "ipa": "ˈeɪti",
+      "zh": "八十",
+      "objectAnchor": {
+        "xPct": 63.8,
+        "yPct": 27.1,
+        "xPx": 1633,
+        "yPx": 390,
+        "note": "地上的黄色巴士玩具模型"
+      },
+      "objectTop": {
+        "xPct": 63.8,
+        "yPct": 23.1
+      },
+      "labelDot": {
+        "xPct": 63.8,
+        "yPct": 22.197,
+        "xPx": 1633,
+        "yPx": 320,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1585.4,
+          225.7,
+          1681.2,
+          303.6
+        ]
+      },
+      "propNote": "地上的黄色巴士玩具模型"
+    },
+    {
+      "wordId": "w4_ninety",
+      "word": "ninety",
+      "ipa": "ˈnaɪnti",
+      "zh": "九十",
+      "objectAnchor": {
+        "xPct": 71.1,
+        "yPct": 25.0,
+        "xPx": 1820,
+        "yPx": 360,
+        "note": "小木台上的旧时留声机"
+      },
+      "objectTop": {
+        "xPct": 71.1,
+        "yPct": 17
+      },
+      "labelDot": {
+        "xPct": 71.1,
+        "yPct": 16.097,
+        "xPx": 1820,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1772.0,
+          137.9,
+          1868.3,
+          215.8
+        ]
+      },
+      "propNote": "小木台上的旧时留声机"
+    },
+    {
+      "wordId": "w4_hundred",
+      "word": "hundred",
+      "ipa": "ˈhʌndrəd",
+      "zh": "一百",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 32.4,
+        "xPx": 2022,
+        "yPx": 467,
+        "note": "地上的百宝箱"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 27.4
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 26.497,
+        "xPx": 2022,
+        "yPx": 382,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1963.5,
+          287.6,
+          2081.3,
+          365.6
+        ]
+      },
+      "propNote": "地上的百宝箱"
+    },
+    {
+      "wordId": "w4_thousand",
+      "word": "thousand",
+      "ipa": "ˈθaʊzənd",
+      "zh": "一千",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 26.1,
+        "xPx": 2253,
+        "yPx": 376,
+        "note": "树下的A字木架秋千"
+      },
+      "objectTop": {
+        "xPct": 88,
+        "yPct": 15.6
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 14.697,
+        "xPx": 2253,
+        "yPx": 212,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2188.5,
+          117.7,
+          2317.1,
+          195.6
+        ]
+      },
+      "propNote": "树下的A字木架秋千"
+    },
+    {
+      "wordId": "w4_million",
+      "word": "million",
+      "ipa": "ˈmɪljən",
+      "zh": "一百万",
+      "objectAnchor": {
+        "xPct": 95.7,
+        "yPct": 45.0,
+        "xPx": 2450,
+        "yPx": 648,
+        "note": "木桩上的铜万花筒"
+      },
+      "objectTop": {
+        "xPct": 95.7,
+        "yPct": 38.5
+      },
+      "labelDot": {
+        "xPct": 95.7,
+        "yPct": 37.597,
+        "xPx": 2450,
+        "yPx": 541,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2399.2,
+          447.5,
+          2500.6,
+          525.4
+        ]
+      },
+      "propNote": "木桩上的铜万花筒"
+    },
+    {
+      "wordId": "w4_second",
+      "word": "second",
+      "ipa": "ˈsekənd",
+      "zh": "第二",
+      "objectAnchor": {
+        "xPct": 87.9,
+        "yPct": 57.0,
+        "xPx": 2250,
+        "yPx": 821,
+        "note": "木桩上挂着的银牌"
+      },
+      "objectTop": {
+        "xPct": 87.9,
+        "yPct": 52
+      },
+      "labelDot": {
+        "xPct": 87.9,
+        "yPct": 51.097,
+        "xPx": 2250,
+        "yPx": 736,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2199.0,
+          641.9,
+          2301.5,
+          719.8
+        ]
+      },
+      "propNote": "木桩上挂着的银牌"
+    },
+    {
+      "wordId": "w4_third",
+      "word": "third",
+      "ipa": "θɜrd",
+      "zh": "第三",
+      "objectAnchor": {
+        "xPct": 79.6,
+        "yPct": 70.0,
+        "xPx": 2038,
+        "yPx": 1008,
+        "note": "小木凳上的铜牌"
+      },
+      "objectTop": {
+        "xPct": 79.6,
+        "yPct": 64
+      },
+      "labelDot": {
+        "xPct": 79.6,
+        "yPct": 63.097,
+        "xPx": 2038,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1990.6,
+          814.7,
+          2084.9,
+          892.6
+        ]
+      },
+      "propNote": "小木凳上的铜牌"
+    },
+    {
+      "wordId": "w4_week",
+      "word": "week",
+      "ipa": "wiːk",
+      "zh": "星期；周",
+      "objectAnchor": {
+        "xPct": 70.3,
+        "yPct": 84.0,
+        "xPx": 1800,
+        "yPx": 1210,
+        "note": "木箱上的七格周药盒"
+      },
+      "objectTop": {
+        "xPct": 70.3,
+        "yPct": 77
+      },
+      "labelDot": {
+        "xPct": 70.3,
+        "yPct": 76.097,
+        "xPx": 1800,
+        "yPx": 1096,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1752.6,
+          1001.9,
+          1846.8,
+          1079.8
+        ]
+      },
+      "propNote": "木箱上的七格周药盒"
+    }
+  ]
+}

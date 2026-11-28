@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "22",
+  "part": "22",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w6_office",
+      "word": "office",
+      "ipa": "ˈɔfɪs",
+      "zh": "办公室",
+      "objectAnchor": {
+        "xPct": 4,
+        "yPct": 44.8,
+        "xPx": 102,
+        "yPx": 645,
+        "note": "左前小办公桌上的电脑显示器与键盘"
+      },
+      "objectTop": {
+        "xPct": 4,
+        "yPct": 29.8
+      },
+      "labelDot": {
+        "xPct": 4.0,
+        "yPct": 28.897,
+        "xPx": 102,
+        "yPx": 416,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          55.3,
+          322.2,
+          149.5,
+          400.1
+        ]
+      },
+      "propNote": "左前小办公桌上的电脑显示器与键盘"
+    },
+    {
+      "wordId": "w6_company",
+      "word": "company",
+      "ipa": "ˈkʌmpəni",
+      "zh": "公司",
+      "objectAnchor": {
+        "xPct": 13.8,
+        "yPct": 38.3,
+        "xPx": 353,
+        "yPx": 552,
+        "note": "文件柜上的陶瓷公鸡"
+      },
+      "objectTop": {
+        "xPct": 13.8,
+        "yPct": 32.8
+      },
+      "labelDot": {
+        "xPct": 11.808,
+        "yPct": 31.897,
+        "xPx": 302,
+        "yPx": 459,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          239.8,
+          365.4,
+          364.8,
+          443.3
+        ]
+      },
+      "propNote": "文件柜上的陶瓷公鸡"
+    },
+    {
+      "wordId": "w6_manager",
+      "word": "manager",
+      "ipa": "ˈmænɪdʒər",
+      "zh": "经理",
+      "objectAnchor": {
+        "xPct": 20.5,
+        "yPct": 23.0,
+        "xPx": 525,
+        "yPx": 331,
+        "note": "边柜上的金鲤鱼缸"
+      },
+      "objectTop": {
+        "xPct": 20.5,
+        "yPct": 14
+      },
+      "labelDot": {
+        "xPct": 20.5,
+        "yPct": 13.097,
+        "xPx": 525,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          463.1,
+          94.7,
+          586.5,
+          172.6
+        ]
+      },
+      "propNote": "边柜上的金鲤鱼缸"
+    },
+    {
+      "wordId": "w6_boss",
+      "word": "boss",
+      "ipa": "bɔs",
+      "zh": "老板",
+      "objectAnchor": {
+        "xPct": 34.5,
+        "yPct": 32.5,
+        "xPx": 883,
+        "yPx": 468,
+        "note": "靠墙的黑色老板椅"
+      },
+      "objectTop": {
+        "xPct": 34.5,
+        "yPct": 14
+      },
+      "labelDot": {
+        "xPct": 34.5,
+        "yPct": 13.097,
+        "xPx": 883,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          836.1,
+          94.7,
+          930.3,
+          172.6
+        ]
+      },
+      "propNote": "靠墙的黑色老板椅"
+    },
+    {
+      "wordId": "w6_business",
+      "word": "business",
+      "ipa": "ˈbɪznəs",
+      "zh": "生意；商业",
+      "objectAnchor": {
+        "xPct": 44.6,
+        "yPct": 27.7,
+        "xPx": 1142,
+        "yPx": 399,
+        "note": "矮柜上的金元宝"
+      },
+      "objectTop": {
+        "xPct": 44.6,
+        "yPct": 25.2
+      },
+      "labelDot": {
+        "xPct": 44.6,
+        "yPct": 24.297,
+        "xPx": 1142,
+        "yPx": 350,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1081.8,
+          256.0,
+          1201.7,
+          333.9
+        ]
+      },
+      "propNote": "矮柜上的金元宝"
+    },
+    {
+      "wordId": "w6_interview",
+      "word": "interview",
+      "ipa": "ˈɪntərvjuː",
+      "zh": "面试",
+      "objectAnchor": {
+        "xPct": 51.5,
+        "yPct": 27.3,
+        "xPx": 1318,
+        "yPx": 393,
+        "note": "矮柜上的一碗面条"
+      },
+      "objectTop": {
+        "xPct": 51.5,
+        "yPct": 23.8
+      },
+      "labelDot": {
+        "xPct": 51.5,
+        "yPct": 22.897,
+        "xPx": 1318,
+        "yPx": 330,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1253.7,
+          235.8,
+          1383.1,
+          313.7
+        ]
+      },
+      "propNote": "矮柜上的一碗面条"
+    },
+    {
+      "wordId": "w6_experience",
+      "word": "experience",
+      "ipa": "ɪkˈspɪriəns",
+      "zh": "经验",
+      "objectAnchor": {
+        "xPct": 58.3,
+        "yPct": 28.5,
+        "xPx": 1492,
+        "yPx": 410,
+        "note": "矮柜上的年轮木墩"
+      },
+      "objectTop": {
+        "xPct": 58.3,
+        "yPct": 25.5
+      },
+      "labelDot": {
+        "xPct": 58.3,
+        "yPct": 24.597,
+        "xPx": 1492,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1419.9,
+          260.3,
+          1565.1,
+          338.2
+        ]
+      },
+      "propNote": "矮柜上的年轮木墩"
+    },
+    {
+      "wordId": "w6_salary",
+      "word": "salary",
+      "ipa": "ˈsæləri",
+      "zh": "工资；薪水",
+      "objectAnchor": {
+        "xPct": 65.2,
+        "yPct": 26.4,
+        "xPx": 1669,
+        "yPx": 380,
+        "note": "矮柜上的牛皮纸工资袋与硬币"
+      },
+      "objectTop": {
+        "xPct": 65.2,
+        "yPct": 21.9
+      },
+      "labelDot": {
+        "xPct": 65.2,
+        "yPct": 20.997,
+        "xPx": 1669,
+        "yPx": 302,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1622.0,
+          208.4,
+          1716.2,
+          286.4
+        ]
+      },
+      "propNote": "矮柜上的牛皮纸工资袋与硬币"
+    },
+    {
+      "wordId": "w6_career",
+      "word": "career",
+      "ipa": "kəˈrɪr",
+      "zh": "职业；事业",
+      "objectAnchor": {
+        "xPct": 70,
+        "yPct": 43.8,
+        "xPx": 1792,
+        "yPx": 631,
+        "note": "地上的小木梯"
+      },
+      "objectTop": {
+        "xPct": 70,
+        "yPct": 36.8
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 35.897,
+        "xPx": 1792,
+        "yPx": 517,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1744.1,
+          423.0,
+          1839.9,
+          500.9
+        ]
+      },
+      "propNote": "地上的小木梯"
+    },
+    {
+      "wordId": "w6_meeting",
+      "word": "meeting",
+      "ipa": "ˈmiːtɪŋ",
+      "zh": "会议",
+      "objectAnchor": {
+        "xPct": 74.4,
+        "yPct": 18.8,
+        "xPx": 1905,
+        "yPx": 271,
+        "note": "铁架上层的会议电话"
+      },
+      "objectTop": {
+        "xPct": 74.4,
+        "yPct": 15.8
+      },
+      "labelDot": {
+        "xPct": 74.4,
+        "yPct": 14.897,
+        "xPx": 1905,
+        "yPx": 215,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1846.2,
+          120.6,
+          1963.1,
+          198.5
+        ]
+      },
+      "propNote": "铁架上层的会议电话"
+    },
+    {
+      "wordId": "w6_customer",
+      "word": "customer",
+      "ipa": "ˈkʌstəmər",
+      "zh": "顾客",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 26.9,
+        "xPx": 2022,
+        "yPx": 387,
+        "note": "铁架中层的小红鼓"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 22.4
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 21.497,
+        "xPx": 2022,
+        "yPx": 310,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1958.0,
+          215.6,
+          2086.8,
+          293.6
+        ]
+      },
+      "propNote": "铁架中层的小红鼓"
+    },
+    {
+      "wordId": "w6_service",
+      "word": "service",
+      "ipa": "ˈsɜrvɪs",
+      "zh": "服务",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 33.3,
+        "xPx": 2278,
+        "yPx": 480,
+        "note": "会议桌远端的客服耳麦"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 28.3
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 27.397,
+        "xPx": 2278,
+        "yPx": 395,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2226.7,
+          300.6,
+          2330.1,
+          378.5
+        ]
+      },
+      "propNote": "会议桌远端的客服耳麦"
+    },
+    {
+      "wordId": "w6_factory",
+      "word": "factory",
+      "ipa": "ˈfæktəri",
+      "zh": "工厂",
+      "objectAnchor": {
+        "xPct": 94,
+        "yPct": 48.3,
+        "xPx": 2406,
+        "yPx": 696,
+        "note": "会议桌上的工厂模型"
+      },
+      "objectTop": {
+        "xPct": 94,
+        "yPct": 40.3
+      },
+      "labelDot": {
+        "xPct": 94.0,
+        "yPct": 39.397,
+        "xPx": 2406,
+        "yPx": 567,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2354.2,
+          473.4,
+          2458.6,
+          551.3
+        ]
+      },
+      "propNote": "会议桌上的工厂模型"
+    },
+    {
+      "wordId": "w6_engineer",
+      "word": "engineer",
+      "ipa": "ˌendʒəˈnɪr",
+      "zh": "工程师",
+      "objectAnchor": {
+        "xPct": 78.8,
+        "yPct": 56.7,
+        "xPx": 2017,
+        "yPx": 816,
+        "note": "长凳上图纸上的黄色安全帽"
+      },
+      "objectTop": {
+        "xPct": 78.8,
+        "yPct": 52.2
+      },
+      "labelDot": {
+        "xPct": 78.8,
+        "yPct": 51.297,
+        "xPx": 2017,
+        "yPx": 739,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1955.8,
+          644.8,
+          2078.8,
+          722.7
+        ]
+      },
+      "propNote": "长凳上图纸上的黄色安全帽"
+    },
+    {
+      "wordId": "w6_project",
+      "word": "project",
+      "ipa": "ˈprɑdʒekt",
+      "zh": "项目",
+      "objectAnchor": {
+        "xPct": 74,
+        "yPct": 87.5,
+        "xPx": 1894,
+        "yPx": 1260,
+        "note": "地上的木雕大象"
+      },
+      "objectTop": {
+        "xPct": 74,
+        "yPct": 78
+      },
+      "labelDot": {
+        "xPct": 74.0,
+        "yPct": 77.097,
+        "xPx": 1894,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1840.7,
+          1016.3,
+          1948.1,
+          1094.2
+        ]
+      },
+      "propNote": "地上的木雕大象"
+    }
+  ]
+}

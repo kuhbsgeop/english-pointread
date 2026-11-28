@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "25",
+  "part": "25",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w7_health",
+      "word": "health",
+      "ipa": "helθ",
+      "zh": "健康",
+      "objectAnchor": {
+        "xPct": 19.7,
+        "yPct": 87.5,
+        "xPx": 504,
+        "yPx": 1260,
+        "note": "地上的体重秤"
+      },
+      "objectTop": {
+        "xPct": 19.7,
+        "yPct": 81
+      },
+      "labelDot": {
+        "xPct": 19.7,
+        "yPct": 80.097,
+        "xPx": 504,
+        "yPx": 1153,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          456.0,
+          1059.5,
+          552.6,
+          1137.4
+        ]
+      },
+      "propNote": "地上的体重秤"
+    },
+    {
+      "wordId": "w7_healthy",
+      "word": "healthy",
+      "ipa": "ˈhelθi",
+      "zh": "健康的",
+      "objectAnchor": {
+        "xPct": 19.2,
+        "yPct": 58.5,
+        "xPx": 492,
+        "yPx": 842,
+        "note": "长椅上的绿色蔬菜汁"
+      },
+      "objectTop": {
+        "xPct": 19.2,
+        "yPct": 52.5
+      },
+      "labelDot": {
+        "xPct": 19.2,
+        "yPct": 51.597,
+        "xPx": 492,
+        "yPx": 743,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          437.0,
+          649.1,
+          546.0,
+          727.0
+        ]
+      },
+      "propNote": "长椅上的绿色蔬菜汁"
+    },
+    {
+      "wordId": "w7_exercise",
+      "word": "exercise",
+      "ipa": "ˈeksərˌsaɪz",
+      "zh": "锻炼；运动",
+      "objectAnchor": {
+        "xPct": 7.2,
+        "yPct": 64.3,
+        "xPx": 184,
+        "yPx": 926,
+        "note": "长椅上的一对哑铃"
+      },
+      "objectTop": {
+        "xPct": 7.2,
+        "yPct": 60.8
+      },
+      "labelDot": {
+        "xPct": 7.2,
+        "yPct": 59.897,
+        "xPx": 184,
+        "yPx": 863,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          126.0,
+          768.6,
+          242.6,
+          846.5
+        ]
+      },
+      "propNote": "长椅上的一对哑铃"
+    },
+    {
+      "wordId": "w7_doctor",
+      "word": "doctor",
+      "ipa": "ˈdɑktər",
+      "zh": "医生",
+      "objectAnchor": {
+        "xPct": 9,
+        "yPct": 39.3,
+        "xPx": 230,
+        "yPx": 566,
+        "note": "义诊桌上的听诊器"
+      },
+      "objectTop": {
+        "xPct": 9,
+        "yPct": 37.3
+      },
+      "labelDot": {
+        "xPct": 9.0,
+        "yPct": 36.397,
+        "xPx": 230,
+        "yPx": 524,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          181.7,
+          430.2,
+          279.1,
+          508.1
+        ]
+      },
+      "propNote": "义诊桌上的听诊器"
+    },
+    {
+      "wordId": "w7_medicine",
+      "word": "medicine",
+      "ipa": "ˈmedɪsən",
+      "zh": "药",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 37.6,
+        "xPx": 371,
+        "yPx": 541,
+        "note": "义诊桌上的药瓶与药片"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 34.6
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 33.697,
+        "xPx": 371,
+        "yPx": 485,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          308.6,
+          391.3,
+          433.8,
+          469.2
+        ]
+      },
+      "propNote": "义诊桌上的药瓶与药片"
+    },
+    {
+      "wordId": "w7_sick",
+      "word": "sick",
+      "ipa": "sɪk",
+      "zh": "生病的",
+      "objectAnchor": {
+        "xPct": 24.5,
+        "yPct": 41.1,
+        "xPx": 627,
+        "yPx": 592,
+        "note": "折叠椅上的纸巾盒"
+      },
+      "objectTop": {
+        "xPct": 24.5,
+        "yPct": 37.6
+      },
+      "labelDot": {
+        "xPct": 24.5,
+        "yPct": 36.697,
+        "xPx": 627,
+        "yPx": 528,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          580.1,
+          434.5,
+          674.3,
+          512.4
+        ]
+      },
+      "propNote": "折叠椅上的纸巾盒"
+    },
+    {
+      "wordId": "w7_pain",
+      "word": "pain",
+      "ipa": "peɪn",
+      "zh": "疼痛",
+      "objectAnchor": {
+        "xPct": 30.2,
+        "yPct": 45.1,
+        "xPx": 773,
+        "yPx": 649,
+        "note": "小马扎上的红色热水袋"
+      },
+      "objectTop": {
+        "xPct": 30.2,
+        "yPct": 39.6
+      },
+      "labelDot": {
+        "xPct": 30.2,
+        "yPct": 38.697,
+        "xPx": 773,
+        "yPx": 557,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          726.0,
+          463.3,
+          820.2,
+          541.2
+        ]
+      },
+      "propNote": "小马扎上的红色热水袋"
+    },
+    {
+      "wordId": "w7_diet",
+      "word": "diet",
+      "ipa": "ˈdaɪət",
+      "zh": "饮食",
+      "objectAnchor": {
+        "xPct": 57.6,
+        "yPct": 39.0,
+        "xPx": 1475,
+        "yPx": 562,
+        "note": "野餐桌上的均衡餐盘"
+      },
+      "objectTop": {
+        "xPct": 57.6,
+        "yPct": 36
+      },
+      "labelDot": {
+        "xPct": 57.6,
+        "yPct": 35.097,
+        "xPx": 1475,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1427.4,
+          411.5,
+          1521.7,
+          489.4
+        ]
+      },
+      "propNote": "野餐桌上的均衡餐盘"
+    },
+    {
+      "wordId": "w7_fruit",
+      "word": "fruit",
+      "ipa": "fruːt",
+      "zh": "水果",
+      "objectAnchor": {
+        "xPct": 66,
+        "yPct": 35.0,
+        "xPx": 1690,
+        "yPx": 504,
+        "note": "野餐桌上的一篮水果"
+      },
+      "objectTop": {
+        "xPct": 66,
+        "yPct": 32
+      },
+      "labelDot": {
+        "xPct": 66.0,
+        "yPct": 31.097,
+        "xPx": 1690,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1642.5,
+          353.9,
+          1736.7,
+          431.8
+        ]
+      },
+      "propNote": "野餐桌上的一篮水果"
+    },
+    {
+      "wordId": "w7_vegetable",
+      "word": "vegetable",
+      "ipa": "ˈvedʒtəbəl",
+      "zh": "蔬菜",
+      "objectAnchor": {
+        "xPct": 74.5,
+        "yPct": 41.3,
+        "xPx": 1907,
+        "yPx": 595,
+        "note": "手推车上的一筐蔬菜"
+      },
+      "objectTop": {
+        "xPct": 74.5,
+        "yPct": 34.3
+      },
+      "labelDot": {
+        "xPct": 74.5,
+        "yPct": 33.397,
+        "xPx": 1907,
+        "yPx": 481,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1840.4,
+          387.0,
+          1974.0,
+          464.9
+        ]
+      },
+      "propNote": "手推车上的一筐蔬菜"
+    },
+    {
+      "wordId": "w7_sport",
+      "word": "sport",
+      "ipa": "spɔrt",
+      "zh": "运动",
+      "objectAnchor": {
+        "xPct": 82.3,
+        "yPct": 41.5,
+        "xPx": 2107,
+        "yPx": 598,
+        "note": "靠在围栏边的网球拍与网球"
+      },
+      "objectTop": {
+        "xPct": 82.3,
+        "yPct": 35
+      },
+      "labelDot": {
+        "xPct": 82.3,
+        "yPct": 34.097,
+        "xPx": 2107,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2059.8,
+          397.1,
+          2154.0,
+          475.0
+        ]
+      },
+      "propNote": "靠在围栏边的网球拍与网球"
+    },
+    {
+      "wordId": "w7_rest",
+      "word": "rest",
+      "ipa": "rest",
+      "zh": "休息",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 32.0,
+        "xPx": 2266,
+        "yPx": 461,
+        "note": "两棵树间的条纹吊床"
+      },
+      "objectTop": {
+        "xPct": 88.5,
+        "yPct": 24.5
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 23.597,
+        "xPx": 2266,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2218.5,
+          245.9,
+          2312.7,
+          323.8
+        ]
+      },
+      "propNote": "两棵树间的条纹吊床"
+    },
+    {
+      "wordId": "w7_fresh",
+      "word": "fresh",
+      "ipa": "freʃ",
+      "zh": "新鲜的",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 52.0,
+        "xPx": 2394,
+        "yPx": 749,
+        "note": "石矮墙上一杯清水里的鲜薄荷"
+      },
+      "objectTop": {
+        "xPct": 93.5,
+        "yPct": 45
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 44.097,
+        "xPx": 2394,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2346.5,
+          541.1,
+          2440.7,
+          619.0
+        ]
+      },
+      "propNote": "石矮墙上一杯清水里的鲜薄荷"
+    },
+    {
+      "wordId": "w7_strong",
+      "word": "strong",
+      "ipa": "strɔŋ",
+      "zh": "强壮的",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 64.0,
+        "xPx": 2022,
+        "yPx": 922,
+        "note": "石座上秀肌肉的大力士铜像"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 56.5
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 55.597,
+        "xPx": 2022,
+        "yPx": 801,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1973.8,
+          706.7,
+          2071.0,
+          784.6
+        ]
+      },
+      "propNote": "石座上秀肌肉的大力士铜像"
+    },
+    {
+      "wordId": "w7_weak",
+      "word": "weak",
+      "ipa": "wiːk",
+      "zh": "虚弱的；弱的",
+      "objectAnchor": {
+        "xPct": 70,
+        "yPct": 80.5,
+        "xPx": 1792,
+        "yPx": 1159,
+        "note": "铺地上一盆蔫了的植物"
+      },
+      "objectTop": {
+        "xPct": 70,
+        "yPct": 72
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 71.097,
+        "xPx": 1792,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1739.2,
+          929.9,
+          1844.8,
+          1007.8
+        ]
+      },
+      "propNote": "铺地上一盆蔫了的植物"
+    }
+  ]
+}

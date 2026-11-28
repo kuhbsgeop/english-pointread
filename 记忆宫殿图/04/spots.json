@@ -1,0 +1,508 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "04",
+  "revision": "v3",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "仅预览，未部署。objectAnchor与labelDot分开。",
+  "labelDotStyle": {
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w_good",
+      "word": "good",
+      "ipa": "ɡʊd",
+      "zh": "好的",
+      "objectAnchor": {
+        "xPct": 6.5,
+        "yPct": 80,
+        "xPx": 166,
+        "yPx": 1152,
+        "note": "金奖杯"
+      },
+      "objectTop": {
+        "xPct": 6.5,
+        "yPct": 69
+      },
+      "labelDot": {
+        "xPct": 6.5,
+        "yPct": 68.097,
+        "xPx": 166,
+        "yPx": 981,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          117.0,
+          883.1134999999999,
+          215.8,
+          964.5999999999999
+        ]
+      },
+      "propNote": "金奖杯"
+    },
+    {
+      "wordId": "w_big",
+      "word": "big",
+      "ipa": "bɪɡ",
+      "zh": "大的",
+      "objectAnchor": {
+        "xPct": 8.5,
+        "yPct": 54,
+        "xPx": 218,
+        "yPx": 778,
+        "note": "大圆面包"
+      },
+      "objectTop": {
+        "xPct": 8.5,
+        "yPct": 48.2
+      },
+      "labelDot": {
+        "xPct": 8.5,
+        "yPct": 47.297,
+        "xPx": 218,
+        "yPx": 681,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          168.20000000000002,
+          583.5935000000001,
+          267.0,
+          665.08
+        ]
+      },
+      "propNote": "大圆面包"
+    },
+    {
+      "wordId": "w_small",
+      "word": "small",
+      "ipa": "smɔl",
+      "zh": "小的",
+      "objectAnchor": {
+        "xPct": 18.5,
+        "yPct": 52,
+        "xPx": 474,
+        "yPx": 749,
+        "note": "高脚小碟中的小马卡龙"
+      },
+      "objectTop": {
+        "xPct": 18.5,
+        "yPct": 49.4
+      },
+      "labelDot": {
+        "xPct": 18.5,
+        "yPct": 48.497,
+        "xPx": 474,
+        "yPx": 698,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          424.20000000000005,
+          600.8735,
+          523.0,
+          682.36
+        ]
+      },
+      "propNote": "高脚小碟中的小马卡龙"
+    },
+    {
+      "wordId": "w_hot",
+      "word": "hot",
+      "ipa": "hɑt",
+      "zh": "热的；烫的",
+      "objectAnchor": {
+        "xPct": 20.5,
+        "yPct": 48,
+        "xPx": 525,
+        "yPx": 691,
+        "note": "冒热气铜咖啡壶"
+      },
+      "objectTop": {
+        "xPct": 20.5,
+        "yPct": 35
+      },
+      "labelDot": {
+        "xPct": 20.5,
+        "yPct": 34.097,
+        "xPx": 525,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          475.4,
+          393.5134999999999,
+          574.1999999999999,
+          474.99999999999994
+        ]
+      },
+      "propNote": "冒热气铜咖啡壶"
+    },
+    {
+      "wordId": "w_cold",
+      "word": "cold",
+      "ipa": "koʊld",
+      "zh": "冷的",
+      "objectAnchor": {
+        "xPct": 28.5,
+        "yPct": 45,
+        "xPx": 730,
+        "yPx": 648,
+        "note": "冰桶"
+      },
+      "objectTop": {
+        "xPct": 28.5,
+        "yPct": 39
+      },
+      "labelDot": {
+        "xPct": 28.5,
+        "yPct": 38.097,
+        "xPx": 730,
+        "yPx": 549,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          680.1999999999999,
+          451.11350000000004,
+          778.9999999999999,
+          532.6
+        ]
+      },
+      "propNote": "冰桶"
+    },
+    {
+      "wordId": "w_new",
+      "word": "new",
+      "ipa": "njuː",
+      "zh": "新的",
+      "objectAnchor": {
+        "xPct": 37.5,
+        "yPct": 47,
+        "xPx": 960,
+        "yPx": 677,
+        "note": "包装中的新白杯"
+      },
+      "objectTop": {
+        "xPct": 37.5,
+        "yPct": 41
+      },
+      "labelDot": {
+        "xPct": 37.5,
+        "yPct": 40.097,
+        "xPx": 960,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          910.6,
+          479.9135,
+          1009.4,
+          561.4
+        ]
+      },
+      "propNote": "包装中的新白杯"
+    },
+    {
+      "wordId": "w_happy",
+      "word": "happy",
+      "ipa": "ˈhæpi",
+      "zh": "开心的",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 38.5,
+        "xPx": 1229,
+        "yPx": 554,
+        "note": "后方搁架上开心果碗"
+      },
+      "objectTop": {
+        "xPct": 48,
+        "yPct": 35.3
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 34.397,
+        "xPx": 1229,
+        "yPx": 495,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1179.3999999999999,
+          397.83349999999996,
+          1278.2,
+          479.32
+        ]
+      },
+      "propNote": "后方搁架上开心果碗"
+    },
+    {
+      "wordId": "w_now",
+      "word": "now",
+      "ipa": "naʊ",
+      "zh": "现在",
+      "objectAnchor": {
+        "xPct": 66.3,
+        "yPct": 37,
+        "xPx": 1697,
+        "yPx": 533,
+        "note": "小台钟"
+      },
+      "objectTop": {
+        "xPct": 66.3,
+        "yPct": 33.5
+      },
+      "labelDot": {
+        "xPct": 66.3,
+        "yPct": 32.597,
+        "xPx": 1697,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1647.8799999999997,
+          371.9135,
+          1746.6799999999998,
+          453.40000000000003
+        ]
+      },
+      "propNote": "小台钟"
+    },
+    {
+      "wordId": "w_today",
+      "word": "today",
+      "ipa": "təˈdeɪ",
+      "zh": "今天",
+      "objectAnchor": {
+        "xPct": 74.5,
+        "yPct": 46,
+        "xPx": 1907,
+        "yPx": 662,
+        "note": "金桔"
+      },
+      "objectTop": {
+        "xPct": 74.5,
+        "yPct": 44
+      },
+      "labelDot": {
+        "xPct": 74.5,
+        "yPct": 43.097,
+        "xPx": 1907,
+        "yPx": 621,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1857.8,
+          523.1135,
+          1956.6000000000001,
+          604.6
+        ]
+      },
+      "propNote": "金桔"
+    },
+    {
+      "wordId": "w_very",
+      "word": "very",
+      "ipa": "ˈveri",
+      "zh": "非常",
+      "objectAnchor": {
+        "xPct": 81.6,
+        "yPct": 46,
+        "xPx": 2089,
+        "yPx": 662,
+        "note": "小飞机模型"
+      },
+      "objectTop": {
+        "xPct": 81.6,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 81.6,
+        "yPct": 41.597,
+        "xPx": 2089,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2039.56,
+          501.5135,
+          2138.36,
+          583.0
+        ]
+      },
+      "propNote": "小飞机模型"
+    },
+    {
+      "wordId": "w_hello",
+      "word": "hello",
+      "ipa": "həˈloʊ",
+      "zh": "你好",
+      "objectAnchor": {
+        "xPct": 93.8,
+        "yPct": 48,
+        "xPx": 2401,
+        "yPx": 691,
+        "note": "挥手招财猫"
+      },
+      "objectTop": {
+        "xPct": 93.8,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 93.8,
+        "yPct": 41.597,
+        "xPx": 2401,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2351.8799999999997,
+          501.5135,
+          2450.68,
+          583.0
+        ]
+      },
+      "propNote": "挥手招财猫"
+    },
+    {
+      "wordId": "w_please",
+      "word": "please",
+      "ipa": "pliːz",
+      "zh": "请",
+      "objectAnchor": {
+        "xPct": 87.3,
+        "yPct": 54,
+        "xPx": 2235,
+        "yPx": 778,
+        "note": "青柠"
+      },
+      "objectTop": {
+        "xPct": 87.3,
+        "yPct": 51.3
+      },
+      "labelDot": {
+        "xPct": 87.3,
+        "yPct": 50.397,
+        "xPx": 2235,
+        "yPx": 726,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2184.46359375,
+          628.2335,
+          2285.29640625,
+          709.72
+        ]
+      },
+      "propNote": "青柠"
+    },
+    {
+      "wordId": "w_sorry",
+      "word": "sorry",
+      "ipa": "ˈsɑri",
+      "zh": "对不起",
+      "objectAnchor": {
+        "xPct": 90.5,
+        "yPct": 85,
+        "xPx": 2317,
+        "yPx": 1224,
+        "note": "棋盘右侧白色棋子（棋≈起，仅取起）"
+      },
+      "objectTop": {
+        "xPct": 90.5,
+        "yPct": 78.2
+      },
+      "labelDot": {
+        "xPct": 90.5,
+        "yPct": 77.297,
+        "xPx": 2317,
+        "yPx": 1113,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2267.4,
+          1015.5935,
+          2366.2000000000003,
+          1097.08
+        ]
+      },
+      "propNote": "棋盘右侧白色棋子（棋≈起，仅取起）"
+    },
+    {
+      "wordId": "w_yes",
+      "word": "yes",
+      "ipa": "jes",
+      "zh": "是的；好",
+      "objectAnchor": {
+        "xPct": 97.3,
+        "yPct": 89,
+        "xPx": 2491,
+        "yPx": 1282,
+        "note": "竖拇指摆件"
+      },
+      "objectTop": {
+        "xPct": 97.3,
+        "yPct": 80
+      },
+      "labelDot": {
+        "xPct": 97.3,
+        "yPct": 79.097,
+        "xPx": 2491,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2441.48,
+          1041.5135,
+          2540.28,
+          1123.0
+        ]
+      },
+      "propNote": "竖拇指摆件"
+    }
+  ]
+}

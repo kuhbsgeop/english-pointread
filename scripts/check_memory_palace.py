@@ -22,9 +22,13 @@ DATA = json.loads(raw[raw.index("{"):raw.rstrip().rstrip(";").rindex("}") + 1])
 for name, topic in DATA.items():
     assert 1 <= len(topic["scenes"]) <= 2, name
     for scene in topic["scenes"]:
-        assert (ROOT / scene["bgImage"]).is_file(), scene["bgImage"]
+        for image_key in ("bgImage", "reviewImage"):
+            assert (ROOT / scene[image_key]).is_file(), scene[image_key]
         for h in scene["hotspots"]:
             assert 0 <= h["x"] <= 100 and 0 <= h["y"] <= 100, (scene["id"], h)
+            box = h["card"]
+            assert box["w"] > 0 and box["h"] > 0 and 0 <= box["x"] and box["x"] + box["w"] <= 100
+            assert h["object"]["w"] > 0 and h["object"]["h"] > 0
             assert (ROOT / "assets/audio" / (h["id"] + ".mp3")).is_file(), h["id"]
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -89,6 +93,26 @@ try:
                 dot.click()
                 clips = page.evaluate("window.__clips")
                 assert clips == [first["id"], last["id"]], (name, clips)
+                page.evaluate("window.__clips = []")
+                # The 44px dot (or a sticky tab) can cover the anchor; the object
+                # button's own click still has to play that word, and whatever is
+                # on top at the anchor must belong to the same word.
+                hit = page.evaluate("""(id) => {
+                    const spot = document.querySelector('#topic-palace .palace-spot[data-a="' + id + '"]');
+                    const btn = spot.querySelector('.palace-object');
+                    btn.scrollIntoView({block:'center', inline:'center'});
+                    btn.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+                    const r = btn.getBoundingClientRect();
+                    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+                    const top = document.elementFromPoint(x, y);
+                    const owner = top && top.closest ? top.closest('.palace-spot') : null;
+                    return {played: owner ? owner.dataset.a : null,
+                            inView: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight};
+                }""", first["id"])
+                assert page.evaluate("window.__clips") == [first["id"]], (name, "object")
+                if hit["played"] is not None:
+                    assert hit["played"] == first["id"], (name, hit)
+                assert page.locator("#topic-palace .p-word").count() == 0, name
                 # percentage placement: red dot centre matches x/y of the image box
                 pos = page.evaluate("""(id) => {
                     const spot = document.querySelector('#topic-palace .palace-spot[data-a="' + id + '"]');
@@ -98,6 +122,18 @@ try:
                             ((r.top + r.height / 2) - board.top) / board.height * 100];
                 }""", first["id"])
                 assert abs(pos[0] - first["x"]) < 0.6 and abs(pos[1] - first["y"]) < 0.8, (name, pos, first)
+                box = page.evaluate("""(id) => {
+                    const spot = document.querySelector('#topic-palace .palace-spot[data-a="' + id + '"]');
+                    const board = spot.closest('.palace').getBoundingClientRect();
+                    const r = spot.querySelector('.palace-card').getBoundingClientRect();
+                    return [(r.left - board.left) / board.width * 100,
+                            (r.top - board.top) / board.height * 100,
+                            r.width / board.width * 100,
+                            r.height / board.height * 100];
+                }""", first["id"])
+                want = first["card"]
+                assert abs(box[0] - want["x"]) < 0.8 and abs(box[1] - want["y"]) < 0.8, (name, box, want)
+                assert abs(box[2] - want["w"]) < 0.8 and abs(box[3] - want["h"]) < 0.8, (name, box, want)
                 # every card hugs its dot (short connector) and stays inside the picture
                 tight = page.evaluate("""() => [...document.querySelectorAll('#topic-palace .palace')].flatMap(board => {
                     const b = board.getBoundingClientRect();
@@ -130,16 +166,15 @@ try:
                         if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) out.push(cs[i][0] + '/' + cs[j][0]); } });
                     return out; }""")
                 print(f"  {name} @{width}px: overlapping card pairs = {overlaps} {pairs}")
-                # card legibility: word text >= 12px
-                fs = page.evaluate("""() => parseFloat(getComputedStyle(document.querySelector('#topic-palace .palace-card .p-word')).fontSize)""")
-                assert fs >= 12, (name, fs)
-                # clockwise chain
+                # frozen picture carries the letters; hits stay transparent
+                assert page.locator("#topic-palace .palace-card .p-word").count() == 0
                 page.locator("#topic-palace-once").click()
                 chain = page.evaluate("window.__chain")
                 assert chain["ids"] == [h["id"] for h in spots] and chain["n"] == len(spots) and not chain["loop"], chain
+                assert chain["gap"] == 1500, chain
                 assert "停止" in page.locator("#topic-palace-once").inner_text()
                 page.locator("#topic-palace-once").click()
-                assert "顺时针连读" in page.locator("#topic-palace-once").inner_text()
+                assert "顺序连读" in page.locator("#topic-palace-once").inner_text()
                 page.locator("#topic-palace-loop").click()
                 assert page.evaluate("window.__chain.loop") is True
                 page.locator("#topic-palace-loop").click()
@@ -148,7 +183,11 @@ try:
                 page.wait_for_timeout(350)
                 assert page.evaluate("document.getElementById('topic-palace').classList.contains('hide-cards')")
                 assert page.locator("#topic-palace .palace-card").first.evaluate("e => getComputedStyle(e).opacity") == "0"
+                assert "_bg.webp" in page.locator("#topic-palace .palace-bg").first.get_attribute("src")
+                assert page.locator("#topic-palace .palace-dot").first.evaluate(
+                    "e => getComputedStyle(e, '::before').opacity") == "1"
                 page.locator("#topic-palace-hide").uncheck()
+                assert "_review.webp" in page.locator("#topic-palace .palace-bg").first.get_attribute("src")
             # topics without palace data are unchanged
             no_palace = page.evaluate("""(names) => TOPIC_RECORDS.filter(t => names.indexOf(t.group.name) < 0)
                 .map(t => t.group.name)""", list(DATA))

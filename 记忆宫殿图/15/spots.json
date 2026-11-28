@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "15",
+  "part": "15",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w4_face",
+      "word": "face",
+      "ipa": "feɪs",
+      "zh": "脸",
+      "objectAnchor": {
+        "xPct": 20.5,
+        "yPct": 79.0,
+        "xPx": 525,
+        "yPx": 1138,
+        "note": "木箱上的石膏脸部像"
+      },
+      "objectTop": {
+        "xPct": 20.5,
+        "yPct": 70
+      },
+      "labelDot": {
+        "xPct": 20.5,
+        "yPct": 69.097,
+        "xPx": 525,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          477.7,
+          901.1,
+          571.9,
+          979.0
+        ]
+      },
+      "propNote": "木箱上的石膏脸部像"
+    },
+    {
+      "wordId": "w4_arm",
+      "word": "arm",
+      "ipa": "ɑrm",
+      "zh": "手臂",
+      "objectAnchor": {
+        "xPct": 8.8,
+        "yPct": 53.0,
+        "xPx": 225,
+        "yPx": 763,
+        "note": "圆木凳上的石膏手臂（前臂）像"
+      },
+      "objectTop": {
+        "xPct": 8.8,
+        "yPct": 50
+      },
+      "labelDot": {
+        "xPct": 8.8,
+        "yPct": 49.097,
+        "xPx": 225,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          178.2,
+          613.1,
+          272.4,
+          691.0
+        ]
+      },
+      "propNote": "圆木凳上的石膏手臂（前臂）像"
+    },
+    {
+      "wordId": "w4_leg",
+      "word": "leg",
+      "ipa": "leɡ",
+      "zh": "腿",
+      "objectAnchor": {
+        "xPct": 12.5,
+        "yPct": 37.0,
+        "xPx": 320,
+        "yPx": 533,
+        "note": "矮木台上的石膏小腿像"
+      },
+      "objectTop": {
+        "xPct": 12.5,
+        "yPct": 28
+      },
+      "labelDot": {
+        "xPct": 12.5,
+        "yPct": 27.097,
+        "xPx": 320,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          272.9,
+          296.3,
+          367.1,
+          374.2
+        ]
+      },
+      "propNote": "矮木台上的石膏小腿像"
+    },
+    {
+      "wordId": "w4_foot",
+      "word": "foot",
+      "ipa": "fʊt",
+      "zh": "脚",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 26.5,
+        "xPx": 563,
+        "yPx": 382,
+        "note": "木台上的石膏脚像"
+      },
+      "objectTop": {
+        "xPct": 22,
+        "yPct": 22.5
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 21.597,
+        "xPx": 563,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          516.1,
+          217.1,
+          610.3,
+          295.0
+        ]
+      },
+      "propNote": "木台上的石膏脚像"
+    },
+    {
+      "wordId": "w4_tooth",
+      "word": "tooth",
+      "ipa": "tuːθ",
+      "zh": "牙齿",
+      "objectAnchor": {
+        "xPct": 31.5,
+        "yPct": 18.5,
+        "xPx": 806,
+        "yPx": 266,
+        "note": "木台上的大号牙齿模型"
+      },
+      "objectTop": {
+        "xPct": 31.5,
+        "yPct": 11
+      },
+      "labelDot": {
+        "xPct": 31.5,
+        "yPct": 10.097,
+        "xPx": 806,
+        "yPx": 145,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          759.3,
+          51.5,
+          853.5,
+          129.4
+        ]
+      },
+      "propNote": "木台上的大号牙齿模型"
+    },
+    {
+      "wordId": "w4_hair",
+      "word": "hair",
+      "ipa": "her",
+      "zh": "头发",
+      "objectAnchor": {
+        "xPct": 41.5,
+        "yPct": 18.0,
+        "xPx": 1062,
+        "yPx": 259,
+        "note": "木架上的长假发"
+      },
+      "objectTop": {
+        "xPct": 41.5,
+        "yPct": 10.5
+      },
+      "labelDot": {
+        "xPct": 41.5,
+        "yPct": 9.597,
+        "xPx": 1062,
+        "yPx": 138,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1015.3,
+          44.3,
+          1109.5,
+          122.2
+        ]
+      },
+      "propNote": "木架上的长假发"
+    },
+    {
+      "wordId": "w4_ear",
+      "word": "ear",
+      "ipa": "ɪr",
+      "zh": "耳朵",
+      "objectAnchor": {
+        "xPct": 50,
+        "yPct": 17.5,
+        "xPx": 1280,
+        "yPx": 252,
+        "note": "工作台上的石膏耳朵"
+      },
+      "objectTop": {
+        "xPct": 50,
+        "yPct": 13.5
+      },
+      "labelDot": {
+        "xPct": 50.0,
+        "yPct": 12.597,
+        "xPx": 1280,
+        "yPx": 181,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1232.9,
+          87.5,
+          1327.1,
+          165.4
+        ]
+      },
+      "propNote": "工作台上的石膏耳朵"
+    },
+    {
+      "wordId": "w4_nose",
+      "word": "nose",
+      "ipa": "noʊz",
+      "zh": "鼻子",
+      "objectAnchor": {
+        "xPct": 57,
+        "yPct": 18.5,
+        "xPx": 1459,
+        "yPx": 266,
+        "note": "工作台上的石膏鼻子"
+      },
+      "objectTop": {
+        "xPct": 57,
+        "yPct": 15
+      },
+      "labelDot": {
+        "xPct": 57.0,
+        "yPct": 14.097,
+        "xPx": 1459,
+        "yPx": 203,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1412.1,
+          109.1,
+          1506.3,
+          187.0
+        ]
+      },
+      "propNote": "工作台上的石膏鼻子"
+    },
+    {
+      "wordId": "w4_mouth",
+      "word": "mouth",
+      "ipa": "maʊθ",
+      "zh": "嘴",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 22.5,
+        "xPx": 1664,
+        "yPx": 324,
+        "note": "工作台上的石膏嘴唇"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 19
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 18.097,
+        "xPx": 1664,
+        "yPx": 261,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1614.7,
+          166.7,
+          1713.3,
+          244.6
+        ]
+      },
+      "propNote": "工作台上的石膏嘴唇"
+    },
+    {
+      "wordId": "w4_park",
+      "word": "park",
+      "ipa": "pɑrk",
+      "zh": "公园",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 23.0,
+        "xPx": 1946,
+        "yPx": 331,
+        "note": "模型桌上的公园微缩模型"
+      },
+      "objectTop": {
+        "xPct": 76,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 15.597,
+        "xPx": 1946,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1898.5,
+          130.7,
+          1992.7,
+          208.6
+        ]
+      },
+      "propNote": "模型桌上的公园微缩模型"
+    },
+    {
+      "wordId": "w4_bank",
+      "word": "bank",
+      "ipa": "bæŋk",
+      "zh": "银行",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 27.0,
+        "xPx": 2278,
+        "yPx": 389,
+        "note": "模型桌上的柱廊银行模型（金币徽）"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 18
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 17.097,
+        "xPx": 2278,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2231.3,
+          152.3,
+          2325.5,
+          230.2
+        ]
+      },
+      "propNote": "模型桌上的柱廊银行模型（金币徽）"
+    },
+    {
+      "wordId": "w4_hotel",
+      "word": "hotel",
+      "ipa": "hoʊˈtel",
+      "zh": "酒店",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 45.5,
+        "xPx": 2381,
+        "yPx": 655,
+        "note": "模型桌上的酒店高楼模型与行李车"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 34.5
+      },
+      "labelDot": {
+        "xPct": 95.266,
+        "yPct": 33.597,
+        "xPx": 2439,
+        "yPx": 484,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2391.7,
+          389.9,
+          2485.9,
+          467.8
+        ]
+      },
+      "propNote": "模型桌上的酒店高楼模型与行李车"
+    },
+    {
+      "wordId": "w4_station",
+      "word": "station",
+      "ipa": "ˈsteɪʃən",
+      "zh": "车站",
+      "objectAnchor": {
+        "xPct": 80.5,
+        "yPct": 51.0,
+        "xPx": 2061,
+        "yPx": 734,
+        "note": "模型桌上的火车站模型"
+      },
+      "objectTop": {
+        "xPct": 80.5,
+        "yPct": 45
+      },
+      "labelDot": {
+        "xPct": 80.5,
+        "yPct": 44.097,
+        "xPx": 2061,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2009.1,
+          541.1,
+          2112.5,
+          619.0
+        ]
+      },
+      "propNote": "模型桌上的火车站模型"
+    },
+    {
+      "wordId": "w4_hospital",
+      "word": "hospital",
+      "ipa": "ˈhɑspɪtəl",
+      "zh": "医院",
+      "objectAnchor": {
+        "xPct": 70.8,
+        "yPct": 70.2,
+        "xPx": 1812,
+        "yPx": 1011,
+        "note": "地板上的医院模型底台（红十字、救护车）"
+      },
+      "objectTop": {
+        "xPct": 70.8,
+        "yPct": 62.2
+      },
+      "labelDot": {
+        "xPct": 70.8,
+        "yPct": 61.297,
+        "xPx": 1812,
+        "yPx": 883,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1755.5,
+          788.8,
+          1869.4,
+          866.7
+        ]
+      },
+      "propNote": "地板上的医院模型底台（红十字、救护车）"
+    },
+    {
+      "wordId": "w4_market",
+      "word": "market",
+      "ipa": "ˈmɑrkɪt",
+      "zh": "市场",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 88.4,
+        "xPx": 1562,
+        "yPx": 1273,
+        "note": "地板木台上的市场摊位微缩模型"
+      },
+      "objectTop": {
+        "xPct": 61,
+        "yPct": 80.4
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 79.497,
+        "xPx": 1562,
+        "yPx": 1145,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1508.5,
+          1050.8,
+          1614.7,
+          1128.8
+        ]
+      },
+      "propNote": "地板木台上的市场摊位微缩模型"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import json
+exec(open('prompts.py').read().split('P={')[0])
+C="Positions are given as (percent from the left, percent from the top) of the object's centre; keep them closely. "
+P={
+'36':"Scene: inside a big red wooden farm barn on a sunny morning, camera at standing height inside the barn looking toward the wide-open back doors with a sunlit green field and blue sky outside. Weathered red plank walls and beams, sunbeams, a straw-covered floor whose whole middle and bottom-centre is completely empty, hay bales, wooden barrels, feed buckets, crates, an old wheelbarrow. EVERY listed object sits on the floor or on a low support below waist height; NOTHING hangs on the walls, the walls are bare planks. The near foreground holds only object 1 on the left and object 15 on the right. No counter or long table. "+C+
+"LEFT, along the left wall from near to far, each next one further away and higher in the picture: 1 a planner board with coloured magnets in a blank grid leaning against a hay bale at (8, 80); 2 a blank tent-shaped desk calendar without numbers standing on top of that hay bale at (10, 60); 3 a seven-compartment pill organiser on top of a wooden barrel further back at (16, 47); 4 a fresh brown egg in a small straw nest on top of a stack of two hay bales against the far left wall at (23, 38). "
+"BACK, near the open doors from left to right, all at about the same distance in one row: 5 a kitchen timer on an upturned feed bucket at (31, 39); 6 a snail on the rim of a wooden bucket at (38, 40); 7 a rooster standing on a hay bale at (45, 37); 8 a row of five small seedling pots from tiny sprout to tall plant on a plank on two crates at (54, 39); 9 a small children's football goal with a ball on the straw just right of the doorway at (63, 41); 10 a small wooden step stool at (71, 41); 11 a yellow spirit level lying on top of a wooden barrel at (79, 40). "
+"RIGHT, along the right wall from far to near, each next one closer and lower in the picture: 12 a round alarm clock without numbers on a wooden crate at (88, 47); 13 a crescent-moon shaped lamp on a low wooden bench at (91, 60); 14 a tree-stump slice showing growth rings standing on the straw at (86, 74); 15 a bowl of dried dates in the old wheelbarrow at (72, 86)."}
+J={k:HEAD+v+TAIL for k,v in P.items()}
+json.dump(J,open('prompts/prompts_gen5.json','w'),ensure_ascii=False,indent=1)
+for k,v in J.items():open(f'prompts/{k}_prompt_gen5.txt','w').write(v)
+print(J['36'])

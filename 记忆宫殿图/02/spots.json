@@ -1,0 +1,718 @@
+{
+  "version": "natural-arc-mixed-supports",
+  "topic": "02",
+  "revision": "v4",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w_is",
+      "word": "is",
+      "ipa": "ɪz",
+      "zh": "是",
+      "objectAnchor": {
+        "xPct": 18.4,
+        "yPct": 88.5,
+        "xPx": 471,
+        "yPx": 1274,
+        "note": "木托盘上的一碟柿饼"
+      },
+      "objectTop": {
+        "xPct": 18,
+        "yPct": 83.85
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 82.947,
+        "xPx": 461,
+        "yPx": 1194,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          415.19999999999993,
+          1102.9139999999998,
+          506.4,
+          1178.4399999999998
+        ]
+      },
+      "propNote": "木托盘上的一碟柿饼"
+    },
+    {
+      "wordId": "w_have",
+      "word": "have",
+      "ipa": "hæv",
+      "zh": "有",
+      "objectAnchor": {
+        "xPct": 6.8,
+        "yPct": 73,
+        "xPx": 174,
+        "yPx": 1051,
+        "note": "短木桶上的两瓶透明食用油"
+      },
+      "objectTop": {
+        "xPct": 6.8,
+        "yPct": 66.85
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 65.947,
+        "xPx": 205,
+        "yPx": 950,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          159.20000000000002,
+          858.114,
+          250.4,
+          933.64
+        ]
+      },
+      "propNote": "短木桶上的两瓶透明食用油"
+    },
+    {
+      "wordId": "w_do",
+      "word": "do",
+      "ipa": "duː",
+      "zh": "做",
+      "objectAnchor": {
+        "xPct": 5.2,
+        "yPct": 51,
+        "xPx": 133,
+        "yPx": 734,
+        "note": "针线箱上的绣绷与针线活"
+      },
+      "objectTop": {
+        "xPct": 5.2,
+        "yPct": 46.550000000000004
+      },
+      "labelDot": {
+        "xPct": 7.5,
+        "yPct": 45.647,
+        "xPx": 192,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          146.4,
+          565.7940000000001,
+          237.6,
+          641.32
+        ]
+      },
+      "propNote": "针线箱上的绣绷与针线活"
+    },
+    {
+      "wordId": "w_go",
+      "word": "go",
+      "ipa": "ɡoʊ",
+      "zh": "去",
+      "objectAnchor": {
+        "xPct": 14,
+        "yPct": 40,
+        "xPx": 358,
+        "yPx": 576,
+        "note": "去旅行用的小旅行箱"
+      },
+      "objectTop": {
+        "xPct": 14,
+        "yPct": 34.550000000000004
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 33.647,
+        "xPx": 358,
+        "yPx": 485,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          312.8,
+          392.994,
+          404.00000000000006,
+          468.52000000000004
+        ]
+      },
+      "propNote": "去旅行用的小旅行箱"
+    },
+    {
+      "wordId": "w_come",
+      "word": "come",
+      "ipa": "kʌm",
+      "zh": "来",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 28.5,
+        "xPx": 563,
+        "yPx": 410,
+        "note": "进门迎客的门垫"
+      },
+      "objectTop": {
+        "xPct": 22,
+        "yPct": 26.35
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 25.447,
+        "xPx": 563,
+        "yPx": 366,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          517.6,
+          274.914,
+          608.8000000000001,
+          350.44
+        ]
+      },
+      "propNote": "进门迎客的门垫"
+    },
+    {
+      "wordId": "w_get",
+      "word": "get",
+      "ipa": "ɡet",
+      "zh": "得到；拿到",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 25,
+        "xPx": 768,
+        "yPx": 360,
+        "note": "布包裹"
+      },
+      "objectTop": {
+        "xPct": 30,
+        "yPct": 21.650000000000002
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 20.747,
+        "xPx": 768,
+        "yPx": 299,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          722.4,
+          207.23400000000004,
+          813.6,
+          282.76000000000005
+        ]
+      },
+      "propNote": "布包裹"
+    },
+    {
+      "wordId": "w_make",
+      "word": "make",
+      "ipa": "meɪk",
+      "zh": "做；制作",
+      "objectAnchor": {
+        "xPct": 38,
+        "yPct": 21,
+        "xPx": 973,
+        "yPx": 302,
+        "note": "正在包饺子的木案板"
+      },
+      "objectTop": {
+        "xPct": 38,
+        "yPct": 18.05
+      },
+      "labelDot": {
+        "xPct": 38.0,
+        "yPct": 17.147,
+        "xPx": 973,
+        "yPx": 247,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          927.1999999999999,
+          155.394,
+          1018.4,
+          230.92000000000002
+        ]
+      },
+      "propNote": "正在包饺子的木案板"
+    },
+    {
+      "wordId": "w_see",
+      "word": "see",
+      "ipa": "siː",
+      "zh": "看见",
+      "objectAnchor": {
+        "xPct": 46,
+        "yPct": 17,
+        "xPx": 1178,
+        "yPx": 245,
+        "note": "木凳上的眼镜"
+      },
+      "objectTop": {
+        "xPct": 46,
+        "yPct": 15.549999999999999
+      },
+      "labelDot": {
+        "xPct": 46.0,
+        "yPct": 14.647,
+        "xPx": 1178,
+        "yPx": 211,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1132.0000000000002,
+          119.39399999999999,
+          1223.2,
+          194.92
+        ]
+      },
+      "propNote": "木凳上的眼镜"
+    },
+    {
+      "wordId": "w_know",
+      "word": "know",
+      "ipa": "noʊ",
+      "zh": "知道；认识",
+      "objectAnchor": {
+        "xPct": 54,
+        "yPct": 18,
+        "xPx": 1382,
+        "yPx": 259,
+        "note": "短木段上的知了（蝉）"
+      },
+      "objectTop": {
+        "xPct": 54,
+        "yPct": 15.049999999999999
+      },
+      "labelDot": {
+        "xPct": 54.0,
+        "yPct": 14.147,
+        "xPx": 1382,
+        "yPx": 204,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1336.8000000000002,
+          112.194,
+          1428.0,
+          187.72
+        ]
+      },
+      "propNote": "短木段上的知了（蝉）"
+    },
+    {
+      "wordId": "w_want",
+      "word": "want",
+      "ipa": "wɑnt",
+      "zh": "想要",
+      "objectAnchor": {
+        "xPct": 62,
+        "yPct": 20.5,
+        "xPx": 1587,
+        "yPx": 295,
+        "note": "低石座上的木雕象"
+      },
+      "objectTop": {
+        "xPct": 62,
+        "yPct": 17.05
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 16.147,
+        "xPx": 1587,
+        "yPx": 233,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1541.6000000000001,
+          140.99400000000003,
+          1632.8,
+          216.52
+        ]
+      },
+      "propNote": "低石座上的木雕象"
+    },
+    {
+      "wordId": "w_like",
+      "word": "like",
+      "ipa": "laɪk",
+      "zh": "喜欢",
+      "objectAnchor": {
+        "xPct": 70,
+        "yPct": 23.5,
+        "xPx": 1792,
+        "yPx": 338,
+        "note": "树桩上的黑白喜鹊摆件"
+      },
+      "objectTop": {
+        "xPct": 70,
+        "yPct": 21.05
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 20.147,
+        "xPx": 1792,
+        "yPx": 290,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1746.4,
+          198.594,
+          1837.6,
+          274.12
+        ]
+      },
+      "propNote": "树桩上的黑白喜鹊摆件"
+    },
+    {
+      "wordId": "w_need",
+      "word": "need",
+      "ipa": "niːd",
+      "zh": "需要",
+      "objectAnchor": {
+        "xPct": 77,
+        "yPct": 31.5,
+        "xPx": 1971,
+        "yPx": 454,
+        "note": "盛白米的高提篮"
+      },
+      "objectTop": {
+        "xPct": 77,
+        "yPct": 26.150000000000002
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 25.247,
+        "xPx": 1971,
+        "yPx": 364,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1925.6000000000001,
+          272.034,
+          2016.8,
+          347.56
+        ]
+      },
+      "propNote": "盛白米的高提篮"
+    },
+    {
+      "wordId": "w_work",
+      "word": "work",
+      "ipa": "wɜrk",
+      "zh": "工作",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 35,
+        "xPx": 2125,
+        "yPx": 504,
+        "note": "木工工作台和刨子木屑"
+      },
+      "objectTop": {
+        "xPct": 83,
+        "yPct": 32.65
+      },
+      "labelDot": {
+        "xPct": 83.0,
+        "yPct": 31.747,
+        "xPx": 2125,
+        "yPx": 457,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2079.2,
+          365.634,
+          2170.3999999999996,
+          441.16
+        ]
+      },
+      "propNote": "木工工作台和刨子木屑"
+    },
+    {
+      "wordId": "w_live",
+      "word": "live",
+      "ipa": "lɪv",
+      "zh": "住；生活",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 41.5,
+        "xPx": 2278,
+        "yPx": 598,
+        "note": "地上的短横竹筒"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 39.514
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 38.611,
+        "xPx": 2278,
+        "yPx": 556,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2234.32,
+          466.85980000000006,
+          2322.48,
+          540.0016
+        ]
+      },
+      "propNote": "地上的短横竹筒"
+    },
+    {
+      "wordId": "w_eat",
+      "word": "eat",
+      "ipa": "iːt",
+      "zh": "吃",
+      "objectAnchor": {
+        "xPct": 94,
+        "yPct": 51.6,
+        "xPx": 2406,
+        "yPx": 743,
+        "note": "地上的面条碗"
+      },
+      "objectTop": {
+        "xPct": 94,
+        "yPct": 49.028
+      },
+      "labelDot": {
+        "xPct": 94.0,
+        "yPct": 48.125,
+        "xPx": 2406,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2362.3199999999997,
+          603.8614,
+          2450.4799999999996,
+          677.0032
+        ]
+      },
+      "propNote": "地上的面条碗"
+    },
+    {
+      "wordId": "w_drink",
+      "word": "drink",
+      "ipa": "drɪŋk",
+      "zh": "喝",
+      "objectAnchor": {
+        "xPct": 95.7,
+        "yPct": 63.5,
+        "xPx": 2450,
+        "yPx": 914,
+        "note": "地上的小茶壶与茶杯"
+      },
+      "objectTop": {
+        "xPct": 95.4,
+        "yPct": 61.042
+      },
+      "labelDot": {
+        "xPct": 95.4,
+        "yPct": 60.139,
+        "xPx": 2442,
+        "yPx": 866,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2398.1600000000003,
+          776.8629999999999,
+          2486.32,
+          850.0047999999999
+        ]
+      },
+      "propNote": "地上的小茶壶与茶杯"
+    },
+    {
+      "wordId": "w_buy",
+      "word": "buy",
+      "ipa": "baɪ",
+      "zh": "买",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 75.5,
+        "xPx": 2458,
+        "yPx": 1087,
+        "note": "装纸钞的浅购物篮"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 73.056
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 72.153,
+        "xPx": 2458,
+        "yPx": 1039,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2413.52,
+          949.8646,
+          2501.68,
+          1023.0064
+        ]
+      },
+      "propNote": "装纸钞的浅购物篮"
+    },
+    {
+      "wordId": "w_help",
+      "word": "help",
+      "ipa": "help",
+      "zh": "帮助",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 85.1,
+        "xPx": 2342,
+        "yPx": 1225,
+        "note": "落地矮木梯凳"
+      },
+      "objectTop": {
+        "xPct": 91.5,
+        "yPct": 84.097
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 83.194,
+        "xPx": 2342,
+        "yPx": 1198,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2298.32,
+          1108.8549999999998,
+          2386.48,
+          1181.9968
+        ]
+      },
+      "propNote": "落地矮木梯凳"
+    },
+    {
+      "wordId": "w_say",
+      "word": "say",
+      "ipa": "seɪ",
+      "zh": "说",
+      "objectAnchor": {
+        "xPct": 86,
+        "yPct": 94.2,
+        "xPx": 2202,
+        "yPx": 1356,
+        "note": "落地绿鹦鹉摆件"
+      },
+      "objectTop": {
+        "xPct": 86.5,
+        "yPct": 92.014
+      },
+      "labelDot": {
+        "xPct": 86.5,
+        "yPct": 91.111,
+        "xPx": 2214,
+        "yPx": 1312,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2170.32,
+          1222.8598,
+          2258.48,
+          1296.0016
+        ]
+      },
+      "propNote": "落地绿鹦鹉摆件"
+    },
+    {
+      "wordId": "w_fix",
+      "word": "fix",
+      "ipa": "fɪks",
+      "zh": "修理",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 97.2,
+        "xPx": 2099,
+        "yPx": 1400,
+        "note": "地上的低工具盒与扳手"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 95.139
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 94.236,
+        "xPx": 2099,
+        "yPx": 1357,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2055.12,
+          1267.8598,
+          2143.2799999999997,
+          1341.0016
+        ]
+      },
+      "propNote": "地上的低工具盒与扳手"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "17",
+  "part": "17",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w5_up",
+      "word": "up",
+      "ipa": "ʌp",
+      "zh": "向上",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 68.0,
+        "xPx": 550,
+        "yPx": 979,
+        "note": "系在石头上向上飘的红气球"
+      },
+      "objectTop": {
+        "xPct": 21.5,
+        "yPct": 63
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 62.097,
+        "xPx": 550,
+        "yPx": 894,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          503.3,
+          800.3,
+          597.5,
+          878.2
+        ]
+      },
+      "propNote": "系在石头上向上飘的红气球"
+    },
+    {
+      "wordId": "w5_down",
+      "word": "down",
+      "ipa": "daʊn",
+      "zh": "向下",
+      "objectAnchor": {
+        "xPct": 12,
+        "yPct": 60.0,
+        "xPx": 307,
+        "yPx": 864,
+        "note": "冷藏箱上的沙漏（沙往下流）"
+      },
+      "objectTop": {
+        "xPct": 12,
+        "yPct": 49
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 48.097,
+        "xPx": 307,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          260.1,
+          598.7,
+          354.3,
+          676.6
+        ]
+      },
+      "propNote": "冷藏箱上的沙漏（沙往下流）"
+    },
+    {
+      "wordId": "w5_left",
+      "word": "left",
+      "ipa": "left",
+      "zh": "左边",
+      "objectAnchor": {
+        "xPct": 14.5,
+        "yPct": 30.5,
+        "xPx": 371,
+        "yPx": 439,
+        "note": "指向左的木路标（无文字）"
+      },
+      "objectTop": {
+        "xPct": 14.5,
+        "yPct": 21.5
+      },
+      "labelDot": {
+        "xPct": 14.5,
+        "yPct": 20.597,
+        "xPx": 371,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          324.1,
+          202.7,
+          418.3,
+          280.6
+        ]
+      },
+      "propNote": "指向左的木路标（无文字）"
+    },
+    {
+      "wordId": "w5_straight",
+      "word": "straight",
+      "ipa": "streɪt",
+      "zh": "直；往直",
+      "objectAnchor": {
+        "xPct": 25,
+        "yPct": 30.5,
+        "xPx": 640,
+        "yPx": 439,
+        "note": "折叠凳上的直尺"
+      },
+      "objectTop": {
+        "xPct": 25,
+        "yPct": 23
+      },
+      "labelDot": {
+        "xPct": 25.0,
+        "yPct": 22.097,
+        "xPx": 640,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          583.6,
+          224.3,
+          696.4,
+          302.2
+        ]
+      },
+      "propNote": "折叠凳上的直尺"
+    },
+    {
+      "wordId": "w5_near",
+      "word": "near",
+      "ipa": "nɪr",
+      "zh": "近的",
+      "objectAnchor": {
+        "xPct": 35.5,
+        "yPct": 24.5,
+        "xPx": 909,
+        "yPx": 353,
+        "note": "露营椅上的近视眼镜"
+      },
+      "objectTop": {
+        "xPct": 35.5,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 35.5,
+        "yPct": 15.597,
+        "xPx": 909,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          861.7,
+          130.7,
+          955.9,
+          208.6
+        ]
+      },
+      "propNote": "露营椅上的近视眼镜"
+    },
+    {
+      "wordId": "w5_far",
+      "word": "far",
+      "ipa": "fɑr",
+      "zh": "远的",
+      "objectAnchor": {
+        "xPct": 43.5,
+        "yPct": 23.5,
+        "xPx": 1114,
+        "yPx": 338,
+        "note": "三脚架上的望远镜"
+      },
+      "objectTop": {
+        "xPct": 43.5,
+        "yPct": 15.5
+      },
+      "labelDot": {
+        "xPct": 43.5,
+        "yPct": 14.597,
+        "xPx": 1114,
+        "yPx": 210,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1066.5,
+          116.3,
+          1160.7,
+          194.2
+        ]
+      },
+      "propNote": "三脚架上的望远镜"
+    },
+    {
+      "wordId": "w5_inside",
+      "word": "inside",
+      "ipa": "ɪnˈsaɪd",
+      "zh": "在里面",
+      "objectAnchor": {
+        "xPct": 54,
+        "yPct": 21.5,
+        "xPx": 1382,
+        "yPx": 310,
+        "note": "帐篷里亮着的提灯"
+      },
+      "objectTop": {
+        "xPct": 54,
+        "yPct": 13
+      },
+      "labelDot": {
+        "xPct": 54.0,
+        "yPct": 12.097,
+        "xPx": 1382,
+        "yPx": 174,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1335.3,
+          80.3,
+          1429.5,
+          158.2
+        ]
+      },
+      "propNote": "帐篷里亮着的提灯"
+    },
+    {
+      "wordId": "w5_outside",
+      "word": "outside",
+      "ipa": "ˌaʊtˈsaɪd",
+      "zh": "在外面",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 31.8,
+        "xPx": 1664,
+        "yPx": 458,
+        "note": "帐篷外草地上的登山鞋"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 27.3
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 26.397,
+        "xPx": 1664,
+        "yPx": 380,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1610.3,
+          286.2,
+          1717.7,
+          364.1
+        ]
+      },
+      "propNote": "帐篷外草地上的登山鞋"
+    },
+    {
+      "wordId": "w5_behind",
+      "word": "behind",
+      "ipa": "bɪˈhaɪnd",
+      "zh": "在后面",
+      "objectAnchor": {
+        "xPct": 73.5,
+        "yPct": 27.2,
+        "xPx": 1882,
+        "yPx": 392,
+        "note": "躲在树桩后探头的小狐狸"
+      },
+      "objectTop": {
+        "xPct": 73.5,
+        "yPct": 22.2
+      },
+      "labelDot": {
+        "xPct": 73.5,
+        "yPct": 21.297,
+        "xPx": 1882,
+        "yPx": 307,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1831.0,
+          212.8,
+          1932.2,
+          290.7
+        ]
+      },
+      "propNote": "躲在树桩后探头的小狐狸"
+    },
+    {
+      "wordId": "w5_between",
+      "word": "between",
+      "ipa": "bɪˈtwiːn",
+      "zh": "在……之间",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 30.7,
+        "xPx": 2099,
+        "yPx": 442,
+        "note": "折叠小桌上的三明治"
+      },
+      "objectTop": {
+        "xPct": 82,
+        "yPct": 24.7
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 23.797,
+        "xPx": 2099,
+        "yPx": 343,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2038.8,
+          248.8,
+          2159.6,
+          326.7
+        ]
+      },
+      "propNote": "折叠小桌上的三明治"
+    },
+    {
+      "wordId": "w5_next",
+      "word": "next",
+      "ipa": "nekst",
+      "zh": "下一个；隔壁",
+      "objectAnchor": {
+        "xPct": 92,
+        "yPct": 32.6,
+        "xPx": 2355,
+        "yPx": 469,
+        "note": "木板上依次倒下的多米诺骨牌"
+      },
+      "objectTop": {
+        "xPct": 92,
+        "yPct": 27.6
+      },
+      "labelDot": {
+        "xPct": 92.0,
+        "yPct": 26.697,
+        "xPx": 2355,
+        "yPx": 384,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2302.4,
+          290.5,
+          2408.0,
+          368.4
+        ]
+      },
+      "propNote": "木板上依次倒下的多米诺骨牌"
+    },
+    {
+      "wordId": "w5_from",
+      "word": "from",
+      "ipa": "frʌm",
+      "zh": "从；来自",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 50.0,
+        "xPx": 2150,
+        "yPx": 720,
+        "note": "砧板上的一把葱"
+      },
+      "objectTop": {
+        "xPct": 84,
+        "yPct": 45.5
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 44.597,
+        "xPx": 2150,
+        "yPx": 642,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2103.3,
+          548.3,
+          2197.5,
+          626.2
+        ]
+      },
+      "propNote": "砧板上的一把葱"
+    },
+    {
+      "wordId": "w5_into",
+      "word": "into",
+      "ipa": "ˈɪntuː",
+      "zh": "进入；到……里",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 56.8,
+        "xPx": 1958,
+        "yPx": 818,
+        "note": "冷藏箱上插着钥匙的挂锁"
+      },
+      "objectTop": {
+        "xPct": 76.5,
+        "yPct": 50.3
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 49.397,
+        "xPx": 1958,
+        "yPx": 711,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1899.1,
+          617.4,
+          2017.7,
+          695.3
+        ]
+      },
+      "propNote": "冷藏箱上插着钥匙的挂锁"
+    },
+    {
+      "wordId": "w5_out",
+      "word": "out",
+      "ipa": "aʊt",
+      "zh": "出去；外面",
+      "objectAnchor": {
+        "xPct": 68.4,
+        "yPct": 68.5,
+        "xPx": 1751,
+        "yPx": 986,
+        "note": "草地上弹出来的玩偶盒"
+      },
+      "objectTop": {
+        "xPct": 68.4,
+        "yPct": 60
+      },
+      "labelDot": {
+        "xPct": 68.4,
+        "yPct": 59.097,
+        "xPx": 1751,
+        "yPx": 851,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1703.9,
+          757.1,
+          1798.2,
+          835.0
+        ]
+      },
+      "propNote": "草地上弹出来的玩偶盒"
+    },
+    {
+      "wordId": "w5_away",
+      "word": "away",
+      "ipa": "əˈweɪ",
+      "zh": "离开；远处",
+      "objectAnchor": {
+        "xPct": 62,
+        "yPct": 83.0,
+        "xPx": 1587,
+        "yPx": 1195,
+        "note": "草地上种子被吹散的蒲公英"
+      },
+      "objectTop": {
+        "xPct": 62,
+        "yPct": 74
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 73.097,
+        "xPx": 1587,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1540.1,
+          958.7,
+          1634.3,
+          1036.6
+        ]
+      },
+      "propNote": "草地上种子被吹散的蒲公英"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+07 日常名词 · 家和身体 · v2: complete final reconstruction specification, not a claim of one untouched generation
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+圆弧后墙的阳光模型工作室：落地住宅/门、收纳箱、电话柜、阅读架、墙挂钥匙与包、美术教具底座及地面建筑模型。
+
+SCENE/OBJECT GENERATION: Realistic painterly coherent daylight, natural perspective and materials. Unlabelled image; NO words, numbers, cards, red dots, arrows, diagram ovals, placeholders or people. Keep the exact distinct mnemonic object categories below. Do not replace varied furniture/ground placement with one table or a row of identical stands. Actual physical props/supports must follow the natural global arch, not merely later card positions.
+ORDERED PHYSICAL OBJECTS AND ACTUAL TOPS:
+1. home /hoʊm/ 家: 温馨住宅模型; highest-point(x%,y%)=(11,81.319), actual anchor=(11,89); 直义: 住宅模型直观表示家。
+2. room /ruːm/ 房间: 三面敞开的卧室模型; highest-point(x%,y%)=(8,51.35), actual anchor=(8,60); 直义: 房间剖面，有床和墙。
+3. door /dɔr/ 门: 独立小木门模型; highest-point(x%,y%)=(14,33.45), actual anchor=(14,40); 直义: 门的实物模型。
+4. table /ˈteɪbəl/ 桌子: 小木桌; highest-point(x%,y%)=(25,26.450000000000003), actual anchor=(25,28.8); 直义: 桌子。
+5. phone /foʊn/ 电话: 老式转盘电话; highest-point(x%,y%)=(35,21.75), actual anchor=(35,25); 直义: 电话。
+6. book /bʊk/ 书: 摊开的书; highest-point(x%,y%)=(45,17.950000000000003), actual anchor=(45,22); 直义: 书。
+7. key /kiː/ 钥匙: 一把铜钥匙; highest-point(x%,y%)=(55,15.549999999999999), actual anchor=(55,21); 直义: 钥匙。
+8. bag /bæɡ/ 包；袋子: 棕色皮包; highest-point(x%,y%)=(65,19.650000000000002), actual anchor=(65,31); 直义: 包。
+9. hand /hænd/ 手: 石膏手部模型; highest-point(x%,y%)=(74,27.150000000000002), actual anchor=(74,34); 直义: 手的模型，不用真人。
+10. eye /aɪ/ 眼睛: 带虹膜的眼球教具; highest-point(x%,y%)=(82,38.85), actual anchor=(82,42.5); 直义: 眼睛的模型。
+11. head /hed/ 头: 石膏头像; highest-point(x%,y%)=(88,52.15), actual anchor=(88,55.8); 直义: 头部模型，非真人群像。
+12. school /skuːl/ 学校: 落地校舍与操场模型; highest-point(x%,y%)=(94,67.64999999999999), actual anchor=(94,69.8); 直义模型: 学校以校舍、钟、操场直观提示；不写校名。
+13. street /striːt/ 街道: 落地道路与街灯模型; highest-point(x%,y%)=(95,79.05), actual anchor=(95,82); 直义模型: 一段街道，不是城市全景。
+14. city /ˈsɪti/ 城市: 落地高楼群模型; highest-point(x%,y%)=(89,89.44999999999999), actual anchor=(89,92); 直义模型: 密集高楼群表示城市，与街道模型外形不同。
+15. morning /ˈmɔrnɪŋ/ 早上: 一小碟红枣; highest-point(x%,y%)=(82,92.94999999999999), actual anchor=(82,95.6); 中文同音片段: 枣zǎo=早zǎo，仅取早；不是整个早上同音。
+
+ANNOTATION AFTER GENERATION: 2560x1440. Exactly three lines English/American IPA/official Chinese; above own object, close, no main-object obstruction, overlap or out-of-bounds. Red disk diameter15px, white outer diameter20px, card-bottom to ring-top6px, center16px below card. Ring bottom at least3px above measured prop top. objectAnchor and labelDot separate; no route line on review. Three independent route polylines on route_review only.
+
+ACTUAL PRODUCTION / REPRODUCTION PROVENANCE:
+1. Read actual topics directory and existing mappings; Read04/v3/review.jpg as the natural mixed-support visual reference.
+2. Earlier continuous-curved-bench candidates were rejected after user clarification; not selected as deliveries.
+3. Generated cohesive mixed-support scene and clean background plate, then physically reblocked same-scene photographic objects to reserve complete object+card heights. See physical_reblock.py, physical_units.json, *_physically_reblocked.jpg and *_reblocked_items.json.
+4. A whole-scene harmonization repaired edges, supports, lighting; *_harmonized_generated.jpg retains exact native generation.
+5. final_physical_clearances.py + finish_local_cleanup.py + last_patch_recipe.txt + finish_jiaozi.py (02_jiaozi_detail_generated.jpg restores true crescent dumplings) record final actual object shrink/moves, not label-only corrections. In02 original tea cup restored and duplicate bottle remnants removed. In09 original balloon/wood base restored, bridge/boat retained and hourglass physically moved below crate-card gap.
+6. Final background + items.json + spots.json are the authoritative exact overlay reproduction source, not the initial stochastic description. compose_curved.py uses existing compose_final_batch.py renderer; work files are box-only image processing, not application code.
+7. Old delivered revision files were kept byte-for-byte; no03–06/08 asset or01/Mac/app/audio/deployment was changed.
+
+HONEST REMAINING NOTES:
+落地住宅、床房模型/收纳箱、独立门、小木桌、电话柜、阅读架、墙挂钥匙和书包、教具底座、小凳、落地建筑模型共同形成自然圆弧。
+学校、道路、城市保持目录先后且是三件分开的真实模型；手、眼球、人头三件齐全，不再遗漏或合并。
+并非把一整条桌子弯成U：没有连续展台；物品本身最高点沿左上→弧顶→右下连续变化，中心留大块空地。
+右下校舍/道路/高楼为小比例模型；个别大小比例属记忆模型场景，不声称是真实全尺寸建筑。
+
+# 07 日常名词 · 家和身体 · v2 自然弧线版
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+场景：圆弧后墙的阳光模型工作室：落地住宅/门、收纳箱、电话柜、阅读架、墙挂钥匙与包、美术教具底座及地面建筑模型。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（沿用已核对美式来源）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|home|/hoʊm/|家|温馨住宅模型|直义|住宅模型直观表示家。|11/89|11.0/80.416|
+|2|room|/ruːm/|房间|三面敞开的卧室模型|直义|房间剖面，有床和墙。|8/60|8.0/50.447|
+|3|door|/dɔr/|门|独立小木门模型|直义|门的实物模型。|14/40|14.0/32.547|
+|4|table|/ˈteɪbəl/|桌子|小木桌|直义|桌子。|25/28.8|25.0/25.547|
+|5|phone|/foʊn/|电话|老式转盘电话|直义|电话。|35/25|35.0/20.847|
+|6|book|/bʊk/|书|摊开的书|直义|书。|45/22|45.0/17.047|
+|7|key|/kiː/|钥匙|一把铜钥匙|直义|钥匙。|55/21|55.0/14.647|
+|8|bag|/bæɡ/|包；袋子|棕色皮包|直义|包。|65/31|65.0/18.747|
+|9|hand|/hænd/|手|石膏手部模型|直义|手的模型，不用真人。|74/34|74.0/26.247|
+|10|eye|/aɪ/|眼睛|带虹膜的眼球教具|直义|眼睛的模型。|82/42.5|82.0/37.947|
+|11|head|/hed/|头|石膏头像|直义|头部模型，非真人群像。|88/55.8|88.0/51.247|
+|12|school|/skuːl/|学校|落地校舍与操场模型|直义模型|学校以校舍、钟、操场直观提示；不写校名。|94/69.8|94.0/66.747|
+|13|street|/striːt/|街道|落地道路与街灯模型|直义模型|一段街道，不是城市全景。|95/82|95.0/78.147|
+|14|city|/ˈsɪti/|城市|落地高楼群模型|直义模型|密集高楼群表示城市，与街道模型外形不同。|89/92|89.0/88.547|
+|15|morning|/ˈmɔrnɪŋ/|早上|一小碟红枣|中文同音片段|枣zǎo=早zǎo，仅取早；不是整个早上同音。|82/95.6|82.0/92.047|
+
+## 实际检查与保留
+- 落地住宅、床房模型/收纳箱、独立门、小木桌、电话柜、阅读架、墙挂钥匙和书包、教具底座、小凳、落地建筑模型共同形成自然圆弧。
+- 学校、道路、城市保持目录先后且是三件分开的真实模型；手、眼球、人头三件齐全，不再遗漏或合并。
+- 并非把一整条桌子弯成U：没有连续展台；物品本身最高点沿左上→弧顶→右下连续变化，中心留大块空地。
+- 右下校舍/道路/高楼为小比例模型；个别大小比例属记忆模型场景，不声称是真实全尺寸建筑。
+

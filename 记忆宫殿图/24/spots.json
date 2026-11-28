@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "24",
+  "part": "24",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w6_classroom",
+      "word": "classroom",
+      "ipa": "ˈklæsruːm",
+      "zh": "教室",
+      "objectAnchor": {
+        "xPct": 4.5,
+        "yPct": 79.5,
+        "xPx": 115,
+        "yPx": 1145,
+        "note": "左前的木讲台"
+      },
+      "objectTop": {
+        "xPct": 4.5,
+        "yPct": 64.5
+      },
+      "labelDot": {
+        "xPct": 4.5,
+        "yPct": 63.597,
+        "xPx": 115,
+        "yPx": 916,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          47.4,
+          821.9,
+          183.0,
+          899.8
+        ]
+      },
+      "propNote": "左前的木讲台"
+    },
+    {
+      "wordId": "w6_student",
+      "word": "student",
+      "ipa": "ˈstuːdənt",
+      "zh": "学生",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 50.0,
+        "xPx": 256,
+        "yPx": 720,
+        "note": "长讲桌上的红领巾"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 44.5
+      },
+      "labelDot": {
+        "xPct": 7.5,
+        "yPct": 43.597,
+        "xPx": 192,
+        "yPx": 628,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          136.6,
+          533.9,
+          247.4,
+          611.8
+        ]
+      },
+      "propNote": "长讲桌上的红领巾"
+    },
+    {
+      "wordId": "w6_lesson",
+      "word": "lesson",
+      "ipa": "ˈlesən",
+      "zh": "课；课程",
+      "objectAnchor": {
+        "xPct": 15.3,
+        "yPct": 42.0,
+        "xPx": 392,
+        "yPx": 605,
+        "note": "长讲桌上的粉笔盒"
+      },
+      "objectTop": {
+        "xPct": 15.3,
+        "yPct": 38
+      },
+      "labelDot": {
+        "xPct": 13.816,
+        "yPct": 37.097,
+        "xPx": 354,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          306.1,
+          440.3,
+          401.3,
+          518.2
+        ]
+      },
+      "propNote": "长讲桌上的粉笔盒"
+    },
+    {
+      "wordId": "w6_textbook",
+      "word": "textbook",
+      "ipa": "ˈtekstbʊk",
+      "zh": "教科书；课本",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 35.5,
+        "xPx": 538,
+        "yPx": 511,
+        "note": "长讲桌远端的一摞课本"
+      },
+      "objectTop": {
+        "xPct": 21,
+        "yPct": 32
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 31.097,
+        "xPx": 538,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          475.4,
+          353.9,
+          599.8,
+          431.8
+        ]
+      },
+      "propNote": "长讲桌远端的一摞课本"
+    },
+    {
+      "wordId": "w6_notebook",
+      "word": "notebook",
+      "ipa": "ˈnoʊtbʊk",
+      "zh": "笔记本",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 24.1,
+        "xPx": 768,
+        "yPx": 347,
+        "note": "窗下矮柜上的笔记本"
+      },
+      "objectTop": {
+        "xPct": 30,
+        "yPct": 22.6
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 21.697,
+        "xPx": 768,
+        "yPx": 312,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          703.0,
+          218.5,
+          833.0,
+          296.4
+        ]
+      },
+      "propNote": "窗下矮柜上的笔记本"
+    },
+    {
+      "wordId": "w6_pencil",
+      "word": "pencil",
+      "ipa": "ˈpensəl",
+      "zh": "铅笔",
+      "objectAnchor": {
+        "xPct": 35,
+        "yPct": 20.0,
+        "xPx": 896,
+        "yPx": 288,
+        "note": "矮柜上的笔筒铅笔"
+      },
+      "objectTop": {
+        "xPct": 35,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 35.0,
+        "yPct": 15.097,
+        "xPx": 896,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          848.9,
+          123.5,
+          943.1,
+          201.4
+        ]
+      },
+      "propNote": "矮柜上的笔筒铅笔"
+    },
+    {
+      "wordId": "w6_ruler",
+      "word": "ruler",
+      "ipa": "ˈruːlər",
+      "zh": "尺子",
+      "objectAnchor": {
+        "xPct": 42,
+        "yPct": 25.5,
+        "xPx": 1075,
+        "yPx": 367,
+        "note": "矮柜上的直尺与三角尺"
+      },
+      "objectTop": {
+        "xPct": 42,
+        "yPct": 23
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 22.097,
+        "xPx": 1075,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1028.1,
+          224.3,
+          1122.3,
+          302.2
+        ]
+      },
+      "propNote": "矮柜上的直尺与三角尺"
+    },
+    {
+      "wordId": "w6_desk",
+      "word": "desk",
+      "ipa": "desk",
+      "zh": "书桌；办公桌",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 34.0,
+        "xPx": 1446,
+        "yPx": 490,
+        "note": "旧木课桌（连小椅）"
+      },
+      "objectTop": {
+        "xPct": 56.5,
+        "yPct": 22
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 21.097,
+        "xPx": 1446,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1393.6,
+          209.9,
+          1499.2,
+          287.8
+        ]
+      },
+      "propNote": "旧木课桌（连小椅）"
+    },
+    {
+      "wordId": "w6_board",
+      "word": "board",
+      "ipa": "bɔrd",
+      "zh": "黑板；白板",
+      "objectAnchor": {
+        "xPct": 65.5,
+        "yPct": 29.5,
+        "xPx": 1677,
+        "yPx": 425,
+        "note": "画架上的空白小黑板"
+      },
+      "objectTop": {
+        "xPct": 65.5,
+        "yPct": 14
+      },
+      "labelDot": {
+        "xPct": 65.5,
+        "yPct": 13.097,
+        "xPx": 1677,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1629.7,
+          94.7,
+          1723.9,
+          172.6
+        ]
+      },
+      "propNote": "画架上的空白小黑板"
+    },
+    {
+      "wordId": "w6_uniform",
+      "word": "uniform",
+      "ipa": "ˈjuːnəfɔrm",
+      "zh": "校服；制服",
+      "objectAnchor": {
+        "xPct": 75.3,
+        "yPct": 16.3,
+        "xPx": 1928,
+        "yPx": 235,
+        "note": "墙钩衣架上的校服"
+      },
+      "objectTop": {
+        "xPct": 75.3,
+        "yPct": 7.8
+      },
+      "labelDot": {
+        "xPct": 75.3,
+        "yPct": 6.897,
+        "xPx": 1928,
+        "yPx": 99,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1870.8,
+          5.4,
+          1984.5,
+          83.3
+        ]
+      },
+      "propNote": "墙钩衣架上的校服"
+    },
+    {
+      "wordId": "w6_bell",
+      "word": "bell",
+      "ipa": "bel",
+      "zh": "铃；铃声",
+      "objectAnchor": {
+        "xPct": 81.6,
+        "yPct": 25.5,
+        "xPx": 2089,
+        "yPx": 367,
+        "note": "窗边课桌上的铜手摇铃"
+      },
+      "objectTop": {
+        "xPct": 81.6,
+        "yPct": 23
+      },
+      "labelDot": {
+        "xPct": 81.6,
+        "yPct": 22.097,
+        "xPx": 2089,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2041.8,
+          224.3,
+          2136.1,
+          302.2
+        ]
+      },
+      "propNote": "窗边课桌上的铜手摇铃"
+    },
+    {
+      "wordId": "w6_break",
+      "word": "break",
+      "ipa": "breɪk",
+      "zh": "休息；课间",
+      "objectAnchor": {
+        "xPct": 85.3,
+        "yPct": 36.9,
+        "xPx": 2184,
+        "yPx": 531,
+        "note": "课桌上的毽子"
+      },
+      "objectTop": {
+        "xPct": 85.3,
+        "yPct": 34.4
+      },
+      "labelDot": {
+        "xPct": 85.3,
+        "yPct": 33.497,
+        "xPx": 2184,
+        "yPx": 482,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2136.6,
+          388.4,
+          2230.8,
+          466.4
+        ]
+      },
+      "propNote": "课桌上的毽子"
+    },
+    {
+      "wordId": "w6_term",
+      "word": "term",
+      "ipa": "tɜrm",
+      "zh": "学期",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 48.6,
+        "xPx": 2125,
+        "yPx": 700,
+        "note": "课桌上的围棋盘"
+      },
+      "objectTop": {
+        "xPct": 83,
+        "yPct": 45.6
+      },
+      "labelDot": {
+        "xPct": 80.5,
+        "yPct": 44.697,
+        "xPx": 2061,
+        "yPx": 644,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2013.7,
+          549.7,
+          2107.9,
+          627.6
+        ]
+      },
+      "propNote": "课桌上的围棋盘"
+    },
+    {
+      "wordId": "w6_campus",
+      "word": "campus",
+      "ipa": "ˈkæmpəs",
+      "zh": "校园",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 64.4,
+        "xPx": 2330,
+        "yPx": 927,
+        "note": "近处课桌上的篮球"
+      },
+      "objectTop": {
+        "xPct": 91,
+        "yPct": 58.4
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 57.497,
+        "xPx": 2330,
+        "yPx": 828,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2274.6,
+          734.0,
+          2384.6,
+          812.0
+        ]
+      },
+      "propNote": "近处课桌上的篮球"
+    },
+    {
+      "wordId": "w6_group",
+      "word": "group",
+      "ipa": "ɡruːp",
+      "zh": "小组；组",
+      "objectAnchor": {
+        "xPct": 73,
+        "yPct": 87.1,
+        "xPx": 1869,
+        "yPx": 1254,
+        "note": "地上的一组套娃"
+      },
+      "objectTop": {
+        "xPct": 73,
+        "yPct": 80.6
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 79.697,
+        "xPx": 1869,
+        "yPx": 1148,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1821.7,
+          1053.7,
+          1915.9,
+          1131.6
+        ]
+      },
+      "propNote": "地上的一组套娃"
+    }
+  ]
+}

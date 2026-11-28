@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "31",
+  "part": "31",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w8_environment",
+      "word": "environment",
+      "ipa": "ɪnˈvaɪrənmənt",
+      "zh": "环境",
+      "objectAnchor": {
+        "xPct": 18,
+        "yPct": 74.5,
+        "xPx": 461,
+        "yPx": 1073,
+        "note": "树桩上的玻璃生态瓶"
+      },
+      "objectTop": {
+        "xPct": 18,
+        "yPct": 64.5
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 63.597,
+        "xPx": 461,
+        "yPx": 916,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          377.8,
+          821.9,
+          543.8,
+          899.8
+        ]
+      },
+      "propNote": "树桩上的玻璃生态瓶"
+    },
+    {
+      "wordId": "w8_nature",
+      "word": "nature",
+      "ipa": "ˈneɪtʃər",
+      "zh": "自然；大自然",
+      "objectAnchor": {
+        "xPct": 6,
+        "yPct": 56.5,
+        "xPx": 154,
+        "yPx": 814,
+        "note": "柴堆顶上的鸟巢与鸟蛋"
+      },
+      "objectTop": {
+        "xPct": 6,
+        "yPct": 53
+      },
+      "labelDot": {
+        "xPct": 6.0,
+        "yPct": 52.097,
+        "xPx": 154,
+        "yPx": 750,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          100.8,
+          656.3,
+          206.4,
+          734.2
+        ]
+      },
+      "propNote": "柴堆顶上的鸟巢与鸟蛋"
+    },
+    {
+      "wordId": "w8_pollution",
+      "word": "pollution",
+      "ipa": "pəˈluːʃən",
+      "zh": "污染",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 24.0,
+        "xPx": 256,
+        "yPx": 346,
+        "note": "木屋窗台花箱边的一罐浑浊脏水"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 19
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 18.097,
+        "xPx": 256,
+        "yPx": 261,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          194.0,
+          166.7,
+          318.0,
+          244.6
+        ]
+      },
+      "propNote": "木屋窗台花箱边的一罐浑浊脏水"
+    },
+    {
+      "wordId": "w8_recycle",
+      "word": "recycle",
+      "ipa": "ˌriːˈsaɪkəl",
+      "zh": "回收利用",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 43.0,
+        "xPx": 691,
+        "yPx": 619,
+        "note": "木屋门边装塑料瓶的绿色回收桶"
+      },
+      "objectTop": {
+        "xPct": 27,
+        "yPct": 33.5
+      },
+      "labelDot": {
+        "xPct": 27.0,
+        "yPct": 32.597,
+        "xPx": 691,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          638.3,
+          375.5,
+          744.1,
+          453.4
+        ]
+      },
+      "propNote": "木屋门边装塑料瓶的绿色回收桶"
+    },
+    {
+      "wordId": "w8_energy",
+      "word": "energy",
+      "ipa": "ˈenərdʒi",
+      "zh": "能源；能量",
+      "objectAnchor": {
+        "xPct": 34.5,
+        "yPct": 46.5,
+        "xPx": 883,
+        "yPx": 670,
+        "note": "靠在石矮墙上的小太阳能板"
+      },
+      "objectTop": {
+        "xPct": 34.5,
+        "yPct": 41.5
+      },
+      "labelDot": {
+        "xPct": 34.5,
+        "yPct": 40.597,
+        "xPx": 883,
+        "yPx": 585,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          832.2,
+          490.7,
+          934.2,
+          568.6
+        ]
+      },
+      "propNote": "靠在石矮墙上的小太阳能板"
+    },
+    {
+      "wordId": "w8_plant",
+      "word": "plant",
+      "ipa": "plænt",
+      "zh": "植物；种植",
+      "objectAnchor": {
+        "xPct": 42.5,
+        "yPct": 44.5,
+        "xPx": 1088,
+        "yPx": 641,
+        "note": "石矮墙上的一小盆幼苗"
+      },
+      "objectTop": {
+        "xPct": 42.5,
+        "yPct": 40
+      },
+      "labelDot": {
+        "xPct": 42.5,
+        "yPct": 39.097,
+        "xPx": 1088,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1040.9,
+          469.1,
+          1135.1,
+          547.0
+        ]
+      },
+      "propNote": "石矮墙上的一小盆幼苗"
+    },
+    {
+      "wordId": "w8_climate",
+      "word": "climate",
+      "ipa": "ˈklaɪmət",
+      "zh": "气候",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 44.5,
+        "xPx": 1229,
+        "yPx": 641,
+        "note": "木桩上的圆盘户外温度计"
+      },
+      "objectTop": {
+        "xPct": 48,
+        "yPct": 38.5
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 37.597,
+        "xPx": 1229,
+        "yPx": 541,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1175.2,
+          447.5,
+          1282.4,
+          525.4
+        ]
+      },
+      "propNote": "木桩上的圆盘户外温度计"
+    },
+    {
+      "wordId": "w8_weather",
+      "word": "weather",
+      "ipa": "ˈweðər",
+      "zh": "天气",
+      "objectAnchor": {
+        "xPct": 51,
+        "yPct": 29.5,
+        "xPx": 1306,
+        "yPx": 425,
+        "note": "矮栅栏柱上的公鸡风向标"
+      },
+      "objectTop": {
+        "xPct": 51,
+        "yPct": 22
+      },
+      "labelDot": {
+        "xPct": 51.0,
+        "yPct": 21.097,
+        "xPx": 1306,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1247.0,
+          209.9,
+          1364.2,
+          287.8
+        ]
+      },
+      "propNote": "矮栅栏柱上的公鸡风向标"
+    },
+    {
+      "wordId": "w8_green",
+      "word": "green",
+      "ipa": "ɡriːn",
+      "zh": "绿色的；绿地",
+      "objectAnchor": {
+        "xPct": 59.5,
+        "yPct": 47.0,
+        "xPx": 1523,
+        "yPx": 677,
+        "note": "野餐桌上的亮绿色洒水壶"
+      },
+      "objectTop": {
+        "xPct": 59.5,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 59.5,
+        "yPct": 41.597,
+        "xPx": 1523,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1470.4,
+          505.1,
+          1576.0,
+          583.0
+        ]
+      },
+      "propNote": "野餐桌上的亮绿色洒水壶"
+    },
+    {
+      "wordId": "w8_protect",
+      "word": "protect",
+      "ipa": "prəˈtekt",
+      "zh": "保护",
+      "objectAnchor": {
+        "xPct": 67,
+        "yPct": 35.0,
+        "xPx": 1715,
+        "yPx": 504,
+        "note": "草地上套着铁丝护笼的小树苗"
+      },
+      "objectTop": {
+        "xPct": 67,
+        "yPct": 20
+      },
+      "labelDot": {
+        "xPct": 67.0,
+        "yPct": 19.097,
+        "xPx": 1715,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1662.3,
+          181.1,
+          1768.1,
+          259.0
+        ]
+      },
+      "propNote": "草地上套着铁丝护笼的小树苗"
+    },
+    {
+      "wordId": "w8_waste",
+      "word": "waste",
+      "ipa": "weɪst",
+      "zh": "浪费；废物",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 46.5,
+        "xPx": 1958,
+        "yPx": 670,
+        "note": "地上扎好口的黑色垃圾袋"
+      },
+      "objectTop": {
+        "xPct": 76.5,
+        "yPct": 40
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 39.097,
+        "xPx": 1958,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1911.3,
+          469.1,
+          2005.5,
+          547.0
+        ]
+      },
+      "propNote": "地上扎好口的黑色垃圾袋"
+    },
+    {
+      "wordId": "w8_earth",
+      "word": "earth",
+      "ipa": "ɜrθ",
+      "zh": "地球",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 43.5,
+        "xPx": 2458,
+        "yPx": 626,
+        "note": "野餐长凳上的地球图案充气球"
+      },
+      "objectTop": {
+        "xPct": 96,
+        "yPct": 37.5
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 36.597,
+        "xPx": 2458,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2410.5,
+          433.1,
+          2504.7,
+          511.0
+        ]
+      },
+      "propNote": "野餐长凳上的地球图案充气球"
+    },
+    {
+      "wordId": "w8_ocean",
+      "word": "ocean",
+      "ipa": "ˈoʊʃən",
+      "zh": "海洋",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 46.0,
+        "xPx": 2253,
+        "yPx": 662,
+        "note": "木箱上的大海螺"
+      },
+      "objectTop": {
+        "xPct": 88,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 41.597,
+        "xPx": 2253,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2205.7,
+          505.1,
+          2299.9,
+          583.0
+        ]
+      },
+      "propNote": "木箱上的大海螺"
+    },
+    {
+      "wordId": "w8_forest",
+      "word": "forest",
+      "ipa": "ˈfɔrɪst",
+      "zh": "森林",
+      "objectAnchor": {
+        "xPct": 70,
+        "yPct": 56.0,
+        "xPx": 1792,
+        "yPx": 806,
+        "note": "独轮车里的三盆小松树苗"
+      },
+      "objectTop": {
+        "xPct": 70,
+        "yPct": 49
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 48.097,
+        "xPx": 1792,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1744.9,
+          598.7,
+          1839.1,
+          676.6
+        ]
+      },
+      "propNote": "独轮车里的三盆小松树苗"
+    },
+    {
+      "wordId": "w8_animal",
+      "word": "animal",
+      "ipa": "ˈænəməl",
+      "zh": "动物",
+      "objectAnchor": {
+        "xPct": 63,
+        "yPct": 86.0,
+        "xPx": 1613,
+        "yPx": 1238,
+        "note": "羊皮垫上睡觉的虎斑猫"
+      },
+      "objectTop": {
+        "xPct": 63,
+        "yPct": 81
+      },
+      "labelDot": {
+        "xPct": 63.0,
+        "yPct": 80.097,
+        "xPx": 1613,
+        "yPx": 1153,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1562.4,
+          1059.5,
+          1663.2,
+          1137.4
+        ]
+      },
+      "propNote": "羊皮垫上睡觉的虎斑猫"
+    }
+  ]
+}

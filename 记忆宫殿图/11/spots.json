@@ -1,0 +1,543 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "11",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w3_family",
+      "word": "family",
+      "ipa": "ˈfæməli",
+      "zh": "家人；家庭",
+      "objectAnchor": {
+        "xPct": 7,
+        "yPct": 70.5,
+        "xPx": 179,
+        "yPx": 1015,
+        "note": "前左边柜上的全家福相框（只标相框，不圈人）"
+      },
+      "objectTop": {
+        "xPct": 7,
+        "yPct": 62.5
+      },
+      "labelDot": {
+        "xPct": 7.0,
+        "yPct": 61.597,
+        "xPx": 179,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          131.8,
+          793.1,
+          226.6,
+          871.0
+        ]
+      },
+      "propNote": "前左边柜上的全家福相框（只标相框，不圈人）"
+    },
+    {
+      "wordId": "w3_mother",
+      "word": "mother",
+      "ipa": "ˈmʌðər",
+      "zh": "妈妈",
+      "objectAnchor": {
+        "xPct": 8.01,
+        "yPct": 45.82,
+        "xPx": 205,
+        "yPx": 660,
+        "note": "柜旁地板上的小木马"
+      },
+      "objectTop": {
+        "xPct": 8.01,
+        "yPct": 38.82
+      },
+      "labelDot": {
+        "xPct": 8.01,
+        "yPct": 37.917,
+        "xPx": 205,
+        "yPx": 546,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          151.5,
+          452.1,
+          258.6,
+          530.0
+        ]
+      },
+      "propNote": "柜旁地板上的小木马"
+    },
+    {
+      "wordId": "w3_father",
+      "word": "father",
+      "ipa": "ˈfɑðər",
+      "zh": "爸爸",
+      "objectAnchor": {
+        "xPct": 6.99,
+        "yPct": 17.71,
+        "xPx": 179,
+        "yPx": 255,
+        "note": "左侧矮柜顶上倚墙的箭靶"
+      },
+      "objectTop": {
+        "xPct": 6.99,
+        "yPct": 12.71
+      },
+      "labelDot": {
+        "xPct": 6.99,
+        "yPct": 11.807,
+        "xPx": 179,
+        "yPx": 170,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          131.8,
+          76.1,
+          226.1,
+          154.0
+        ]
+      },
+      "propNote": "左侧矮柜顶上倚墙的箭靶"
+    },
+    {
+      "wordId": "w3_brother",
+      "word": "brother",
+      "ipa": "ˈbrʌðər",
+      "zh": "兄弟",
+      "objectAnchor": {
+        "xPct": 20.51,
+        "yPct": 26.08,
+        "xPx": 525,
+        "yPx": 376,
+        "note": "后左角小木椅上的泰迪熊"
+      },
+      "objectTop": {
+        "xPct": 20.51,
+        "yPct": 17.08
+      },
+      "labelDot": {
+        "xPct": 20.51,
+        "yPct": 16.177,
+        "xPx": 525,
+        "yPx": 233,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          470.6,
+          139.0,
+          579.5,
+          217.0
+        ]
+      },
+      "propNote": "后左角小木椅上的泰迪熊"
+    },
+    {
+      "wordId": "w3_sister",
+      "word": "sister",
+      "ipa": "ˈsɪstər",
+      "zh": "姐妹",
+      "objectAnchor": {
+        "xPct": 29.49,
+        "yPct": 22.81,
+        "xPx": 755,
+        "yPx": 328,
+        "note": "窗下地板上的瓶插梅花"
+      },
+      "objectTop": {
+        "xPct": 29.49,
+        "yPct": 16.81
+      },
+      "labelDot": {
+        "xPct": 29.49,
+        "yPct": 15.907,
+        "xPx": 755,
+        "yPx": 229,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          707.8,
+          135.2,
+          802.1,
+          213.1
+        ]
+      },
+      "propNote": "窗下地板上的瓶插梅花"
+    },
+    {
+      "wordId": "w3_child",
+      "word": "child",
+      "ipa": "tʃaɪld",
+      "zh": "孩子",
+      "objectAnchor": {
+        "xPct": 35.49,
+        "yPct": 21.75,
+        "xPx": 909,
+        "yPx": 313,
+        "note": "窗下墙角地板上的海螺"
+      },
+      "objectTop": {
+        "xPct": 35.49,
+        "yPct": 18.75
+      },
+      "labelDot": {
+        "xPct": 35.49,
+        "yPct": 17.847,
+        "xPx": 909,
+        "yPx": 257,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          861.4,
+          163.1,
+          955.7,
+          241.0
+        ]
+      },
+      "propNote": "窗下墙角地板上的海螺"
+    },
+    {
+      "wordId": "w3_baby",
+      "word": "baby",
+      "ipa": "ˈbeɪbi",
+      "zh": "宝宝",
+      "objectAnchor": {
+        "xPct": 44.0,
+        "yPct": 22.72,
+        "xPx": 1126,
+        "yPx": 327,
+        "note": "窗下地板上的空木摇篮"
+      },
+      "objectTop": {
+        "xPct": 44.0,
+        "yPct": 14.72
+      },
+      "labelDot": {
+        "xPct": 44.0,
+        "yPct": 13.817,
+        "xPx": 1126,
+        "yPx": 199,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1079.3,
+          105.1,
+          1173.5,
+          183.0
+        ]
+      },
+      "propNote": "窗下地板上的空木摇篮"
+    },
+    {
+      "wordId": "w3_dog",
+      "word": "dog",
+      "ipa": "dɔɡ",
+      "zh": "狗",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 23.2,
+        "xPx": 1446,
+        "yPx": 334,
+        "note": "地垫上趴着的小狗"
+      },
+      "objectTop": {
+        "xPct": 56.5,
+        "yPct": 15.2
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 14.297,
+        "xPx": 1446,
+        "yPx": 206,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1399.3,
+          112.0,
+          1493.5,
+          189.9
+        ]
+      },
+      "propNote": "地垫上趴着的小狗"
+    },
+    {
+      "wordId": "w3_cat",
+      "word": "cat",
+      "ipa": "kæt",
+      "zh": "猫",
+      "objectAnchor": {
+        "xPct": 69,
+        "yPct": 25.5,
+        "xPx": 1766,
+        "yPx": 367,
+        "note": "圆坐垫上坐着的猫"
+      },
+      "objectTop": {
+        "xPct": 69,
+        "yPct": 17.5
+      },
+      "labelDot": {
+        "xPct": 69.0,
+        "yPct": 16.597,
+        "xPx": 1766,
+        "yPx": 239,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1719.3,
+          145.1,
+          1813.5,
+          223.0
+        ]
+      },
+      "propNote": "圆坐垫上坐着的猫"
+    },
+    {
+      "wordId": "w3_bird",
+      "word": "bird",
+      "ipa": "bɜrd",
+      "zh": "鸟",
+      "objectAnchor": {
+        "xPct": 78.18,
+        "yPct": 25.67,
+        "xPx": 2001,
+        "yPx": 370,
+        "note": "落地支架上的鸟笼与小鸟"
+      },
+      "objectTop": {
+        "xPct": 78.18,
+        "yPct": 11.67
+      },
+      "labelDot": {
+        "xPct": 78.18,
+        "yPct": 10.767,
+        "xPx": 2001,
+        "yPx": 155,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1954.3,
+          61.1,
+          2048.5,
+          139.0
+        ]
+      },
+      "propNote": "落地支架上的鸟笼与小鸟"
+    },
+    {
+      "wordId": "w3_egg",
+      "word": "egg",
+      "ipa": "eɡ",
+      "zh": "鸡蛋",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 17.6,
+        "xPx": 2278,
+        "yPx": 253,
+        "note": "厨房台面上的一碗鸡蛋"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 14.6
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 13.697,
+        "xPx": 2278,
+        "yPx": 197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2231.3,
+          103.3,
+          2325.5,
+          181.2
+        ]
+      },
+      "propNote": "厨房台面上的一碗鸡蛋"
+    },
+    {
+      "wordId": "w3_milk",
+      "word": "milk",
+      "ipa": "mɪlk",
+      "zh": "牛奶",
+      "objectAnchor": {
+        "xPct": 85,
+        "yPct": 37,
+        "xPx": 2176,
+        "yPx": 533,
+        "note": "小圆凳上的玻璃牛奶瓶"
+      },
+      "objectTop": {
+        "xPct": 85,
+        "yPct": 31
+      },
+      "labelDot": {
+        "xPct": 85.0,
+        "yPct": 30.097,
+        "xPx": 2176,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2128.9,
+          339.5,
+          2223.1,
+          417.4
+        ]
+      },
+      "propNote": "小圆凳上的玻璃牛奶瓶"
+    },
+    {
+      "wordId": "w3_rice",
+      "word": "rice",
+      "ipa": "raɪs",
+      "zh": "米饭",
+      "objectAnchor": {
+        "xPct": 89.51,
+        "yPct": 45.9,
+        "xPx": 2291,
+        "yPx": 661,
+        "note": "另一只小圆凳上的一碗米饭"
+      },
+      "objectTop": {
+        "xPct": 89.51,
+        "yPct": 40.9
+      },
+      "labelDot": {
+        "xPct": 89.51,
+        "yPct": 39.997,
+        "xPx": 2291,
+        "yPx": 576,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2244.3,
+          482.0,
+          2338.6,
+          560.0
+        ]
+      },
+      "propNote": "另一只小圆凳上的一碗米饭"
+    },
+    {
+      "wordId": "w3_tea",
+      "word": "tea",
+      "ipa": "tiː",
+      "zh": "茶",
+      "objectAnchor": {
+        "xPct": 92.6,
+        "yPct": 69,
+        "xPx": 2371,
+        "yPx": 994,
+        "note": "矮圆凳上的一杯茶"
+      },
+      "objectTop": {
+        "xPct": 92.6,
+        "yPct": 62
+      },
+      "labelDot": {
+        "xPct": 92.6,
+        "yPct": 61.097,
+        "xPx": 2371,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2323.4,
+          785.9,
+          2417.7,
+          863.8
+        ]
+      },
+      "propNote": "矮圆凳上的一杯茶"
+    },
+    {
+      "wordId": "w3_night",
+      "word": "night",
+      "ipa": "naɪt",
+      "zh": "夜晚",
+      "objectAnchor": {
+        "xPct": 81.86,
+        "yPct": 85.96,
+        "xPx": 2096,
+        "yPx": 1238,
+        "note": "木地板上的月亮夜灯"
+      },
+      "objectTop": {
+        "xPct": 81.86,
+        "yPct": 78.96
+      },
+      "labelDot": {
+        "xPct": 81.86,
+        "yPct": 78.057,
+        "xPx": 2096,
+        "yPx": 1124,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2048.5,
+          1030.1,
+          2142.7,
+          1108.0
+        ]
+      },
+      "propNote": "木地板上的月亮夜灯"
+    }
+  ]
+}

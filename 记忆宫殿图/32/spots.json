@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "32",
+  "part": "32",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w8_reduce",
+      "word": "reduce",
+      "ipa": "rɪˈduːs",
+      "zh": "减少",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 79.5,
+        "xPx": 205,
+        "yPx": 1145,
+        "note": "沙地上大小套叠的一组水桶"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 66
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 65.097,
+        "xPx": 205,
+        "yPx": 937,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          154.5,
+          843.5,
+          255.1,
+          921.4
+        ]
+      },
+      "propNote": "沙地上大小套叠的一组水桶"
+    },
+    {
+      "wordId": "w8_reuse",
+      "word": "reuse",
+      "ipa": "ˌriːˈjuːz",
+      "zh": "重复使用",
+      "objectAnchor": {
+        "xPct": 22.5,
+        "yPct": 69.5,
+        "xPx": 576,
+        "yPx": 1001,
+        "note": "木托盘上装螺丝的旧果酱罐"
+      },
+      "objectTop": {
+        "xPct": 22.5,
+        "yPct": 62
+      },
+      "labelDot": {
+        "xPct": 22.5,
+        "yPct": 61.097,
+        "xPx": 576,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          528.9,
+          785.9,
+          623.1,
+          863.8
+        ]
+      },
+      "propNote": "木托盘上装螺丝的旧果酱罐"
+    },
+    {
+      "wordId": "w8_grow",
+      "word": "grow",
+      "ipa": "ɡroʊ",
+      "zh": "生长；种植",
+      "objectAnchor": {
+        "xPct": 17.5,
+        "yPct": 50.0,
+        "xPx": 448,
+        "yPx": 720,
+        "note": "沙堆上冒出的小绿芽"
+      },
+      "objectTop": {
+        "xPct": 17.5,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 17.5,
+        "yPct": 41.597,
+        "xPx": 448,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          400.9,
+          505.1,
+          495.1,
+          583.0
+        ]
+      },
+      "propNote": "沙堆上冒出的小绿芽"
+    },
+    {
+      "wordId": "w8_throw",
+      "word": "throw",
+      "ipa": "θroʊ",
+      "zh": "扔；投掷",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 18.5,
+        "xPx": 256,
+        "yPx": 266,
+        "note": "脚手架踏板上的黄色飞盘"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 15.597,
+        "xPx": 256,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          208.9,
+          130.7,
+          303.1,
+          208.6
+        ]
+      },
+      "propNote": "脚手架踏板上的黄色飞盘"
+    },
+    {
+      "wordId": "w8_smoke",
+      "word": "smoke",
+      "ipa": "smoʊk",
+      "zh": "烟；吸烟",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 35.5,
+        "xPx": 768,
+        "yPx": 511,
+        "note": "冒着一缕烟的小烤炉"
+      },
+      "objectTop": {
+        "xPct": 30,
+        "yPct": 28
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 27.097,
+        "xPx": 768,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          718.8,
+          296.3,
+          817.2,
+          374.2
+        ]
+      },
+      "propNote": "冒着一缕烟的小烤炉"
+    },
+    {
+      "wordId": "w8_noise",
+      "word": "noise",
+      "ipa": "nɔɪz",
+      "zh": "噪音",
+      "objectAnchor": {
+        "xPct": 44,
+        "yPct": 43.0,
+        "xPx": 1126,
+        "yPx": 619,
+        "note": "立在地上的电镐"
+      },
+      "objectTop": {
+        "xPct": 44,
+        "yPct": 33
+      },
+      "labelDot": {
+        "xPct": 44.0,
+        "yPct": 32.097,
+        "xPx": 1126,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1079.3,
+          368.3,
+          1173.5,
+          446.2
+        ]
+      },
+      "propNote": "立在地上的电镐"
+    },
+    {
+      "wordId": "w8_dirty",
+      "word": "dirty",
+      "ipa": "ˈdɜrti",
+      "zh": "脏的",
+      "objectAnchor": {
+        "xPct": 52.5,
+        "yPct": 48.5,
+        "xPx": 1344,
+        "yPx": 698,
+        "note": "一双沾满泥的胶靴"
+      },
+      "objectTop": {
+        "xPct": 52.5,
+        "yPct": 41.5
+      },
+      "labelDot": {
+        "xPct": 52.5,
+        "yPct": 40.597,
+        "xPx": 1344,
+        "yPx": 585,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1296.9,
+          490.7,
+          1391.1,
+          568.6
+        ]
+      },
+      "propNote": "一双沾满泥的胶靴"
+    },
+    {
+      "wordId": "w8_danger",
+      "word": "danger",
+      "ipa": "ˈdeɪndʒər",
+      "zh": "危险",
+      "objectAnchor": {
+        "xPct": 60,
+        "yPct": 39.0,
+        "xPx": 1536,
+        "yPx": 562,
+        "note": "黄色三角闪电警示牌"
+      },
+      "objectTop": {
+        "xPct": 60,
+        "yPct": 27.5
+      },
+      "labelDot": {
+        "xPct": 60.0,
+        "yPct": 26.597,
+        "xPx": 1536,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1481.8,
+          289.1,
+          1590.2,
+          367.0
+        ]
+      },
+      "propNote": "黄色三角闪电警示牌"
+    },
+    {
+      "wordId": "w8_safe",
+      "word": "safe",
+      "ipa": "seɪf",
+      "zh": "安全的",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 30.5,
+        "xPx": 1805,
+        "yPx": 439,
+        "note": "工地桌上的黄色安全帽"
+      },
+      "objectTop": {
+        "xPct": 70.5,
+        "yPct": 27
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 26.097,
+        "xPx": 1805,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1757.7,
+          281.9,
+          1851.9,
+          359.8
+        ]
+      },
+      "propNote": "工地桌上的黄色安全帽"
+    },
+    {
+      "wordId": "w8_future",
+      "word": "future",
+      "ipa": "ˈfjuːtʃər",
+      "zh": "未来；将来",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 32.5,
+        "xPx": 2048,
+        "yPx": 468,
+        "note": "工地桌上建成后大楼的白色模型"
+      },
+      "objectTop": {
+        "xPct": 80,
+        "yPct": 28
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 27.097,
+        "xPx": 2048,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2000.5,
+          296.3,
+          2095.5,
+          374.2
+        ]
+      },
+      "propNote": "工地桌上建成后大楼的白色模型"
+    },
+    {
+      "wordId": "w8_problem",
+      "word": "problem",
+      "ipa": "ˈprɑbləm",
+      "zh": "问题；难题",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 28.5,
+        "xPx": 2381,
+        "yPx": 410,
+        "note": "电缆盘上一团乱麻似的绳子"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 18.5
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 17.597,
+        "xPx": 2381,
+        "yPx": 253,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2322.5,
+          159.5,
+          2439.1,
+          237.4
+        ]
+      },
+      "propNote": "电缆盘上一团乱麻似的绳子"
+    },
+    {
+      "wordId": "w8_cause",
+      "word": "cause",
+      "ipa": "kɔz",
+      "zh": "原因；导致",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 57.0,
+        "xPx": 2150,
+        "yPx": 821,
+        "note": "木板上立着的一排多米诺骨牌"
+      },
+      "objectTop": {
+        "xPct": 84,
+        "yPct": 53
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 52.097,
+        "xPx": 2150,
+        "yPx": 750,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2103.3,
+          656.3,
+          2197.5,
+          734.2
+        ]
+      },
+      "propNote": "木板上立着的一排多米诺骨牌"
+    },
+    {
+      "wordId": "w8_result",
+      "word": "result",
+      "ipa": "rɪˈzʌlt",
+      "zh": "结果",
+      "objectAnchor": {
+        "xPct": 86,
+        "yPct": 84.0,
+        "xPx": 2202,
+        "yPx": 1210,
+        "note": "木箱上倒成一片的多米诺骨牌"
+      },
+      "objectTop": {
+        "xPct": 86,
+        "yPct": 74
+      },
+      "labelDot": {
+        "xPct": 86.0,
+        "yPct": 73.097,
+        "xPx": 2202,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2154.5,
+          958.7,
+          2248.7,
+          1036.6
+        ]
+      },
+      "propNote": "木箱上倒成一片的多米诺骨牌"
+    },
+    {
+      "wordId": "w8_effect",
+      "word": "effect",
+      "ipa": "ɪˈfekt",
+      "zh": "影响；效果",
+      "objectAnchor": {
+        "xPct": 72.5,
+        "yPct": 86.5,
+        "xPx": 1856,
+        "yPx": 1246,
+        "note": "独轮车里吸着回形针的马蹄磁铁"
+      },
+      "objectTop": {
+        "xPct": 72.5,
+        "yPct": 82
+      },
+      "labelDot": {
+        "xPct": 72.5,
+        "yPct": 81.097,
+        "xPx": 1856,
+        "yPx": 1168,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1808.9,
+          1073.9,
+          1903.1,
+          1151.8
+        ]
+      },
+      "propNote": "独轮车里吸着回形针的马蹄磁铁"
+    },
+    {
+      "wordId": "w8_solution",
+      "word": "solution",
+      "ipa": "səˈluːʃən",
+      "zh": "解决办法",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 87.5,
+        "xPx": 1408,
+        "yPx": 1260,
+        "note": "打开的红色工具箱和扳手"
+      },
+      "objectTop": {
+        "xPct": 55,
+        "yPct": 76.5
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 75.597,
+        "xPx": 1408,
+        "yPx": 1089,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1350.6,
+          994.7,
+          1465.4,
+          1072.6
+        ]
+      },
+      "propNote": "打开的红色工具箱和扳手"
+    }
+  ]
+}

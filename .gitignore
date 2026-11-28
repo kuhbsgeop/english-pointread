@@ -19,3 +19,20 @@ Desktop.ini
 node_modules/
 __pycache__/
 
+
+# Build, Gradle, local SDK path, and release staging (do not commit)
+.gradle/
+.english-visual-release/
+android-app/build/
+android-app/src/main/assets/
+build/
+local.properties
+*.jks
+*.keystore
+signing.env
+
+# Local leftover previews and audio dumps (not source)
+new_audio/
+WechatIELTS-*.jpg
+WechatIELTS-*-upload.json
+build_summary.txt

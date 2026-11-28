@@ -1,0 +1,543 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "05",
+  "revision": "v4",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "仅预览，未部署。objectAnchor与labelDot分开。",
+  "labelDotStyle": {
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w2_the",
+      "word": "the",
+      "ipa": "ðə",
+      "zh": "这；那",
+      "objectAnchor": {
+        "xPct": 8.7,
+        "yPct": 73,
+        "xPx": 223,
+        "yPx": 1051,
+        "note": "纸鹤"
+      },
+      "objectTop": {
+        "xPct": 8.7,
+        "yPct": 67
+      },
+      "labelDot": {
+        "xPct": 8.7,
+        "yPct": 66.097,
+        "xPx": 223,
+        "yPx": 952,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          169.51999999999998,
+          848.3530000000001,
+          275.91999999999996,
+          935.8000000000001
+        ]
+      },
+      "propNote": "纸鹤"
+    },
+    {
+      "wordId": "w2_a",
+      "word": "a",
+      "ipa": "ə",
+      "zh": "一个",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 52,
+        "xPx": 205,
+        "yPx": 749,
+        "note": "挂着的一件白衬衫"
+      },
+      "objectTop": {
+        "xPct": 8,
+        "yPct": 38
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 37.097,
+        "xPx": 205,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          151.60000000000002,
+          430.75300000000004,
+          258.0,
+          518.2
+        ]
+      },
+      "propNote": "挂着的一件白衬衫"
+    },
+    {
+      "wordId": "w2_and",
+      "word": "and",
+      "ipa": "ənd",
+      "zh": "和；与",
+      "objectAnchor": {
+        "xPct": 18,
+        "yPct": 29,
+        "xPx": 461,
+        "yPx": 418,
+        "note": "盖盒"
+      },
+      "objectTop": {
+        "xPct": 18,
+        "yPct": 24.5
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 23.597,
+        "xPx": 461,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          407.59999999999997,
+          236.353,
+          514.0,
+          323.8
+        ]
+      },
+      "propNote": "盖盒"
+    },
+    {
+      "wordId": "w2_to",
+      "word": "to",
+      "ipa": "tuː",
+      "zh": "到；去",
+      "objectAnchor": {
+        "xPct": 28,
+        "yPct": 29,
+        "xPx": 717,
+        "yPx": 418,
+        "note": "短稻穗"
+      },
+      "objectTop": {
+        "xPct": 28,
+        "yPct": 22.3
+      },
+      "labelDot": {
+        "xPct": 28.0,
+        "yPct": 21.397,
+        "xPx": 717,
+        "yPx": 308,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          663.6,
+          204.673,
+          770.0000000000001,
+          292.12
+        ]
+      },
+      "propNote": "短稻穗"
+    },
+    {
+      "wordId": "w2_in",
+      "word": "in",
+      "ipa": "ɪn",
+      "zh": "在……里",
+      "objectAnchor": {
+        "xPct": 38.5,
+        "yPct": 29,
+        "xPx": 986,
+        "yPx": 418,
+        "note": "罐子里的梨"
+      },
+      "objectTop": {
+        "xPct": 38.5,
+        "yPct": 22.4
+      },
+      "labelDot": {
+        "xPct": 38.5,
+        "yPct": 21.497,
+        "xPx": 986,
+        "yPx": 310,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          932.4,
+          206.11299999999994,
+          1038.8,
+          293.55999999999995
+        ]
+      },
+      "propNote": "罐子里的梨"
+    },
+    {
+      "wordId": "w2_on",
+      "word": "on",
+      "ipa": "ɑn",
+      "zh": "在……上",
+      "objectAnchor": {
+        "xPct": 45.8,
+        "yPct": 27,
+        "xPx": 1172,
+        "yPx": 389,
+        "note": "挂在墙上的钟"
+      },
+      "objectTop": {
+        "xPct": 45.8,
+        "yPct": 22.5
+      },
+      "labelDot": {
+        "xPct": 45.8,
+        "yPct": 21.597,
+        "xPx": 1172,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          1119.28,
+          207.553,
+          1225.68,
+          295.0
+        ]
+      },
+      "propNote": "挂在墙上的钟"
+    },
+    {
+      "wordId": "w2_at",
+      "word": "at",
+      "ipa": "ət",
+      "zh": "在（地点）",
+      "objectAnchor": {
+        "xPct": 53,
+        "yPct": 27,
+        "xPx": 1357,
+        "yPx": 389,
+        "note": "空白木门牌"
+      },
+      "objectTop": {
+        "xPct": 53,
+        "yPct": 22.1
+      },
+      "labelDot": {
+        "xPct": 53.0,
+        "yPct": 21.197,
+        "xPx": 1357,
+        "yPx": 305,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          1303.6000000000001,
+          201.793,
+          1410.0000000000002,
+          289.24
+        ]
+      },
+      "propNote": "空白木门牌"
+    },
+    {
+      "wordId": "w2_of",
+      "word": "of",
+      "ipa": "əv",
+      "zh": "……的",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 28,
+        "xPx": 1562,
+        "yPx": 403,
+        "note": "全家福"
+      },
+      "objectTop": {
+        "xPct": 61,
+        "yPct": 22.3
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 21.397,
+        "xPx": 1562,
+        "yPx": 308,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          1508.3999999999999,
+          204.673,
+          1614.8,
+          292.12
+        ]
+      },
+      "propNote": "全家福"
+    },
+    {
+      "wordId": "w2_for",
+      "word": "for",
+      "ipa": "fɔr",
+      "zh": "为了；给",
+      "objectAnchor": {
+        "xPct": 69.2,
+        "yPct": 28,
+        "xPx": 1772,
+        "yPx": 403,
+        "note": "丝带礼盒"
+      },
+      "objectTop": {
+        "xPct": 69.2,
+        "yPct": 21
+      },
+      "labelDot": {
+        "xPct": 69.2,
+        "yPct": 20.097,
+        "xPx": 1772,
+        "yPx": 289,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          1718.3200000000002,
+          185.95299999999997,
+          1824.7200000000003,
+          273.4
+        ]
+      },
+      "propNote": "丝带礼盒"
+    },
+    {
+      "wordId": "w2_with",
+      "word": "with",
+      "ipa": "wɪð",
+      "zh": "和……一起",
+      "objectAnchor": {
+        "xPct": 79.5,
+        "yPct": 28,
+        "xPx": 2035,
+        "yPx": 403,
+        "note": "并排的两只泰迪熊"
+      },
+      "objectTop": {
+        "xPct": 79.5,
+        "yPct": 21.2
+      },
+      "labelDot": {
+        "xPct": 79.5,
+        "yPct": 20.297,
+        "xPx": 2035,
+        "yPx": 292,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          1982.0,
+          188.83299999999997,
+          2088.4,
+          276.28
+        ]
+      },
+      "propNote": "并排的两只泰迪熊"
+    },
+    {
+      "wordId": "w2_can",
+      "word": "can",
+      "ipa": "kæn",
+      "zh": "能；会",
+      "objectAnchor": {
+        "xPct": 89,
+        "yPct": 48,
+        "xPx": 2278,
+        "yPx": 691,
+        "note": "右侧迷你画架和空白画布"
+      },
+      "objectTop": {
+        "xPct": 89,
+        "yPct": 40.5
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 39.597,
+        "xPx": 2278,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.7,
+        "boxPx": [
+          2225.2000000000003,
+          466.75300000000004,
+          2331.6,
+          554.2
+        ]
+      },
+      "propNote": "右侧迷你画架和空白画布"
+    },
+    {
+      "wordId": "w2_will",
+      "word": "will",
+      "ipa": "wɪl",
+      "zh": "将要；会",
+      "objectAnchor": {
+        "xPct": 91.1,
+        "yPct": 63,
+        "xPx": 2332,
+        "yPx": 907,
+        "note": "砧板生姜"
+      },
+      "objectTop": {
+        "xPct": 91.1,
+        "yPct": 59.8
+      },
+      "labelDot": {
+        "xPct": 91.1,
+        "yPct": 58.897,
+        "xPx": 2332,
+        "yPx": 848,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2285.04,
+          754.2098,
+          2379.2799999999997,
+          832.12
+        ]
+      },
+      "propNote": "砧板生姜"
+    },
+    {
+      "wordId": "w2_not",
+      "word": "not",
+      "ipa": "nɑt",
+      "zh": "不",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 74,
+        "xPx": 2330,
+        "yPx": 1066,
+        "note": "两只脚印"
+      },
+      "objectTop": {
+        "xPct": 91,
+        "yPct": 71.6
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 70.697,
+        "xPx": 2330,
+        "yPx": 1018,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2285.52,
+          928.8982,
+          2373.68,
+          1002.04
+        ]
+      },
+      "propNote": "两只脚印"
+    },
+    {
+      "wordId": "w2_no",
+      "word": "no",
+      "ipa": "noʊ",
+      "zh": "不；没有",
+      "objectAnchor": {
+        "xPct": 93,
+        "yPct": 86,
+        "xPx": 2381,
+        "yPx": 1238,
+        "note": "浅空碗"
+      },
+      "objectTop": {
+        "xPct": 93,
+        "yPct": 84
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 83.097,
+        "xPx": 2381,
+        "yPx": 1197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2333.6800000000003,
+          1102.6897999999999,
+          2427.92,
+          1180.6
+        ]
+      },
+      "propNote": "浅空碗"
+    },
+    {
+      "wordId": "w2_but",
+      "word": "but",
+      "ipa": "bʌt",
+      "zh": "但是",
+      "objectAnchor": {
+        "xPct": 93.7,
+        "yPct": 97,
+        "xPx": 2399,
+        "yPx": 1397,
+        "note": "无高把手浅藤篮里的鸡蛋"
+      },
+      "objectTop": {
+        "xPct": 93.7,
+        "yPct": 94.2
+      },
+      "labelDot": {
+        "xPct": 93.7,
+        "yPct": 93.297,
+        "xPx": 2399,
+        "yPx": 1343,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2360.7200000000003,
+          1263.875,
+          2436.7200000000003,
+          1327.48
+        ]
+      },
+      "propNote": "无高把手浅藤篮里的鸡蛋"
+    }
+  ]
+}

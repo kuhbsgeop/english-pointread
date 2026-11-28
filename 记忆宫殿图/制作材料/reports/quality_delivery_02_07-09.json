@@ -1,0 +1,100 @@
+{
+  "02": {
+    "topic": "02",
+    "revision": "v3",
+    "status": "deliverable_review",
+    "count": 20,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "visualReadPerformed": true,
+    "notes": [
+      "重生宽阔四合院：把面条和茶具移入上沿，右臂由六站减为四站；live→eat→drink持续向右，再转向购物篮下行，旧内收折返消失。",
+      "左侧旅行箱、绣绷、油瓶、柿饼盘及右侧四物均按真实物高重新缩放/布位，预留实体与三行卡的完整高度，不靠空标签伪移。",
+      "上沿米篮有约7.4个百分点的自然抬高，其余为小浅波；20词单张卡片与个别小物偏小，建议看2560全图。",
+      "地面经同场景纹理修复，边侧有轻微软化/修饰质感；不影响物体识别或路线。"
+    ]
+  },
+  "07": {
+    "topic": "07",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "visualReadPerformed": true,
+    "notes": [
+      "模型与教具统一放在连贯U形工作台；住宅→房间→门上行，校舍→街道→城市→枣盘沿右侧下行。",
+      "校舍缩短景深以让街道词卡有真实留白；home卡向左80px避开房间模型，仍在住宅左屋顶正上方。住宅真实锚点未随标签移动。",
+      "上沿因书、钥匙、手/头像自然物高有约3–8个百分点的小起伏；不构成大横折。"
+    ]
+  },
+  "08": {
+    "topic": "08",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "visualReadPerformed": true,
+    "notes": [
+      "15件不同物体沿U形工作坊排布；right为实体绿对勾，wrong为红叉，first金牌→last猴→more满豆容器依次下行。",
+      "short补成可辨认的黄短铅笔头，有石墨尖、粉红橡皮，放在木块上；不是拿模糊木榫冒充铅笔。long围巾盘叠在桌上，不再垂入young卡。",
+      "easy实际四片拼图，hard复杂魔方；more为满豆玻璃容器与两粒小碟对照。",
+      "上沿short/high/low/fast有约5–6个百分点浅波；短铅笔较小，放大全尺寸更清楚。局部木纹/桌腿仍有轻微修饰质感。"
+    ]
+  },
+  "09": {
+    "topic": "09",
+    "revision": "v1",
+    "status": "deliverable_review",
+    "count": 15,
+    "officialWordOrder": true,
+    "officialChineseMeanings": true,
+    "americanIPA": true,
+    "crossings": {
+      "objectTop": [],
+      "objectAnchor": [],
+      "labelDot": []
+    },
+    "cardOverlaps": [],
+    "cardBoundsErrors": [],
+    "cardDotGeometryVerified": true,
+    "visualReadPerformed": true,
+    "notes": [
+      "河畔展廊连续木台：左下沙漏→胃教具→清水喷泉上行，再经音叉等上沿物体，拱桥/船→铜钱→厚书→载货小车顺序下行。",
+      "诚实区分中文局部谐音：who借谁的规范另一读音shuí近水shuǐ，不称常读shéi与水同音；about为罐近关、鱼同于的组合近音。",
+      "截短上方过长烟缕，红点在卡框下，不压在烟和火上；under小船位于桥洞口，部分船身伸出拱桥。",
+      "上沿约3–8个百分点自然物高浅波；桥下关系不是整条船完全隐于桥腹。"
+    ]
+  },
+  "frozen03to06VerifiedUnchanged": true,
+  "checkedAtShanghai": "2026-11-22T07:58:10.562274+08:00",
+  "newWordCount": 65
+}

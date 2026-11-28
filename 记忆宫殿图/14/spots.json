@@ -1,0 +1,543 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "14",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w4_play",
+      "word": "play",
+      "ipa": "pleɪ",
+      "zh": "玩",
+      "objectAnchor": {
+        "xPct": 19.92,
+        "yPct": 82.93,
+        "xPx": 510,
+        "yPx": 1194,
+        "note": "草坪上的一堆积木"
+      },
+      "objectTop": {
+        "xPct": 19.92,
+        "yPct": 74.93
+      },
+      "labelDot": {
+        "xPct": 19.92,
+        "yPct": 74.027,
+        "xPx": 510,
+        "yPx": 1066,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          462.8,
+          972.1,
+          557.1,
+          1050.0
+        ]
+      },
+      "propNote": "草坪上的一堆积木"
+    },
+    {
+      "wordId": "w4_swim",
+      "word": "swim",
+      "ipa": "swɪm",
+      "zh": "游泳",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 61,
+        "xPx": 256,
+        "yPx": 878,
+        "note": "充气水池里的游泳圈"
+      },
+      "objectTop": {
+        "xPct": 10,
+        "yPct": 56
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 55.097,
+        "xPx": 256,
+        "yPx": 793,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          208.9,
+          699.5,
+          303.1,
+          777.4
+        ]
+      },
+      "propNote": "充气水池里的游泳圈"
+    },
+    {
+      "wordId": "w4_jump",
+      "word": "jump",
+      "ipa": "dʒʌmp",
+      "zh": "跳",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 34.5,
+        "xPx": 243,
+        "yPx": 497,
+        "note": "玩具木柜顶上的盘绕跳绳"
+      },
+      "objectTop": {
+        "xPct": 9.5,
+        "yPct": 31.5
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 30.597,
+        "xPx": 243,
+        "yPx": 441,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          196.1,
+          346.7,
+          290.3,
+          424.6
+        ]
+      },
+      "propNote": "玩具木柜顶上的盘绕跳绳"
+    },
+    {
+      "wordId": "w4_draw",
+      "word": "draw",
+      "ipa": "drɔ",
+      "zh": "画画",
+      "objectAnchor": {
+        "xPct": 24,
+        "yPct": 25,
+        "xPx": 614,
+        "yPx": 360,
+        "note": "外廊边的画架、画作与调色板"
+      },
+      "objectTop": {
+        "xPct": 24,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 24.0,
+        "yPct": 15.097,
+        "xPx": 614,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          567.3,
+          123.5,
+          661.5,
+          201.4
+        ]
+      },
+      "propNote": "外廊边的画架、画作与调色板"
+    },
+    {
+      "wordId": "w4_dance",
+      "word": "dance",
+      "ipa": "dæns",
+      "zh": "跳舞",
+      "objectAnchor": {
+        "xPct": 35,
+        "yPct": 27,
+        "xPx": 896,
+        "yPx": 389,
+        "note": "外廊平台上的粉色芭蕾舞鞋"
+      },
+      "objectTop": {
+        "xPct": 35,
+        "yPct": 25
+      },
+      "labelDot": {
+        "xPct": 35.0,
+        "yPct": 24.097,
+        "xPx": 896,
+        "yPx": 347,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          848.9,
+          253.1,
+          943.1,
+          331.0
+        ]
+      },
+      "propNote": "外廊平台上的粉色芭蕾舞鞋"
+    },
+    {
+      "wordId": "w4_smile",
+      "word": "smile",
+      "ipa": "smaɪl",
+      "zh": "微笑",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 21,
+        "xPx": 1229,
+        "yPx": 302,
+        "note": "外廊长椅上的笑脸抱枕"
+      },
+      "objectTop": {
+        "xPct": 48,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 15.097,
+        "xPx": 1229,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1181.7,
+          123.5,
+          1275.9,
+          201.4
+        ]
+      },
+      "propNote": "外廊长椅上的笑脸抱枕"
+    },
+    {
+      "wordId": "w4_laugh",
+      "word": "laugh",
+      "ipa": "læf",
+      "zh": "大笑",
+      "objectAnchor": {
+        "xPct": 57.5,
+        "yPct": 22,
+        "xPx": 1472,
+        "yPx": 317,
+        "note": "外廊小凳上的弥勒佛摆件"
+      },
+      "objectTop": {
+        "xPct": 57.5,
+        "yPct": 17
+      },
+      "labelDot": {
+        "xPct": 57.5,
+        "yPct": 16.097,
+        "xPx": 1472,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1424.9,
+          137.9,
+          1519.1,
+          215.8
+        ]
+      },
+      "propNote": "外廊小凳上的弥勒佛摆件"
+    },
+    {
+      "wordId": "w4_cry",
+      "word": "cry",
+      "ipa": "kraɪ",
+      "zh": "哭",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 25.5,
+        "xPx": 1664,
+        "yPx": 367,
+        "note": "外廊篮子里的苦瓜"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 21.5
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 20.597,
+        "xPx": 1664,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1616.9,
+          202.7,
+          1711.1,
+          280.6
+        ]
+      },
+      "propNote": "外廊篮子里的苦瓜"
+    },
+    {
+      "wordId": "w4_learn",
+      "word": "learn",
+      "ipa": "lɜrn",
+      "zh": "学习",
+      "objectAnchor": {
+        "xPct": 75,
+        "yPct": 22,
+        "xPx": 1920,
+        "yPx": 317,
+        "note": "外廊木凳上的书包"
+      },
+      "objectTop": {
+        "xPct": 75,
+        "yPct": 16
+      },
+      "labelDot": {
+        "xPct": 75.0,
+        "yPct": 15.097,
+        "xPx": 1920,
+        "yPx": 217,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1872.9,
+          123.5,
+          1967.1,
+          201.4
+        ]
+      },
+      "propNote": "外廊木凳上的书包"
+    },
+    {
+      "wordId": "w4_teach",
+      "word": "teach",
+      "ipa": "tiːtʃ",
+      "zh": "教",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 25,
+        "xPx": 2150,
+        "yPx": 360,
+        "note": "画架式空白小黑板（无字）"
+      },
+      "objectTop": {
+        "xPct": 84,
+        "yPct": 17
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 16.097,
+        "xPx": 2150,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2103.3,
+          137.9,
+          2197.5,
+          215.8
+        ]
+      },
+      "propNote": "画架式空白小黑板（无字）"
+    },
+    {
+      "wordId": "w4_ask",
+      "word": "ask",
+      "ipa": "æsk",
+      "zh": "问",
+      "objectAnchor": {
+        "xPct": 79.0,
+        "yPct": 47.65,
+        "xPx": 2022,
+        "yPx": 686,
+        "note": "草坪上的绿色蚊香"
+      },
+      "objectTop": {
+        "xPct": 79.0,
+        "yPct": 44.65
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 43.747,
+        "xPx": 2022,
+        "yPx": 630,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1975.3,
+          536.0,
+          2069.5,
+          614.0
+        ]
+      },
+      "propNote": "草坪上的绿色蚊香"
+    },
+    {
+      "wordId": "w4_answer",
+      "word": "answer",
+      "ipa": "ˈænsər",
+      "zh": "回答",
+      "objectAnchor": {
+        "xPct": 83.52,
+        "yPct": 55.89,
+        "xPx": 2138,
+        "yPx": 805,
+        "note": "草坪上的木回旋镖"
+      },
+      "objectTop": {
+        "xPct": 83.52,
+        "yPct": 53.89
+      },
+      "labelDot": {
+        "xPct": 83.52,
+        "yPct": 52.987,
+        "xPx": 2138,
+        "yPx": 763,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2085.2,
+          669.1,
+          2191.0,
+          747.0
+        ]
+      },
+      "propNote": "草坪上的木回旋镖"
+    },
+    {
+      "wordId": "w4_remember",
+      "word": "remember",
+      "ipa": "rɪˈmembər",
+      "zh": "记得",
+      "objectAnchor": {
+        "xPct": 89.0,
+        "yPct": 68.43,
+        "xPx": 2278,
+        "yPx": 985,
+        "note": "栅栏边小圆凳上的记事本和铅笔"
+      },
+      "objectTop": {
+        "xPct": 89.0,
+        "yPct": 62.43
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 61.527,
+        "xPx": 2278,
+        "yPx": 886,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2208.7,
+          792.1,
+          2348.1,
+          870.0
+        ]
+      },
+      "propNote": "栅栏边小圆凳上的记事本和铅笔"
+    },
+    {
+      "wordId": "w4_forget",
+      "word": "forget",
+      "ipa": "fərˈɡet",
+      "zh": "忘记",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 81.29,
+        "xPx": 2394,
+        "yPx": 1171,
+        "note": "斜靠栅栏的抄网（渔网）"
+      },
+      "objectTop": {
+        "xPct": 93.5,
+        "yPct": 72.29
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 71.387,
+        "xPx": 2394,
+        "yPx": 1028,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2346.5,
+          934.1,
+          2440.7,
+          1012.0
+        ]
+      },
+      "propNote": "斜靠栅栏的抄网（渔网）"
+    },
+    {
+      "wordId": "w4_climb",
+      "word": "climb",
+      "ipa": "klaɪm",
+      "zh": "爬",
+      "objectAnchor": {
+        "xPct": 81.82,
+        "yPct": 88.69,
+        "xPx": 2095,
+        "yPx": 1277,
+        "note": "草坪上的小木折梯"
+      },
+      "objectTop": {
+        "xPct": 81.82,
+        "yPct": 80.69
+      },
+      "labelDot": {
+        "xPct": 81.82,
+        "yPct": 79.787,
+        "xPx": 2095,
+        "yPx": 1149,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2047.5,
+          1055.0,
+          2141.7,
+          1132.9
+        ]
+      },
+      "propNote": "草坪上的小木折梯"
+    }
+  ]
+}

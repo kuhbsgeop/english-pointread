@@ -1,0 +1,82 @@
+02 核心动词 · v4: complete final reconstruction specification, not a claim of one untouched generation
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+阳光下的自然四合院：弧形绿植边界，落地器物、木桶、针线箱、门槛、木凳、树桩、石头与小木工台合理混用。
+
+SCENE/OBJECT GENERATION: Realistic painterly coherent daylight, natural perspective and materials. Unlabelled image; NO words, numbers, cards, red dots, arrows, diagram ovals, placeholders or people. Keep the exact distinct mnemonic object categories below. Do not replace varied furniture/ground placement with one table or a row of identical stands. Actual physical props/supports must follow the natural global arch, not merely later card positions.
+ORDERED PHYSICAL OBJECTS AND ACTUAL TOPS:
+1. is /ɪz/ 是: 木托盘上的一碟柿饼; highest-point(x%,y%)=(18,83.85), actual anchor=(18.4,88.5); 中文同音: 柿shì=是shì，完全同音。
+2. have /hæv/ 有: 短木桶上的两瓶透明食用油; highest-point(x%,y%)=(6.8,66.85), actual anchor=(6.8,73); 中文近音: 油yóu≈有yǒu，只有声调不同。
+3. do /duː/ 做: 针线箱上的绣绷与针线活; highest-point(x%,y%)=(5.2,46.550000000000004), actual anchor=(5.2,51); 情境直义: 做针线，动作情境提示做。
+4. go /ɡoʊ/ 去: 去旅行用的小旅行箱; highest-point(x%,y%)=(14,34.550000000000004), actual anchor=(14,40); 情境联想: 去旅行的情境，不声称旅行箱本身等于去。
+5. come /kʌm/ 来: 进门迎客的门垫; highest-point(x%,y%)=(22,26.35), actual anchor=(22,28.5); 情境联想: 来家里、进来，由门垫情境辅助。
+6. get /ɡet/ 得到；拿到: 布包裹; highest-point(x%,y%)=(30,21.650000000000002), actual anchor=(30,25); 情境直义: 包扎好的布包裹，表示得到、拿到包裹；按实际生成形态记录，不冒称纸箱。
+7. make /meɪk/ 做；制作: 正在包饺子的木案板; highest-point(x%,y%)=(38,18.05), actual anchor=(38,21); 情境直义: 包饺子的制作情境：可辨认的月牙饺子与一张圆面皮，直义提示做、制作。
+8. see /siː/ 看见: 木凳上的眼镜; highest-point(x%,y%)=(46,15.549999999999999), actual anchor=(46,17); 用途联想: 用来帮助看见。
+9. know /noʊ/ 知道；认识: 短木段上的知了（蝉）; highest-point(x%,y%)=(54,15.049999999999999), actual anchor=(54,18); 中文同音片段: 知了的知zhī=知道的知zhī，仅取知。
+10. want /wɑnt/ 想要: 低石座上的木雕象; highest-point(x%,y%)=(62,17.05), actual anchor=(62,20.5); 中文近音片段: 象xiàng≈想xiǎng，声母韵母相同、声调不同，仅取想。
+11. like /laɪk/ 喜欢: 树桩上的黑白喜鹊摆件; highest-point(x%,y%)=(70,21.05), actual anchor=(70,23.5); 中文同音片段: 喜xǐ=喜欢的喜xǐ，仅取喜。
+12. need /niːd/ 需要: 盛白米的高提篮; highest-point(x%,y%)=(77,26.150000000000002), actual anchor=(77,31.5); 情境联想: 米是生活必需品；图中实际为盛米高提篮而非布米袋，以此情境提示需要。
+13. work /wɜrk/ 工作: 木工工作台和刨子木屑; highest-point(x%,y%)=(83,32.65), actual anchor=(83,35); 情境直义: 工作中的木工台。
+14. live /lɪv/ 住；生活: 地上的短横竹筒; highest-point(x%,y%)=(89,39.514), actual anchor=(89,41.5); 中文近音片段: 竹zhú≈住zhù，只有声调不同；不再用高屋门。
+15. eat /iːt/ 吃: 地上的面条碗; highest-point(x%,y%)=(94,49.028), actual anchor=(94,51.6); 直义: 吃的食物。
+16. drink /drɪŋk/ 喝: 地上的小茶壶与茶杯; highest-point(x%,y%)=(95.4,61.042), actual anchor=(95.7,63.5); 情境直义: 喝茶。
+17. buy /baɪ/ 买: 装纸钞的浅购物篮; highest-point(x%,y%)=(96,73.056), actual anchor=(96,75.5); 情境联想: 拿钱买东西的购物情境。
+18. help /help/ 帮助: 落地矮木梯凳; highest-point(x%,y%)=(91.5,84.097), actual anchor=(91.5,85.1); 用途联想: 帮助够高处的矮梯凳；不强称实际有三步。
+19. say /seɪ/ 说: 落地绿鹦鹉摆件; highest-point(x%,y%)=(86.5,92.014), actual anchor=(86,94.2); 情境联想: 会学说话的鹦鹉，不是英文发音谐音。
+20. fix /fɪks/ 修理: 地上的低工具盒与扳手; highest-point(x%,y%)=(82,95.139), actual anchor=(82,97.2); 用途联想: 用工具修理。
+
+ANNOTATION AFTER GENERATION: 2560x1440. Exactly three lines English/American IPA/official Chinese; above own object, close, no main-object obstruction, overlap or out-of-bounds. Red disk diameter15px, white outer diameter20px, card-bottom to ring-top6px, center16px below card. Ring bottom at least3px above measured prop top. objectAnchor and labelDot separate; no route line on review. Three independent route polylines on route_review only.
+
+ACTUAL PRODUCTION / REPRODUCTION PROVENANCE:
+1. Read actual topics directory and existing mappings; Read04/v3/review.jpg as the natural mixed-support visual reference.
+2. Earlier continuous-curved-bench candidates were rejected after user clarification; not selected as deliveries.
+3. Generated cohesive mixed-support scene and clean background plate, then physically reblocked same-scene photographic objects to reserve complete object+card heights. See physical_reblock.py, physical_units.json, *_physically_reblocked.jpg and *_reblocked_items.json.
+4. A whole-scene harmonization repaired edges, supports, lighting; *_harmonized_generated.jpg retains exact native generation.
+5. final_physical_clearances.py + finish_local_cleanup.py + last_patch_recipe.txt + finish_jiaozi.py (02_jiaozi_detail_generated.jpg restores true crescent dumplings) record final actual object shrink/moves, not label-only corrections. In02 original tea cup restored and duplicate bottle remnants removed. In09 original balloon/wood base restored, bridge/boat retained and hourglass physically moved below crate-card gap.
+6. Final background + items.json + spots.json are the authoritative exact overlay reproduction source, not the initial stochastic description. compose_curved.py uses existing compose_final_batch.py renderer; work files are box-only image processing, not application code.
+7. Old delivered revision files were kept byte-for-byte; no03–06/08 asset or01/Mac/app/audio/deployment was changed.
+
+HONEST REMAINING NOTES:
+真实物件总体为自然弧线：左下柿饼/木桶→针线箱→门边旅行箱/门垫，再经后方眼镜/知了等逐渐转向右侧地面；不再三边横平竖直。
+按04自然融景参照，混用铺地、木桶、针线箱、门槛、木凳、木段、石座、树桩、短工作台；不是所有物件放同款小桌或一条弧展台。
+原词物类别保留；make局部重新生成清楚的月牙饺子与面皮，未拿包子替代饺子。buy篮内纸钞、know知了均额外放大Read核验。
+右下7个小静物和词卡偏小，需看2560全图；局部地面/木纹仍有轻微后期修饰质感。
+
+# 02 核心动词 · v4 自然弧线版
+
+用户最新t65u/t66u/t67u覆盖旧的横平竖直倾向：重点是每件物品在整幅画中的整体摆放自然呈圆弧，不是只弯桌子、不是只移动词卡；不把全部物件放到一样的小桌或整条曲展台。直接Read并参考04/v3/review.jpg的自然融景：合理混用地面、墙面/墙头、架子、木凳、石座、柜子、阅读架、不同家具及场景本有结构；统一尺度、透视、光照。不同承载要服务自然空间，不为每词硬造一张同款桌。物体类别与既定记忆桥保留，中文直义优先，不可直画再用明确的中文同/近音；不使用英文谐音。按topics.json完整目录顺序，左下上行→上沿自然拱弧向右→右侧自然下行，允许圆弧末端轻柔内收；不得交叉、明显反复折回或大锯齿。中心/底部中间宽敞留空。
+
+场景：阳光下的自然四合院：弧形绿植边界，落地器物、木桶、针线箱、门槛、木凳、树桩、石头与小木工台合理混用。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（沿用已核对美式来源）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|is|/ɪz/|是|木托盘上的一碟柿饼|中文同音|柿shì=是shì，完全同音。|18.4/88.5|18.0/82.947|
+|2|have|/hæv/|有|短木桶上的两瓶透明食用油|中文近音|油yóu≈有yǒu，只有声调不同。|6.8/73|8.0/65.947|
+|3|do|/duː/|做|针线箱上的绣绷与针线活|情境直义|做针线，动作情境提示做。|5.2/51|7.5/45.647|
+|4|go|/ɡoʊ/|去|去旅行用的小旅行箱|情境联想|去旅行的情境，不声称旅行箱本身等于去。|14/40|14.0/33.647|
+|5|come|/kʌm/|来|进门迎客的门垫|情境联想|来家里、进来，由门垫情境辅助。|22/28.5|22.0/25.447|
+|6|get|/ɡet/|得到；拿到|布包裹|情境直义|包扎好的布包裹，表示得到、拿到包裹；按实际生成形态记录，不冒称纸箱。|30/25|30.0/20.747|
+|7|make|/meɪk/|做；制作|正在包饺子的木案板|情境直义|包饺子的制作情境：可辨认的月牙饺子与一张圆面皮，直义提示做、制作。|38/21|38.0/17.147|
+|8|see|/siː/|看见|木凳上的眼镜|用途联想|用来帮助看见。|46/17|46.0/14.647|
+|9|know|/noʊ/|知道；认识|短木段上的知了（蝉）|中文同音片段|知了的知zhī=知道的知zhī，仅取知。|54/18|54.0/14.147|
+|10|want|/wɑnt/|想要|低石座上的木雕象|中文近音片段|象xiàng≈想xiǎng，声母韵母相同、声调不同，仅取想。|62/20.5|62.0/16.147|
+|11|like|/laɪk/|喜欢|树桩上的黑白喜鹊摆件|中文同音片段|喜xǐ=喜欢的喜xǐ，仅取喜。|70/23.5|70.0/20.147|
+|12|need|/niːd/|需要|盛白米的高提篮|情境联想|米是生活必需品；图中实际为盛米高提篮而非布米袋，以此情境提示需要。|77/31.5|77.0/25.247|
+|13|work|/wɜrk/|工作|木工工作台和刨子木屑|情境直义|工作中的木工台。|83/35|83.0/31.747|
+|14|live|/lɪv/|住；生活|地上的短横竹筒|中文近音片段|竹zhú≈住zhù，只有声调不同；不再用高屋门。|89/41.5|89.0/38.611|
+|15|eat|/iːt/|吃|地上的面条碗|直义|吃的食物。|94/51.6|94.0/48.125|
+|16|drink|/drɪŋk/|喝|地上的小茶壶与茶杯|情境直义|喝茶。|95.7/63.5|95.4/60.139|
+|17|buy|/baɪ/|买|装纸钞的浅购物篮|情境联想|拿钱买东西的购物情境。|96/75.5|96.0/72.153|
+|18|help|/help/|帮助|落地矮木梯凳|用途联想|帮助够高处的矮梯凳；不强称实际有三步。|91.5/85.1|91.5/83.194|
+|19|say|/seɪ/|说|落地绿鹦鹉摆件|情境联想|会学说话的鹦鹉，不是英文发音谐音。|86/94.2|86.5/91.111|
+|20|fix|/fɪks/|修理|地上的低工具盒与扳手|用途联想|用工具修理。|82/97.2|82.0/94.236|
+
+## 实际检查与保留
+- 真实物件总体为自然弧线：左下柿饼/木桶→针线箱→门边旅行箱/门垫，再经后方眼镜/知了等逐渐转向右侧地面；不再三边横平竖直。
+- 按04自然融景参照，混用铺地、木桶、针线箱、门槛、木凳、木段、石座、树桩、短工作台；不是所有物件放同款小桌或一条弧展台。
+- 原词物类别保留；make局部重新生成清楚的月牙饺子与面皮，未拿包子替代饺子。buy篮内纸钞、know知了均额外放大Read核验。
+- 右下7个小静物和词卡偏小，需看2560全图；局部地面/木纹仍有轻微后期修饰质感。
+

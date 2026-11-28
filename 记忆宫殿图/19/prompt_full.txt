@@ -1,0 +1,62 @@
+19 自然 · 世界名词 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: sunny glass greenhouse: gravel, wall hooks, stool and shelf at left; long potting bench at the back; plant stand, work table and floor crate at right; open herringbone brick floor in the centre (阳光玻璃花房：左侧碎石地、挂钩、小凳与层架，后方盆栽长台与工作台，右侧花台、工作桌与地面木箱，砖地中央空旷。)
+
+RULES: distinct scene type from 01-14 and from the other 15-19 topics; every object sits on a support that naturally belongs in this scene, not exhibits on empty ground. Loose clockwise inverted U (up the left, along the back, down the right, end curls inward); NOT a regular circle; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. sun /sʌn/ 太阳: 碎石地上的太阳脸花园插饰 | golden sun-face garden ornament on a stake; top(x%,y%)=(7.5,61.5); anchor=(7.5,72.5); 直义: 太阳造型，直义。
+2. moon /muːn/ 月亮: 小木凳上的月亮灯 | glowing crescent-moon lamp; top(x%,y%)=(14.5,39.6); anchor=(14.5,48.6); 直义: 月亮造型灯，直义。
+3. rain /reɪn/ 雨: 墙钩上的黄色雨衣 | yellow raincoat on a wall hook; top(x%,y%)=(6.5,14); anchor=(6.5,29.0); 文化/汉字联想: 下雨穿雨衣，直义联想。
+4. snow /snoʊ/ 雪: 层架上的雪花水晶球 | snow globe with falling snow; top(x%,y%)=(18.3,26); anchor=(18.3,32.0); 直义: 球里下雪，直义。
+5. wind /wɪnd/ 风: 花盆里的彩色风车 | colourful pinwheel spinning in a plant pot; top(x%,y%)=(30,14.6); anchor=(30,21.6); 直义: 风吹风车，直义联想。
+6. sea /siː/ 海: 长台上的海星 | orange starfish; top(x%,y%)=(36.5,22.6); anchor=(36.5,27.6); 文化/汉字联想: 海里的海星，“海”联想。
+7. river /ˈrɪvər/ 河: 长台上的小木船（无桨） | small wooden rowing boat (no oars); top(x%,y%)=(44,29.2); anchor=(44,33.2); 文化/汉字联想: 河上的小木船，情境联想。
+8. mountain /ˈmaʊntən/ 山: 长台小画架上的水墨山水小画 | small framed ink mountain painting on a tabletop easel; top(x%,y%)=(50.5,18.8); anchor=(50.5,25.8); 直义: 画中的山，直义。
+9. garden /ˈɡɑrdən/ 花园: 长台上的绿色浇花水壶 | green watering can; top(x%,y%)=(60,24.8); anchor=(60,29.8); 文化/汉字联想: 园艺浇水，花园联想。
+10. flower /ˈflaʊər/ 花: 花台上的一盆红花 | pot of red blooming flowers; top(x%,y%)=(67.3,14.4); anchor=(67.3,20.4); 直义: 花，直义。
+11. grass /ɡræs/ 草: 花台上的一盘青草 | wooden tray of fresh green grass; top(x%,y%)=(75.5,26.4); anchor=(75.5,31.4); 直义: 草，直义。
+12. sky /skaɪ/ 天空: 斜靠花台端的蓝色菱形风筝 | blue diamond kite leaning against the bench end; top(x%,y%)=(81,33.2); anchor=(81,42.2); 文化/汉字联想: 风筝飞在天空，联想。
+13. world /wɜrld/ 世界: 工作桌上的地球仪 | globe on a stand; top(x%,y%)=(87.5,23.1); anchor=(87.5,30.6); 直义: 地球仪=世界，直义。
+14. country /ˈkʌntri/ 国家: 工作桌上的小国旗（旗座） | small national flag of China on a desk stand; top(x%,y%)=(96,28.1); anchor=(96,35.6); 直义: 国旗代表国家，直义。
+15. town /taʊn/ 小镇: 地上木箱里的小镇模型 | miniature town model with tiny houses and a clock tower; top(x%,y%)=(92,56); anchor=(92,66.0); 直义: 小镇模型，直义。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-15-19/gen/*: structured high-camera prompt prompts3.json), aligned object-removal plates generated from the same scene or patched from same-image ground, then same-scene photographic objects moved/scaled with work/batch-15-19/r15.py r15b.py r16a.py p16b.py r16b.py r17.py r18.py (comp.py helpers); final background (gen/19_final.jpg) + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+阳光玻璃花房，物件在碎石地、小凳、墙钩、层架、长台、花台、工作桌、地面木箱上。
+实际编辑：mountain改为长台画架上的小幅山水画、sky改为斜靠花台的风筝（原挂轴/吊风筝过高）；小船去桨；花盆从另一版本替换为较低红花盆（19_final.jpg）。
+后排物体高低交替，标签线有约±8–10%锯齿浅波（rain/snow、wind/sea/river、flower/grass），未完全消除，诚实保留。
+town卡位于右侧工作桌前沿上方空处，靠近国旗旗座；moon卡贴近雨衣右缘但不重叠。
+
+# 19 自然 · 世界名词 · v1 场景自然版
+
+场景：阳光玻璃花房：左侧碎石地、挂钩、小凳与层架，后方盆栽长台与工作台，右侧花台、工作桌与地面木箱，砖地中央空旷。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（15–19依CMU北美读音扩充，见work/batch-15-19/american_ipa_15-19_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|sun|/sʌn/|太阳|碎石地上的太阳脸花园插饰|直义|太阳造型，直义。|7.5/72.5|7.5/60.597|
+|2|moon|/muːn/|月亮|小木凳上的月亮灯|直义|月亮造型灯，直义。|14.5/48.6|14.5/38.697|
+|3|rain|/reɪn/|雨|墙钩上的黄色雨衣|文化/汉字联想|下雨穿雨衣，直义联想。|6.5/29.0|6.5/13.097|
+|4|snow|/snoʊ/|雪|层架上的雪花水晶球|直义|球里下雪，直义。|18.3/32.0|18.3/25.097|
+|5|wind|/wɪnd/|风|花盆里的彩色风车|直义|风吹风车，直义联想。|30/21.6|30.0/13.697|
+|6|sea|/siː/|海|长台上的海星|文化/汉字联想|海里的海星，“海”联想。|36.5/27.6|36.5/21.697|
+|7|river|/ˈrɪvər/|河|长台上的小木船（无桨）|文化/汉字联想|河上的小木船，情境联想。|44/33.2|44.0/28.297|
+|8|mountain|/ˈmaʊntən/|山|长台小画架上的水墨山水小画|直义|画中的山，直义。|50.5/25.8|50.5/17.897|
+|9|garden|/ˈɡɑrdən/|花园|长台上的绿色浇花水壶|文化/汉字联想|园艺浇水，花园联想。|60/29.8|60.0/23.897|
+|10|flower|/ˈflaʊər/|花|花台上的一盆红花|直义|花，直义。|67.3/20.4|67.3/13.497|
+|11|grass|/ɡræs/|草|花台上的一盘青草|直义|草，直义。|75.5/31.4|75.5/25.497|
+|12|sky|/skaɪ/|天空|斜靠花台端的蓝色菱形风筝|文化/汉字联想|风筝飞在天空，联想。|81/42.2|81.0/32.297|
+|13|world|/wɜrld/|世界|工作桌上的地球仪|直义|地球仪=世界，直义。|87.5/30.6|87.5/22.197|
+|14|country|/ˈkʌntri/|国家|工作桌上的小国旗（旗座）|直义|国旗代表国家，直义。|96/35.6|96.0/27.197|
+|15|town|/taʊn/|小镇|地上木箱里的小镇模型|直义|小镇模型，直义。|92/66.0|92.0/55.097|
+
+## 实际检查与保留
+- 阳光玻璃花房，物件在碎石地、小凳、墙钩、层架、长台、花台、工作桌、地面木箱上。
+- 实际编辑：mountain改为长台画架上的小幅山水画、sky改为斜靠花台的风筝（原挂轴/吊风筝过高）；小船去桨；花盆从另一版本替换为较低红花盆（19_final.jpg）。
+- 后排物体高低交替，标签线有约±8–10%锯齿浅波（rain/snow、wind/sea/river、flower/grass），未完全消除，诚实保留。
+- town卡位于右侧工作桌前沿上方空处，靠近国旗旗座；moon卡贴近雨衣右缘但不重叠。
+

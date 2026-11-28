@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "26",
+  "part": "26",
+  "revision": "v2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w7_body",
+      "word": "body",
+      "ipa": "ˈbɑdi",
+      "zh": "身体",
+      "objectAnchor": {
+        "xPct": 5,
+        "yPct": 45.0,
+        "xPx": 128,
+        "yPx": 648,
+        "note": "推车上的人体躯干模型"
+      },
+      "objectTop": {
+        "xPct": 5,
+        "yPct": 36
+      },
+      "labelDot": {
+        "xPct": 5.0,
+        "yPct": 35.097,
+        "xPx": 128,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          80.9,
+          411.5,
+          175.1,
+          489.4
+        ]
+      },
+      "propNote": "推车上的人体躯干模型"
+    },
+    {
+      "wordId": "w7_blood",
+      "word": "blood",
+      "ipa": "blʌd",
+      "zh": "血；血液",
+      "objectAnchor": {
+        "xPct": 11.6,
+        "yPct": 48.5,
+        "xPx": 297,
+        "yPx": 698,
+        "note": "推车上的一架血样试管"
+      },
+      "objectTop": {
+        "xPct": 11.6,
+        "yPct": 45.5
+      },
+      "labelDot": {
+        "xPct": 11.6,
+        "yPct": 44.597,
+        "xPx": 297,
+        "yPx": 642,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          249.8,
+          548.3,
+          344.1,
+          626.2
+        ]
+      },
+      "propNote": "推车上的一架血样试管"
+    },
+    {
+      "wordId": "w7_heart",
+      "word": "heart",
+      "ipa": "hɑrt",
+      "zh": "心脏；心",
+      "objectAnchor": {
+        "xPct": 22.6,
+        "yPct": 38.1,
+        "xPx": 579,
+        "yPx": 549,
+        "note": "床头柜上的心脏模型"
+      },
+      "objectTop": {
+        "xPct": 22.6,
+        "yPct": 33.6
+      },
+      "labelDot": {
+        "xPct": 22.6,
+        "yPct": 32.697,
+        "xPx": 579,
+        "yPx": 471,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          531.4,
+          376.9,
+          625.7,
+          454.8
+        ]
+      },
+      "propNote": "床头柜上的心脏模型"
+    },
+    {
+      "wordId": "w7_fever",
+      "word": "fever",
+      "ipa": "ˈfiːvər",
+      "zh": "发烧",
+      "objectAnchor": {
+        "xPct": 31.4,
+        "yPct": 35.1,
+        "xPx": 804,
+        "yPx": 505,
+        "note": "窗台上的蓝色冰袋"
+      },
+      "objectTop": {
+        "xPct": 31.4,
+        "yPct": 33.6
+      },
+      "labelDot": {
+        "xPct": 31.4,
+        "yPct": 32.697,
+        "xPx": 804,
+        "yPx": 471,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          756.7,
+          376.9,
+          851.0,
+          454.8
+        ]
+      },
+      "propNote": "窗台上的蓝色冰袋"
+    },
+    {
+      "wordId": "w7_cough",
+      "word": "cough",
+      "ipa": "kɔf",
+      "zh": "咳嗽",
+      "objectAnchor": {
+        "xPct": 37.6,
+        "yPct": 34.3,
+        "xPx": 963,
+        "yPx": 494,
+        "note": "窗台上的止咳糖浆"
+      },
+      "objectTop": {
+        "xPct": 37.6,
+        "yPct": 31.3
+      },
+      "labelDot": {
+        "xPct": 37.6,
+        "yPct": 30.397,
+        "xPx": 963,
+        "yPx": 438,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          915.4,
+          343.8,
+          1009.7,
+          421.7
+        ]
+      },
+      "propNote": "窗台上的止咳糖浆"
+    },
+    {
+      "wordId": "w7_temperature",
+      "word": "temperature",
+      "ipa": "ˈtemprətʃər",
+      "zh": "体温；温度",
+      "objectAnchor": {
+        "xPct": 46,
+        "yPct": 33.0,
+        "xPx": 1178,
+        "yPx": 475,
+        "note": "窗台上的耳温枪"
+      },
+      "objectTop": {
+        "xPct": 46,
+        "yPct": 29.5
+      },
+      "labelDot": {
+        "xPct": 46.0,
+        "yPct": 28.597,
+        "xPx": 1178,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1095.8,
+          317.9,
+          1259.4,
+          395.8
+        ]
+      },
+      "propNote": "窗台上的耳温枪"
+    },
+    {
+      "wordId": "w7_patient",
+      "word": "patient",
+      "ipa": "ˈpeɪʃənt",
+      "zh": "病人",
+      "objectAnchor": {
+        "xPct": 61.2,
+        "yPct": 41.7,
+        "xPx": 1567,
+        "yPx": 600,
+        "note": "病床上叠好的病号服"
+      },
+      "objectTop": {
+        "xPct": 61.2,
+        "yPct": 38.7
+      },
+      "labelDot": {
+        "xPct": 61.2,
+        "yPct": 37.797,
+        "xPx": 1567,
+        "yPx": 544,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1513.9,
+          450.4,
+          1619.5,
+          528.3
+        ]
+      },
+      "propNote": "病床上叠好的病号服"
+    },
+    {
+      "wordId": "w7_treatment",
+      "word": "treatment",
+      "ipa": "ˈtriːtmənt",
+      "zh": "治疗",
+      "objectAnchor": {
+        "xPct": 71.4,
+        "yPct": 40.9,
+        "xPx": 1828,
+        "yPx": 589,
+        "note": "输液架与吊瓶"
+      },
+      "objectTop": {
+        "xPct": 71.4,
+        "yPct": 25.9
+      },
+      "labelDot": {
+        "xPct": 71.4,
+        "yPct": 24.997,
+        "xPx": 1828,
+        "yPx": 360,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1759.0,
+          266.0,
+          1896.7,
+          344.0
+        ]
+      },
+      "propNote": "输液架与吊瓶"
+    },
+    {
+      "wordId": "w7_hurt",
+      "word": "hurt",
+      "ipa": "hɜrt",
+      "zh": "疼；受伤",
+      "objectAnchor": {
+        "xPct": 78.8,
+        "yPct": 37.0,
+        "xPx": 2017,
+        "yPx": 533,
+        "note": "矮柜上包扎手臂的泰迪熊"
+      },
+      "objectTop": {
+        "xPct": 78.8,
+        "yPct": 31
+      },
+      "labelDot": {
+        "xPct": 78.8,
+        "yPct": 30.097,
+        "xPx": 2017,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1970.2,
+          339.5,
+          2064.4,
+          417.4
+        ]
+      },
+      "propNote": "矮柜上包扎手臂的泰迪熊"
+    },
+    {
+      "wordId": "w7_ill",
+      "word": "ill",
+      "ipa": "ɪl",
+      "zh": "生病的",
+      "objectAnchor": {
+        "xPct": 83.6,
+        "yPct": 44.4,
+        "xPx": 2140,
+        "yPx": 639,
+        "note": "矮柜上的一碗白粥"
+      },
+      "objectTop": {
+        "xPct": 83.6,
+        "yPct": 42.4
+      },
+      "labelDot": {
+        "xPct": 83.624,
+        "yPct": 41.497,
+        "xPx": 2141,
+        "yPx": 598,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2093.7,
+          503.6,
+          2187.9,
+          581.6
+        ]
+      },
+      "propNote": "矮柜上的一碗白粥"
+    },
+    {
+      "wordId": "w7_care",
+      "word": "care",
+      "ipa": "ker",
+      "zh": "照顾；护理",
+      "objectAnchor": {
+        "xPct": 90.6,
+        "yPct": 45.6,
+        "xPx": 2319,
+        "yPx": 657,
+        "note": "小圆几上的一瓶康乃馨"
+      },
+      "objectTop": {
+        "xPct": 90.6,
+        "yPct": 36.6
+      },
+      "labelDot": {
+        "xPct": 90.6,
+        "yPct": 35.697,
+        "xPx": 2319,
+        "yPx": 514,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2272.2,
+          420.1,
+          2366.5,
+          498.0
+        ]
+      },
+      "propNote": "小圆几上的一瓶康乃馨"
+    },
+    {
+      "wordId": "w7_advice",
+      "word": "advice",
+      "ipa": "ədˈvaɪs",
+      "zh": "建议",
+      "objectAnchor": {
+        "xPct": 95.6,
+        "yPct": 67.5,
+        "xPx": 2447,
+        "yPx": 972,
+        "note": "靠在扶手椅背上的医嘱夹板"
+      },
+      "objectTop": {
+        "xPct": 95.6,
+        "yPct": 60
+      },
+      "labelDot": {
+        "xPct": 95.6,
+        "yPct": 59.097,
+        "xPx": 2447,
+        "yPx": 851,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2399.1,
+          757.1,
+          2495.6,
+          835.0
+        ]
+      },
+      "propNote": "靠在扶手椅背上的医嘱夹板"
+    },
+    {
+      "wordId": "w7_habit",
+      "word": "habit",
+      "ipa": "ˈhæbɪt",
+      "zh": "习惯",
+      "objectAnchor": {
+        "xPct": 87.8,
+        "yPct": 72.1,
+        "xPx": 2248,
+        "yPx": 1038,
+        "note": "扶手椅上的小闹钟"
+      },
+      "objectTop": {
+        "xPct": 87.8,
+        "yPct": 68.6
+      },
+      "labelDot": {
+        "xPct": 87.8,
+        "yPct": 67.697,
+        "xPx": 2248,
+        "yPx": 975,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2200.6,
+          880.9,
+          2294.8,
+          958.8
+        ]
+      },
+      "propNote": "扶手椅上的小闹钟"
+    },
+    {
+      "wordId": "w7_stress",
+      "word": "stress",
+      "ipa": "stres",
+      "zh": "压力",
+      "objectAnchor": {
+        "xPct": 84.2,
+        "yPct": 90.9,
+        "xPx": 2156,
+        "yPx": 1309,
+        "note": "脚凳上的黄色解压球"
+      },
+      "objectTop": {
+        "xPct": 84.2,
+        "yPct": 86.9
+      },
+      "labelDot": {
+        "xPct": 84.2,
+        "yPct": 85.997,
+        "xPx": 2156,
+        "yPx": 1238,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2108.4,
+          1144.4,
+          2202.6,
+          1222.4
+        ]
+      },
+      "propNote": "脚凳上的黄色解压球"
+    },
+    {
+      "wordId": "w7_relax",
+      "word": "relax",
+      "ipa": "rɪˈlæks",
+      "zh": "放松",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 89.4,
+        "xPx": 2010,
+        "yPx": 1287,
+        "note": "脚凳上的薰衣草色眼罩"
+      },
+      "objectTop": {
+        "xPct": 78.5,
+        "yPct": 86.4
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 85.497,
+        "xPx": 2010,
+        "yPx": 1231,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1962.5,
+          1137.2,
+          2056.7,
+          1215.2
+        ]
+      },
+      "propNote": "脚凳上的薰衣草色眼罩"
+    }
+  ]
+}

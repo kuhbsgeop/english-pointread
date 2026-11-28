@@ -1,0 +1,62 @@
+12 感受 · 天气形容词 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: mountain cabin porch and garden lawn with rail fence, plank table, bench, stumps, porch steps and chair (山间小木屋门廊与菜园草地：木栅栏、长木桌、木长凳、树桩、门廊台阶与椅子，远山晴空。)
+
+RULES: distinct scene type from 01-09 and from the other 10-14 topics; every object sits on a support that naturally belongs in this scene (stall, counter, step, bench, stool, wall, lawn), not exhibits on empty ground. Overall order follows a loose clockwise inverted U (up the left, along the back, down the right, end may curl inward); NOT a regular circle or smooth round boundary; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real painterly image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. busy /ˈbɪzi/ 忙的: 草地上的一篮芒果 | basket of mangoes; top(x%,y%)=(11.5,74.5); anchor=(11.5,82.5); 中文同音片段: 芒máng=忙máng，同音，仅取忙。
+2. free /friː/ 有空的: 木架吊床 | hammock; top(x%,y%)=(8,46.5); anchor=(8,57.5); 情境联想: 有空闲时躺的吊床，提示有空的。
+3. tired /ˈtaɪərd/ 累的: 大石上的叠石石垒 | small stacked stone cairn; top(x%,y%)=(12.5,32.3); anchor=(12.5,40.3); 中文近音片段: 垒lěi≈累lèi，只有声调不同。
+4. hungry /ˈhʌŋɡri/ 饿的: 草地上的白鹅 | white goose; top(x%,y%)=(22,26); anchor=(22,34); 中文近音片段: 鹅é≈饿è，只有声调不同。
+5. ready /ˈredi/ 准备好的；修好的: 长木桌上的大扇贝壳 | large scallop seashell; top(x%,y%)=(30.5,20); anchor=(30.5,24); 中文同音片段: 贝bèi=准备的备bèi，仅取备。
+6. sure /ʃʊr/ 确定的: 长木桌上的一盒钉子与锤子 | box of nails with a hammer; top(x%,y%)=(39,23.5); anchor=(39,26.5); 中文近音片段: 钉dīng≈确定的定dìng，只有声调不同，仅取定。
+7. fine /faɪn/ 好的（身体）: 木长凳上的哑铃 | pair of dumbbells; top(x%,y%)=(51,23); anchor=(51,27); 情境联想: 锻炼用的哑铃，提示身体好。
+8. nice /naɪs/ 好的；友好的: 石墩上的柚子 | pomelo fruit; top(x%,y%)=(62.8,19.5); anchor=(62.8,23.5); 中文近音片段: 柚yòu≈友好的友yǒu，只有声调不同，仅取友。
+9. great /ɡreɪt/ 极好的: 木桩上的公鸡 | rooster; top(x%,y%)=(71,8.8); anchor=(71,14.8); 中文近音片段: 鸡jī≈极好的极jí，只有声调不同，仅取极。
+10. bad /bæd/ 坏的；不好的: 树桩上摔碎的盘子 | broken plate in pieces; top(x%,y%)=(73,30.8); anchor=(73,35.8); 状态直义: 坏掉碎了的盘子，表示坏的。
+11. warm /wɔrm/ 温暖的: 门廊木椅上的红色热水袋 | red hot-water bottle; top(x%,y%)=(81,29.8); anchor=(81,36.8); 情境直义: 取暖的热水袋，表示温暖。
+12. cool /kuːl/ 凉爽的: 门廊台阶上的一双凉鞋 | pair of sandals; top(x%,y%)=(86.6,45.2); anchor=(86.6,48.2); 中文同字/情境: 凉鞋的凉=凉爽的凉，夏天凉快。
+13. sunny /ˈsʌni/ 晴朗的: 台阶旁花盆里的向日葵 | sunflower in a pot; top(x%,y%)=(92,51.5); anchor=(92,58.5); 情境联想: 向着阳光的向日葵，提示晴朗。
+14. rainy /ˈreɪni/ 下雨的: 草地上的一双雨靴 | rain boots; top(x%,y%)=(91.5,77.15); anchor=(91.5,85.15); 情境直义: 下雨穿的雨靴。
+15. windy /ˈwɪndi/ 刮风的: 铁艺牧羊钩支架上的风铃 | wind chime hanging from a small iron shepherd-hook garden stand; top(x%,y%)=(81.5,75.69); anchor=(81.5,84.69); 情境直义: 有风才响的风铃，表示刮风。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card, ring bottom ≥3px above object top. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-10-14/gen/*), aligned object-removal plates generated from the same scene, then same-scene photographic objects physically moved/scaled with r10.py/r11.py/r12.py/r13b.py/r14.py (reblock.py helpers); final background.jpg + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+山间木屋门廊与菜园，物件放在长木桌、长凳、石墩、树桩、门廊椅、台阶和草地上。
+本轮实际交换右下雨靴与风铃位置：sunny→rainy→windy末端向内收，不再左右往返；风铃带铁艺支架整体移动。
+rooster在后排木桩上略高（上沿浅峰约10%），属场景自然高低，未为几像素重做。
+bad卡位于公鸡木桩上方空处，不压公鸡与碎盘本体。
+
+# 12 感受 · 天气形容词 · v1 场景自然版
+
+场景：山间小木屋门廊与菜园草地：木栅栏、长木桌、木长凳、树桩、门廊台阶与椅子，远山晴空。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（10–14依CMU北美读音扩充，见work/batch-10-14/american_ipa_10-14_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|busy|/ˈbɪzi/|忙的|草地上的一篮芒果|中文同音片段|芒máng=忙máng，同音，仅取忙。|11.5/82.5|11.5/73.597|
+|2|free|/friː/|有空的|木架吊床|情境联想|有空闲时躺的吊床，提示有空的。|8/57.5|8.0/45.597|
+|3|tired|/ˈtaɪərd/|累的|大石上的叠石石垒|中文近音片段|垒lěi≈累lèi，只有声调不同。|12.5/40.3|12.5/31.397|
+|4|hungry|/ˈhʌŋɡri/|饿的|草地上的白鹅|中文近音片段|鹅é≈饿è，只有声调不同。|22/34|22.0/25.097|
+|5|ready|/ˈredi/|准备好的；修好的|长木桌上的大扇贝壳|中文同音片段|贝bèi=准备的备bèi，仅取备。|30.5/24|30.5/19.097|
+|6|sure|/ʃʊr/|确定的|长木桌上的一盒钉子与锤子|中文近音片段|钉dīng≈确定的定dìng，只有声调不同，仅取定。|39/26.5|39.0/22.597|
+|7|fine|/faɪn/|好的（身体）|木长凳上的哑铃|情境联想|锻炼用的哑铃，提示身体好。|51/27|51.0/22.097|
+|8|nice|/naɪs/|好的；友好的|石墩上的柚子|中文近音片段|柚yòu≈友好的友yǒu，只有声调不同，仅取友。|62.8/23.5|62.8/18.597|
+|9|great|/ɡreɪt/|极好的|木桩上的公鸡|中文近音片段|鸡jī≈极好的极jí，只有声调不同，仅取极。|71/14.8|71.0/7.897|
+|10|bad|/bæd/|坏的；不好的|树桩上摔碎的盘子|状态直义|坏掉碎了的盘子，表示坏的。|73/35.8|73.0/29.897|
+|11|warm|/wɔrm/|温暖的|门廊木椅上的红色热水袋|情境直义|取暖的热水袋，表示温暖。|81/36.8|81.0/28.897|
+|12|cool|/kuːl/|凉爽的|门廊台阶上的一双凉鞋|中文同字/情境|凉鞋的凉=凉爽的凉，夏天凉快。|86.6/48.2|86.6/44.297|
+|13|sunny|/ˈsʌni/|晴朗的|台阶旁花盆里的向日葵|情境联想|向着阳光的向日葵，提示晴朗。|92/58.5|92.0/50.597|
+|14|rainy|/ˈreɪni/|下雨的|草地上的一双雨靴|情境直义|下雨穿的雨靴。|91.5/85.15|91.5/76.247|
+|15|windy|/ˈwɪndi/|刮风的|铁艺牧羊钩支架上的风铃|情境直义|有风才响的风铃，表示刮风。|81.5/84.69|81.5/74.787|
+
+## 实际检查与保留
+- 山间木屋门廊与菜园，物件放在长木桌、长凳、石墩、树桩、门廊椅、台阶和草地上。
+- 本轮实际交换右下雨靴与风铃位置：sunny→rainy→windy末端向内收，不再左右往返；风铃带铁艺支架整体移动。
+- rooster在后排木桩上略高（上沿浅峰约10%），属场景自然高低，未为几像素重做。
+- bad卡位于公鸡木桩上方空处，不压公鸡与碎盘本体。
+

@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "33",
+  "part": "33",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w9_assignment",
+      "word": "assignment",
+      "ipa": "əˈsaɪnmənt",
+      "zh": "作业；任务",
+      "objectAnchor": {
+        "xPct": 12,
+        "yPct": 80.5,
+        "xPx": 307,
+        "yPx": 1159,
+        "note": "坐垫上夹好的一叠练习纸"
+      },
+      "objectTop": {
+        "xPct": 12,
+        "yPct": 70
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 69.097,
+        "xPx": 307,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          231.1,
+          901.1,
+          383.3,
+          979.0
+        ]
+      },
+      "propNote": "坐垫上夹好的一叠练习纸"
+    },
+    {
+      "wordId": "w9_deadline",
+      "word": "deadline",
+      "ipa": "ˈdedlaɪn",
+      "zh": "截止日期",
+      "objectAnchor": {
+        "xPct": 7,
+        "yPct": 33.0,
+        "xPx": 179,
+        "yPx": 475,
+        "note": "矮木柜上快漏完的沙漏"
+      },
+      "objectTop": {
+        "xPct": 7,
+        "yPct": 26.5
+      },
+      "labelDot": {
+        "xPct": 7.0,
+        "yPct": 25.597,
+        "xPx": 179,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          119.5,
+          274.7,
+          238.9,
+          352.6
+        ]
+      },
+      "propNote": "矮木柜上快漏完的沙漏"
+    },
+    {
+      "wordId": "w9_syllabus",
+      "word": "syllabus",
+      "ipa": "ˈsɪləbəs",
+      "zh": "教学大纲",
+      "objectAnchor": {
+        "xPct": 13.5,
+        "yPct": 35.0,
+        "xPx": 346,
+        "yPx": 504,
+        "note": "木柜上的一本装订课程手册"
+      },
+      "objectTop": {
+        "xPct": 13.5,
+        "yPct": 32.5
+      },
+      "labelDot": {
+        "xPct": 13.5,
+        "yPct": 31.597,
+        "xPx": 346,
+        "yPx": 455,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          288.4,
+          361.1,
+          402.8,
+          439.0
+        ]
+      },
+      "propNote": "木柜上的一本装订课程手册"
+    },
+    {
+      "wordId": "w9_submit",
+      "word": "submit",
+      "ipa": "səbˈmɪt",
+      "zh": "提交",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 29.0,
+        "xPx": 550,
+        "yPx": 418,
+        "note": "纸拉门旁矮架上的木质收件盘"
+      },
+      "objectTop": {
+        "xPct": 21.5,
+        "yPct": 26
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 25.097,
+        "xPx": 550,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          499.4,
+          267.5,
+          601.4,
+          345.4
+        ]
+      },
+      "propNote": "纸拉门旁矮架上的木质收件盘"
+    },
+    {
+      "wordId": "w9_quiz",
+      "word": "quiz",
+      "ipa": "kwɪz",
+      "zh": "小测验",
+      "objectAnchor": {
+        "xPct": 36,
+        "yPct": 37.5,
+        "xPx": 922,
+        "yPx": 540,
+        "note": "榻榻米上的抢答器"
+      },
+      "objectTop": {
+        "xPct": 36,
+        "yPct": 35.5
+      },
+      "labelDot": {
+        "xPct": 36.0,
+        "yPct": 34.597,
+        "xPx": 922,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          874.5,
+          404.3,
+          968.7,
+          482.2
+        ]
+      },
+      "propNote": "榻榻米上的抢答器"
+    },
+    {
+      "wordId": "w9_lecture",
+      "word": "lecture",
+      "ipa": "ˈlektʃər",
+      "zh": "讲座；讲课",
+      "objectAnchor": {
+        "xPct": 32,
+        "yPct": 24.0,
+        "xPx": 819,
+        "yPx": 346,
+        "note": "靠在拉门框上的教鞭"
+      },
+      "objectTop": {
+        "xPct": 32,
+        "yPct": 12
+      },
+      "labelDot": {
+        "xPct": 32.0,
+        "yPct": 11.097,
+        "xPx": 819,
+        "yPx": 160,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          767.7,
+          65.9,
+          870.7,
+          143.8
+        ]
+      },
+      "propNote": "靠在拉门框上的教鞭"
+    },
+    {
+      "wordId": "w9_module",
+      "word": "module",
+      "ipa": "ˈmɑdʒuːl",
+      "zh": "单元；模块",
+      "objectAnchor": {
+        "xPct": 41.5,
+        "yPct": 36.0,
+        "xPx": 1062,
+        "yPx": 518,
+        "note": "檐廊上的彩色积木"
+      },
+      "objectTop": {
+        "xPct": 41.5,
+        "yPct": 33.5
+      },
+      "labelDot": {
+        "xPct": 41.5,
+        "yPct": 32.597,
+        "xPx": 1062,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1008.4,
+          375.5,
+          1116.4,
+          453.4
+        ]
+      },
+      "propNote": "檐廊上的彩色积木"
+    },
+    {
+      "wordId": "w9_outline",
+      "word": "outline",
+      "ipa": "ˈaʊtlaɪn",
+      "zh": "提纲；大纲",
+      "objectAnchor": {
+        "xPct": 36,
+        "yPct": 51.0,
+        "xPx": 922,
+        "yPx": 734,
+        "note": "矮桌上画着铅笔轮廓的速写本"
+      },
+      "objectTop": {
+        "xPct": 36,
+        "yPct": 46
+      },
+      "labelDot": {
+        "xPct": 36.0,
+        "yPct": 45.097,
+        "xPx": 922,
+        "yPx": 649,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          869.8,
+          555.5,
+          973.4,
+          633.4
+        ]
+      },
+      "propNote": "矮桌上画着铅笔轮廓的速写本"
+    },
+    {
+      "wordId": "w9_chapter",
+      "word": "chapter",
+      "ipa": "ˈtʃæptər",
+      "zh": "章节",
+      "objectAnchor": {
+        "xPct": 47,
+        "yPct": 47.5,
+        "xPx": 1203,
+        "yPx": 684,
+        "note": "矮桌上夹着几条书签带的厚书"
+      },
+      "objectTop": {
+        "xPct": 47,
+        "yPct": 43
+      },
+      "labelDot": {
+        "xPct": 47.0,
+        "yPct": 42.097,
+        "xPx": 1203,
+        "yPx": 606,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1148.0,
+          512.3,
+          1258.4,
+          590.2
+        ]
+      },
+      "propNote": "矮桌上夹着几条书签带的厚书"
+    },
+    {
+      "wordId": "w9_topic",
+      "word": "topic",
+      "ipa": "ˈtɑpɪk",
+      "zh": "话题；主题",
+      "objectAnchor": {
+        "xPct": 64.5,
+        "yPct": 47.0,
+        "xPx": 1651,
+        "yPx": 677,
+        "note": "榻榻米托盘上的茶壶和两只茶杯"
+      },
+      "objectTop": {
+        "xPct": 64.5,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 64.5,
+        "yPct": 41.597,
+        "xPx": 1651,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1604.1,
+          505.1,
+          1698.3,
+          583.0
+        ]
+      },
+      "propNote": "榻榻米托盘上的茶壶和两只茶杯"
+    },
+    {
+      "wordId": "w9_task",
+      "word": "task",
+      "ipa": "tæsk",
+      "zh": "任务",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 63.0,
+        "xPx": 1664,
+        "yPx": 907,
+        "note": "画着打勾方框的便签本"
+      },
+      "objectTop": {
+        "xPct": 65,
+        "yPct": 56.5
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 55.597,
+        "xPx": 1664,
+        "yPx": 801,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1616.9,
+          706.7,
+          1711.1,
+          784.6
+        ]
+      },
+      "propNote": "画着打勾方框的便签本"
+    },
+    {
+      "wordId": "w9_score",
+      "word": "score",
+      "ipa": "skɔr",
+      "zh": "分数；得分",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 31.5,
+        "xPx": 2022,
+        "yPx": 454,
+        "note": "壁龛里的小金奖杯"
+      },
+      "objectTop": {
+        "xPct": 79,
+        "yPct": 26.5
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 25.597,
+        "xPx": 2022,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1975.3,
+          274.7,
+          2069.5,
+          352.6
+        ]
+      },
+      "propNote": "壁龛里的小金奖杯"
+    },
+    {
+      "wordId": "w9_feedback",
+      "word": "feedback",
+      "ipa": "ˈfiːdbæk",
+      "zh": "反馈；意见",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 40.0,
+        "xPx": 2266,
+        "yPx": 576,
+        "note": "小托盘上的红色印章和印台"
+      },
+      "objectTop": {
+        "xPct": 88.5,
+        "yPct": 36.5
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 35.597,
+        "xPx": 2266,
+        "yPx": 513,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2202.9,
+          418.7,
+          2328.3,
+          496.6
+        ]
+      },
+      "propNote": "小托盘上的红色印章和印台"
+    },
+    {
+      "wordId": "w9_instruction",
+      "word": "instruction",
+      "ipa": "ɪnˈstrʌkʃən",
+      "zh": "说明；指示",
+      "objectAnchor": {
+        "xPct": 84.5,
+        "yPct": 71.5,
+        "xPx": 2163,
+        "yPx": 1030,
+        "note": "扁纸盒旁打开的图示组装说明书"
+      },
+      "objectTop": {
+        "xPct": 84.5,
+        "yPct": 63.5
+      },
+      "labelDot": {
+        "xPct": 84.5,
+        "yPct": 62.597,
+        "xPx": 2163,
+        "yPx": 901,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2090.5,
+          807.5,
+          2235.9,
+          885.4
+        ]
+      },
+      "propNote": "扁纸盒旁打开的图示组装说明书"
+    },
+    {
+      "wordId": "w9_requirement",
+      "word": "requirement",
+      "ipa": "rɪˈkwaɪrmənt",
+      "zh": "要求",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 86.5,
+        "xPx": 2330,
+        "yPx": 1246,
+        "note": "坐垫上的黄色卷尺"
+      },
+      "objectTop": {
+        "xPct": 91,
+        "yPct": 82
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 81.097,
+        "xPx": 2330,
+        "yPx": 1168,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2248.7,
+          1073.9,
+          2410.5,
+          1151.8
+        ]
+      },
+      "propNote": "坐垫上的黄色卷尺"
+    }
+  ]
+}

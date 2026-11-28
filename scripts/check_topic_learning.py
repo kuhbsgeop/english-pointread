@@ -60,14 +60,18 @@ try:
         page.goto("http://127.0.0.1:%d/" % server.server_port, wait_until="domcontentloaded")
         info = page.evaluate("""() => ({
           topics: TOPIC_RECORDS.length,
-          valid: TOPIC_RECORDS.every((topic,i) =>
+          lessons: TOPIC_LEARNING.length,
+          valid: TOPIC_RECORDS.slice(0, TOPIC_LEARNING.length).every((topic,i) =>
             TOPIC_LEARNING[i].title === topic.group.name &&
-            topic.practice.deck.length >= 9 &&
+            topic.practice && topic.practice.deck.length >= 9 &&
             topic.sceneHolder.children.length >= 7),
+          added: TOPIC_RECORDS.slice(TOPIC_LEARNING.length).every(t =>
+            t.noSubstitution && !t.practice && t.group.words.length > 0),
           voices: TOPIC_LEARNING.reduce((n,t) => n+t.choices.length*2,0),
-          missing: TOPIC_RECORDS.filter(t=>!t.practice || !t.sceneHolder.children.length).length,
+          missing: TOPIC_RECORDS.slice(0, TOPIC_LEARNING.length).filter(t=>!t.practice || !t.sceneHolder.children.length).length,
         })""")
-        assert info["topics"] == 59 and info["valid"] and info["voices"] == 354 and not info["missing"], info
+        assert info["topics"] == 74 and info["lessons"] == 59 and info["added"], info
+        assert info["valid"] and info["voices"] == 354 and not info["missing"], info
         page.locator("#entry-words").click()
         page.locator(".word-thumb").nth(620).click()
         assert page.locator('[data-pager-mode="dialogues"]').count() == 0

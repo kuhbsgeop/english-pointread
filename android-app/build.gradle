@@ -10,6 +10,7 @@ tasks.register('syncDownloadedLearningAssets', Sync) {
     from(rootProject.file('assets/ielts45.js')) { into 'assets' }
     from(rootProject.file('assets/topic_learning.js')) { into 'assets' }
     from(rootProject.file('assets/sentence_patterns.js')) { into 'assets' }
+    from(rootProject.file('assets/vocab60.js')) { into 'assets' }
     /* 1.0.34: memory-palace data + clean background photos ship inside the APK (offline). */
     from(rootProject.file('assets/palace_scenes.js')) { into 'assets' }
     from(rootProject.file('assets/scenes')) { include '*.webp'; into 'assets/scenes' }
@@ -30,8 +31,8 @@ android {
         applicationId 'com.liangziheikeji.englishpointread'
         minSdk 24
         targetSdk 34
-        versionCode 39
-        versionName '1.0.38'
+        versionCode 40
+        versionName '1.0.39'
     }
     signingConfigs {
         release {

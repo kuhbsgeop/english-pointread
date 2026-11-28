@@ -1,0 +1,3470 @@
+{
+  "red": [
+    [
+      "Is your coat red?",
+      "你的外套是红色的吗？",
+      "cwd60_red_1"
+    ],
+    [
+      "Yes, my new coat is red.",
+      "是的，我的新外套是红色的。",
+      "cwd60_red_2"
+    ]
+  ],
+  "yellow": [
+    [
+      "Do you want the yellow shirt?",
+      "你想要那件黄衬衫吗？",
+      "cwd60_yellow_1"
+    ],
+    [
+      "Yes, I want the yellow shirt.",
+      "想，我想要那件黄衬衫。",
+      "cwd60_yellow_2"
+    ]
+  ],
+  "blue": [
+    [
+      "Is your dress blue?",
+      "你的连衣裙是蓝色的吗？",
+      "cwd60_blue_1"
+    ],
+    [
+      "Yes, I like this blue dress.",
+      "是的，我喜欢这条蓝裙子。",
+      "cwd60_blue_2"
+    ]
+  ],
+  "black": [
+    [
+      "Do you wear a black hat?",
+      "你戴黑帽子吗？",
+      "cwd60_black_1"
+    ],
+    [
+      "Yes, I wear it on cold days.",
+      "是的，天冷的时候我戴。",
+      "cwd60_black_2"
+    ]
+  ],
+  "white": [
+    [
+      "Where is my white shirt?",
+      "我的白衬衫在哪里？",
+      "cwd60_white_1"
+    ],
+    [
+      "It is on the table, near your trousers.",
+      "在桌子上，就在你的裤子旁边。",
+      "cwd60_white_2"
+    ]
+  ],
+  "brown": [
+    [
+      "Are these brown shoes yours?",
+      "这双棕色的鞋是你的吗？",
+      "cwd60_brown_1"
+    ],
+    [
+      "Yes, I wear them every day.",
+      "是的，我每天都穿。",
+      "cwd60_brown_2"
+    ]
+  ],
+  "grey": [
+    [
+      "Is this grey jacket yours?",
+      "这件灰夹克是你的吗？",
+      "cwd60_grey_1"
+    ],
+    [
+      "Yes, I wear it in autumn.",
+      "是的，我秋天穿它。",
+      "cwd60_grey_2"
+    ]
+  ],
+  "pink": [
+    [
+      "Do you like these pink socks?",
+      "你喜欢这双粉袜子吗？",
+      "cwd60_pink_1"
+    ],
+    [
+      "Yes, they are nice and warm.",
+      "喜欢，又好看又暖和。",
+      "cwd60_pink_2"
+    ]
+  ],
+  "purple": [
+    [
+      "Is that umbrella purple?",
+      "那把伞是紫色的吗？",
+      "cwd60_purple_1"
+    ],
+    [
+      "Yes, the purple one is mine.",
+      "是的，那把紫色的是我的。",
+      "cwd60_purple_2"
+    ]
+  ],
+  "gold": [
+    [
+      "Do you like this gold tie?",
+      "你喜欢这条金色领带吗？",
+      "cwd60_gold_1"
+    ],
+    [
+      "Yes, it will look good on Monday.",
+      "喜欢，周一戴会很好看。",
+      "cwd60_gold_2"
+    ]
+  ],
+  "silver": [
+    [
+      "Is your new car silver?",
+      "你的新车是银色的吗？",
+      "cwd60_silver_1"
+    ],
+    [
+      "No, my car is grey, but my new coat is silver.",
+      "不是，我的车是灰色的，不过我的新外套是银色的。",
+      "cwd60_silver_2"
+    ]
+  ],
+  "colour": [
+    [
+      "What colour do you wear in summer?",
+      "你夏天常穿什么颜色？",
+      "cwd60_colour_1"
+    ],
+    [
+      "I often wear white and blue in summer.",
+      "夏天我常穿白色和蓝色。",
+      "cwd60_colour_2"
+    ]
+  ],
+  "dark": [
+    [
+      "Why is this room so dark?",
+      "这个房间为什么这么暗？",
+      "cwd60_dark_1"
+    ],
+    [
+      "Because the window is small, and it is a dark day.",
+      "因为窗户很小，而且今天天色很暗。",
+      "cwd60_dark_2"
+    ]
+  ],
+  "bright": [
+    [
+      "Is the room bright enough?",
+      "房间够亮吗？",
+      "cwd60_bright_1"
+    ],
+    [
+      "Yes, it is bright even on a winter morning.",
+      "是的，就算冬天的早晨也很亮。",
+      "cwd60_bright_2"
+    ]
+  ],
+  "pale": [
+    [
+      "Why do you look so pale today?",
+      "你今天脸色怎么这么苍白？",
+      "cwd60_pale_1"
+    ],
+    [
+      "I feel cold. I will wear a coat.",
+      "我觉得冷，我会穿件外套。",
+      "cwd60_pale_2"
+    ]
+  ],
+  "pretty": [
+    [
+      "Do you think this hat is pretty?",
+      "你觉得这顶帽子漂亮吗？",
+      "cwd60_pretty_1"
+    ],
+    [
+      "Yes, it is pretty, and it looks good with your coat.",
+      "漂亮，而且和你的外套很相配。",
+      "cwd60_pretty_2"
+    ]
+  ],
+  "colourful": [
+    [
+      "Do you like colourful clothes?",
+      "你喜欢色彩鲜艳的衣服吗？",
+      "cwd60_colourful_1"
+    ],
+    [
+      "Yes, I wear colourful shirts in spring.",
+      "喜欢，春天我穿花衬衫。",
+      "cwd60_colourful_2"
+    ]
+  ],
+  "tall": [
+    [
+      "Is your father tall?",
+      "你父亲高吗？",
+      "cwd60_tall_1"
+    ],
+    [
+      "Yes, he is tall, and he needs a long coat.",
+      "是的，他很高，需要一件长外套。",
+      "cwd60_tall_2"
+    ]
+  ],
+  "thin": [
+    [
+      "Is that jacket too thin?",
+      "那件夹克是不是太薄了？",
+      "cwd60_thin_1"
+    ],
+    [
+      "Yes, wear a coat over it tomorrow.",
+      "是的，明天在外面再套件外套吧。",
+      "cwd60_thin_2"
+    ]
+  ],
+  "handsome": [
+    [
+      "Do you think he looks handsome in that suit?",
+      "你觉得他穿那套西装帅吗？",
+      "cwd60_handsome_1"
+    ],
+    [
+      "Yes, he looks handsome, especially on Friday.",
+      "帅，尤其是在周五的时候。",
+      "cwd60_handsome_2"
+    ]
+  ],
+  "clothes": [
+    [
+      "Do you buy clothes online?",
+      "你在网上买衣服吗？",
+      "cwd61_clothes_1"
+    ],
+    [
+      "Yes, I also buy clothes for my aunt.",
+      "买，我也给我阿姨买衣服。",
+      "cwd61_clothes_2"
+    ]
+  ],
+  "shirt": [
+    [
+      "Will you wear this shirt on Friday?",
+      "你周五会穿这件衬衫吗？",
+      "cwd61_shirt_1"
+    ],
+    [
+      "Yes, and my uncle has a similar shirt.",
+      "会，我叔叔也有一件差不多的衬衫。",
+      "cwd61_shirt_2"
+    ]
+  ],
+  "trousers": [
+    [
+      "Do you wear trousers to work on Monday?",
+      "你周一上班穿裤子吗？",
+      "cwd61_trousers_1"
+    ],
+    [
+      "Yes, I wear dark trousers every weekday.",
+      "是的，每个工作日我都穿深色裤子。",
+      "cwd61_trousers_2"
+    ]
+  ],
+  "jeans": [
+    [
+      "Do you wear jeans on Saturday?",
+      "你周六穿牛仔裤吗？",
+      "cwd61_jeans_1"
+    ],
+    [
+      "Yes, I wear jeans when I visit my grandmother.",
+      "穿，我去看奶奶的时候就穿牛仔裤。",
+      "cwd61_jeans_2"
+    ]
+  ],
+  "dress": [
+    [
+      "Is this dress for your cousin?",
+      "这条连衣裙是给你表妹的吗？",
+      "cwd61_dress_1"
+    ],
+    [
+      "Yes, my cousin likes a red dress in summer.",
+      "是的，我表妹夏天喜欢红裙子。",
+      "cwd61_dress_2"
+    ]
+  ],
+  "skirt": [
+    [
+      "Do you wear a skirt to the party on Friday?",
+      "你周五去聚会穿裙子吗？",
+      "cwd61_skirt_1"
+    ],
+    [
+      "Yes, I will wear this skirt on Friday.",
+      "穿，周五我会穿这条裙子。",
+      "cwd61_skirt_2"
+    ]
+  ],
+  "coat": [
+    [
+      "Where is my winter coat?",
+      "我的冬大衣在哪里？",
+      "cwd61_coat_1"
+    ],
+    [
+      "It is on the sofa. Dad will need it tomorrow.",
+      "在沙发上，爸爸明天也需要它。",
+      "cwd61_coat_2"
+    ]
+  ],
+  "jacket": [
+    [
+      "Can I wear your jacket today?",
+      "今天我能穿你的夹克吗？",
+      "cwd61_jacket_1"
+    ],
+    [
+      "Yes, but please return it before Friday.",
+      "可以，但请在周五前还给我。",
+      "cwd61_jacket_2"
+    ]
+  ],
+  "sweater": [
+    [
+      "Does your grandmother like this sweater?",
+      "你奶奶喜欢这件毛衣吗？",
+      "cwd61_sweater_1"
+    ],
+    [
+      "Yes, she sent me this sweater last December.",
+      "喜欢，这件毛衣是她去年十二月寄给我的。",
+      "cwd61_sweater_2"
+    ]
+  ],
+  "socks": [
+    [
+      "Do you have clean socks for tomorrow?",
+      "你明天有干净袜子吗？",
+      "cwd61_socks_1"
+    ],
+    [
+      "Yes, and I also bought socks for my nephew.",
+      "有，我还给侄子买了袜子。",
+      "cwd61_socks_2"
+    ]
+  ],
+  "shoes": [
+    [
+      "Are your shoes ready for the Monday meeting?",
+      "周一开会的鞋准备好了吗？",
+      "cwd61_shoes_1"
+    ],
+    [
+      "Yes, I will clean my shoes tonight.",
+      "准备好了，我今晚会把鞋擦干净。",
+      "cwd61_shoes_2"
+    ]
+  ],
+  "boots": [
+    [
+      "Do you need new boots in January?",
+      "一月你需要新靴子吗？",
+      "cwd61_boots_1"
+    ],
+    [
+      "Yes, my old boots are too small now.",
+      "需要，我的旧靴子现在太小了。",
+      "cwd61_boots_2"
+    ]
+  ],
+  "hat": [
+    [
+      "Is this hat yours, aunt?",
+      "阿姨，这顶帽子是你的吗？",
+      "cwd61_hat_1"
+    ],
+    [
+      "Yes, I wear this hat every Sunday.",
+      "是的，我每个星期天都戴这顶帽子。",
+      "cwd61_hat_2"
+    ]
+  ],
+  "suit": [
+    [
+      "Why do you need a suit tomorrow?",
+      "你明天为什么需要西装？",
+      "cwd61_suit_1"
+    ],
+    [
+      "I have a meeting with my uncle tomorrow.",
+      "我明天要和叔叔见面开会。",
+      "cwd61_suit_2"
+    ]
+  ],
+  "tie": [
+    [
+      "Which tie will you wear on Monday?",
+      "你周一戴哪条领带？",
+      "cwd61_tie_1"
+    ],
+    [
+      "The blue one. My grandfather gave it to me.",
+      "蓝色那条，是爷爷给我的。",
+      "cwd61_tie_2"
+    ]
+  ],
+  "fashion": [
+    [
+      "Do you follow fashion in your clothes?",
+      "你穿衣服跟潮流吗？",
+      "cwd61_fashion_1"
+    ],
+    [
+      "Not really. My mum says a simple look is enough.",
+      "不太跟，我妈妈说简单就好。",
+      "cwd61_fashion_2"
+    ]
+  ],
+  "cotton": [
+    [
+      "Is the dress made of cotton?",
+      "这条连衣裙是棉质的吗？",
+      "cwd61_cotton_1"
+    ],
+    [
+      "Yes, cotton is better in July.",
+      "是的，七月穿棉的更好。",
+      "cwd61_cotton_2"
+    ]
+  ],
+  "umbrella": [
+    [
+      "Do you have an umbrella for this rainy Friday?",
+      "这个下雨的周五你有伞吗？",
+      "cwd61_umbrella_1"
+    ],
+    [
+      "Yes, my aunt left her umbrella here.",
+      "有，我阿姨把伞留在这儿了。",
+      "cwd61_umbrella_2"
+    ]
+  ],
+  "wear": [
+    [
+      "What do you wear to your grandparents' house?",
+      "你去爷爷奶奶家穿什么？",
+      "cwd61_wear_1"
+    ],
+    [
+      "I wear a coat and a hat in winter.",
+      "冬天我穿大衣、戴帽子。",
+      "cwd61_wear_2"
+    ]
+  ],
+  "scarf": [
+    [
+      "Is this red scarf your mother's?",
+      "这条红围巾是你妈妈的吗？",
+      "cwd61_scarf_1"
+    ],
+    [
+      "No, my grandmother made it last winter.",
+      "不是，是我奶奶去年冬天织的。",
+      "cwd61_scarf_2"
+    ]
+  ],
+  "monday": [
+    [
+      "Do you work on Monday?",
+      "你星期一上班吗？",
+      "cwd62_monday_1"
+    ],
+    [
+      "No, I eat lunch with my uncle on Monday.",
+      "不上，星期一我和大叔一起吃午饭。",
+      "cwd62_monday_2"
+    ]
+  ],
+  "tuesday": [
+    [
+      "Are you free on Tuesday?",
+      "你星期二有空吗？",
+      "cwd62_tuesday_1"
+    ],
+    [
+      "Yes, I will visit my aunt on Tuesday.",
+      "有空，星期二我会去看我阿姨。",
+      "cwd62_tuesday_2"
+    ]
+  ],
+  "wednesday": [
+    [
+      "What do you do on Wednesday?",
+      "你星期三做什么？",
+      "cwd62_wednesday_1"
+    ],
+    [
+      "I have dinner with my grandparents.",
+      "我和爷爷奶奶一起吃晚饭。",
+      "cwd62_wednesday_2"
+    ]
+  ],
+  "thursday": [
+    [
+      "Can we meet on Thursday?",
+      "我们星期四能见面吗？",
+      "cwd62_thursday_1"
+    ],
+    [
+      "Yes, we can have salad and fish.",
+      "可以，我们可以吃沙拉和鱼。",
+      "cwd62_thursday_2"
+    ]
+  ],
+  "friday": [
+    [
+      "Do you stay at home on Friday?",
+      "你星期五待在家吗？",
+      "cwd62_friday_1"
+    ],
+    [
+      "No, I visit my nephew on Friday.",
+      "不，星期五我去看我侄子。",
+      "cwd62_friday_2"
+    ]
+  ],
+  "saturday": [
+    [
+      "What will you cook on Saturday?",
+      "你星期六做什么吃？",
+      "cwd62_saturday_1"
+    ],
+    [
+      "I will make pasta with my mum.",
+      "我会和妈妈一起做意大利面。",
+      "cwd62_saturday_2"
+    ]
+  ],
+  "sunday": [
+    [
+      "Do you work on Sunday?",
+      "你星期天上班吗？",
+      "cwd62_sunday_1"
+    ],
+    [
+      "No, Sunday is for family, and we eat bread at breakfast.",
+      "不上，星期天留给家人，早餐我们吃面包。",
+      "cwd62_sunday_2"
+    ]
+  ],
+  "january": [
+    [
+      "Do your grandparents visit in January?",
+      "你爷爷奶奶一月份来吗？",
+      "cwd62_january_1"
+    ],
+    [
+      "Yes, and mum makes soup for them.",
+      "来，妈妈会给他们做汤。",
+      "cwd62_january_2"
+    ]
+  ],
+  "february": [
+    [
+      "Is February a busy month for you?",
+      "你二月忙吗？",
+      "cwd62_february_1"
+    ],
+    [
+      "Yes, my niece comes in February.",
+      "忙，我外甥女二月会来。",
+      "cwd62_february_2"
+    ]
+  ],
+  "march": [
+    [
+      "Do you visit your uncle in March?",
+      "你三月去看叔叔吗？",
+      "cwd62_march_1"
+    ],
+    [
+      "Yes, and we eat fresh bread in his kitchen.",
+      "去，我们还会在他厨房吃新鲜面包。",
+      "cwd62_march_2"
+    ]
+  ],
+  "april": [
+    [
+      "Is April a good time to visit your aunt?",
+      "四月去看阿姨合适吗？",
+      "cwd62_april_1"
+    ],
+    [
+      "Yes, we have tea and biscuits in April.",
+      "合适，四月我们会喝茶、吃饼干。",
+      "cwd62_april_2"
+    ]
+  ],
+  "may": [
+    [
+      "What do you do in May?",
+      "你五月做什么？",
+      "cwd62_may_1"
+    ],
+    [
+      "I help my grandfather and eat fresh strawberries.",
+      "我帮爷爷干活，还吃新鲜草莓。",
+      "cwd62_may_2"
+    ]
+  ],
+  "june": [
+    [
+      "Is your niece free in June?",
+      "你外甥女六月有空吗？",
+      "cwd62_june_1"
+    ],
+    [
+      "Yes, we will have a party in June with cake.",
+      "有空，六月我们会办个聚会，还有蛋糕。",
+      "cwd62_june_2"
+    ]
+  ],
+  "july": [
+    [
+      "Do you travel in July?",
+      "你七月去旅行吗？",
+      "cwd62_july_1"
+    ],
+    [
+      "Yes, I stay with my uncle and eat fresh fish.",
+      "去，我住在叔叔家，吃新鲜的鱼。",
+      "cwd62_july_2"
+    ]
+  ],
+  "august": [
+    [
+      "What do you eat in August?",
+      "你八月吃什么？",
+      "cwd62_august_1"
+    ],
+    [
+      "We eat salad, bread and fruit every day.",
+      "我们每天吃沙拉、面包和水果。",
+      "cwd62_august_2"
+    ]
+  ],
+  "september": [
+    [
+      "Do you see your cousin in September?",
+      "你九月能见到表哥吗？",
+      "cwd62_september_1"
+    ],
+    [
+      "Yes, we share biscuits after class.",
+      "能，下课后我们一起吃饼干。",
+      "cwd62_september_2"
+    ]
+  ],
+  "october": [
+    [
+      "Is October cold in your town?",
+      "你那儿十月冷吗？",
+      "cwd62_october_1"
+    ],
+    [
+      "It is cool. We often eat mushroom soup.",
+      "比较凉爽，我们常喝蘑菇汤。",
+      "cwd62_october_2"
+    ]
+  ],
+  "november": [
+    [
+      "Do your grandparents come in November?",
+      "你爷爷奶奶十一月来吗？",
+      "cwd62_november_1"
+    ],
+    [
+      "Yes, and I buy cake for them.",
+      "来，我会给他们买蛋糕。",
+      "cwd62_november_2"
+    ]
+  ],
+  "december": [
+    [
+      "Will you see your family in December?",
+      "你十二月会见家人吗？",
+      "cwd62_december_1"
+    ],
+    [
+      "Yes, my grandmother will make a cake.",
+      "会，奶奶会做一个蛋糕。",
+      "cwd62_december_2"
+    ]
+  ],
+  "spring": [
+    [
+      "Do you like spring?",
+      "你喜欢春天吗？",
+      "cwd62_spring_1"
+    ],
+    [
+      "Yes, spring days are bright, and the fruit trees look pretty.",
+      "喜欢，春天白天很亮，果树也很好看。",
+      "cwd62_spring_2"
+    ]
+  ],
+  "summer": [
+    [
+      "Where do you go in summer?",
+      "你夏天去哪里？",
+      "cwd62_summer_1"
+    ],
+    [
+      "I stay with my grandparents and eat fish.",
+      "我住在爷爷奶奶家，还吃鱼。",
+      "cwd62_summer_2"
+    ]
+  ],
+  "autumn": [
+    [
+      "Do you like autumn?",
+      "你喜欢秋天吗？",
+      "cwd62_autumn_1"
+    ],
+    [
+      "Yes, I like autumn food, especially soup and bread.",
+      "喜欢，我喜欢秋天的食物，尤其是汤和面包。",
+      "cwd62_autumn_2"
+    ]
+  ],
+  "winter": [
+    [
+      "Is winter too cold for you?",
+      "你觉得冬天太冷了吗？",
+      "cwd62_winter_1"
+    ],
+    [
+      "Yes, it is very cold, but mum's soup helps.",
+      "是的，很冷，但妈妈的汤能让人暖和起来。",
+      "cwd62_winter_2"
+    ]
+  ],
+  "yesterday": [
+    [
+      "Where did you go yesterday?",
+      "你昨天去了哪里？",
+      "cwd62_yesterday_1"
+    ],
+    [
+      "I visited my grandmother and had cake.",
+      "我去看了奶奶，还吃了蛋糕。",
+      "cwd62_yesterday_2"
+    ]
+  ],
+  "tomorrow": [
+    [
+      "Will you be at home tomorrow?",
+      "你明天在家吗？",
+      "cwd62_tomorrow_1"
+    ],
+    [
+      "Yes, I will buy apples and bread tomorrow.",
+      "在，明天我会去买苹果和面包。",
+      "cwd62_tomorrow_2"
+    ]
+  ],
+  "grandmother": [
+    [
+      "Does your grandmother live near you?",
+      "你奶奶住得近吗？",
+      "cwd63_grandmother_1"
+    ],
+    [
+      "Yes, she has a small house, and she always has cake and tea.",
+      "近，她有一栋小房子，家里总有蛋糕和茶。",
+      "cwd63_grandmother_2"
+    ]
+  ],
+  "grandfather": [
+    [
+      "What does your grandfather do in the morning?",
+      "你爷爷早上做什么？",
+      "cwd63_grandfather_1"
+    ],
+    [
+      "He has a shower and then reads the news.",
+      "他先洗个澡，然后看新闻。",
+      "cwd63_grandfather_2"
+    ]
+  ],
+  "grandparents": [
+    [
+      "Do your grandparents live in this city?",
+      "你爷爷奶奶住在这个城市吗？",
+      "cwd63_grandparents_1"
+    ],
+    [
+      "No, but they stay here and use the shower in the bathroom.",
+      "不住，但他们来住的时候会用浴室洗澡。",
+      "cwd63_grandparents_2"
+    ]
+  ],
+  "uncle": [
+    [
+      "Does your uncle live in this city?",
+      "你叔叔住在这个城市吗？",
+      "cwd63_uncle_1"
+    ],
+    [
+      "Yes, he lives near us and often makes soup.",
+      "住，他就住在附近，还经常做汤。",
+      "cwd63_uncle_2"
+    ]
+  ],
+  "aunt": [
+    [
+      "Is your aunt a good cook?",
+      "你阿姨做饭好吗？",
+      "cwd63_aunt_1"
+    ],
+    [
+      "Yes, her soup and salad are delicious.",
+      "好，她做的汤和沙拉都很好吃。",
+      "cwd63_aunt_2"
+    ]
+  ],
+  "cousin": [
+    [
+      "Does your cousin live with your family?",
+      "你表妹和你们住在一起吗？",
+      "cwd63_cousin_1"
+    ],
+    [
+      "No, but she stays here and uses a clean towel and pillow.",
+      "不一起住，但她来住时会用干净的毛巾和枕头。",
+      "cwd63_cousin_2"
+    ]
+  ],
+  "nephew": [
+    [
+      "How old is your nephew?",
+      "你侄子多大了？",
+      "cwd63_nephew_1"
+    ],
+    [
+      "He is eight, and he needs a bath after football.",
+      "八岁，踢完足球他还得洗个澡。",
+      "cwd63_nephew_2"
+    ]
+  ],
+  "niece": [
+    [
+      "What does your niece like to eat?",
+      "你外甥女喜欢吃什么？",
+      "cwd63_niece_1"
+    ],
+    [
+      "She likes strawberries and yoghurt.",
+      "她喜欢草莓和酸奶。",
+      "cwd63_niece_2"
+    ]
+  ],
+  "grandson": [
+    [
+      "Is their grandson at school today?",
+      "他们的孙子今天在学校吗？",
+      "cwd63_grandson_1"
+    ],
+    [
+      "Yes, but he will come for pasta tonight.",
+      "在，不过他今晚会回来吃意大利面。",
+      "cwd63_grandson_2"
+    ]
+  ],
+  "granddaughter": [
+    [
+      "Does your granddaughter stay here often?",
+      "你孙女经常住在这儿吗？",
+      "cwd63_granddaughter_1"
+    ],
+    [
+      "Yes, she sleeps here with a small pillow and a warm blanket.",
+      "经常住，她在这儿睡，有小枕头和暖和的毯子。",
+      "cwd63_granddaughter_2"
+    ]
+  ],
+  "grandchild": [
+    [
+      "Does your grandchild live near you?",
+      "你孙子住得近吗？",
+      "cwd63_grandchild_1"
+    ],
+    [
+      "Yes, he comes on Sunday and uses our shower.",
+      "近，他星期天来，还会用我们的淋浴。",
+      "cwd63_grandchild_2"
+    ]
+  ],
+  "twin": [
+    [
+      "Are you a twin?",
+      "你是双胞胎吗？",
+      "cwd63_twin_1"
+    ],
+    [
+      "Yes, and my twin brother likes chocolate as much as I do.",
+      "是的，我的双胞胎弟弟和我一样爱吃巧克力。",
+      "cwd63_twin_2"
+    ]
+  ],
+  "stepmother": [
+    [
+      "Does your stepmother live with you?",
+      "你继母和你住在一起吗？",
+      "cwd63_stepmother_1"
+    ],
+    [
+      "Yes, she keeps the bathroom clean and puts out a fresh towel.",
+      "住在一起，她把浴室保持得很干净，还会放好新毛巾。",
+      "cwd63_stepmother_2"
+    ]
+  ],
+  "stepfather": [
+    [
+      "Is your stepfather at home today?",
+      "你继父今天在家吗？",
+      "cwd63_stepfather_1"
+    ],
+    [
+      "Yes, he is in the kitchen, making fish and rice.",
+      "在，他在厨房做鱼和米饭。",
+      "cwd63_stepfather_2"
+    ]
+  ],
+  "mother-in-law": [
+    [
+      "Does your mother-in-law visit often?",
+      "你婆婆经常来吗？",
+      "cwd63_mother_in_law_1"
+    ],
+    [
+      "Yes, she comes on Sunday and helps me cook soup.",
+      "经常来，她星期天会来帮我做汤。",
+      "cwd63_mother_in_law_2"
+    ]
+  ],
+  "father-in-law": [
+    [
+      "Is your father-in-law kind to you?",
+      "你公公对你怎么样？",
+      "cwd63_father_in_law_1"
+    ],
+    [
+      "Yes, he often brings bread and fruit for us.",
+      "很好，他常给我们带面包和水果。",
+      "cwd63_father_in_law_2"
+    ]
+  ],
+  "mum": [
+    [
+      "Where is mum?",
+      "妈妈在哪里？",
+      "cwd63_mum_1"
+    ],
+    [
+      "She is in the bathroom, looking for the soap.",
+      "她在浴室找肥皂。",
+      "cwd63_mum_2"
+    ]
+  ],
+  "dad": [
+    [
+      "Can dad help me with my homework?",
+      "爸爸能帮我做作业吗？",
+      "cwd63_dad_1"
+    ],
+    [
+      "Yes, after he washes his hands with soap.",
+      "可以，等他用肥皂洗完手就来。",
+      "cwd63_dad_2"
+    ]
+  ],
+  "bread": [
+    [
+      "Do you eat bread every morning?",
+      "你每天早上都吃面包吗？",
+      "cwd64_bread_1"
+    ],
+    [
+      "Yes, and I feel cheerful when the bread is fresh.",
+      "吃，面包新鲜的时候我就会心情很好。",
+      "cwd64_bread_2"
+    ]
+  ],
+  "soup": [
+    [
+      "Do you want some soup?",
+      "你想喝点汤吗？",
+      "cwd64_soup_1"
+    ],
+    [
+      "Yes, please. I feel sad when I am hungry, and soup helps.",
+      "想，谢谢。我饿的时候会难过，喝汤会好一些。",
+      "cwd64_soup_2"
+    ]
+  ],
+  "salad": [
+    [
+      "Do you like salad?",
+      "你喜欢沙拉吗？",
+      "cwd64_salad_1"
+    ],
+    [
+      "Yes, a fresh salad makes me feel satisfied.",
+      "喜欢，一份新鲜的沙拉能让我感到满足。",
+      "cwd64_salad_2"
+    ]
+  ],
+  "fish": [
+    [
+      "Do you eat fish this week?",
+      "你这周吃鱼吗？",
+      "cwd64_fish_1"
+    ],
+    [
+      "Yes, fish is healthy, and I am grateful for fresh food.",
+      "吃，鱼很健康，有新鲜食物我很感激。",
+      "cwd64_fish_2"
+    ]
+  ],
+  "butter": [
+    [
+      "Do you want butter on your bread?",
+      "你面包上要抹黄油吗？",
+      "cwd64_butter_1"
+    ],
+    [
+      "Yes, please. I feel disappointed when there is no butter.",
+      "要，谢谢。没有黄油我会觉得有点失望。",
+      "cwd64_butter_2"
+    ]
+  ],
+  "apple": [
+    [
+      "Would you like an apple?",
+      "你想吃个苹果吗？",
+      "cwd64_apple_1"
+    ],
+    [
+      "Yes, an apple is a nice snack when I feel bored.",
+      "想，觉得无聊的时候吃个苹果很好。",
+      "cwd64_apple_2"
+    ]
+  ],
+  "grape": [
+    [
+      "Do you like grapes?",
+      "你喜欢葡萄吗？",
+      "cwd64_grape_1"
+    ],
+    [
+      "Yes, I am excited when grapes are in season.",
+      "喜欢，葡萄当季的时候我会很开心。",
+      "cwd64_grape_2"
+    ]
+  ],
+  "strawberry": [
+    [
+      "Are the strawberries fresh?",
+      "这些草莓新鲜吗？",
+      "cwd64_strawberry_1"
+    ],
+    [
+      "Yes, they are fresh, and the child is excited about them.",
+      "新鲜，孩子看到也特别兴奋。",
+      "cwd64_strawberry_2"
+    ]
+  ],
+  "carrot": [
+    [
+      "Do you like carrots?",
+      "你喜欢胡萝卜吗？",
+      "cwd64_carrot_1"
+    ],
+    [
+      "Yes, I feel satisfied after a meal with carrots.",
+      "喜欢，有胡萝卜的一餐吃完我会很满足。",
+      "cwd64_carrot_2"
+    ]
+  ],
+  "onion": [
+    [
+      "Do we have an onion for the soup?",
+      "做汤还有洋葱吗？",
+      "cwd64_onion_1"
+    ],
+    [
+      "Yes, but I feel annoyed when I clean onions.",
+      "有，不过剥洋葱的时候我会有点烦。",
+      "cwd64_onion_2"
+    ]
+  ],
+  "garlic": [
+    [
+      "Do you use garlic in your food?",
+      "你做饭放蒜吗？",
+      "cwd64_garlic_1"
+    ],
+    [
+      "Yes, I am grateful for garlic in soup.",
+      "放，汤里有蒜我会很感激。",
+      "cwd64_garlic_2"
+    ]
+  ],
+  "pepper": [
+    [
+      "Do you want pepper on your salad?",
+      "你的沙拉要胡椒吗？",
+      "cwd64_pepper_1"
+    ],
+    [
+      "Yes, a little. I feel disappointed when food has no flavour.",
+      "要，一点点。食物没有味道我会失望。",
+      "cwd64_pepper_2"
+    ]
+  ],
+  "noodle": [
+    [
+      "Do you want noodles tonight?",
+      "你今晚想吃面条吗？",
+      "cwd64_noodle_1"
+    ],
+    [
+      "Yes, noodles are easy, and they make me cheerful after work.",
+      "想，面条很简单，下班后吃会让我心情变好。",
+      "cwd64_noodle_2"
+    ]
+  ],
+  "pasta": [
+    [
+      "Do you often eat pasta?",
+      "你经常吃意大利面吗？",
+      "cwd64_pasta_1"
+    ],
+    [
+      "Yes, it is cheap, and I feel satisfied after a big meal.",
+      "经常吃，又便宜，好好吃一顿会很满足。",
+      "cwd64_pasta_2"
+    ]
+  ],
+  "cake": [
+    [
+      "Did you make this cake?",
+      "这个蛋糕是你做的吗？",
+      "cwd64_cake_1"
+    ],
+    [
+      "Yes, and I feel excited to give her the cake.",
+      "是的，把蛋糕给她我也很兴奋。",
+      "cwd64_cake_2"
+    ]
+  ],
+  "chocolate": [
+    [
+      "Do you want some chocolate?",
+      "你想吃点巧克力吗？",
+      "cwd64_chocolate_1"
+    ],
+    [
+      "Yes, please. I feel less bored with a little chocolate.",
+      "想，谢谢。有点巧克力就不那么无聊了。",
+      "cwd64_chocolate_2"
+    ]
+  ],
+  "biscuit": [
+    [
+      "Are there any biscuits left?",
+      "还剩饼干吗？",
+      "cwd64_biscuit_1"
+    ],
+    [
+      "Yes, I feel grateful when I have biscuits with tea.",
+      "有，能就着茶吃饼干我很感激。",
+      "cwd64_biscuit_2"
+    ]
+  ],
+  "yoghurt": [
+    [
+      "Do we have yoghurt in the fridge?",
+      "冰箱里还有酸奶吗？",
+      "cwd64_yoghurt_1"
+    ],
+    [
+      "Yes, but I put it next to the sink by mistake and felt annoyed.",
+      "有，不过我误放到水槽旁边了，有点恼火。",
+      "cwd64_yoghurt_2"
+    ]
+  ],
+  "lemon": [
+    [
+      "Do you want lemon in your tea?",
+      "你茶里要加柠檬吗？",
+      "cwd64_lemon_1"
+    ],
+    [
+      "Yes, I feel cheerful when tea has lemon.",
+      "要，茶里有柠檬我会心情很好。",
+      "cwd64_lemon_2"
+    ]
+  ],
+  "mushroom": [
+    [
+      "Do you like mushrooms?",
+      "你喜欢蘑菇吗？",
+      "cwd64_mushroom_1"
+    ],
+    [
+      "Yes, but I was disappointed with the dry mushrooms yesterday.",
+      "喜欢，不过昨天那些干蘑菇让我有点失望。",
+      "cwd64_mushroom_2"
+    ]
+  ],
+  "toilet": [
+    [
+      "Is the toilet free now?",
+      "厕所现在空着吗？",
+      "cwd65_toilet_1"
+    ],
+    [
+      "Yes, please wash your hands. I feel annoyed when it is dirty.",
+      "空了，请洗手。它脏的时候我会很恼火。",
+      "cwd65_toilet_2"
+    ]
+  ],
+  "shower": [
+    [
+      "Do you prefer a shower or a bath?",
+      "你更喜欢淋浴还是泡澡？",
+      "cwd65_shower_1"
+    ],
+    [
+      "A shower. It is fast, and I feel ready and cheerful.",
+      "淋浴。很快，洗完我就会准备好，心情也好。",
+      "cwd65_shower_2"
+    ]
+  ],
+  "bath": [
+    [
+      "Will you have a bath tonight?",
+      "你今晚要泡澡吗？",
+      "cwd65_bath_1"
+    ],
+    [
+      "Yes, I am tired, and a bath makes me relaxed.",
+      "要，我累了，泡澡能让我放松。",
+      "cwd65_bath_2"
+    ]
+  ],
+  "soap": [
+    [
+      "Where is the soap?",
+      "肥皂在哪里？",
+      "cwd65_soap_1"
+    ],
+    [
+      "Next to the sink. I feel embarrassed when guests have no soap.",
+      "在水槽旁边。客人没有肥皂时我会很尴尬。",
+      "cwd65_soap_2"
+    ]
+  ],
+  "towel": [
+    [
+      "Can I use this towel?",
+      "我能用这条毛巾吗？",
+      "cwd65_towel_1"
+    ],
+    [
+      "Yes, I feel grateful when you return it.",
+      "可以，你用完还回来我会很感激。",
+      "cwd65_towel_2"
+    ]
+  ],
+  "toothbrush": [
+    [
+      "Where is my toothbrush?",
+      "我的牙刷在哪里？",
+      "cwd65_toothbrush_1"
+    ],
+    [
+      "By the sink. Do not feel confused; it is next to the toothpaste.",
+      "在水槽边。别找晕了，就在牙膏旁边。",
+      "cwd65_toothbrush_2"
+    ]
+  ],
+  "toothpaste": [
+    [
+      "Is there any toothpaste left?",
+      "还剩牙膏吗？",
+      "cwd65_toothpaste_1"
+    ],
+    [
+      "Very little. I am annoyed, because I bought some last week but it is not here.",
+      "很少了。我有点恼火，上周买了，现在却不在这儿。",
+      "cwd65_toothpaste_2"
+    ]
+  ],
+  "mirror": [
+    [
+      "Is there a mirror in the bathroom?",
+      "浴室里有镜子吗？",
+      "cwd65_mirror_1"
+    ],
+    [
+      "Yes, I feel more confident and less confused when I can see my hair.",
+      "有，能看见自己的头发，我会更有信心，也不那么慌。",
+      "cwd65_mirror_2"
+    ]
+  ],
+  "pillow": [
+    [
+      "Can I use this pillow?",
+      "我能用这个枕头吗？",
+      "cwd65_pillow_1"
+    ],
+    [
+      "Yes. I feel grateful when guests sleep well.",
+      "可以。客人睡得好，我会很感激。",
+      "cwd65_pillow_2"
+    ]
+  ],
+  "blanket": [
+    [
+      "Do you need another blanket?",
+      "你还需要一条毯子吗？",
+      "cwd65_blanket_1"
+    ],
+    [
+      "Yes, please. I feel annoyed when the room is too cold.",
+      "需要，谢谢。房间太冷我会很烦。",
+      "cwd65_blanket_2"
+    ]
+  ],
+  "sheet": [
+    [
+      "Are the sheets clean?",
+      "床单干净吗？",
+      "cwd65_sheet_1"
+    ],
+    [
+      "Yes, I washed them, and I feel cheerful in a clean bed.",
+      "干净，我洗过了，躺在干净的床上心情很好。",
+      "cwd65_sheet_2"
+    ]
+  ],
+  "curtain": [
+    [
+      "Should I open the curtain?",
+      "要我拉开窗帘吗？",
+      "cwd65_curtain_1"
+    ],
+    [
+      "No, I feel more relaxed when the curtain is closed at night.",
+      "不用，晚上关上窗帘我会更放松。",
+      "cwd65_curtain_2"
+    ]
+  ],
+  "carpet": [
+    [
+      "Is this carpet new?",
+      "这地毯是新的吗？",
+      "cwd65_carpet_1"
+    ],
+    [
+      "Yes, I was so excited when it arrived.",
+      "是的，它送到的时候我特别兴奋。",
+      "cwd65_carpet_2"
+    ]
+  ],
+  "lock": [
+    [
+      "Did you lock the door?",
+      "你锁门了吗？",
+      "cwd65_lock_1"
+    ],
+    [
+      "Yes, I was frightened after the theft last week.",
+      "锁了，上周那次盗窃之后我有点害怕。",
+      "cwd65_lock_2"
+    ]
+  ],
+  "roof": [
+    [
+      "Is the roof safe?",
+      "屋顶安全吗？",
+      "cwd65_roof_1"
+    ],
+    [
+      "I am not sure. I feel frightened when the wind is strong.",
+      "我不确定，风大的时候我会害怕。",
+      "cwd65_roof_2"
+    ]
+  ],
+  "sink": [
+    [
+      "Is the sink clean?",
+      "水槽干净吗？",
+      "cwd65_sink_1"
+    ],
+    [
+      "Not yet. I feel annoyed when food stays in the sink.",
+      "还没有。食物留在水槽里我会很烦。",
+      "cwd65_sink_2"
+    ]
+  ],
+  "tap": [
+    [
+      "Can you fix the tap?",
+      "你能修一下水龙头吗？",
+      "cwd65_tap_1"
+    ],
+    [
+      "Yes, but I feel confused about this old tap.",
+      "能，不过这个旧水龙头让我有点摸不着头脑。",
+      "cwd65_tap_2"
+    ]
+  ],
+  "shampoo": [
+    [
+      "Do we have shampoo?",
+      "我们还有洗发水吗？",
+      "cwd65_shampoo_1"
+    ],
+    [
+      "Yes, next to the soap. I feel grateful when you buy it.",
+      "有，在肥皂旁边。你帮忙买回来我会很感激。",
+      "cwd65_shampoo_2"
+    ]
+  ],
+  "wardrobe": [
+    [
+      "Can I put this coat in the wardrobe?",
+      "我能把这件外套放进衣柜吗？",
+      "cwd65_wardrobe_1"
+    ],
+    [
+      "Yes. I feel annoyed when the wardrobe has too many clothes.",
+      "可以。衣柜里衣服太多我会很烦。",
+      "cwd65_wardrobe_2"
+    ]
+  ],
+  "bed": [
+    [
+      "Is this bed comfortable?",
+      "这张床舒服吗？",
+      "cwd65_bed_1"
+    ],
+    [
+      "Yes, I feel relaxed and ready for a good sleep.",
+      "舒服，我觉得很放松，可以好好睡一觉。",
+      "cwd65_bed_2"
+    ]
+  ],
+  "sad": [
+    [
+      "Why are you so sad today?",
+      "你今天怎么这么难过？",
+      "cwd66_sad_1"
+    ],
+    [
+      "I read about a theft, and I feel sad for the victim.",
+      "我读到一起盗窃案，为受害者感到难过。",
+      "cwd66_sad_2"
+    ]
+  ],
+  "excited": [
+    [
+      "Why are you so excited?",
+      "你为什么这么兴奋？",
+      "cwd66_excited_1"
+    ],
+    [
+      "Because we will vote next week, and rights are important to me.",
+      "因为下周我们要投票，权利对我很重要。",
+      "cwd66_excited_2"
+    ]
+  ],
+  "embarrassed": [
+    [
+      "Why was he embarrassed?",
+      "他为什么尴尬？",
+      "cwd66_embarrassed_1"
+    ],
+    [
+      "He was late to the protest and everyone looked at him.",
+      "他去抗议迟到了，大家都在看他。",
+      "cwd66_embarrassed_2"
+    ]
+  ],
+  "bored": [
+    [
+      "Are you bored with the news?",
+      "这些新闻让你觉得无聊吗？",
+      "cwd66_bored_1"
+    ],
+    [
+      "Yes, but the court trial is not boring.",
+      "有一点，不过法庭审判并不无聊。",
+      "cwd66_bored_2"
+    ]
+  ],
+  "jealous": [
+    [
+      "Why is she jealous?",
+      "她为什么嫉妒？",
+      "cwd66_jealous_1"
+    ],
+    [
+      "Because her brother is a lawyer and earns more.",
+      "因为她哥哥是律师，挣得更多。",
+      "cwd66_jealous_2"
+    ]
+  ],
+  "disappointed": [
+    [
+      "Are you disappointed with the election result?",
+      "你对选举结果失望吗？",
+      "cwd66_disappointed_1"
+    ],
+    [
+      "Yes, I wanted true reform.",
+      "是的，我本想看到真正的改革。",
+      "cwd66_disappointed_2"
+    ]
+  ],
+  "surprised": [
+    [
+      "Are you surprised by the result?",
+      "这个结果让你吃惊吗？",
+      "cwd66_surprised_1"
+    ],
+    [
+      "Yes, I thought the president would lose the vote.",
+      "是的，我以为总统会落选。",
+      "cwd66_surprised_2"
+    ]
+  ],
+  "confused": [
+    [
+      "Why do you look confused?",
+      "你怎么看起来很困惑？",
+      "cwd66_confused_1"
+    ],
+    [
+      "I do not understand this political reform.",
+      "我不太理解这项政治改革。",
+      "cwd66_confused_2"
+    ]
+  ],
+  "grateful": [
+    [
+      "What are you grateful for?",
+      "你在感激什么？",
+      "cwd66_grateful_1"
+    ],
+    [
+      "I am grateful for the freedom to protest and to vote.",
+      "我感激我们有抗议和投票的自由。",
+      "cwd66_grateful_2"
+    ]
+  ],
+  "frightened": [
+    [
+      "Why was the child frightened?",
+      "孩子为什么害怕？",
+      "cwd66_frightened_1"
+    ],
+    [
+      "Because the police came to arrest a man near our house.",
+      "因为警察来我们家附近逮捕了一个人。",
+      "cwd66_frightened_2"
+    ]
+  ],
+  "annoyed": [
+    [
+      "Why are you annoyed?",
+      "你为什么恼火？",
+      "cwd66_annoyed_1"
+    ],
+    [
+      "The council did not repair our street.",
+      "市政委员会没有修我们这条街。",
+      "cwd66_annoyed_2"
+    ]
+  ],
+  "cheerful": [
+    [
+      "You look cheerful today.",
+      "你今天看起来很高兴。",
+      "cwd66_cheerful_1"
+    ],
+    [
+      "Yes, the court said the man was innocent.",
+      "是啊，法院判那个人无罪。",
+      "cwd66_cheerful_2"
+    ]
+  ],
+  "relaxed": [
+    [
+      "How do you stay relaxed during an election?",
+      "选举期间你怎么保持放松？",
+      "cwd66_relaxed_1"
+    ],
+    [
+      "I read, I walk, and I still vote.",
+      "我看书、走路，但还是会去投票。",
+      "cwd66_relaxed_2"
+    ]
+  ],
+  "delighted": [
+    [
+      "Why are you so delighted?",
+      "你为什么这么高兴？",
+      "cwd66_delighted_1"
+    ],
+    [
+      "Parliament accepted the reform today.",
+      "议会今天通过了这项改革。",
+      "cwd66_delighted_2"
+    ]
+  ],
+  "satisfied": [
+    [
+      "Are you satisfied with the new president?",
+      "你对新总统满意吗？",
+      "cwd66_satisfied_1"
+    ],
+    [
+      "Not yet, but I will wait and then vote again.",
+      "还不一定，我会再等等，然后再次投票。",
+      "cwd66_satisfied_2"
+    ]
+  ],
+  "ashamed": [
+    [
+      "Why is he ashamed?",
+      "他为什么羞愧？",
+      "cwd66_ashamed_1"
+    ],
+    [
+      "He was involved in fraud, and now he is in court.",
+      "他卷入了诈骗，现在要上法庭。",
+      "cwd66_ashamed_2"
+    ]
+  ],
+  "curious": [
+    [
+      "Why are you so curious?",
+      "你为什么这么好奇？",
+      "cwd66_curious_1"
+    ],
+    [
+      "I want to understand how a democracy really works.",
+      "我想弄懂民主到底是怎么运作的。",
+      "cwd66_curious_2"
+    ]
+  ],
+  "frustrated": [
+    [
+      "Are you frustrated with the government?",
+      "你对政府感到失望吗？",
+      "cwd66_frustrated_1"
+    ],
+    [
+      "Yes, we need reform, and I will protest if it does not come.",
+      "是的，我们需要改革，如果没有，我会去抗议。",
+      "cwd66_frustrated_2"
+    ]
+  ],
+  "optimistic": [
+    [
+      "Are you optimistic about the trial?",
+      "你对这次审判持乐观态度吗？",
+      "cwd66_optimistic_1"
+    ],
+    [
+      "Yes, I believe the jury will be fair.",
+      "是的，我相信陪审团会公正。",
+      "cwd66_optimistic_2"
+    ]
+  ],
+  "love": [
+    [
+      "What do you love about living here?",
+      "你喜欢在这里生活的哪一点？",
+      "cwd66_love_1"
+    ],
+    [
+      "I love that we can vote and speak in a democracy.",
+      "我喜欢我们能在民主制度里投票和发声。",
+      "cwd66_love_2"
+    ]
+  ],
+  "legal": [
+    [
+      "Is this official decision legal?",
+      "这个官方决定合法吗？",
+      "cwd67_legal_1"
+    ],
+    [
+      "We should wait for the election and the new reform.",
+      "我们应该等到选举和新的改革。",
+      "cwd67_legal_2"
+    ]
+  ],
+  "illegal": [
+    [
+      "Is this business illegal?",
+      "这笔生意违法吗？",
+      "cwd67_illegal_1"
+    ],
+    [
+      "Yes, and the politician may face a court trial.",
+      "违法，而且那个政治家可能要上法庭受审。",
+      "cwd67_illegal_2"
+    ]
+  ],
+  "offender": [
+    [
+      "Who is the offender in this story?",
+      "这个故事里的违法者是谁？",
+      "cwd67_offender_1"
+    ],
+    [
+      "The police will say after the campaign.",
+      "警方会在这场宣传活动之后公布。",
+      "cwd67_offender_2"
+    ]
+  ],
+  "victim": [
+    [
+      "Did the victim speak to the politician?",
+      "受害者和那位政治家谈过吗？",
+      "cwd67_victim_1"
+    ],
+    [
+      "Yes, she also talked to a lawyer about her rights.",
+      "谈过，她还和律师谈了自己的权利。",
+      "cwd67_victim_2"
+    ]
+  ],
+  "theft": [
+    [
+      "Was it a theft?",
+      "这是盗窃吗？",
+      "cwd67_theft_1"
+    ],
+    [
+      "Yes, the official said a new campaign will reduce theft.",
+      "是的，官方说会开展新的宣传活动来减少盗窃。",
+      "cwd67_theft_2"
+    ]
+  ],
+  "violence": [
+    [
+      "Is violence a big problem in your city?",
+      "暴力在你的城市是大问题吗？",
+      "cwd67_violence_1"
+    ],
+    [
+      "Yes, and political advertising often talks about it.",
+      "是的，政治广告也经常谈到这个问题。",
+      "cwd67_violence_2"
+    ]
+  ],
+  "court": [
+    [
+      "When is the court date?",
+      "开庭是哪一天？",
+      "cwd67_court_1"
+    ],
+    [
+      "The court date is after the election campaign.",
+      "开庭日期在选举宣传活动之后。",
+      "cwd67_court_2"
+    ]
+  ],
+  "lawyer": [
+    [
+      "Do you need a lawyer?",
+      "你需要律师吗？",
+      "cwd67_lawyer_1"
+    ],
+    [
+      "Yes, because my rights and the official process are not clear.",
+      "需要，因为我的权利和官方程序都不清楚。",
+      "cwd67_lawyer_2"
+    ]
+  ],
+  "justice": [
+    [
+      "Do you believe we have justice here?",
+      "你认为我们这里有公正吗？",
+      "cwd67_justice_1"
+    ],
+    [
+      "I do, but advertising can influence a trial.",
+      "我认为有，但广告可能影响审判。",
+      "cwd67_justice_2"
+    ]
+  ],
+  "legislation": [
+    [
+      "Will this legislation help?",
+      "这项立法会有帮助吗？",
+      "cwd67_legislation_1"
+    ],
+    [
+      "Yes, if the president and the council support it.",
+      "会，如果总统和市政委员会支持的话。",
+      "cwd67_legislation_2"
+    ]
+  ],
+  "judge": [
+    [
+      "Is the judge fair?",
+      "这位法官公正吗？",
+      "cwd67_judge_1"
+    ],
+    [
+      "Yes, but a big advertising campaign may influence some people.",
+      "公正，但一场大型广告宣传可能会影响一些人。",
+      "cwd67_judge_2"
+    ]
+  ],
+  "jury": [
+    [
+      "What did the jury decide?",
+      "陪审团作出了什么决定？",
+      "cwd67_jury_1"
+    ],
+    [
+      "They voted, and the official accepted the result.",
+      "他们进行了表决，官方也接受了结果。",
+      "cwd67_jury_2"
+    ]
+  ],
+  "guilty": [
+    [
+      "Is he guilty?",
+      "他有罪吗？",
+      "cwd67_guilty_1"
+    ],
+    [
+      "The jury will decide, but the campaign about him is already strong.",
+      "陪审团会裁定，但关于他的宣传已经很猛。",
+      "cwd67_guilty_2"
+    ]
+  ],
+  "innocent": [
+    [
+      "Do you think she is innocent?",
+      "你认为她是无辜的吗？",
+      "cwd67_innocent_1"
+    ],
+    [
+      "Yes, and her lawyer will start a public campaign.",
+      "是的，她的律师将开展一场公开宣传。",
+      "cwd67_innocent_2"
+    ]
+  ],
+  "arrest": [
+    [
+      "Why did they arrest him?",
+      "他们为什么逮捕他？",
+      "cwd67_arrest_1"
+    ],
+    [
+      "Because of illegal advertising and fraud.",
+      "因为非法广告和诈骗。",
+      "cwd67_arrest_2"
+    ]
+  ],
+  "murder": [
+    [
+      "Was it a murder?",
+      "这是谋杀案吗？",
+      "cwd67_murder_1"
+    ],
+    [
+      "The court will say. The news campaign is already very loud.",
+      "法院会认定。新闻宣传已经非常响亮。",
+      "cwd67_murder_2"
+    ]
+  ],
+  "burglary": [
+    [
+      "Was it a burglary or just a theft?",
+      "这是入室盗窃，还是普通盗窃？",
+      "cwd67_burglary_1"
+    ],
+    [
+      "A burglary. The official will start a safety campaign.",
+      "是入室盗窃。官方将开展一项安全宣传。",
+      "cwd67_burglary_2"
+    ]
+  ],
+  "fraud": [
+    [
+      "Is this company involved in fraud?",
+      "这家公司卷入诈骗了吗？",
+      "cwd67_fraud_1"
+    ],
+    [
+      "The politician asked for a court trial.",
+      "那位政治家要求进行法庭审判。",
+      "cwd67_fraud_2"
+    ]
+  ],
+  "witness": [
+    [
+      "Were you a witness?",
+      "你是证人吗？",
+      "cwd67_witness_1"
+    ],
+    [
+      "Yes, and I will not follow any media campaign, only the evidence.",
+      "是的，我不会跟着任何媒体宣传走，只看证据。",
+      "cwd67_witness_2"
+    ]
+  ],
+  "trial": [
+    [
+      "When does the trial start?",
+      "审判什么时候开始？",
+      "cwd67_trial_1"
+    ],
+    [
+      "After the election campaign.",
+      "在选举宣传活动之后。",
+      "cwd67_trial_2"
+    ]
+  ],
+  "democracy": [
+    [
+      "Why is democracy important?",
+      "为什么民主很重要？",
+      "cwd68_democracy_1"
+    ],
+    [
+      "Because people can vote, and scientists can share discoveries.",
+      "因为人们可以投票，科学家也可以分享发现。",
+      "cwd68_democracy_2"
+    ]
+  ],
+  "election": [
+    [
+      "Who will win the election?",
+      "谁会赢得选举？",
+      "cwd68_election_1"
+    ],
+    [
+      "I will vote after I read a science report.",
+      "我先看一份科学报告，然后再投票。",
+      "cwd68_election_2"
+    ]
+  ],
+  "vote": [
+    [
+      "Did you vote today?",
+      "你今天投票了吗？",
+      "cwd68_vote_1"
+    ],
+    [
+      "Yes, I saw a lot of advertising near the school.",
+      "投了，学校附近有很多广告。",
+      "cwd68_vote_2"
+    ]
+  ],
+  "parliament": [
+    [
+      "What is parliament discussing today?",
+      "议会今天在讨论什么？",
+      "cwd68_parliament_1"
+    ],
+    [
+      "A subsidy, and also new rules on advertising.",
+      "一项补贴，还有关于广告的新规定。",
+      "cwd68_parliament_2"
+    ]
+  ],
+  "politician": [
+    [
+      "Do you trust that politician?",
+      "你信任那位政治家吗？",
+      "cwd68_politician_1"
+    ],
+    [
+      "Not much, but a scientific report supports some of his plan.",
+      "不太信任，但一份科学报告支持他计划中的一些内容。",
+      "cwd68_politician_2"
+    ]
+  ],
+  "rights": [
+    [
+      "What rights are most important to you?",
+      "哪些权利对你最重要？",
+      "cwd68_rights_1"
+    ],
+    [
+      "The right to vote, and freedom from too much advertising.",
+      "投票权，以及少受过多广告影响的自由。",
+      "cwd68_rights_2"
+    ]
+  ],
+  "reform": [
+    [
+      "Will the reform work?",
+      "这项改革会有效吗？",
+      "cwd68_reform_1"
+    ],
+    [
+      "I think it will, if consumers and scientists both support it.",
+      "我认为会，如果消费者和科学家都支持的话。",
+      "cwd68_reform_2"
+    ]
+  ],
+  "political": [
+    [
+      "Is this a political problem?",
+      "这是一个政治问题吗？",
+      "cwd68_political_1"
+    ],
+    [
+      "Yes, and a new campaign may change the result.",
+      "是的，一场新的宣传活动可能会改变结果。",
+      "cwd68_political_2"
+    ]
+  ],
+  "minister": [
+    [
+      "What did the minister say?",
+      "部长说了什么？",
+      "cwd68_minister_1"
+    ],
+    [
+      "She wants a scientific plan, not just a slogan.",
+      "她想要一个科学的方案，而不只是一句口号。",
+      "cwd68_minister_2"
+    ]
+  ],
+  "president": [
+    [
+      "Did you see the president on the news?",
+      "你在新闻里看到总统了吗？",
+      "cwd68_president_1"
+    ],
+    [
+      "Yes, he wants to sponsor a scientific project.",
+      "看到了，他想赞助一个科学项目。",
+      "cwd68_president_2"
+    ]
+  ],
+  "protest": [
+    [
+      "Will you go to the protest?",
+      "你会去参加抗议吗？",
+      "cwd68_protest_1"
+    ],
+    [
+      "Yes, I do not like this commercial campaign.",
+      "会，我不喜欢这场商业宣传。",
+      "cwd68_protest_2"
+    ]
+  ],
+  "council": [
+    [
+      "What does the council do here?",
+      "这里的市政委员会做什么？",
+      "cwd68_council_1"
+    ],
+    [
+      "It can support a campaign or a science project.",
+      "它可以支持一场宣传活动，或一个科学项目。",
+      "cwd68_council_2"
+    ]
+  ],
+  "mayor": [
+    [
+      "Do you like the mayor?",
+      "你喜欢这位市长吗？",
+      "cwd68_mayor_1"
+    ],
+    [
+      "Yes, but I do not like his advertising slogan.",
+      "喜欢，但我不喜欢他的广告口号。",
+      "cwd68_mayor_2"
+    ]
+  ],
+  "official": [
+    [
+      "Did the official answer your question?",
+      "那位官员回答你的问题了吗？",
+      "cwd68_official_1"
+    ],
+    [
+      "Yes, she also talked about the advertising campaign.",
+      "回答了，她还谈到了那场广告宣传。",
+      "cwd68_official_2"
+    ]
+  ],
+  "constitution": [
+    [
+      "Why is the constitution important?",
+      "为什么宪法很重要？",
+      "cwd68_constitution_1"
+    ],
+    [
+      "It gives the principle for our laws, not a marketing idea.",
+      "它为我们的法律提供原则，而不是一种营销想法。",
+      "cwd68_constitution_2"
+    ]
+  ],
+  "subsidy": [
+    [
+      "Do you support this subsidy?",
+      "你支持这项补贴吗？",
+      "cwd68_subsidy_1"
+    ],
+    [
+      "Yes, if it goes to a laboratory, not to a brand.",
+      "支持，如果它用于实验室，而不是某个品牌。",
+      "cwd68_subsidy_2"
+    ]
+  ],
+  "liberty": [
+    [
+      "What is liberty for you?",
+      "对你来说，自由是什么？",
+      "cwd68_liberty_1"
+    ],
+    [
+      "The freedom to study science and to speak.",
+      "是学习科学和自由表达的权利。",
+      "cwd68_liberty_2"
+    ]
+  ],
+  "corruption": [
+    [
+      "Is corruption a big problem?",
+      "腐败是大问题吗？",
+      "cwd68_corruption_1"
+    ],
+    [
+      "Yes, and we need scientific reports, not only pretty slogans.",
+      "是的，我们需要科学报告，而不仅仅是漂亮的口号。",
+      "cwd68_corruption_2"
+    ]
+  ],
+  "advertising": [
+    [
+      "Do you like advertising on the news?",
+      "你喜欢新闻里的广告吗？",
+      "cwd69_advertising_1"
+    ],
+    [
+      "Not always. I prefer a good author to a loud campaign.",
+      "不一定。相比大声的宣传，我更喜欢好的作者。",
+      "cwd69_advertising_2"
+    ]
+  ],
+  "consumer": [
+    [
+      "What should a consumer do?",
+      "消费者应该怎么做？",
+      "cwd69_consumer_1"
+    ],
+    [
+      "Check the information, and look at the author's evidence if it is a book.",
+      "核对信息；如果是一本书，还要看作者的证据。",
+      "cwd69_consumer_2"
+    ]
+  ],
+  "brand": [
+    [
+      "Do you trust that brand?",
+      "你信任那个品牌吗？",
+      "cwd69_brand_1"
+    ],
+    [
+      "Yes, because a scientist and a poet both work with them.",
+      "信任，因为一位科学家和一位诗人都与他们合作。",
+      "cwd69_brand_2"
+    ]
+  ],
+  "commercial": [
+    [
+      "Did you like the commercial?",
+      "你喜欢这则广告吗？",
+      "cwd69_commercial_1"
+    ],
+    [
+      "It was interesting, but I prefer literature to a loud commercial.",
+      "挺有意思，但我更喜欢文学，而不是吵闹的广告。",
+      "cwd69_commercial_2"
+    ]
+  ],
+  "persuade": [
+    [
+      "Can advertising really persuade you?",
+      "广告真的能说服你吗？",
+      "cwd69_persuade_1"
+    ],
+    [
+      "Only if a scientist or an author can explain the claim.",
+      "除非科学家或作者能把这个说法解释清楚。",
+      "cwd69_persuade_2"
+    ]
+  ],
+  "celebrity": [
+    [
+      "Do you follow that celebrity?",
+      "你关注那位名人吗？",
+      "cwd69_celebrity_1"
+    ],
+    [
+      "Yes, I like her literature and her science work.",
+      "关注，我喜欢她的文学，也喜欢她的科学工作。",
+      "cwd69_celebrity_2"
+    ]
+  ],
+  "campaign": [
+    [
+      "Will you join the campaign?",
+      "你会参加这场活动吗？",
+      "cwd69_campaign_1"
+    ],
+    [
+      "Yes, a scientist and a poet both asked us to help.",
+      "会，一位科学家和一位诗人都请我们帮忙。",
+      "cwd69_campaign_2"
+    ]
+  ],
+  "slogan": [
+    [
+      "Do you remember the slogan?",
+      "你记得这句口号吗？",
+      "cwd69_slogan_1"
+    ],
+    [
+      "Yes, but I prefer the author's book to the slogan.",
+      "记得，但我更喜欢作者的书，而不是口号。",
+      "cwd69_slogan_2"
+    ]
+  ],
+  "target": [
+    [
+      "Who is the target of this advertising?",
+      "这则广告的目标受众是谁？",
+      "cwd69_target_1"
+    ],
+    [
+      "Students who like science and also drama at school.",
+      "喜欢科学、在学校也喜欢戏剧的学生。",
+      "cwd69_target_2"
+    ]
+  ],
+  "sponsor": [
+    [
+      "Who will sponsor the event?",
+      "谁将赞助这次活动？",
+      "cwd69_sponsor_1"
+    ],
+    [
+      "A scientist and a painter will speak, and a brand will sponsor it.",
+      "一位科学家和一位画家会发言，一个品牌会赞助。",
+      "cwd69_sponsor_2"
+    ]
+  ],
+  "logo": [
+    [
+      "Do you like the new logo?",
+      "你喜欢这个新标志吗？",
+      "cwd69_logo_1"
+    ],
+    [
+      "Yes, it is simple, and it also appears on a heritage book.",
+      "喜欢，它很简单，还出现在一本遗产主题的书上。",
+      "cwd69_logo_2"
+    ]
+  ],
+  "billboard": [
+    [
+      "Did you see that billboard near the museum?",
+      "你看到博物馆附近那块广告牌了吗？",
+      "cwd69_billboard_1"
+    ],
+    [
+      "Yes, it is for a science exhibition and a drama.",
+      "看到了，它是为一场科学展览和一部戏剧做的。",
+      "cwd69_billboard_2"
+    ]
+  ],
+  "luxury": [
+    [
+      "Do you buy luxury products?",
+      "你买奢侈品吗？",
+      "cwd69_luxury_1"
+    ],
+    [
+      "Rarely. I prefer a good book of literature or a science article.",
+      "很少买。我更喜欢一本好的文学书，或一篇科学文章。",
+      "cwd69_luxury_2"
+    ]
+  ],
+  "retail": [
+    [
+      "Is retail changing in your city?",
+      "你所在城市的零售在变化吗？",
+      "cwd69_retail_1"
+    ],
+    [
+      "Yes, a new shop sells microscopes and also books of poetry.",
+      "是的，有家新店既卖显微镜，也卖诗集。",
+      "cwd69_retail_2"
+    ]
+  ],
+  "bargain": [
+    [
+      "Is it a true bargain?",
+      "这真的很划算吗？",
+      "cwd69_bargain_1"
+    ],
+    [
+      "Yes, I got a biography and a science book for a low price.",
+      "是的，我低价买到了一本传记和一本科学书。",
+      "cwd69_bargain_2"
+    ]
+  ],
+  "marketing": [
+    [
+      "Does marketing really help?",
+      "市场营销真的有用吗？",
+      "cwd69_marketing_1"
+    ],
+    [
+      "It can, if an author and a scientist both speak in an honest way.",
+      "有用，如果作者和科学家都能诚实表达。",
+      "cwd69_marketing_2"
+    ]
+  ],
+  "purchase": [
+    [
+      "What did you purchase?",
+      "你买了什么？",
+      "cwd69_purchase_1"
+    ],
+    [
+      "A scientific book and a fiction book for the train.",
+      "一本科学书，还有一本火车上读的小说。",
+      "cwd69_purchase_2"
+    ]
+  ],
+  "popularity": [
+    [
+      "Why is this brand's popularity rising?",
+      "这个品牌为什么越来越受欢迎？",
+      "cwd69_popularity_1"
+    ],
+    [
+      "Because a famous author and a scientist both use it.",
+      "因为一位著名作家和一位科学家都在用它。",
+      "cwd69_popularity_2"
+    ]
+  ],
+  "science": [
+    [
+      "Why do you study science?",
+      "你为什么学科学？",
+      "cwd70_science_1"
+    ],
+    [
+      "I want to help endangered animals and write about our heritage.",
+      "我想帮助濒危动物，也想写写我们的遗产。",
+      "cwd70_science_2"
+    ]
+  ],
+  "scientist": [
+    [
+      "What does this scientist do?",
+      "这位科学家做什么？",
+      "cwd70_scientist_1"
+    ],
+    [
+      "She works in a forest and wrote a book of literature about it, and she talks about sustainability.",
+      "她在森林里工作，还写过一本关于森林的文学作品，也谈论可持续性。",
+      "cwd70_scientist_2"
+    ]
+  ],
+  "laboratory": [
+    [
+      "Can I visit the laboratory?",
+      "我能参观这座实验室吗？",
+      "cwd70_laboratory_1"
+    ],
+    [
+      "Yes, it is next to the sculpture in the museum.",
+      "可以，它就在博物馆的雕塑旁边。",
+      "cwd70_laboratory_2"
+    ]
+  ],
+  "discovery": [
+    [
+      "Is this discovery important?",
+      "这项发现重要吗？",
+      "cwd70_discovery_1"
+    ],
+    [
+      "Yes, it can reduce fossil fuel use, and a poet wrote about it.",
+      "重要，它可以减少化石燃料的使用，一位诗人还写过它。",
+      "cwd70_discovery_2"
+    ]
+  ],
+  "analyse": [
+    [
+      "Can you analyse this sample?",
+      "你能分析这个样本吗？",
+      "cwd70_analyse_1"
+    ],
+    [
+      "Yes, and I will write the findings in clear language, like short literature.",
+      "能，我会用清楚的语言写下研究结果，像短篇文学一样。",
+      "cwd70_analyse_2"
+    ]
+  ],
+  "hypothesis": [
+    [
+      "What is your hypothesis?",
+      "你的假设是什么？",
+      "cwd70_hypothesis_1"
+    ],
+    [
+      "That art and literature can also support sustainability.",
+      "我认为艺术和文学也可以支持可持续性。",
+      "cwd70_hypothesis_2"
+    ]
+  ],
+  "principle": [
+    [
+      "What is the main principle here?",
+      "这里的主要原则是什么？",
+      "cwd70_principle_1"
+    ],
+    [
+      "We must protect heritage and reduce fossil fuel use.",
+      "我们必须保护遗产，并减少化石燃料的使用。",
+      "cwd70_principle_2"
+    ]
+  ],
+  "physics": [
+    [
+      "Do you study physics?",
+      "你学物理吗？",
+      "cwd70_physics_1"
+    ],
+    [
+      "Yes, and I also like the architecture of the old science museum.",
+      "学，我还喜欢那座老科学博物馆的建筑。",
+      "cwd70_physics_2"
+    ]
+  ],
+  "chemistry": [
+    [
+      "Why is chemistry useful?",
+      "为什么化学有用？",
+      "cwd70_chemistry_1"
+    ],
+    [
+      "It can explain pollution, smog and also the colour of old paintings.",
+      "它可以解释污染和雾霾，也能解释古画的颜色。",
+      "cwd70_chemistry_2"
+    ]
+  ],
+  "biology": [
+    [
+      "Do you like biology?",
+      "你喜欢生物吗？",
+      "cwd70_biology_1"
+    ],
+    [
+      "Yes, I read about endangered animals and also about nature poetry.",
+      "喜欢，我读濒危动物的内容，也读自然诗歌。",
+      "cwd70_biology_2"
+    ]
+  ],
+  "observe": [
+    [
+      "What did you observe?",
+      "你观察到了什么？",
+      "cwd70_observe_1"
+    ],
+    [
+      "A change in the habitat, and also a sculpture in the park.",
+      "栖息地发生了变化，公园里还有一座雕塑。",
+      "cwd70_observe_2"
+    ]
+  ],
+  "invent": [
+    [
+      "What did he invent?",
+      "他发明了什么？",
+      "cwd70_invent_1"
+    ],
+    [
+      "A simple machine, now next to a sculpture in the museum.",
+      "一台简单的机器，现在放在博物馆的雕塑旁边。",
+      "cwd70_invent_2"
+    ]
+  ],
+  "scientific": [
+    [
+      "Is this a scientific book?",
+      "这是一本科学书籍吗？",
+      "cwd70_scientific_1"
+    ],
+    [
+      "Yes, it is about sustainability, but it reads like literature.",
+      "是的，它讲可持续性，但读起来像文学。",
+      "cwd70_scientific_2"
+    ]
+  ],
+  "formula": [
+    [
+      "Do you understand this formula?",
+      "你理解这个公式吗？",
+      "cwd70_formula_1"
+    ],
+    [
+      "Yes, and it is now in a museum exhibition on our scientific heritage.",
+      "理解，它现在出现在博物馆的科学遗产展览中。",
+      "cwd70_formula_2"
+    ]
+  ],
+  "gene": [
+    [
+      "Why is this gene important?",
+      "这个基因为什么重要？",
+      "cwd70_gene_1"
+    ],
+    [
+      "It can protect biodiversity, and a drama will talk about it.",
+      "它可以保护生物多样性，一部戏剧也会谈到它。",
+      "cwd70_gene_2"
+    ]
+  ],
+  "sample": [
+    [
+      "Where is the sample from?",
+      "这个样本来自哪里？",
+      "cwd70_sample_1"
+    ],
+    [
+      "From a heritage river near an old forest, now in danger of extinction.",
+      "来自一片古老森林附近的遗产河流，那里正面临灭绝的危险。",
+      "cwd70_sample_2"
+    ]
+  ],
+  "findings": [
+    [
+      "Are the findings clear?",
+      "这些研究结果清楚吗？",
+      "cwd70_findings_1"
+    ],
+    [
+      "Yes, we need sustainability, and artists can help with craft.",
+      "清楚，我们需要可持续性，艺术家也可以用手工艺来帮助。",
+      "cwd70_findings_2"
+    ]
+  ],
+  "microscope": [
+    [
+      "Can I use this microscope?",
+      "我能用这台显微镜吗？",
+      "cwd70_microscope_1"
+    ],
+    [
+      "Yes, look at the sample from the compost.",
+      "可以，看看堆肥里的样本。",
+      "cwd70_microscope_2"
+    ]
+  ],
+  "literature": [
+    [
+      "Do you study literature?",
+      "你学文学吗？",
+      "cwd71_literature_1"
+    ],
+    [
+      "Yes, I read about depression and also about the greenhouse problem.",
+      "学，我读过关于抑郁的内容，也读过温室问题。",
+      "cwd71_literature_2"
+    ]
+  ],
+  "poetry": [
+    [
+      "Do you like poetry?",
+      "你喜欢诗歌吗？",
+      "cwd71_poetry_1"
+    ],
+    [
+      "Yes, it helps my anxiety, and it also talks about biodiversity.",
+      "喜欢，它能缓解我的焦虑，也谈到生物多样性。",
+      "cwd71_poetry_2"
+    ]
+  ],
+  "sculpture": [
+    [
+      "What is this sculpture about?",
+      "这件雕塑讲的是什么？",
+      "cwd71_sculpture_1"
+    ],
+    [
+      "Recovery after illness, and also the loss of biodiversity.",
+      "病后康复，以及生物多样性的丧失。",
+      "cwd71_sculpture_2"
+    ]
+  ],
+  "instrument": [
+    [
+      "Can you play this instrument?",
+      "你会演奏这件乐器吗？",
+      "cwd71_instrument_1"
+    ],
+    [
+      "Yes, I play it in a hospital therapy group about nature and sustainability.",
+      "会，我在医院的一个自然与可持续性治疗小组里演奏。",
+      "cwd71_instrument_2"
+    ]
+  ],
+  "heritage": [
+    [
+      "Why is heritage important?",
+      "为什么遗产很重要？",
+      "cwd71_heritage_1"
+    ],
+    [
+      "It teaches sustainability, and it can help mental recovery too.",
+      "它教导可持续性，也有助于心理康复。",
+      "cwd71_heritage_2"
+    ]
+  ],
+  "poet": [
+    [
+      "Which poet do you like?",
+      "你喜欢哪位诗人？",
+      "cwd71_poet_1"
+    ],
+    [
+      "She also writes about vaccines and the natural world.",
+      "她也写疫苗和自然界。",
+      "cwd71_poet_2"
+    ]
+  ],
+  "author": [
+    [
+      "What is the author famous for?",
+      "这位作者因什么出名？",
+      "cwd71_author_1"
+    ],
+    [
+      "A book about depression and a dirty, toxic river.",
+      "一本关于抑郁和一条被污染的有毒河流的书。",
+      "cwd71_author_2"
+    ]
+  ],
+  "painter": [
+    [
+      "Is this painter still working?",
+      "这位画家还在创作吗？",
+      "cwd71_painter_1"
+    ],
+    [
+      "Yes, after her surgery she started again, and her pictures are of endangered flowers.",
+      "在，手术后她又开始了，她的画是濒危的花。",
+      "cwd71_painter_2"
+    ]
+  ],
+  "drama": [
+    [
+      "Did you like the drama?",
+      "你喜欢这部戏吗？",
+      "cwd71_drama_1"
+    ],
+    [
+      "Yes, it made me think about therapy and about sustainability in our town.",
+      "喜欢，它让我思考治疗，也思考我们小镇的可持续性。",
+      "cwd71_drama_2"
+    ]
+  ],
+  "ballet": [
+    [
+      "Have you seen this ballet?",
+      "你看过这部芭蕾吗？",
+      "cwd71_ballet_1"
+    ],
+    [
+      "Yes, it is about marine animals and also about anxiety in the modern world.",
+      "看过，它讲海洋动物，也讲现代世界里的焦虑。",
+      "cwd71_ballet_2"
+    ]
+  ],
+  "opera": [
+    [
+      "Do you like opera?",
+      "你喜欢歌剧吗？",
+      "cwd71_opera_1"
+    ],
+    [
+      "Sometimes. This one is about infection in a dirty, fossil-fuel city.",
+      "有时喜欢。这部讲的是一座使用化石燃料、又脏又乱的城市里的感染。",
+      "cwd71_opera_2"
+    ]
+  ],
+  "masterpiece": [
+    [
+      "Is it really a masterpiece?",
+      "它真的是杰作吗？",
+      "cwd71_masterpiece_1"
+    ],
+    [
+      "Yes, it made the public care about depression and biodiversity.",
+      "是的，它让公众开始关注抑郁和生物多样性。",
+      "cwd71_masterpiece_2"
+    ]
+  ],
+  "classic": [
+    [
+      "Why is it a classic?",
+      "它为什么能成为经典？",
+      "cwd71_classic_1"
+    ],
+    [
+      "Because it still talks about prevention and about sustainability.",
+      "因为它仍然在谈论预防和可持续性。",
+      "cwd71_classic_2"
+    ]
+  ],
+  "fiction": [
+    [
+      "Do you prefer fiction or true stories?",
+      "你更喜欢虚构作品还是真实故事？",
+      "cwd71_fiction_1"
+    ],
+    [
+      "Fiction, especially about recovery and about our toxic cities.",
+      "虚构作品，尤其是关于康复和我们有毒城市的那些。",
+      "cwd71_fiction_2"
+    ]
+  ],
+  "biography": [
+    [
+      "Is this biography good?",
+      "这本传记好看吗？",
+      "cwd71_biography_1"
+    ],
+    [
+      "Yes, she had surgery and then she protected a marine park.",
+      "好看，她做过手术，后来还保护了一座海洋公园。",
+      "cwd71_biography_2"
+    ]
+  ],
+  "architecture": [
+    [
+      "Do you like modern architecture?",
+      "你喜欢现代建筑吗？",
+      "cwd71_architecture_1"
+    ],
+    [
+      "Yes, if it is about sustainability and a healthy recovery of the city.",
+      "喜欢，如果它关乎可持续性，以及城市的健康复苏。",
+      "cwd71_architecture_2"
+    ]
+  ],
+  "craft": [
+    [
+      "Do you do this craft at home?",
+      "你在家做这种手工艺吗？",
+      "cwd71_craft_1"
+    ],
+    [
+      "Yes, it helps my anxiety, and I use only compost and old paper.",
+      "做，它能缓解我的焦虑，而且我只用堆肥和旧纸。",
+      "cwd71_craft_2"
+    ]
+  ],
+  "orchestra": [
+    [
+      "Did you go to the orchestra?",
+      "你去听这支管弦乐队了吗？",
+      "cwd71_orchestra_1"
+    ],
+    [
+      "Yes, the music helped my anxiety, and it was also about sustainability.",
+      "去了，音乐缓解了我的焦虑，内容也关于可持续性。",
+      "cwd71_orchestra_2"
+    ]
+  ],
+  "biodiversity": [
+    [
+      "Why is biodiversity important?",
+      "为什么生物多样性很重要？",
+      "cwd72_biodiversity_1"
+    ],
+    [
+      "It can help vaccine research, but many laboratories cannot afford it.",
+      "它可以帮助疫苗研究，但许多实验室负担不起。",
+      "cwd72_biodiversity_2"
+    ]
+  ],
+  "sustainability": [
+    [
+      "How can we get sustainability?",
+      "我们怎样才能实现可持续性？",
+      "cwd72_sustainability_1"
+    ],
+    [
+      "We need financial plans and better public health prevention.",
+      "我们需要财务计划，以及更好的公共卫生预防。",
+      "cwd72_sustainability_2"
+    ]
+  ],
+  "greenhouse": [
+    [
+      "Is the greenhouse effect a health problem too?",
+      "温室效应也是健康问题吗？",
+      "cwd72_greenhouse_1"
+    ],
+    [
+      "Yes, it can increase anxiety and also the cost of a mortgage in flood towns.",
+      "是的，它可能增加焦虑，也会提高洪水城镇的房贷成本。",
+      "cwd72_greenhouse_2"
+    ]
+  ],
+  "endangered": [
+    [
+      "Why are these animals endangered?",
+      "这些动物为什么濒危？",
+      "cwd72_endangered_1"
+    ],
+    [
+      "Because of money problems, and because the habitat needs a loan and a long recovery.",
+      "因为资金问题，也因为栖息地需要贷款和长期恢复。",
+      "cwd72_endangered_2"
+    ]
+  ],
+  "fossil": [
+    [
+      "Can we live without fossil fuels?",
+      "我们能不使用化石燃料生活吗？",
+      "cwd72_fossil_1"
+    ],
+    [
+      "Yes, if we can afford clean energy and better prevention.",
+      "能，如果我们负担得起清洁能源和更好的预防。",
+      "cwd72_fossil_2"
+    ]
+  ],
+  "landfill": [
+    [
+      "Is the landfill still in use?",
+      "这个垃圾填埋场还在使用吗？",
+      "cwd72_landfill_1"
+    ],
+    [
+      "Yes, and people want insurance because of infection and health problems.",
+      "还在用，人们因为感染和健康问题希望得到保险。",
+      "cwd72_landfill_2"
+    ]
+  ],
+  "ozone": [
+    [
+      "Why do we talk about ozone?",
+      "我们为什么要谈臭氧？",
+      "cwd72_ozone_1"
+    ],
+    [
+      "Because prevention is cheaper than a hospital stay, and not everyone can afford care.",
+      "因为预防比住院更便宜，而且不是每个人都负担得起护理。",
+      "cwd72_ozone_2"
+    ]
+  ],
+  "extinction": [
+    [
+      "Is extinction only an animal problem?",
+      "灭绝只是动物的问题吗？",
+      "cwd72_extinction_1"
+    ],
+    [
+      "No, it is also a financial and a health problem, especially for recovery of nature.",
+      "不，它也是财务和健康问题，尤其关系到自然的恢复。",
+      "cwd72_extinction_2"
+    ]
+  ],
+  "compost": [
+    [
+      "Do you use compost?",
+      "你使用堆肥吗？",
+      "cwd72_compost_1"
+    ],
+    [
+      "Yes, I started after my recovery, and it also saves money in my savings.",
+      "用，我是康复之后开始的，它也能帮我把钱存进积蓄。",
+      "cwd72_compost_2"
+    ]
+  ],
+  "smog": [
+    [
+      "Is smog bad in your city?",
+      "你的城市雾霾严重吗？",
+      "cwd72_smog_1"
+    ],
+    [
+      "Yes, I cannot afford to move, and my allergy is worse.",
+      "严重，我搬不起家，过敏也更厉害了。",
+      "cwd72_smog_2"
+    ]
+  ],
+  "toxic": [
+    [
+      "Is this river toxic?",
+      "这条河有毒吗？",
+      "cwd72_toxic_1"
+    ],
+    [
+      "Yes, and families cannot afford therapy.",
+      "有毒，而且家庭负担不起治疗。",
+      "cwd72_toxic_2"
+    ]
+  ],
+  "biodegradable": [
+    [
+      "Are biodegradable products more expensive?",
+      "可生物降解的产品更贵吗？",
+      "cwd72_biodegradable_1"
+    ],
+    [
+      "Sometimes, but prevention is cheaper than a hospital visit.",
+      "有时更贵，但预防比去医院更便宜。",
+      "cwd72_biodegradable_2"
+    ]
+  ],
+  "footprint": [
+    [
+      "How can I reduce my footprint?",
+      "我怎样才能减少自己的足迹？",
+      "cwd72_footprint_1"
+    ],
+    [
+      "Use less energy, walk more, and keep some savings for insurance.",
+      "少用能源，多走路，并留一些积蓄购买保险。",
+      "cwd72_footprint_2"
+    ]
+  ],
+  "fertiliser": [
+    [
+      "Do you use fertiliser in the garden?",
+      "你在花园里使用肥料吗？",
+      "cwd72_fertiliser_1"
+    ],
+    [
+      "Very little. I am worried about infection in the water and about the cost I cannot afford.",
+      "很少用。我担心水会受到感染，也担心自己负担不起的费用。",
+      "cwd72_fertiliser_2"
+    ]
+  ],
+  "pesticide": [
+    [
+      "Are pesticides a problem here?",
+      "这里的农药是个问题吗？",
+      "cwd72_pesticide_1"
+    ],
+    [
+      "Yes, and insurance does not always pay for recovery after illness.",
+      "是的，而且保险并不总是支付病后康复的费用。",
+      "cwd72_pesticide_2"
+    ]
+  ],
+  "pollutant": [
+    [
+      "How do we reduce this pollutant?",
+      "我们怎样减少这种污染物？",
+      "cwd72_pollutant_1"
+    ],
+    [
+      "We need prevention, and we need companies to repay the public.",
+      "我们需要预防，也需要公司向公众偿还。",
+      "cwd72_pollutant_2"
+    ]
+  ],
+  "contaminate": [
+    [
+      "Can this food contaminate the kitchen?",
+      "这些食物会污染厨房吗？",
+      "cwd72_contaminate_1"
+    ],
+    [
+      "Yes, and I cannot afford an infection; I have no savings.",
+      "会，而且我负担不起一次感染，我没有积蓄。",
+      "cwd72_contaminate_2"
+    ]
+  ],
+  "marine": [
+    [
+      "Why is the marine environment important?",
+      "为什么海洋环境很重要？",
+      "cwd72_marine_1"
+    ],
+    [
+      "Because people cannot afford a loss of fish, and recovery is slow.",
+      "因为人们承受不起鱼类的损失，而且恢复很缓慢。",
+      "cwd72_marine_2"
+    ]
+  ],
+  "vaccine": [
+    [
+      "Did you get the vaccine?",
+      "你打疫苗了吗？",
+      "cwd73_vaccine_1"
+    ],
+    [
+      "Yes, I used my savings, because I cannot afford to be ill.",
+      "打了，我用了积蓄，因为我病不起。",
+      "cwd73_vaccine_2"
+    ]
+  ],
+  "surgery": [
+    [
+      "When is your surgery?",
+      "你的手术是什么时候？",
+      "cwd73_surgery_1"
+    ],
+    [
+      "Next month, after we get a loan from the bank.",
+      "下个月，等我们从银行贷到款之后。",
+      "cwd73_surgery_2"
+    ]
+  ],
+  "allergy": [
+    [
+      "Is your allergy serious?",
+      "你的过敏严重吗？",
+      "cwd73_allergy_1"
+    ],
+    [
+      "Yes, and the payment is almost overdue this month.",
+      "严重，而且这个月的付款几乎要逾期了。",
+      "cwd73_allergy_2"
+    ]
+  ],
+  "infection": [
+    [
+      "Is the infection under control?",
+      "感染控制住了吗？",
+      "cwd73_infection_1"
+    ],
+    [
+      "Yes, but the hospital bill will be a debt if we are not careful.",
+      "控制住了，但如果我们不小心，医院账单就会变成债务。",
+      "cwd73_infection_2"
+    ]
+  ],
+  "recovery": [
+    [
+      "How is your recovery?",
+      "你恢复得怎么样？",
+      "cwd73_recovery_1"
+    ],
+    [
+      "It is slow, and I still cannot afford to leave my job.",
+      "比较慢，而且我仍然无法负担离职。",
+      "cwd73_recovery_2"
+    ]
+  ],
+  "depression": [
+    [
+      "How can we help with depression?",
+      "我们怎样帮助缓解抑郁？",
+      "cwd73_depression_1"
+    ],
+    [
+      "A stable job, a pension and less money stress can all help.",
+      "稳定的工作、养老金，以及更少的金钱压力，都会有帮助。",
+      "cwd73_depression_2"
+    ]
+  ],
+  "anxiety": [
+    [
+      "Do you have anxiety about the future?",
+      "你对未来感到焦虑吗？",
+      "cwd73_anxiety_1"
+    ],
+    [
+      "Yes, about our mortgage and about my job.",
+      "有，担心我们的房贷，也担心我的工作。",
+      "cwd73_anxiety_2"
+    ]
+  ],
+  "prevention": [
+    [
+      "Why is prevention important?",
+      "为什么预防很重要？",
+      "cwd73_prevention_1"
+    ],
+    [
+      "Because many people cannot afford a long stay in hospital.",
+      "因为很多人负担不起长期住院。",
+      "cwd73_prevention_2"
+    ]
+  ],
+  "immune": [
+    [
+      "How can I stay immune?",
+      "我怎样保持免疫力？",
+      "cwd73_immune_1"
+    ],
+    [
+      "Sleep well, eat well, and try not to have overdue bills and debt.",
+      "睡好、吃好，尽量不要让账单和债务逾期。",
+      "cwd73_immune_2"
+    ]
+  ],
+  "virus": [
+    [
+      "Are you worried about this virus?",
+      "你担心这种病毒吗？",
+      "cwd73_virus_1"
+    ],
+    [
+      "Yes, I have no insurance, and I cannot afford to be off work.",
+      "担心，我没有保险，也负担不起不去上班。",
+      "cwd73_virus_2"
+    ]
+  ],
+  "bacteria": [
+    [
+      "How do we stop these bacteria?",
+      "我们怎样制止这些细菌？",
+      "cwd73_bacteria_1"
+    ],
+    [
+      "Clean the kitchen well, and keep some savings for an emergency.",
+      "把厨房打扫干净，并留一些应急积蓄。",
+      "cwd73_bacteria_2"
+    ]
+  ],
+  "specialist": [
+    [
+      "Do I need a specialist?",
+      "我需要看专科医生吗？",
+      "cwd73_specialist_1"
+    ],
+    [
+      "Yes, and you should ask what you can afford before the visit.",
+      "需要，而且就诊前你应该问清楚自己负担得起什么。",
+      "cwd73_specialist_2"
+    ]
+  ],
+  "diagnosis": [
+    [
+      "Did you get the diagnosis today?",
+      "你今天拿到诊断了吗？",
+      "cwd73_diagnosis_1"
+    ],
+    [
+      "Yes, and now we must check our insurance and our budget.",
+      "拿到了，现在我们必须核对应有的保险和预算。",
+      "cwd73_diagnosis_2"
+    ]
+  ],
+  "chronic": [
+    [
+      "Is it a chronic problem?",
+      "这是慢性问题吗？",
+      "cwd73_chronic_1"
+    ],
+    [
+      "Yes, so we need a pension plan and enough insurance.",
+      "是的，所以我们需要养老金计划和足够的保险。",
+      "cwd73_chronic_2"
+    ]
+  ],
+  "therapy": [
+    [
+      "Do you still go to therapy?",
+      "你还在做治疗吗？",
+      "cwd73_therapy_1"
+    ],
+    [
+      "Yes, and my insurance will repay some of the cost.",
+      "还在做，我的保险会报销一部分费用。",
+      "cwd73_therapy_2"
+    ]
+  ],
+  "diabetes": [
+    [
+      "Is diabetes common in your family?",
+      "你家里糖尿病常见吗？",
+      "cwd73_diabetes_1"
+    ],
+    [
+      "Yes, so we keep savings and we check insurance every year.",
+      "常见，所以我们留着积蓄，并且每年核对保险。",
+      "cwd73_diabetes_2"
+    ]
+  ],
+  "antibiotic": [
+    [
+      "Do I need an antibiotic?",
+      "我需要抗生素吗？",
+      "cwd73_antibiotic_1"
+    ],
+    [
+      "Perhaps, but first ask if your insurance will pay.",
+      "也许需要，但先问一下你的保险会不会支付。",
+      "cwd73_antibiotic_2"
+    ]
+  ],
+  "dose": [
+    [
+      "What is the right dose?",
+      "正确的剂量是多少？",
+      "cwd73_dose_1"
+    ],
+    [
+      "The doctor will say, and you can afford it with the public programme.",
+      "医生会说明，而且你可以通过公共项目负担得起。",
+      "cwd73_dose_2"
+    ]
+  ],
+  "afford": [
+    [
+      "Can you afford this house?",
+      "你负担得起这栋房子吗？",
+      "cwd74_afford_1"
+    ],
+    [
+      "Not now. I will wait until summer and look again after my recovery.",
+      "现在还不行。我会等到夏天，康复后再看看。",
+      "cwd74_afford_2"
+    ]
+  ],
+  "credit": [
+    [
+      "Do you often use credit?",
+      "你经常使用信贷吗？",
+      "cwd74_credit_1"
+    ],
+    [
+      "Only when I buy clothes or pay for a vaccine.",
+      "只在买衣服或支付疫苗费用时才用。",
+      "cwd74_credit_2"
+    ]
+  ],
+  "loan": [
+    [
+      "Will you take a loan?",
+      "你会贷款吗？",
+      "cwd74_loan_1"
+    ],
+    [
+      "Yes, a small one, because my grandmother cannot pay for the surgery.",
+      "会，贷一小笔，因为我奶奶付不起手术费。",
+      "cwd74_loan_2"
+    ]
+  ],
+  "mortgage": [
+    [
+      "Is the mortgage too high?",
+      "房贷是不是太高了？",
+      "cwd74_mortgage_1"
+    ],
+    [
+      "It is high, but I would rather pay this than rent a thin, dark flat.",
+      "是很高，但我宁愿付这个，也不愿去租一套又窄又暗的公寓。",
+      "cwd74_mortgage_2"
+    ]
+  ],
+  "insurance": [
+    [
+      "Do you have insurance?",
+      "你有保险吗？",
+      "cwd74_insurance_1"
+    ],
+    [
+      "Yes, after the theft I also got insurance for my clothes and computer.",
+      "有，那次盗窃之后，我还给衣服和电脑买了保险。",
+      "cwd74_insurance_2"
+    ]
+  ],
+  "pension": [
+    [
+      "When can I get a pension?",
+      "我什么时候能领养老金？",
+      "cwd74_pension_1"
+    ],
+    [
+      "After many years of work. My grandmother uses hers for medicine and bread.",
+      "要工作很多年。我奶奶用她的养老金买药和面包。",
+      "cwd74_pension_2"
+    ]
+  ],
+  "bonus": [
+    [
+      "What will you do with the bonus?",
+      "这笔奖金你打算怎么用？",
+      "cwd74_bonus_1"
+    ],
+    [
+      "I will put it in my savings and perhaps buy a new umbrella.",
+      "我会存进积蓄，也许再买一把新伞。",
+      "cwd74_bonus_2"
+    ]
+  ],
+  "currency": [
+    [
+      "What currency do you need?",
+      "你需要哪种货币？",
+      "cwd74_currency_1"
+    ],
+    [
+      "I need the local currency for food, like bread and fruit, in July.",
+      "七月我需要当地货币来买食物，比如面包和水果。",
+      "cwd74_currency_2"
+    ]
+  ],
+  "exchange": [
+    [
+      "Where can I exchange money?",
+      "我在哪里可以兑换钱？",
+      "cwd74_exchange_1"
+    ],
+    [
+      "At the bank near the old theatre, next to the literature museum.",
+      "在旧剧院附近的银行，就在文学博物馆旁边。",
+      "cwd74_exchange_2"
+    ]
+  ],
+  "debt": [
+    [
+      "Do you have any debt?",
+      "你有债务吗？",
+      "cwd74_debt_1"
+    ],
+    [
+      "A little, after my uncle's legal problem and the court trial.",
+      "有一点，是因为叔叔的法律问题和那场法庭审判。",
+      "cwd74_debt_2"
+    ]
+  ],
+  "property": [
+    [
+      "Is this property expensive?",
+      "这处房产贵吗？",
+      "cwd74_property_1"
+    ],
+    [
+      "Yes, but it is near my grandparents, and it has a garden in spring.",
+      "贵，但离我爷爷奶奶很近，春天还有花园。",
+      "cwd74_property_2"
+    ]
+  ],
+  "taxpayer": [
+    [
+      "What should a taxpayer ask for?",
+      "纳税人应该要求什么？",
+      "cwd74_taxpayer_1"
+    ],
+    [
+      "Honest government, less corruption, and a fair court.",
+      "诚实的政府、更少的腐败，以及公正的法院。",
+      "cwd74_taxpayer_2"
+    ]
+  ],
+  "savings": [
+    [
+      "Do you have any savings?",
+      "你有积蓄吗？",
+      "cwd74_savings_1"
+    ],
+    [
+      "Yes, I put a little away every Monday, even when I want new clothes.",
+      "有，我每个星期一都会存一点，即使我想买新衣服。",
+      "cwd74_savings_2"
+    ]
+  ],
+  "repay": [
+    [
+      "When can you repay me?",
+      "你什么时候能还我？",
+      "cwd74_repay_1"
+    ],
+    [
+      "On Friday. I was embarrassed, but I am grateful for your help.",
+      "星期五。我有些尴尬，但很感激你的帮助。",
+      "cwd74_repay_2"
+    ]
+  ],
+  "inflation": [
+    [
+      "Is inflation a problem in your country?",
+      "通货膨胀在你的国家是个问题吗？",
+      "cwd74_inflation_1"
+    ],
+    [
+      "Yes, and it increases poverty and also my anxiety about money.",
+      "是的，它加剧了贫困，也增加了我对钱的焦虑。",
+      "cwd74_inflation_2"
+    ]
+  ],
+  "financial": [
+    [
+      "Do you get financial advice?",
+      "你有获得财务建议吗？",
+      "cwd74_financial_1"
+    ],
+    [
+      "Yes, a specialist gave me a simple plan, and a lawyer checked the contract.",
+      "有，一位专家给了我一个简单的方案，律师还检查了合同。",
+      "cwd74_financial_2"
+    ]
+  ],
+  "asset": [
+    [
+      "Is the car an asset?",
+      "汽车算资产吗？",
+      "cwd74_asset_1"
+    ],
+    [
+      "Yes, but the house, the garden and the literature books are more important.",
+      "算，但房子、花园和那些文学书更重要。",
+      "cwd74_asset_2"
+    ]
+  ],
+  "overdue": [
+    [
+      "Is this bill overdue?",
+      "这张账单逾期了吗？",
+      "cwd74_overdue_1"
+    ],
+    [
+      "Yes, I was in hospital for surgery, and I could not pay last winter.",
+      "逾期了，去年冬天我住院做手术，没能付款。",
+      "cwd74_overdue_2"
+    ]
+  ]
+}

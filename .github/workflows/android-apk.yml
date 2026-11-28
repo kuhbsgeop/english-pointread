@@ -50,6 +50,9 @@ jobs:
           test -f index.html
           test -f assets/ielts45.js
           test -f assets/topic_learning.js
+          test -f assets/sentence_patterns.js
+          test -f assets/vocab60.js
+          test -f assets/palace_scenes.js
           test -f assets/audio/ph_short_i_verified.mp3
           test "$(find assets/audio -type f \( -name '*.mp3' -o -name '*.m4a' \) | wc -l)" -ge 6200
       - name: Build test APK

@@ -20,8 +20,8 @@ with sync_playwright() as pw:
         page.goto(HTML.as_uri(), wait_until="domcontentloaded")
         page.locator("#tab-words").click()
         directory = page.locator("#topic-directory-list .topic-link")
-        assert directory.count() == 59
-        assert len(set(directory.all_inner_texts())) == 59
+        assert directory.count() == 74
+        assert len(set(directory.all_inner_texts())) == 74
         assert page.locator("#word-groups").is_hidden()
         assert page.locator("#view-words .words-globals").is_hidden()
         assert page.locator(".tabs").evaluate(
@@ -30,16 +30,20 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         search = page.locator("#topic-search")
         search.fill("出行")
-        assert 0 < page.locator("#topic-directory-list .topic-link:visible").count() < 59
+        assert 0 < page.locator("#topic-directory-list .topic-link:visible").count() < 74
         search.fill("")
         directory.nth(5).click()
+        assert page.locator("#topic-detail").is_visible()
+        assert not page.locator("#pager").is_visible()
+        page.locator("#topic-detail-words .word-thumb").first.click()
         assert page.locator("#pager").is_visible()
         assert page.evaluate("pagerState.idx") == 0
         page.keyboard.press("ArrowRight")
         assert page.evaluate("pagerState.idx") == 1
         page.locator("#pager-close").click()
         assert page.locator("#view-words").is_visible()
-        directory.nth(5).click()
+        assert page.locator("#topic-detail").is_visible()
+        page.locator("#topic-detail-words .word-thumb").nth(1).click()
         assert page.evaluate("pagerState.idx") == 1
         token = page.evaluate("playToken")
         page.locator("#pager").focus()

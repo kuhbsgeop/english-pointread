@@ -224,6 +224,7 @@ public final class MainActivity extends Activity {
         if (!audio && !scene && !"ielts45.js".equals(relative)
                 && !"topic_learning.js".equals(relative)
                 && !"sentence_patterns.js".equals(relative)
+                && !"vocab60.js".equals(relative)
                 && !"palace_scenes.js".equals(relative)) return null;
         if (relative.contains("..") || relative.contains("\\")
                 || relative.startsWith("/") || relative.contains("//")) return missingAsset();

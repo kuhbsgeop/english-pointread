@@ -1,7 +1,8 @@
 {
   "version": "natural-scene-varied-supports",
   "topic": "13",
-  "revision": "v1",
+  "part": "13",
+  "revision": "v2",
   "canvas": {
     "width": 2560,
     "height": 1440
@@ -13,6 +14,7 @@
     "dotCenterBelowCardBottomPx": 16,
     "minRingBottomToObjectTopPx": 3
   },
+  "labelFix": "t79u 2026-11-28: recentered cards on objects, especially name and any",
   "spots": [
     {
       "wordId": "w4_me",
@@ -20,34 +22,34 @@
       "ipa": "miː",
       "zh": "我（宾格）",
       "objectAnchor": {
-        "xPct": 13.2,
-        "yPct": 63.6,
-        "xPx": 338,
-        "yPx": 916,
-        "note": "前左木箱上篮子里带蛋的鸟窝"
+        "xPct": 16.3,
+        "yPct": 74.0,
+        "xPx": 417,
+        "yPx": 1066,
+        "note": "左前木箱上篮子里带蛋的鸟窝"
       },
       "objectTop": {
-        "xPct": 13.2,
-        "yPct": 57.6
+        "xPct": 16.3,
+        "yPct": 66.5
       },
       "labelDot": {
-        "xPct": 13.2,
-        "yPct": 56.697,
-        "xPx": 338,
-        "yPx": 816,
+        "xPct": 16.3,
+        "yPct": 65.597,
+        "xPx": 417,
+        "yPx": 945,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
         "cardScale": 0.62,
         "boxPx": [
-          290.8,
-          722.5,
-          385.0,
-          800.4
+          370.2,
+          850.7,
+          464.4,
+          928.6
         ]
       },
-      "propNote": "前左木箱上篮子里带蛋的鸟窝"
+      "propNote": "左前木箱上篮子里带蛋的鸟窝"
     },
     {
       "wordId": "w4_him",
@@ -55,34 +57,34 @@
       "ipa": "hɪm",
       "zh": "他（宾格）",
       "objectAnchor": {
-        "xPct": 13.5,
-        "yPct": 38.2,
-        "xPx": 346,
-        "yPx": 550,
-        "note": "左侧摊桌上的石宝塔模型"
+        "xPct": 9.8,
+        "yPct": 49.0,
+        "xPx": 251,
+        "yPx": 706,
+        "note": "左侧瓷砖花槽里的沙塔/宝塔"
       },
       "objectTop": {
-        "xPct": 13.5,
-        "yPct": 28.2
+        "xPct": 9.8,
+        "yPct": 41.0
       },
       "labelDot": {
-        "xPct": 13.5,
-        "yPct": 27.297,
-        "xPx": 346,
-        "yPx": 393,
+        "xPct": 9.8,
+        "yPct": 40.097,
+        "xPx": 251,
+        "yPx": 577,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          298.5,
-          299.2,
-          392.7,
-          377.1
+          206.8,
+          488.3,
+          295.0,
+          561.4
         ]
       },
-      "propNote": "左侧摊桌上的石宝塔模型"
+      "propNote": "左侧瓷砖花槽里的沙塔/宝塔"
     },
     {
       "wordId": "w4_her",
@@ -90,34 +92,34 @@
       "ipa": "hɜr",
       "zh": "她；她的",
       "objectAnchor": {
-        "xPct": 22,
-        "yPct": 30,
-        "xPx": 563,
-        "yPx": 432,
-        "note": "后方深色摊桌上的水獭木雕"
+        "xPct": 18.5,
+        "yPct": 26.0,
+        "xPx": 474,
+        "yPx": 374,
+        "note": "左后木椅上的水獭充气玩具"
       },
       "objectTop": {
-        "xPct": 22,
-        "yPct": 26
+        "xPct": 18.5,
+        "yPct": 19.0
       },
       "labelDot": {
-        "xPct": 22.0,
-        "yPct": 25.097,
-        "xPx": 563,
-        "yPx": 361,
+        "xPct": 18.5,
+        "yPct": 18.097,
+        "xPx": 474,
+        "yPx": 261,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          516.1,
-          267.5,
-          610.3,
-          345.4
+          432.6,
+          176.2,
+          514.6,
+          244.6
         ]
       },
-      "propNote": "后方深色摊桌上的水獭木雕"
+      "propNote": "左后木椅上的水獭充气玩具"
     },
     {
       "wordId": "w4_us",
@@ -125,34 +127,34 @@
       "ipa": "ʌs",
       "zh": "我们（宾格）",
       "objectAnchor": {
-        "xPct": 46,
-        "yPct": 17,
-        "xPx": 1178,
-        "yPx": 245,
-        "note": "店铺木门上的铜门环"
+        "xPct": 30.5,
+        "yPct": 22.0,
+        "xPx": 781,
+        "yPx": 317,
+        "note": "后方一排更衣柜里最左侧的蓝色柜门（带把手）"
       },
       "objectTop": {
-        "xPct": 46,
-        "yPct": 15
+        "xPct": 30.5,
+        "yPct": 9.8
       },
       "labelDot": {
-        "xPct": 46.0,
-        "yPct": 14.097,
-        "xPx": 1178,
-        "yPx": 203,
+        "xPct": 30.5,
+        "yPct": 8.897,
+        "xPx": 781,
+        "yPx": 128,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.5,
         "boxPx": [
-          1124.8,
-          109.1,
-          1230.4,
-          187.0
+          737.8,
+          48.5,
+          823.8,
+          112.1
         ]
       },
-      "propNote": "店铺木门上的铜门环"
+      "propNote": "后方一排更衣柜里最左侧的蓝色柜门（带把手）"
     },
     {
       "wordId": "w4_them",
@@ -160,34 +162,34 @@
       "ipa": "ðem",
       "zh": "他们（宾格）",
       "objectAnchor": {
-        "xPct": 59.5,
-        "yPct": 17.6,
-        "xPx": 1523,
-        "yPx": 253,
-        "note": "后方摊架上的三个木头小人偶"
+        "xPct": 53.0,
+        "yPct": 20.5,
+        "xPx": 1357,
+        "yPx": 295,
+        "note": "后方台面上并立的三个木头小人偶"
       },
       "objectTop": {
-        "xPct": 59.5,
-        "yPct": 13.6
+        "xPct": 53.0,
+        "yPct": 16.4
       },
       "labelDot": {
-        "xPct": 59.5,
-        "yPct": 12.697,
-        "xPx": 1523,
-        "yPx": 183,
+        "xPct": 53.0,
+        "yPct": 15.497,
+        "xPx": 1357,
+        "yPx": 223,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.52,
         "boxPx": [
-          1470.4,
-          88.9,
-          1576.0,
-          166.8
+          1313.4,
+          141.2,
+          1400.2,
+          207.2
         ]
       },
-      "propNote": "后方摊架上的三个木头小人偶"
+      "propNote": "后方台面上并立的三个木头小人偶"
     },
     {
       "wordId": "w4_your",
@@ -195,34 +197,34 @@
       "ipa": "jɔr",
       "zh": "你的",
       "objectAnchor": {
-        "xPct": 65.5,
-        "yPct": 30.5,
-        "xPx": 1677,
-        "yPx": 439,
-        "note": "长条摊桌上的陶轮与湿陶泥"
+        "xPct": 68.0,
+        "yPct": 26.5,
+        "xPx": 1741,
+        "yPx": 382,
+        "note": "右后方小木桌上的陶轮与湿陶泥"
       },
       "objectTop": {
-        "xPct": 65.5,
-        "yPct": 26.5
+        "xPct": 68.0,
+        "yPct": 21.5
       },
       "labelDot": {
-        "xPct": 65.5,
-        "yPct": 25.597,
-        "xPx": 1677,
-        "yPx": 369,
+        "xPct": 68.781,
+        "yPct": 20.597,
+        "xPx": 1761,
+        "yPx": 297,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          1629.7,
-          274.7,
-          1723.9,
-          352.6
+          1719.8,
+          212.2,
+          1801.8,
+          280.6
         ]
       },
-      "propNote": "长条摊桌上的陶轮与湿陶泥"
+      "propNote": "右后方小木桌上的陶轮与湿陶泥"
     },
     {
       "wordId": "w4_his",
@@ -230,34 +232,34 @@
       "ipa": "hɪz",
       "zh": "他的",
       "objectAnchor": {
-        "xPct": 71.5,
-        "yPct": 31,
-        "xPx": 1830,
+        "xPct": 76.5,
+        "yPct": 31.0,
+        "xPx": 1958,
         "yPx": 446,
-        "note": "长条摊桌上的竹笛（小木架）"
+        "note": "陶泥右侧小凳上的竹笛"
       },
       "objectTop": {
-        "xPct": 71.5,
-        "yPct": 28
+        "xPct": 76.5,
+        "yPct": 27.5
       },
       "labelDot": {
-        "xPct": 71.5,
-        "yPct": 27.097,
-        "xPx": 1830,
-        "yPx": 390,
+        "xPct": 76.5,
+        "yPct": 26.597,
+        "xPx": 1958,
+        "yPx": 383,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          1783.3,
-          296.3,
-          1877.5,
-          374.2
+          1917.4,
+          298.6,
+          1999.4,
+          367.0
         ]
       },
-      "propNote": "长条摊桌上的竹笛（小木架）"
+      "propNote": "陶泥右侧小凳上的竹笛"
     },
     {
       "wordId": "w4_our",
@@ -265,34 +267,34 @@
       "ipa": "ˈaʊər",
       "zh": "我们的",
       "objectAnchor": {
-        "xPct": 77.5,
-        "yPct": 35,
-        "xPx": 1984,
-        "yPx": 504,
-        "note": "石块上的蜗牛摆件"
+        "xPct": 85.3,
+        "yPct": 30.5,
+        "xPx": 2184,
+        "yPx": 439,
+        "note": "右后方石头上的蜗牛"
       },
       "objectTop": {
-        "xPct": 77.5,
-        "yPct": 31
+        "xPct": 85.3,
+        "yPct": 27.0
       },
       "labelDot": {
-        "xPct": 77.5,
-        "yPct": 30.097,
-        "xPx": 1984,
-        "yPx": 433,
+        "xPct": 85.3,
+        "yPct": 26.097,
+        "xPx": 2184,
+        "yPx": 376,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          1936.9,
-          339.5,
-          2031.1,
-          417.4
+          2142.6,
+          291.4,
+          2224.7,
+          359.8
         ]
       },
-      "propNote": "石块上的蜗牛摆件"
+      "propNote": "右后方石头上的蜗牛"
     },
     {
       "wordId": "w4_their",
@@ -300,34 +302,34 @@
       "ipa": "ðer",
       "zh": "他们的",
       "objectAnchor": {
-        "xPct": 84.0,
-        "yPct": 37.71,
-        "xPx": 2150,
-        "yPx": 543,
-        "note": "摊位旁石板地上的小踏脚凳"
+        "xPct": 82.2,
+        "yPct": 43.5,
+        "xPx": 2104,
+        "yPx": 626,
+        "note": "右侧的小木踏脚凳"
       },
       "objectTop": {
-        "xPct": 84.0,
-        "yPct": 32.71
+        "xPct": 82.2,
+        "yPct": 38.6
       },
       "labelDot": {
-        "xPct": 84.0,
-        "yPct": 31.807,
-        "xPx": 2150,
-        "yPx": 458,
+        "xPct": 82.2,
+        "yPct": 37.697,
+        "xPx": 2104,
+        "yPx": 543,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          2103.3,
-          364.1,
-          2197.5,
-          442.0
+          2063.3,
+          458.5,
+          2145.4,
+          526.8
         ]
       },
-      "propNote": "摊位旁石板地上的小踏脚凳"
+      "propNote": "右侧的小木踏脚凳"
     },
     {
       "wordId": "w4_all",
@@ -335,34 +337,34 @@
       "ipa": "ɔl",
       "zh": "全部；所有",
       "objectAnchor": {
-        "xPct": 93,
-        "yPct": 31.6,
-        "xPx": 2381,
-        "yPx": 455,
-        "note": "店铺木柱上挂着的红色拳击手套"
+        "xPct": 95.8,
+        "yPct": 28.0,
+        "xPx": 2452,
+        "yPx": 403,
+        "note": "右栏杆上挂着的一对红色拳击手套"
       },
       "objectTop": {
-        "xPct": 93,
-        "yPct": 25.6
+        "xPct": 95.8,
+        "yPct": 21.8
       },
       "labelDot": {
-        "xPct": 93.0,
-        "yPct": 24.697,
-        "xPx": 2381,
-        "yPx": 356,
+        "xPct": 95.8,
+        "yPct": 20.897,
+        "xPx": 2452,
+        "yPx": 301,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.52,
         "boxPx": [
-          2333.7,
-          261.7,
-          2427.9,
-          339.6
+          2413.0,
+          218.9,
+          2492.0,
+          284.9
         ]
       },
-      "propNote": "店铺木柱上挂着的红色拳击手套"
+      "propNote": "右栏杆上挂着的一对红色拳击手套"
     },
     {
       "wordId": "w4_some",
@@ -370,34 +372,34 @@
       "ipa": "sʌm",
       "zh": "一些",
       "objectAnchor": {
-        "xPct": 91.99,
-        "yPct": 50.69,
-        "xPx": 2355,
-        "yPx": 730,
-        "note": "小木箱上的一双黑布鞋"
+        "xPct": 91.5,
+        "yPct": 46.0,
+        "xPx": 2342,
+        "yPx": 662,
+        "note": "右侧木箱上的一双黑色涉水鞋"
       },
       "objectTop": {
-        "xPct": 91.99,
-        "yPct": 45.69
+        "xPct": 91.5,
+        "yPct": 42.3
       },
       "labelDot": {
-        "xPct": 91.99,
-        "yPct": 44.787,
-        "xPx": 2355,
-        "yPx": 645,
+        "xPct": 91.5,
+        "yPct": 41.397,
+        "xPx": 2342,
+        "yPx": 596,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.54,
         "boxPx": [
-          2307.8,
-          551.0,
-          2402.1,
-          628.9
+          2301.4,
+          511.7,
+          2383.4,
+          580.1
         ]
       },
-      "propNote": "小木箱上的一双黑布鞋"
+      "propNote": "右侧木箱上的一双黑色涉水鞋"
     },
     {
       "wordId": "w4_any",
@@ -405,34 +407,34 @@
       "ipa": "ˈeni",
       "zh": "任何；一些",
       "objectAnchor": {
-        "xPct": 91.02,
-        "yPct": 69.58,
-        "xPx": 2330,
-        "yPx": 1002,
-        "note": "石板地上的荷花缸"
+        "xPct": 80.8,
+        "yPct": 66.0,
+        "xPx": 2068,
+        "yPx": 950,
+        "note": "右前池边盛着睡莲的陶碗"
       },
       "objectTop": {
-        "xPct": 91.02,
-        "yPct": 64.58
+        "xPct": 80.8,
+        "yPct": 60.5
       },
       "labelDot": {
-        "xPct": 91.02,
-        "yPct": 63.677,
-        "xPx": 2330,
-        "yPx": 917,
+        "xPct": 80.8,
+        "yPct": 59.597,
+        "xPx": 2068,
+        "yPx": 858,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.56,
         "boxPx": [
-          2283.0,
-          823.0,
-          2377.2,
-          901.0
+          2025.9,
+          771.4,
+          2111.0,
+          842.2
         ]
       },
-      "propNote": "石板地上的荷花缸"
+      "propNote": "右前池边盛着睡莲的陶碗"
     },
     {
       "wordId": "w4_many",
@@ -440,34 +442,34 @@
       "ipa": "ˈmeni",
       "zh": "许多",
       "objectAnchor": {
-        "xPct": 82.52,
-        "yPct": 77.65,
-        "xPx": 2113,
-        "yPx": 1118,
-        "note": "小木箱上一大罐弹珠"
+        "xPct": 96.8,
+        "yPct": 64.0,
+        "xPx": 2478,
+        "yPx": 922,
+        "note": "右侧木座上装满彩色弹珠的玻璃罐"
       },
       "objectTop": {
-        "xPct": 82.52,
-        "yPct": 69.65
+        "xPct": 96.8,
+        "yPct": 53.6
       },
       "labelDot": {
-        "xPct": 82.52,
-        "yPct": 68.747,
-        "xPx": 2113,
-        "yPx": 990,
+        "xPct": 96.8,
+        "yPct": 52.697,
+        "xPx": 2478,
+        "yPx": 759,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.5,
         "boxPx": [
-          2065.4,
-          896.0,
-          2159.6,
-          974.0
+          2440.1,
+          679.2,
+          2516.1,
+          742.8
         ]
       },
-      "propNote": "小木箱上一大罐弹珠"
+      "propNote": "右侧木座上装满彩色弹珠的玻璃罐"
     },
     {
       "wordId": "w4_much",
@@ -475,34 +477,34 @@
       "ipa": "mʌtʃ",
       "zh": "许多（不可数）",
       "objectAnchor": {
-        "xPct": 71.5,
-        "yPct": 86.61,
-        "xPx": 1830,
-        "yPx": 1247,
-        "note": "油布地摊上的一大堆沙子和小铲"
+        "xPct": 72.5,
+        "yPct": 85.0,
+        "xPx": 1856,
+        "yPx": 1224,
+        "note": "右前沙盘里的一大堆玩沙和小铲"
       },
       "objectTop": {
-        "xPct": 71.5,
-        "yPct": 78.61
+        "xPct": 72.5,
+        "yPct": 75.2
       },
       "labelDot": {
-        "xPct": 71.5,
-        "yPct": 77.707,
-        "xPx": 1830,
-        "yPx": 1119,
+        "xPct": 72.5,
+        "yPct": 74.297,
+        "xPx": 1856,
+        "yPx": 1070,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          1771.1,
-          1025.1,
-          1889.7,
-          1103.0
+          1801.0,
+          980.7,
+          1911.0,
+          1053.9
         ]
       },
-      "propNote": "油布地摊上的一大堆沙子和小铲"
+      "propNote": "右前沙盘里的一大堆玩沙和小铲"
     },
     {
       "wordId": "w4_name",
@@ -510,34 +512,34 @@
       "ipa": "neɪm",
       "zh": "名字",
       "objectAnchor": {
-        "xPct": 61.48,
-        "yPct": 88.39,
-        "xPx": 1574,
-        "yPx": 1273,
-        "note": "矮木凳上的名章印章（印面无字）与红印泥"
+        "xPct": 63.2,
+        "yPct": 82.5,
+        "xPx": 1618,
+        "yPx": 1188,
+        "note": "沙盘左侧矮凳上的名章与红印泥"
       },
       "objectTop": {
-        "xPct": 61.48,
-        "yPct": 81.39
+        "xPct": 63.2,
+        "yPct": 76.2
       },
       "labelDot": {
-        "xPct": 61.48,
-        "yPct": 80.487,
-        "xPx": 1574,
-        "yPx": 1159,
+        "xPct": 63.2,
+        "yPct": 75.297,
+        "xPx": 1618,
+        "yPx": 1084,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.6,
         "boxPx": [
-          1526.8,
-          1065.1,
-          1621.0,
-          1143.0
+          1572.3,
+          992.8,
+          1663.5,
+          1068.3
         ]
       },
-      "propNote": "矮木凳上的名章印章（印面无字）与红印泥"
+      "propNote": "沙盘左侧矮凳上的名章与红印泥"
     }
   ]
 }

@@ -1,0 +1,38 @@
+# 主题13 人称 · 数量词：最终复现提示词 / v2
+
+说明：这是 2026-11-28 20:40 UTC+8 重做的定稿复现提示词。实际流程是：按下列提示词 GenerateImage 生成无字底图（16:9，后放大到 2560×1440），人工审图后按实测坐标脚本叠加词卡与红点。旧版保留在同主题目录的上一版本文件夹中，未删除。未改生产 assets、仓库代码、音频，也未发布。
+
+场景：阳光下的市政戏水广场 / 喷泉戏水池
+
+## 生成提示词正文
+
+Generate a single wide 16:9 realistic illustration of a sunlit municipal outdoor splash-pad / water-play plaza on a bright summer late morning. This is one unified scene, one sunlight, one perspective, one scale — not a collage, not a grid, not icons, not a toy diorama, not cinematic gloom.
+
+LIGHT AND COLOR (critical): high, clear sunlight, bright blue sky, sparkling wet surfaces, vivid but natural colors. Palette: turquoise and pale-blue glossy tiles, white concrete deck, yellow shade umbrellas, coral and citrus accents, chrome sprayers. The whole picture must feel airy and high-key. Absolutely no overcast, no gray stone alley, no dark wooden shop interiors, no dusk, no night, no murky shadows, no desaturated brown courtyard.
+
+CAMERA: slightly elevated three-quarter view looking across the plaza. The CENTER is a shallow colorful tiled splash basin with water jets (the water surface itself stays mostly empty of objects). Around it: a sunlit concrete deck, a few wood benches, painted metal lockers and a changing-room wall at the back, a couple of yellow umbrellas, a low fence, a small sand-play corner at the front-right, planter ledges. Mixed real supports that belong to a splash pad, not a row of identical little tables, not a perfectly even horseshoe, not a straight line.
+
+No people, no mannequins, no text, no letters, no numbers, no logos, no watermarks, no UI, no arrows, no red dots, no Chinese characters, no phonetic symbols, no writing on signs or locker doors.
+
+Place these 15 real objects so they naturally live on this deck (benches, locker doors, tiled ledges, planter rims, crates, fence posts, umbrella poles, a sand pit, a low stool). Follow a loose clockwise inverted U: start low-left, rise up the left, cross the back, come down the right, end low-right and slightly inward. Leave clear empty space ABOVE each object for a later label. The center splash basin and the front-middle deck stay open.
+
+In directory order:
+
+1. me — a real bird nest with a few pale eggs, sitting in a woven basket on a low wooden crate at the front-left of the deck.
+2. him — a small sandcastle or wet-sand pagoda tower (clearly a little tower/pagoda shape) on a low tiled sand table or ledge along the left side, higher than the nest.
+3. her — a cheerful inflatable otter pool toy resting on a wooden lounge bench further back on the left, clearly an otter, distinct from the pagoda.
+4. us — a painted metal changing-room or locker door at the back-left/center, with a prominent copper or brass door handle / knocker; the door itself is the object. No writing on the door.
+5. them — three small wooden doll figures standing together on a rear ledge or a small table against the back wall, a little to the right of the door, clearly a group of three.
+6. your — a potter’s wheel or a board of wet clay on a small folding table along the back-right deck.
+7. his — a bamboo flute resting on a folded towel or a small rack on a bench just right of the clay.
+8. our — a garden snail on a smooth stone or a planter at the right-back corner of the deck.
+9. their — a small wooden step stool on the right deck, slightly forward of the snail.
+10. all — a pair of red boxing gloves hanging from a fence post or a shower/umbrella pole on the far right.
+11. some — a pair of dark water shoes or simple cloth shoes on a small crate below the gloves, mid-right.
+12. any — a wide ceramic bowl-planter with a real water lily / lotus and leaves on the right deck, lower than the shoes, water visible in the bowl.
+13. many — a large clear jar packed with many colorful glass marbles, on a small box or stool further forward on the right.
+14. much — a generous pile of play sand with a small shovel in a sand-play pit at the front-right, clearly a mass of uncountable sand.
+15. name — a personal stone or wooden name seal (stamp) and a red ink pad on a low wooden stool just left of the sand pit, nearer the front-right; the stamp face shows no readable characters.
+
+Objects should feel naturally left on this sunny recreation deck, slightly irregular in depth and height, not evenly spaced museum pieces. Photorealistic, cohesive, bright, sparkling with summer light. Horizontal 16:9.
+

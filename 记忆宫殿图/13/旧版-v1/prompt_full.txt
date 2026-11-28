@@ -1,0 +1,62 @@
+13 人称 · 数量词 · v1: complete reconstruction specification (generation + recorded physical edits), not a claim of one untouched generation
+
+SCENE: old-town weekend flea market lane with stalls, crates, plank tables, shop door and ground tarp (古镇周末旧货集市：青石板巷道两侧和后方店铺摊位、木箱、长条摊桌、挂物木柱、地摊油布，阴天柔光，巷道中央空。)
+
+RULES: distinct scene type from 01-09 and from the other 10-14 topics; every object sits on a support that naturally belongs in this scene (stall, counter, step, bench, stool, wall, lawn), not exhibits on empty ground. Overall order follows a loose clockwise inverted U (up the left, along the back, down the right, end may curl inward); NOT a regular circle or smooth round boundary; varied heights/depths; no crossings, no obvious back-and-forth. Centre and bottom-centre open. Unlabelled photo-real painterly image: no text, numbers, signs, people, cards, dots.
+
+ORDERED OBJECTS WITH MEASURED TOPS:
+1. me /miː/ 我（宾格）: 前左木箱上篮子里带蛋的鸟窝 | bird nest with eggs; top(x%,y%)=(13.2,57.6); anchor=(13.2,63.6); 中文近音: 窝wō≈我wǒ，只有声调不同。
+2. him /hɪm/ 他（宾格）: 左侧摊桌上的石宝塔模型 | small pagoda model; top(x%,y%)=(13.5,28.2); anchor=(13.5,38.2); 中文近音: 塔tǎ≈他tā，只有声调不同。
+3. her /hɜr/ 她；她的: 后方深色摊桌上的水獭木雕 | carved wooden otter; top(x%,y%)=(22,26); anchor=(22,30); 中文近音: 獭tǎ≈她tā，只有声调不同（与他同音，以不同物区分）。
+4. us /ʌs/ 我们（宾格）: 店铺木门上的铜门环 | brass door knocker ring on a door panel; top(x%,y%)=(46,15); anchor=(46,17); 中文近音片段: 门mén≈我们的们men（轻声），仅取们。
+5. them /ðem/ 他们（宾格）: 后方摊架上的三个木头小人偶 | group of three small wooden figurines; top(x%,y%)=(59.5,13.6); anchor=(59.5,17.6); 情境联想: 几个站在一起的人偶，表示第三人称复数“他们”。
+6. your /jɔr/ 你的: 长条摊桌上的陶轮与湿陶泥 | wet clay on a pottery wheel; top(x%,y%)=(65.5,26.5); anchor=(65.5,30.5); 中文近音: 泥ní≈你nǐ，只有声调不同。
+7. his /hɪz/ 他的: 长条摊桌上的竹笛（小木架） | bamboo flute; top(x%,y%)=(71.5,28); anchor=(71.5,31); 中文近音片段: 笛dí≈的de（的另有dí读音如“的确”），只取“的”，诚实为近音。
+8. our /ˈaʊər/ 我们的: 石块上的蜗牛摆件 | snail; top(x%,y%)=(77.5,31); anchor=(77.5,35); 中文近音: 蜗wō≈我wǒ，只有声调不同；“们”不另表。
+9. their /ðer/ 他们的: 摊位旁石板地上的小踏脚凳 | small wooden footstool; top(x%,y%)=(84.0,32.71); anchor=(84.0,37.71); 中文近音: 踏tà≈他tā，只有声调不同；“们的”不另表。
+10. all /ɔl/ 全部；所有: 店铺木柱上挂着的红色拳击手套 | boxing gloves; top(x%,y%)=(93,25.6); anchor=(93,31.6); 中文同音片段: 拳quán=全quán，同音，仅取全部的全。
+11. some /sʌm/ 一些: 小木箱上的一双黑布鞋 | pair of cloth shoes; top(x%,y%)=(91.99,45.69); anchor=(91.99,50.69); 中文近音: 鞋xié≈一些的些xiē，只有声调不同。
+12. any /ˈeni/ 任何；一些: 石板地上的荷花缸 | lotus flower in a water basin; top(x%,y%)=(91.02,64.58); anchor=(91.02,69.58); 中文同音片段: 荷hé=任何的何hé，同音，仅取何。
+13. many /ˈmeni/ 许多: 小木箱上一大罐弹珠 | big glass jar of many marbles; top(x%,y%)=(82.52,69.65); anchor=(82.52,77.65); 情境直义: 许多颗弹珠，直观表示数量多。
+14. much /mʌtʃ/ 许多（不可数）: 油布地摊上的一大堆沙子和小铲 | big pile of sand with a small shovel; top(x%,y%)=(71.5,78.61); anchor=(71.5,86.61); 情境直义: 沙子不可数且一大堆，表示许多（不可数）。
+15. name /neɪm/ 名字: 矮木凳上的名章印章（印面无字）与红印泥 | carved name seal with red ink paste; top(x%,y%)=(61.48,81.39); anchor=(61.48,88.39); 情境直义: 刻名字的私章，表示名字（印面不显示文字）。
+
+ANNOTATION: 2560x1440; three lines English / American IPA / official Chinese; card directly above its own object, no obstruction, no overlap, in bounds. Red disk 15px, white ring 20px, card bottom to ring top 6px, dot centre 16px below card, ring bottom ≥3px above object top. objectAnchor and labelDot separate; routes only on route_review.
+
+PROVENANCE: generated scene (work/batch-10-14/gen/*), aligned object-removal plates generated from the same scene, then same-scene photographic objects physically moved/scaled with r10.py/r11.py/r12.py/r13b.py/r14.py (reblock.py helpers); final background.jpg + items.json + spots.json are authoritative. compose_final_batch.py renderer used unchanged.
+
+HONEST NOTES:
+按用户t69u把原庭院改为古镇旧货集市；物件放在摊桌、木箱、店门、木柱、地摊油布、矮凳等集市本有承载上。
+生成后实物重排：踏脚凳移到摊位右侧后方，拳击手套挂到店铺木柱，布鞋木箱、荷花缸、弹珠木箱、沙堆油布、印章矮凳沿右侧自然下行并向前内收；鸟窝木箱略下移给me卡留空。
+印章、沙堆和弹珠为前景小件；右侧木箱/缸边缘为生成补全后合成。
+巷道中央和前中部留空；石板与店铺光线统一。
+
+# 13 人称 · 数量词 · v1 场景自然版
+
+场景：古镇周末旧货集市：青石板巷道两侧和后方店铺摊位、木箱、长条摊桌、挂物木柱、地摊油布，阴天柔光，巷道中央空。
+目录/中文义：/workspace/ep/palace-all/topics.json；IPA：/workspace/ep/palace-all/american_ipa.json（10–14依CMU北美读音扩充，见work/batch-10-14/american_ipa_10-14_provenance.md）。
+
+|顺序|英文|美式IPA|目录中文|真实物品/承载|联想类型|诚实记忆桥|objectAnchor x/y%|labelDot x/y%|
+|---|---|---|---|---|---|---|---|---|
+|1|me|/miː/|我（宾格）|前左木箱上篮子里带蛋的鸟窝|中文近音|窝wō≈我wǒ，只有声调不同。|13.2/63.6|13.2/56.697|
+|2|him|/hɪm/|他（宾格）|左侧摊桌上的石宝塔模型|中文近音|塔tǎ≈他tā，只有声调不同。|13.5/38.2|13.5/27.297|
+|3|her|/hɜr/|她；她的|后方深色摊桌上的水獭木雕|中文近音|獭tǎ≈她tā，只有声调不同（与他同音，以不同物区分）。|22/30|22.0/25.097|
+|4|us|/ʌs/|我们（宾格）|店铺木门上的铜门环|中文近音片段|门mén≈我们的们men（轻声），仅取们。|46/17|46.0/14.097|
+|5|them|/ðem/|他们（宾格）|后方摊架上的三个木头小人偶|情境联想|几个站在一起的人偶，表示第三人称复数“他们”。|59.5/17.6|59.5/12.697|
+|6|your|/jɔr/|你的|长条摊桌上的陶轮与湿陶泥|中文近音|泥ní≈你nǐ，只有声调不同。|65.5/30.5|65.5/25.597|
+|7|his|/hɪz/|他的|长条摊桌上的竹笛（小木架）|中文近音片段|笛dí≈的de（的另有dí读音如“的确”），只取“的”，诚实为近音。|71.5/31|71.5/27.097|
+|8|our|/ˈaʊər/|我们的|石块上的蜗牛摆件|中文近音|蜗wō≈我wǒ，只有声调不同；“们”不另表。|77.5/35|77.5/30.097|
+|9|their|/ðer/|他们的|摊位旁石板地上的小踏脚凳|中文近音|踏tà≈他tā，只有声调不同；“们的”不另表。|84.0/37.71|84.0/31.807|
+|10|all|/ɔl/|全部；所有|店铺木柱上挂着的红色拳击手套|中文同音片段|拳quán=全quán，同音，仅取全部的全。|93/31.6|93.0/24.697|
+|11|some|/sʌm/|一些|小木箱上的一双黑布鞋|中文近音|鞋xié≈一些的些xiē，只有声调不同。|91.99/50.69|91.99/44.787|
+|12|any|/ˈeni/|任何；一些|石板地上的荷花缸|中文同音片段|荷hé=任何的何hé，同音，仅取何。|91.02/69.58|91.02/63.677|
+|13|many|/ˈmeni/|许多|小木箱上一大罐弹珠|情境直义|许多颗弹珠，直观表示数量多。|82.52/77.65|82.52/68.747|
+|14|much|/mʌtʃ/|许多（不可数）|油布地摊上的一大堆沙子和小铲|情境直义|沙子不可数且一大堆，表示许多（不可数）。|71.5/86.61|71.5/77.707|
+|15|name|/neɪm/|名字|矮木凳上的名章印章（印面无字）与红印泥|情境直义|刻名字的私章，表示名字（印面不显示文字）。|61.48/88.39|61.48/80.487|
+
+## 实际检查与保留
+- 按用户t69u把原庭院改为古镇旧货集市；物件放在摊桌、木箱、店门、木柱、地摊油布、矮凳等集市本有承载上。
+- 生成后实物重排：踏脚凳移到摊位右侧后方，拳击手套挂到店铺木柱，布鞋木箱、荷花缸、弹珠木箱、沙堆油布、印章矮凳沿右侧自然下行并向前内收；鸟窝木箱略下移给me卡留空。
+- 印章、沙堆和弹珠为前景小件；右侧木箱/缸边缘为生成补全后合成。
+- 巷道中央和前中部留空；石板与店铺光线统一。
+

@@ -1027,13 +1027,16 @@
         border:max(2px,calc(var(--pw) * .00098)) solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.36);}
       .topic-palace.hide-cards .palace-dot::before,
       .palace-viewer.hide-cards .palace-dot::before{opacity:1;}
-      .palace-spot.playing .palace-dot::after{content:"";position:absolute;left:50%;top:50%;
-        width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
-        border:3px solid #E53935;animation:palace-ping 1s ease-out infinite;}
-      @keyframes palace-ping{from{transform:scale(.6);opacity:1;}to{transform:scale(1.8);opacity:0;}}
+      /* Playing: fixed-size red/green blink on the spot — no expanding rings. */
+      .palace-spot.playing,.palace-spot.playing .palace-card,.palace-spot.playing .palace-dot{
+        outline:none!important;box-shadow:none!important;}
+      .palace-spot.playing .palace-dot::before{opacity:1;pointer-events:none;
+        box-shadow:0 3px 8px rgba(0,0,0,.36);
+        animation:palace-dot-blink .55s steps(1,end) infinite;}
+      .palace-spot.playing .palace-dot::after{content:none;display:none;}
+      @keyframes palace-dot-blink{0%,49%{background:#E53935;}50%,100%{background:#2E7D32;}}
       .palace-card{position:absolute;z-index:4;margin:0;padding:0;border:0;border-radius:10px;
         background:transparent;cursor:pointer;box-sizing:border-box;}
-      .palace-spot.playing .palace-card{box-shadow:inset 0 0 0 3px #E53935, 0 0 0 2px rgba(229,57,53,.45);}
       .topic-palace.hide-cards .palace-card,.palace-viewer.hide-cards .palace-card{opacity:0;pointer-events:none;}
       .topic-palace-resume{margin:-4px 14px 10px;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.45;
         color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);}
@@ -1057,6 +1060,13 @@
         overflow:hidden;touch-action:none;}
       .palace-viewer .palace{min-width:0!important;flex:none;border-radius:0;box-shadow:none;touch-action:none;}
       .palace-viewer .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
+      /* Fullscreen bottom-center hit area: large tap target for 顺序连读,
+         visually transparent so it does not distract from the picture. */
+      .palace-seq-hit{position:absolute;left:30%;top:84%;width:34%;height:15%;z-index:5;
+        margin:0;padding:0;border:0;border-radius:50% / 42%;background:transparent;cursor:pointer;
+        -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;}
+      .palace-seq-hit:focus-visible{outline:2px solid rgba(229,57,53,.45);outline-offset:2px;}
+      .palace-seq-hit:active{background:rgba(255,255,255,.05);}
       .pv-bar{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center;z-index:20;
         padding:4px;border-radius:14px;background:rgba(20,22,21,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
       .pv-bar-toggle{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border:0;border-radius:10px;
@@ -1076,7 +1086,7 @@
       .palace-swipe-hint{display:none;padding:2px 14px 0;font-size:11px;color:var(--accent);}
       /* phones / narrow WebViews: keep the picture wide enough for legible, non-overlapping cards */
       @media(max-width:899px){.palace{min-width:860px;}.palace-swipe-hint{display:block;}}
-      @media(prefers-reduced-motion:reduce){.palace-spot.playing .palace-dot::after{animation:none;}
+      @media(prefers-reduced-motion:reduce){.palace-spot.playing .palace-dot::before{animation:none;background:#2E7D32;}
         .palace-card{transition:none;}}
       .topic-detail-scene{margin:16px 0 8px;padding:14px;border-radius:18px;
         border:1px solid var(--line);background:var(--surface);}
@@ -1591,23 +1601,22 @@
         player.onstalled = null;
         try { player.pause(); } catch (e) {}
       }
-      var AUDIO_REVISION = "20261114-content-v3";
+      var AUDIO_REVISION = "20261129-aria-141";
       var REVISED_MP3_IDS = {"cwd2_long_1": 1, "cwd3_great_1": 1, "cwd3_than_1": 1, "cwd4_answer_1": 1, "cwd4_ask_1": 1, "cwd4_face_1": 1, "ws10_account": 1, "ws4_ask": 1, "ws_come": 1, "ws_do": 1, "ws_time": 1};
       function audioUrl(id) {
-        if (/^up_(?:he|she|man|woman)_2$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a";
-        if (/^sp\d{2}_[0-2]$/.test(id)) return AUDIO + "sentence_patterns_v2/" + id + ".m4a";
-        if (/^tpl_\d{2}_\d_[qa]$/.test(id)) return AUDIO + "topic_learning/" + id + ".m4a";
+        if (/^up_(?:he|she|man|woman)_2$/.test(id)) return AUDIO + "sentence_patterns/" + id + ".m4a?v=" + AUDIO_REVISION;
+        if (/^sp\d{2}_[0-2]$/.test(id)) return AUDIO + "sentence_patterns_v2/" + id + ".m4a?v=" + AUDIO_REVISION;
+        if (/^tpl_\d{2}_\d_[qa]$/.test(id)) return AUDIO + "topic_learning/" + id + ".m4a?v=" + AUDIO_REVISION;
         /* 2026-11-14: topic-specific scene dialogues live beside the topic lessons. */
         if (/^tsc_\d{2}_\d$/.test(id)) return AUDIO + "topic_learning/" + id + ".m4a?v=" + AUDIO_REVISION;
         if (ANSWER_AUDIO_IDS && ANSWER_AUDIO_IDS[id]) {
           return AUDIO + "answers/" + id + ".m4a?v=" + AUDIO_REVISION;
         }
         /* Topics 60–74: word, example and dialogue A are AAC. Dialogue B is an answer clip, handled above. */
-        if (/^(?:ws|w|cwd)(?:6\d|7[0-4])_/.test(id)) return AUDIO + "vocab60/" + id + ".m4a";
-        /* 2026-11-14 content pass: clips re-recorded under the same file name
-           carry a cache-buster so browsers fetch the new recording once. */
+        if (/^(?:ws|w|cwd)(?:6\d|7[0-4])_/.test(id)) return AUDIO + "vocab60/" + id + ".m4a?v=" + AUDIO_REVISION;
+        /* 2026-11-29: full Aria -25% re-record — always cache-bust. */
         if (/^i45[wds]_/.test(id)) return AUDIO + "ielts45/" + id + ".m4a?v=" + AUDIO_REVISION;
-        return AUDIO + id + ".mp3" + (REVISED_MP3_IDS[id] ? "?v=" + AUDIO_REVISION : "");
+        return AUDIO + id + ".mp3?v=" + AUDIO_REVISION;
       }
       function reportAudioFailure() {
         var notice = document.getElementById("audio-playback-notice");
@@ -3452,6 +3461,17 @@
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
         scenes.forEach(function (scene, i) {
           var board = buildPalaceBoard(scene, i, function () { stopPlayback(); }, pvRoute);
+          /* Bottom-center transparent control: same as ▶ 顺序连读, large tap area. */
+          var seqHit = document.createElement("button");
+          seqHit.type = "button";
+          seqHit.className = "palace-seq-hit";
+          seqHit.setAttribute("aria-label", "顺序连读");
+          seqHit.title = "顺序连读";
+          seqHit.addEventListener("click", function (e) {
+            e.stopPropagation();
+            document.getElementById("pv-once").click();
+          });
+          board.appendChild(seqHit);
           board.hidden = i !== pvSceneIndex;
           pvWrap.appendChild(board);
           if (i === pvSceneIndex) pvBoard = board;

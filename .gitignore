@@ -36,3 +36,6 @@ new_audio/
 WechatIELTS-*.jpg
 WechatIELTS-*-upload.json
 build_summary.txt
+
+# Local release staging trees (APK, node_modules, publish scripts)
+stage-*/

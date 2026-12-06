@@ -94,12 +94,14 @@ def main():
         }""")
         assert near < 36, near
         page.evaluate("() => document.getElementById('palace-read-once').click()")
-        # Card opens one word card with 小对话, not the topic swipe deck.
+        # A printed card point-reads in place. It must not open the word-card pager.
+        page.evaluate("() => { window.__read = []; }")
         page.locator("#palace-board .palace-card").first.click()
-        page.wait_for_selector("#pager", state="visible")
-        assert "小对话" in page.locator("#pager").inner_text()
-        assert page.evaluate("pagerState.solo && pagerState.cards.length === 1")
-        page.locator("#pager-close").click()
+        page.wait_for_timeout(50)
+        assert page.locator("#pager").is_hidden()
+        assert page.evaluate("pagerState") is None
+        heard_one = page.evaluate("window.__read")
+        assert heard_one == [GALLERY[0]["wordIds"][0]], heard_one
         # Blank tap opens fullscreen fitted to the computer window, not rotated.
         blank = page.evaluate("""() => {
           const b = document.getElementById('palace-board').getBoundingClientRect();
@@ -123,6 +125,37 @@ def main():
         page.locator("#palace-read-loop").click()
         page.wait_for_timeout(80)
         assert "停止" in page.locator("#palace-read-loop").inner_text()
+        page.locator("#palace-read-exit").click()
+        page.locator("#palace-back").click()
+        page.locator("#palace-directory-list button").nth(15).click()
+        page.wait_for_function("() => document.querySelector('#palace-board .palace-bg').complete")
+        blank16 = page.evaluate("""() => {
+          const b = document.getElementById('palace-board').getBoundingClientRect();
+          for (let fy = 0.2; fy <= 0.75; fy += 0.05) {
+            for (let fx = 0.15; fx <= 0.85; fx += 0.05) {
+              const x = b.left + b.width * fx, y = b.top + b.height * fy;
+              const el = document.elementFromPoint(x, y);
+              if (el && (el.id === 'palace-board' || el.classList.contains('palace-bg'))) return [x, y];
+            }
+          }
+          return null;
+        }""")
+        assert blank16, "topic 16 blank"
+        page.mouse.click(blank16[0], blank16[1])
+        page.wait_for_selector("#palace-read", state="visible")
+        page.locator("#palace-read-next").click()
+        assert page.locator("#palace-read").is_visible()
+        assert page.locator("#pager").is_hidden()
+        assert page.evaluate("pagerState") is None
+        assert page.locator("#palace-module-count").inner_text().startswith("16-2")
+        page.locator("#palace-read-board .palace-card").first.click()
+        page.wait_for_timeout(40)
+        assert page.locator("#pager").is_hidden()
+        page.locator("#palace-read-close").click()
+        page.locator("#palace-directory-list button").first.click()
+        page.wait_for_function("() => document.querySelector('#palace-board .palace-bg').complete")
+        page.mouse.click(blank[0], blank[1])
+        page.wait_for_selector("#palace-read", state="visible")
         page.locator("#palace-read-exit").click()
         assert page.locator("#palace-read").is_hidden()
         assert page.locator("#palace-images").is_visible()
@@ -192,12 +225,16 @@ def main():
         assert "scale(" in zoomed["transform"] and zoomed["card"], zoomed
         # After zoom, the card still opens the single dialogue.
         page.wait_for_timeout(500)
-        page.evaluate("() => document.querySelector('#palace-read-board .palace-card').click()")
-        page.wait_for_selector("#pager", state="visible")
-        assert page.evaluate("pagerState.cards.length === 1")
-        assert "小对话" in page.locator("#pager").inner_text()
-        page.screenshot(path=str(SHOTS / "palace-solo-dialogue.png"))
-        page.locator("#pager-close").click()
+        page.evaluate("""() => {
+          window.__read = [];
+          playOne = function (id, done) { window.__read.push(id); setTimeout(done, 15); };
+          document.querySelector('#palace-read-board .palace-card').click();
+        }""")
+        page.wait_for_timeout(40)
+        assert page.locator("#pager").is_hidden()
+        assert page.evaluate("pagerState") is None
+        assert page.evaluate("window.__read.length") == 1
+        assert page.locator("#palace-read").is_visible()
         page.locator("#palace-read-close").click()
         assert page.locator("#palace-directory").is_visible()
         assert ["viewer", False] in page.evaluate("window.__bridge")

@@ -1222,6 +1222,12 @@
       .palace-read{position:fixed;inset:0;z-index:60;background:#0d0f0e;touch-action:none;overflow:hidden;}
       .palace-read[hidden]{display:none!important;}
       .palace-read-stage{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;}
+      .palace-read-nav{position:absolute;z-index:30;top:50%;transform:translateY(-50%);
+        width:40px;height:40px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.55);
+        font-size:26px;line-height:1;cursor:pointer;}
+      .palace-read-nav.prev{left:max(8px, env(safe-area-inset-left));}
+      .palace-read-nav.next{right:max(8px, env(safe-area-inset-right));}
+      .palace-read-nav:disabled{opacity:.35;cursor:default;}
       .palace-read-tools,.palace-read-exit{position:absolute;z-index:30;top:max(8px, env(safe-area-inset-top));
         display:flex;gap:6px;}
       .palace-read-tools{left:max(8px, env(safe-area-inset-left));}
@@ -1298,6 +1304,8 @@
         <div class="palace-read-stage" id="palace-read-stage">
           <div class="palace" id="palace-read-board"></div>
         </div>
+        <button type="button" id="palace-read-prev" class="palace-read-nav prev" aria-label="上一张">‹</button>
+        <button type="button" id="palace-read-next" class="palace-read-nav next" aria-label="下一张">›</button>
         <div class="palace-read-tools">
           <button type="button" id="palace-read-once">▶ 顺序读</button>
           <button type="button" id="palace-read-loop">↻ 循环读</button>
@@ -1472,8 +1480,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261206-palace-nav-146"></script>
-    <script src="assets/palace_gallery.js?v=20261206-palace-nav-146"></script>
+    <script src="assets/palace_scenes.js?v=20261206-palace-tap-147"></script>
+    <script src="assets/palace_gallery.js?v=20261206-palace-tap-147"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3207,7 +3215,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261206-palace-nav-146";
+      var PALACE_ASSET_REVISION = "20261206-palace-tap-147";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -5386,19 +5394,15 @@
           }
         }
         window.refreshPalaceGalleryVisits = refreshVisits;
-        function openSoloWord(row, wordId) {
-          if (!row || !row.topic) return;
-          var start = -1;
-          row.topic.group.words.forEach(function (word, i) {
-            if (word[3] === wordId) start = i;
-          });
-          var card = start >= 0 ? row.topic.cards[start] : null;
-          if (!card) return;
-          openPager(row.topic._shortTitle || row.topic.group.name, [card], 0, "words", row.topic);
-          if (pagerState) {
-            pagerState.solo = true;
-            if (pagerTopicOnce) pagerTopicOnce.hidden = true;
-          }
+        /* Same as the topic-directory palace: a card or its dot reads that word
+           in place. It must not open #pager, which is the word-card flip UI. */
+        function pointRead(row, wordId, spot) {
+          if (!row || !wordId) return;
+          var el = spot;
+          if (!el && readOpen && readBoard._spots) el = readBoard._spots[wordId];
+          if (!el && board._spots) el = board._spots[wordId];
+          playClip(wordId, el || null);
+          notePalaceWord(row.topic, wordId, (row.item.part || 1) - 1);
         }
         function fitBoard(host, target) {
           var sw = host.clientWidth, sh = host.clientHeight;
@@ -5445,8 +5449,9 @@
             dot.setAttribute("aria-label", "红点 " + hit.id);
             function openWord(event) {
               event.stopPropagation();
+              event.preventDefault();
               if (zoom.suppress) return;
-              openSoloWord(row, hit.id);
+              pointRead(row, hit.id, spot);
             }
             card.addEventListener("click", openWord);
             dot.addEventListener("click", openWord);
@@ -5480,7 +5485,9 @@
               if (event.target && event.target.closest && event.target.closest("button")) return;
               var dx = event.clientX - tap.x, dy = event.clientY - tap.y;
               if (dx * dx + dy * dy > 100) {
-                if (target === board && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+                if ((target === board || target === readBoard) && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) {
+                  step(dx < 0 ? 1 : -1);
+                }
                 return;
               }
               if (zoom.suppress) return;
@@ -5554,11 +5561,11 @@
             button.appendChild(en);
             button.appendChild(ipa);
             button.appendChild(zh);
-            button.addEventListener("click", function () { openSoloWord(row, word[3]); });
+            button.addEventListener("click", function () { pointRead(row, word[3]); });
             grid.appendChild(button);
           });
           sheetBody.appendChild(grid);
-          sheetCount.textContent = row.words.length + " 个词 · 点词单独读";
+          sheetCount.textContent = row.words.length + " 个词 · 点词直接点读";
         }
         function showDirectory() {
           closeRead();
@@ -5580,6 +5587,10 @@
           countEl.textContent = row.item.id + " · " + (imageIndex + 1) + " / " + topic.rows.length;
           prevBtn.disabled = imageIndex <= 0;
           nextBtn.disabled = imageIndex >= topic.rows.length - 1;
+          var readPrev = document.getElementById("palace-read-prev");
+          var readNext = document.getElementById("palace-read-next");
+          if (readPrev) readPrev.disabled = prevBtn.disabled;
+          if (readNext) readNext.disabled = nextBtn.disabled;
           paintBoard(board, row, openRead);
           renderWords(row);
           requestAnimationFrame(function () { fitBoard(stage, board); });
@@ -5681,6 +5692,14 @@
         document.getElementById("palace-back").addEventListener("click", showDirectory);
         prevBtn.addEventListener("click", function () { step(-1); });
         nextBtn.addEventListener("click", function () { step(1); });
+        document.getElementById("palace-read-prev").addEventListener("click", function (event) {
+          event.stopPropagation();
+          step(-1);
+        });
+        document.getElementById("palace-read-next").addEventListener("click", function (event) {
+          event.stopPropagation();
+          step(1);
+        });
         document.getElementById("palace-read-exit").addEventListener("click", function (event) {
           event.stopPropagation();
           closeRead();

@@ -1172,6 +1172,48 @@
       #pager-topic-loop.card-first-loop.on svg{fill:#39e7b0!important;stroke:none!important}
       #pager-topic-loop.card-first-loop svg{display:block!important;width:27px;height:27px;stroke:currentColor;flex:none}
       .card-dlg-head .card-actions{display:none!important}
+
+      /* Bottom module 「记忆宫殿」: one confirmed palace picture at a time.
+         The picture fits the area above the tab bar (object-fit: contain) in
+         either orientation. Left/right switches pictures. The sheet lists the
+         official words printed on the current picture. */
+      #tab-palace::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h16M6%2020V9.5L12%205l6%204.5V20M10%2020v-5h4v5M9%2012h.01M15%2012h.01%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020h16M6%2020V9.5L12%205l6%204.5V20M10%2020v-5h4v5M9%2012h.01M15%2012h.01%22%2F%3E%3C%2Fsvg%3E");}
+      #view-palace{position:fixed;z-index:40;left:0;right:0;top:0;
+        bottom:calc(74px + env(safe-area-inset-bottom));
+        display:flex;background:#101412;color:#f4f1ea;}
+      #view-palace[hidden]{display:none!important;}
+      .palace-module{position:relative;width:100%;height:100%;min-height:0;}
+      .palace-top{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;min-height:44px;
+        padding:6px 8px 10px;color:#f4f1ea;
+        background:linear-gradient(rgba(8,10,9,.55), rgba(8,10,9,0));}
+      .palace-top button{flex:none;width:36px;height:36px;border:0;border-radius:12px;
+        background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1;cursor:pointer;}
+      .palace-top button:disabled{opacity:.35;cursor:default;}
+      .palace-top-titles{flex:1;min-width:0;text-align:center;}
+      .palace-top-titles strong{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .palace-top-titles span{display:block;font-size:11px;opacity:.75;font-variant-numeric:tabular-nums;}
+      .palace-stage{position:absolute;inset:0;touch-action:none;}
+      .palace-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+        object-position:center;background:transparent;user-select:none;-webkit-user-drag:none;
+        pointer-events:none;}
+      .palace-hit-layer{position:absolute;z-index:2;touch-action:none;}
+      .palace-module-hit{position:absolute;margin:0;padding:0;border:0;background:transparent;cursor:pointer;}
+      .palace-module-hit:focus-visible{outline:2px solid #fff;outline-offset:1px;}
+      .palace-sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;flex-direction:column;height:48px;overflow:hidden;
+        background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
+        box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
+      .palace-sheet.open{height:min(52%,420px);}
+      .palace-sheet-handle{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:2px;height:48px;width:100%;border:0;background:transparent;color:var(--ink);cursor:pointer;
+        font:inherit;font-size:13px;font-weight:700;}
+      .palace-sheet-handle i{width:36px;height:4px;border-radius:99px;background:var(--muted);opacity:.55;}
+      .palace-sheet-handle small{font-weight:500;color:var(--muted);font-size:11px;}
+      .palace-sheet-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+        padding:0 10px 12px;touch-action:pan-y;}
+      .palace-sheet-body .thumb-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));}
+      .palace-sheet .word-thumb.word-visited{border-color:var(--accent);background:var(--accent-soft);}
+      @media(prefers-reduced-motion:reduce){.palace-sheet{transition:none;}}
     </style>
   </head>
   <body>
@@ -1182,8 +1224,34 @@
         <button class="tab-btn on" id="tab-flashcards" type="button" aria-label="首页" aria-current="page">首页</button>
         <button class="tab-btn" id="tab-phonics" type="button">自然拼读</button>
         <button class="tab-btn" id="tab-words" type="button">高频词</button>
+        <button class="tab-btn" id="tab-palace" type="button">记忆宫殿</button>
         <button class="tab-btn" id="tab-patterns" type="button">高频句型</button>
       </nav>
+
+      <div class="view" id="view-palace" hidden>
+        <div class="palace-module" id="palace-module">
+          <div class="palace-top">
+            <button type="button" id="palace-prev" aria-label="上一张记忆宫殿">‹</button>
+            <div class="palace-top-titles">
+              <strong id="palace-module-title">记忆宫殿</strong>
+              <span id="palace-module-count"></span>
+            </div>
+            <button type="button" id="palace-next" aria-label="下一张记忆宫殿">›</button>
+          </div>
+          <div class="palace-stage" id="palace-stage">
+            <img id="palace-module-img" alt="" width="2560" height="1440" draggable="false" />
+            <div class="palace-hit-layer" id="palace-hit-layer"></div>
+          </div>
+          <div class="palace-sheet" id="palace-sheet">
+            <button type="button" class="palace-sheet-handle" id="palace-sheet-handle" aria-expanded="false" aria-controls="palace-sheet-body">
+              <i aria-hidden="true"></i>
+              <span id="palace-sheet-label">上拉查看单词</span>
+              <small id="palace-sheet-count"></small>
+            </button>
+            <div class="palace-sheet-body" id="palace-sheet-body"></div>
+          </div>
+        </div>
+      </div>
 
       <div class="view" id="view-home">
         <div class="entries">
@@ -1349,7 +1417,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261129-vocab-139"></script>
+    <script src="assets/palace_scenes.js?v=20261206-palace-tab-144"></script>
+    <script src="assets/palace_gallery.js?v=20261206-palace-tab-144"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -2835,6 +2904,7 @@
           try { localStorage.setItem(WORD_VISITED_KEY, JSON.stringify(visitedWords)); } catch (e) {}
         }
         updateTopicVisitStatus(card._topicRecord);
+        if (window.refreshPalaceGalleryVisits) window.refreshPalaceGalleryVisits();
       }
       WORD_BATCHES.forEach(function (batch, batchIndex) {
         var batchCards = [];
@@ -3082,7 +3152,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261129-vocab-139";
+      var PALACE_ASSET_REVISION = "20261206-palace-tab-144";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -3856,6 +3926,8 @@
       var wakeLock = null, wakePending = false, wakeFailedAt = 0, keepAwakeOn = null;
       function palaceOnScreen() {
         if (!palaceViewer.hidden) return true;
+        var palaceTab = document.getElementById("view-palace");
+        if (palaceTab && !palaceTab.hidden) return true;
         return !!palaceTopic && !topicPalace.hidden && !topicDetail.hidden && topicPalace.offsetParent !== null;
       }
       function readingOnScreen() {
@@ -4831,10 +4903,12 @@
       var viewPhonics = document.getElementById("view-phonics");
       var viewWords = document.getElementById("view-words");
       var viewPatterns = document.getElementById("view-patterns");
+      var viewPalace = document.getElementById("view-palace");
       var activeAnchor = "";
       var tabBtns = {
         phonics: document.getElementById("tab-phonics"),
         words: document.getElementById("tab-words"),
+        palace: document.getElementById("tab-palace"),
         patterns: document.getElementById("tab-patterns"),
         flashcards: document.getElementById("tab-flashcards")
       };
@@ -4847,6 +4921,7 @@
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
         viewPatterns.hidden = name !== "patterns";
+        viewPalace.hidden = name !== "palace";
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();
         for (var k in tabBtns) {
           if (tabBtns[k]) {
@@ -4864,14 +4939,17 @@
         }
         /* 切换栏目后将焦点放回内容区，空格可直接点读而非再次触发导航按钮。 */
         var focusArea = anchorId ? document.getElementById(anchorId) :
-          (name === "words" ? viewWords : name === "phonics" ? viewPhonics : name === "patterns" ? viewPatterns : viewHome);
+          (name === "palace" ? viewPalace : name === "words" ? viewWords : name === "phonics" ? viewPhonics : name === "patterns" ? viewPatterns : viewHome);
         if (focusArea) {
           focusArea.tabIndex = -1;
           try { focusArea.focus({ preventScroll: true }); } catch (e) { focusArea.focus(); }
         }
+        if (name === "palace" && window.layoutPalaceGallery) window.layoutPalaceGallery();
+        updateKeepAwake();
       }
       tabBtns.phonics.addEventListener("click", function () { showView("phonics"); });
       tabBtns.words.addEventListener("click", function () { showView("words"); });
+      tabBtns.palace.addEventListener("click", function () { showView("palace"); });
       tabBtns.patterns.addEventListener("click", function () { showView("patterns"); });
       document.getElementById("entry-patterns").addEventListener("click", function () { showView("patterns"); });
       tabBtns.flashcards.addEventListener("click", function () { showView("home", "flashcards"); });
@@ -5161,6 +5239,238 @@
         }
         if (handled) e.preventDefault();
       });
+
+      /* ================= 记忆宫殿底部模块 =================
+         Pictures swipe in official topic order. The sheet is that picture's
+         official words. A word opens the same full-screen card (小对话 included)
+         used by the topic directory. Card boxes on the picture do the same.
+         This view does not lock landscape; the picture uses object-fit contain. */
+      (function initPalaceGallery() {
+        var rows = (window.PALACE_GALLERY || []).map(function (item) {
+          var topic = TOPIC_RECORDS[item.topicNo - 1] || null;
+          var byId = {};
+          if (topic && topic.group && topic.group.words) {
+            topic.group.words.forEach(function (word, index) {
+              byId[word[3]] = { word: word, index: index };
+            });
+          }
+          var words = [];
+          (item.wordIds || []).forEach(function (id) {
+            if (byId[id]) words.push(byId[id]);
+          });
+          words.sort(function (a, b) { return a.index - b.index; });
+          return { item: item, topic: topic, words: words };
+        }).filter(function (row) {
+          return row.topic && row.words.length && row.item && row.item.image;
+        });
+        var indexKey = "english-pointread:palace-gallery-index:v1";
+        var galleryIndex = 0;
+        try {
+          galleryIndex = parseInt(localStorage.getItem(indexKey) || "0", 10) || 0;
+        } catch (e) { galleryIndex = 0; }
+        if (galleryIndex < 0 || galleryIndex >= rows.length) galleryIndex = 0;
+        var sheetOpen = false;
+        var stage = document.getElementById("palace-stage");
+        var img = document.getElementById("palace-module-img");
+        var hits = document.getElementById("palace-hit-layer");
+        var titleEl = document.getElementById("palace-module-title");
+        var countEl = document.getElementById("palace-module-count");
+        var prevBtn = document.getElementById("palace-prev");
+        var nextBtn = document.getElementById("palace-next");
+        var sheet = document.getElementById("palace-sheet");
+        var handle = document.getElementById("palace-sheet-handle");
+        var sheetLabel = document.getElementById("palace-sheet-label");
+        var sheetCount = document.getElementById("palace-sheet-count");
+        var sheetBody = document.getElementById("palace-sheet-body");
+        var suppressHit = false;
+        if (!stage || !rows.length) return;
+
+        function current() { return rows[galleryIndex]; }
+        function setSheet(open) {
+          sheetOpen = !!open;
+          sheet.classList.toggle("open", sheetOpen);
+          handle.setAttribute("aria-expanded", sheetOpen ? "true" : "false");
+          sheetLabel.textContent = sheetOpen ? "下拉收起单词" : "上拉查看单词";
+          if (sheetOpen) refreshVisits();
+          requestAnimationFrame(layoutHits);
+        }
+        function refreshVisits() {
+          var buttons = sheetBody.querySelectorAll("[data-word-id]");
+          for (var i = 0; i < buttons.length; i++) {
+            var seen = !!visitedWords[buttons[i].getAttribute("data-word-id")];
+            buttons[i].classList.toggle("word-visited", seen);
+          }
+        }
+        window.refreshPalaceGalleryVisits = refreshVisits;
+        function openGalleryWord(row, wordId) {
+          if (!row || !row.topic) return;
+          var start = -1;
+          row.topic.group.words.forEach(function (word, i) {
+            if (word[3] === wordId) start = i;
+          });
+          if (start < 0) return;
+          openTopicPager(row.topic, "words", start);
+        }
+        function layoutHits() {
+          var sw = stage.clientWidth, sh = stage.clientHeight;
+          if (!sw || !sh) return;
+          var scale = Math.min(sw / 2560, sh / 1440);
+          var w = 2560 * scale, h = 1440 * scale;
+          hits.style.left = ((sw - w) / 2) + "px";
+          hits.style.top = ((sh - h) / 2) + "px";
+          hits.style.width = w + "px";
+          hits.style.height = h + "px";
+        }
+        window.layoutPalaceGallery = function () {
+          layoutHits();
+          updateKeepAwake();
+        };
+        function renderWords(row) {
+          sheetBody.textContent = "";
+          var grid = document.createElement("div");
+          grid.className = "thumb-grid";
+          row.words.forEach(function (entry) {
+            var word = entry.word;
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "thumb word-thumb tap";
+            button.setAttribute("data-word-id", word[3]);
+            button.setAttribute("aria-label", "单词 " + word[0] + "，" + word[2] + "。点按进入点读");
+            if (visitedWords[word[3]]) button.classList.add("word-visited");
+            var en = document.createElement("span");
+            en.className = "t-word";
+            en.textContent = word[0];
+            var ipa = document.createElement("span");
+            ipa.className = "t-ipa";
+            ipa.textContent = word[1] ? "/" + word[1] + "/" : "";
+            var zh = document.createElement("span");
+            zh.className = "t-zh";
+            zh.textContent = word[2];
+            button.appendChild(en);
+            button.appendChild(ipa);
+            button.appendChild(zh);
+            button.addEventListener("click", function () { openGalleryWord(row, word[3]); });
+            grid.appendChild(button);
+          });
+          sheetBody.appendChild(grid);
+          sheetCount.textContent = row.words.length + " 个词 · 点词进入小对话";
+        }
+        function render() {
+          var row = current();
+          if (!row) return;
+          try { localStorage.setItem(indexKey, String(galleryIndex)); } catch (e) {}
+          var topicName = row.topic._shortTitle || row.topic.group.name;
+          titleEl.textContent = topicName;
+          countEl.textContent = row.item.id + " · " + (galleryIndex + 1) + " / " + rows.length;
+          img.alt = topicName + " 记忆宫殿 " + row.item.id;
+          var src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
+          if (img.dataset.src !== src) {
+            img.dataset.src = src;
+            img.src = src;
+          }
+          prevBtn.disabled = galleryIndex <= 0;
+          nextBtn.disabled = galleryIndex >= rows.length - 1;
+          hits.textContent = "";
+          (row.item.hits || []).forEach(function (hit) {
+            if (!hit || !hit.id || !hit.w || !hit.h) return;
+            var known = false;
+            for (var i = 0; i < row.words.length; i++) if (row.words[i].word[3] === hit.id) known = true;
+            if (!known) return;
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "palace-module-hit";
+            button.style.left = hit.x + "%";
+            button.style.top = hit.y + "%";
+            button.style.width = hit.w + "%";
+            button.style.height = hit.h + "%";
+            button.setAttribute("aria-label", "打开单词点读");
+            button.addEventListener("click", function (event) {
+              event.stopPropagation();
+              if (suppressHit) return;
+              openGalleryWord(row, hit.id);
+            });
+            hits.appendChild(button);
+          });
+          renderWords(row);
+          var ahead = rows[galleryIndex + 1];
+          if (ahead) {
+            var preload = new Image();
+            preload.src = ahead.item.image + "?v=" + PALACE_ASSET_REVISION;
+          }
+          requestAnimationFrame(layoutHits);
+        }
+        function step(delta) {
+          var next = galleryIndex + delta;
+          if (next < 0 || next >= rows.length) return;
+          stopPlayback();
+          galleryIndex = next;
+          render();
+        }
+        prevBtn.addEventListener("click", function () { step(-1); });
+        nextBtn.addEventListener("click", function () { step(1); });
+        img.addEventListener("load", layoutHits);
+        img.addEventListener("error", function () {
+          img.alt = "这张记忆宫殿图片没有加载";
+        });
+        var gesture = null;
+        stage.addEventListener("pointerdown", function (event) {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        });
+        stage.addEventListener("pointermove", function (event) {
+          if (!gesture || event.pointerId !== gesture.id) return;
+          var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+          if (dx * dx + dy * dy > 100) {
+            gesture.moved = true;
+            try { stage.setPointerCapture(event.pointerId); } catch (e) {}
+          }
+        });
+        stage.addEventListener("pointerup", function (event) {
+          if (!gesture || event.pointerId !== gesture.id) return;
+          var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+          var moved = gesture.moved;
+          gesture = null;
+          if (!moved) return;
+          suppressHit = true;
+          setTimeout(function () { suppressHit = false; }, 350);
+          if (Math.abs(dx) >= Math.abs(dy) && Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+          else if (dy < -48) setSheet(true);
+          else if (dy > 48) setSheet(false);
+        });
+        stage.addEventListener("pointercancel", function () { gesture = null; });
+        var sheetDrag = null;
+        var sheetFromPointer = false;
+        handle.addEventListener("pointerdown", function (event) {
+          sheetDrag = { id: event.pointerId, y: event.clientY };
+        });
+        handle.addEventListener("pointerup", function (event) {
+          if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
+          var dy = event.clientY - sheetDrag.y;
+          sheetDrag = null;
+          sheetFromPointer = true;
+          if (dy < -16) setSheet(true);
+          else if (dy > 16) setSheet(false);
+          else setSheet(!sheetOpen);
+        });
+        handle.addEventListener("click", function (event) {
+          if (sheetFromPointer) { sheetFromPointer = false; event.preventDefault(); return; }
+          setSheet(!sheetOpen);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (viewPalace.hidden || pagerState || (palaceViewer && !palaceViewer.hidden)) return;
+          if (event.target && event.target.closest && event.target.closest("input,textarea,select")) return;
+          if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+          else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+          else if (event.key === "ArrowUp") { event.preventDefault(); setSheet(true); }
+          else if (event.key === "ArrowDown") { event.preventDefault(); setSheet(false); }
+        });
+        window.addEventListener("resize", layoutHits);
+        window.addEventListener("orientationchange", function () { setTimeout(layoutHits, 60); });
+        if (window.ResizeObserver) new ResizeObserver(layoutHits).observe(stage);
+        render();
+        setSheet(false);
+      })();
+
       /* A fresh launch (Android WebView, WeChat web-view, or H5) shows Home.
          Users can return to saved cards deliberately through the history UI. */
       showView("home");

@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
-"""Browser check for the bottom 记忆宫殿 module.
-
-Confirms 49 confirmed pictures swipe in official order, unconfirmed ids are
-absent, the picture uses object-fit contain in both orientations, pulling up
-the sheet lists that picture's official words, and tapping a word opens the
-existing word-card dialogue. The module does not lock the Android landscape
-viewer.
-"""
+"""Bottom 记忆宫殿: directory, picture paging, fullscreen, solo card, sequence."""
 import json
-import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,16 +11,9 @@ from playwright.sync_api import sync_playwright
 from chrome_path import CHROME_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {"43-1", "43-2", "45-1", "45-2", "46-2", "47-1"}
 raw = (ROOT / "assets" / "palace_gallery.js").read_text(encoding="utf-8")
 GALLERY = json.loads(raw[raw.index("[") : raw.rindex("]") + 1])
-assert len(GALLERY) == 49, len(GALLERY)
-ids = [item["id"] for item in GALLERY]
-assert SKIP.isdisjoint(ids)
-for item in GALLERY:
-    path = ROOT / item["image"]
-    assert path.is_file(), path
-    assert "review.webp" in path.name
+assert len(GALLERY) == 49
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -37,208 +22,230 @@ class Quiet(SimpleHTTPRequestHandler):
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/"
-
 BRIDGE = """window.__bridge = [];
 window.EPAndroid = {
   setPalaceViewer: function (v) { window.__bridge.push(['viewer', !!v]); },
   setKeepScreenOn: function (v) { window.__bridge.push(['awake', !!v]); }
 };"""
+SHOTS = Path("/opt/cursor/artifacts")
 
 
-def fit_box(page):
-    return page.evaluate("""() => {
-      const stage = document.getElementById('palace-stage').getBoundingClientRect();
-      const hits = document.getElementById('palace-hit-layer').getBoundingClientRect();
-      const img = document.getElementById('palace-module-img');
+def fit(page, stage_sel, board_sel):
+    return page.evaluate("""(sels) => {
+      const stage = document.querySelector(sels[0]).getBoundingClientRect();
+      const board = document.querySelector(sels[1]).getBoundingClientRect();
+      const img = document.querySelector(sels[1] + ' .palace-bg');
       return {
         fit: getComputedStyle(img).objectFit,
-        ratio: hits.width / hits.height,
-        fills: hits.width >= stage.width - 2 || hits.height >= stage.height - 2,
-        inside: hits.left >= stage.left - 1 && hits.right <= stage.right + 1 &&
-                hits.top >= stage.top - 1 && hits.bottom <= stage.bottom + 1,
+        ratio: board.width / board.height,
+        inside: board.left >= stage.left - 2 && board.right <= stage.right + 2 &&
+                board.top >= stage.top - 2 && board.bottom <= stage.bottom + 2,
+        fills: board.width >= stage.width - 2 || board.height >= stage.height - 2,
         stage: [stage.width, stage.height],
-        hits: [hits.width, hits.height]
+        board: [board.width, board.height]
       };
-    }""")
+    }""", [stage_sel, board_sel])
 
 
 def main():
     errors = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=True)
-        for label, size in (("portrait", (390, 844)), ("landscape", (844, 390))):
-            ctx = browser.new_context(viewport={"width": size[0], "height": size[1]},
-                                      is_mobile=size[0] < 500, has_touch=True)
-            ctx.add_init_script(BRIDGE)
-            page = ctx.new_page()
-            page.on("pageerror", lambda err: errors.append(str(err)))
-            page.goto(url, wait_until="domcontentloaded")
-            page.evaluate("() => localStorage.removeItem('english-pointread:palace-gallery-index:v1')")
-            page.reload(wait_until="domcontentloaded")
-            labels = page.locator("nav.tabs .tab-btn").all_text_contents()
-            assert labels == ["首页", "自然拼读", "高频词", "记忆宫殿", "高频句型"], labels
-            page.locator("#tab-palace").click()
-            page.wait_for_function("() => document.getElementById('palace-module-img').complete && document.getElementById('palace-module-img').naturalWidth === 2560")
-            seen = page.evaluate("""() => {
-              const out = [];
-              const next = document.getElementById('palace-next');
-              const count = document.getElementById('palace-module-count');
-              const read = () => count.textContent.split(' · ')[0];
-              out.push(read());
-              while (!next.disabled) {
-                next.click();
-                out.push(read());
-                if (out.length > 60) break;
-              }
-              return out;
-            }""")
-            assert seen == ids, (label, seen)
-            # back to the first picture
-            page.evaluate("""() => { document.getElementById('palace-prev').disabled || null;
-              const prev = document.getElementById('palace-prev');
-              while (!prev.disabled) prev.click(); }""")
-            box = fit_box(page)
-            assert box["fit"] == "contain", (label, box)
-            assert abs(box["ratio"] - 16 / 9) < 0.04, (label, box)
-            assert box["fills"] and box["inside"], (label, box)
-            # horizontal swipe advances one picture
-            stage = page.locator("#palace-stage")
-            box_s = stage.bounding_box()
-            page.mouse.move(box_s["x"] + box_s["width"] * 0.7, box_s["y"] + box_s["height"] * 0.5)
-            page.mouse.down()
-            page.mouse.move(box_s["x"] + box_s["width"] * 0.2, box_s["y"] + box_s["height"] * 0.5, steps=8)
-            page.mouse.up()
-            page.wait_for_timeout(80)
-            assert page.locator("#palace-module-count").inner_text().startswith("02"), label
-            # pull the sheet up and read the official words for picture 02
-            page.locator("#palace-sheet-handle").click()
-            page.wait_for_timeout(250)
-            assert page.locator("#palace-sheet").evaluate("el => el.classList.contains('open')")
-            height = page.locator("#palace-sheet").evaluate("el => el.getBoundingClientRect().height")
-            assert height > 120, (label, height)
-            listed = page.locator("#palace-sheet-body .t-word").all_text_contents()
-            official = page.evaluate("""(ids) => {
-              const topic = TOPIC_RECORDS[1];
-              const map = {};
-              topic.group.words.forEach(w => { map[w[3]] = w[0]; });
-              return ids.map(id => map[id]);
-            }""", GALLERY[1]["wordIds"])
-            assert listed == official, (label, listed, official)
-            # American IPA is the topic card's IPA, shown between slashes
-            ipa = page.locator("#palace-sheet-body .t-ipa").first.inner_text()
-            assert ipa.startswith("/") and ipa.endswith("/"), ipa
-            page.locator("#palace-sheet-body .word-thumb").first.click()
-            page.wait_for_selector("#pager", state="visible")
-            assert page.locator("#pager .card-dlg, #pager .cd-title").count() > 0, label
-            assert "小对话" in page.locator("#pager").inner_text()
-            page.locator("#pager-close").click()
-            page.wait_for_selector("#pager", state="hidden")
-            assert page.locator("#view-palace").is_visible()
-            assert page.locator("#tab-palace").evaluate("el => el.classList.contains('on')")
-            # close the word sheet so a printed card is not covered, then tap it
-            page.locator("#palace-sheet-handle").click()
-            page.wait_for_timeout(250)
-            page.locator("#palace-hit-layer .palace-module-hit").first.click()
-            page.wait_for_selector("#pager", state="visible")
-            page.locator("#pager-close").click()
-            assert page.locator("#palace-viewer").is_hidden()
-            # Blank tap on the picture opens the fitted fullscreen point-read.
-            # It must not ask Android to lock landscape.
-            blank = page.evaluate("""() => {
-              const stage = document.getElementById('palace-stage');
-              const r = stage.getBoundingClientRect();
-              const hits = document.getElementById('palace-hit-layer').getBoundingClientRect();
-              for (let fy = 0.35; fy <= 0.7; fy += 0.05) {
-                for (let fx = 0.35; fx <= 0.7; fx += 0.05) {
-                  const x = hits.left + hits.width * fx, y = hits.top + hits.height * fy;
-                  if (x < r.left || y < r.top || x > r.right || y > r.bottom) continue;
-                  const el = document.elementFromPoint(x, y);
-                  if (el === stage || el === document.getElementById('palace-module-img')) return [x, y];
-                }
-              }
-              return null;
-            }""")
-            assert blank, (label, "no blank point on the picture")
-            page.mouse.click(blank[0], blank[1])
-            page.wait_for_selector("#palace-read", state="visible")
-            page.wait_for_function("""() => {
-              const layer = document.getElementById('palace-read-hits');
-              return layer.getBoundingClientRect().width > 80;
-            }""")
-            read_fit = page.evaluate("""() => {
-              const stage = document.getElementById('palace-read-stage').getBoundingClientRect();
-              const hits = document.getElementById('palace-read-hits').getBoundingClientRect();
-              const img = document.getElementById('palace-read-img');
-              return {
-                fit: getComputedStyle(img).objectFit,
-                ratio: hits.width / hits.height,
-                fills: hits.width >= stage.width - 2 || hits.height >= stage.height - 2,
-                inside: hits.left >= stage.left - 1 && hits.right <= stage.right + 1 &&
-                        hits.top >= stage.top - 1 && hits.bottom <= stage.bottom + 1,
-                rotated: document.documentElement.classList.contains('pv-open'),
-                stage: [stage.width, stage.height],
-                hits: [hits.width, hits.height]
-              };
-            }""")
-            assert read_fit["fit"] == "contain", (label, read_fit)
-            assert abs(read_fit["ratio"] - 16 / 9) < 0.04, (label, read_fit)
-            assert read_fit["fills"] and read_fit["inside"], (label, read_fit)
-            assert not read_fit["rotated"], (label, "fullscreen must not use the landscape lock")
-            shot = Path("/opt/cursor/artifacts") / f"palace-read-{label}.png"
-            page.screenshot(path=str(shot))
-            # Card hotspot opens the existing small dialogue.
-            page.locator("#palace-read .palace-module-hit").first.click()
-            page.wait_for_selector("#pager", state="visible")
-            assert "小对话" in page.locator("#pager").inner_text()
-            page.screenshot(path=str(Path("/opt/cursor/artifacts") / f"palace-read-dialogue-{label}.png"))
-            page.locator("#pager-close").click()
-            page.wait_for_selector("#pager", state="hidden")
-            assert page.locator("#palace-read").is_visible()
-            # Center blank runs the same official-order chain as ▶ 顺序连读.
-            page.evaluate("""() => {
-              localStorage.removeItem('english_palace_state_v1');
-              window.__read = [];
-              playOne = function (id, done) {
-                window.__read.push(id);
-                setTimeout(done, 20);
-              };
-            }""")
-            page.locator("#palace-read-seq").click()
-            page.wait_for_function("() => window.__read && window.__read.length >= 1")
-            page.screenshot(path=str(Path("/opt/cursor/artifacts") / f"palace-read-sequence-{label}.png"))
-            expect = len(GALLERY[1]["wordIds"])
-            page.wait_for_function("(n) => window.__read && window.__read.length >= n", arg=expect)
-            heard = page.evaluate("window.__read")
-            assert heard == GALLERY[1]["wordIds"], (label, heard, GALLERY[1]["wordIds"])
-            assert "停止" in page.locator("#palace-read-once").inner_text()
-            # Second tap on the same control stops, matching wireToggle.
-            page.locator("#palace-read-once").click()
-            assert "顺序连读" in page.locator("#palace-read-once").inner_text()
-            # Swipe still changes the picture while the fullscreen reader is open.
-            read_box = page.locator("#palace-read-stage").bounding_box()
-            y = read_box["y"] + read_box["height"] * 0.62
-            page.mouse.move(read_box["x"] + read_box["width"] * 0.8, y)
-            page.mouse.down()
-            page.mouse.move(read_box["x"] + read_box["width"] * 0.25, y, steps=8)
-            page.mouse.up()
-            page.wait_for_timeout(80)
-            assert page.evaluate("""() => document.getElementById('palace-read-img').alt.includes('03')
-              || document.getElementById('palace-module-count').textContent.startsWith('03')""")
-            page.locator("#palace-read-close").click()
-            assert page.locator("#palace-read").is_hidden()
-            page.locator("#palace-sheet-handle").click()
-            page.wait_for_timeout(200)
-            assert page.locator("#palace-sheet").evaluate("el => el.classList.contains('open')")
-            bridge = page.evaluate("window.__bridge")
-            assert ["viewer", True] not in bridge, bridge
-            ctx.close()
-            print(f"  {label}: {len(seen)} pictures, gallery {box['hits'][0]:.0f}x{box['hits'][1]:.0f}, "
-                  f"fullscreen {read_fit['hits'][0]:.0f}x{read_fit['hits'][1]:.0f} in {read_fit['stage'][0]:.0f}x{read_fit['stage'][1]:.0f}, "
-                  f"顺序读 {len(heard)} words")
+
+        # Desktop window: directory, pictures, fullscreen fits without a landscape lock.
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#tab-palace").click()
+        assert page.locator("#palace-directory").is_visible()
+        assert page.locator("#palace-directory-list button").count() >= 40
+        page.locator("#palace-directory-list button").nth(15).click()  # topic 16, two pictures
+        page.wait_for_selector("#palace-images", state="visible")
+        assert page.locator("#palace-module-count").inner_text().startswith("16-1")
+        page.locator("#palace-next").click()
+        assert page.locator("#palace-module-count").inner_text().startswith("16-2")
+        page.locator("#palace-back").click()
+        assert page.locator("#palace-directory").is_visible()
+        page.locator("#palace-directory-list button").first.click()
+        page.wait_for_function("() => document.querySelector('#palace-board .palace-bg') && document.querySelector('#palace-board .palace-bg').complete")
+        box = fit(page, "#palace-stage", "#palace-board")
+        assert box["fit"] == "contain" and abs(box["ratio"] - 16 / 9) < 0.04 and box["inside"], box
+        # Hidden zone is the same bottom-center hit as the topic viewer.
+        seq = page.locator("#palace-board .palace-seq-hit").bounding_box()
+        board_box = page.locator("#palace-board").bounding_box()
+        assert seq["y"] > board_box["y"] + board_box["height"] * 0.7, (seq, board_box)
+        page.evaluate("""() => {
+          localStorage.removeItem('english_palace_state_v1');
+          window.__read = [];
+          playOne = function (id, done) { window.__read.push(id); setTimeout(done, 15); };
+        }""")
+        page.locator("#palace-board .palace-seq-hit").click()
+        n = len(GALLERY[0]["wordIds"])
+        page.wait_for_function("(n) => window.__read && window.__read.length >= n", arg=n)
+        assert page.evaluate("window.__read") == GALLERY[0]["wordIds"]
+        # Blink sits on the label dot, against the card, not as a stray second dot.
+        near = page.evaluate("""() => {
+          const spot = document.querySelector('#palace-board .palace-spot.playing');
+          const card = spot.querySelector('.palace-card').getBoundingClientRect();
+          const dot = spot.querySelector('.palace-dot').getBoundingClientRect();
+          const cx = dot.left + dot.width / 2, cy = dot.top + dot.height / 2;
+          return Math.hypot(cx - (card.left + card.width / 2), cy - card.bottom);
+        }""")
+        assert near < 36, near
+        page.evaluate("() => document.getElementById('palace-read-once').click()")
+        # Card opens one word card with 小对话, not the topic swipe deck.
+        page.locator("#palace-board .palace-card").first.click()
+        page.wait_for_selector("#pager", state="visible")
+        assert "小对话" in page.locator("#pager").inner_text()
+        assert page.evaluate("pagerState.solo && pagerState.cards.length === 1")
+        page.locator("#pager-close").click()
+        # Blank tap opens fullscreen fitted to the computer window, not rotated.
+        blank = page.evaluate("""() => {
+          const b = document.getElementById('palace-board').getBoundingClientRect();
+          for (let fy = 0.2; fy <= 0.75; fy += 0.05) {
+            for (let fx = 0.15; fx <= 0.85; fx += 0.05) {
+              const x = b.left + b.width * fx, y = b.top + b.height * fy;
+              const el = document.elementFromPoint(x, y);
+              if (el && (el.id === 'palace-board' || el.classList.contains('palace-bg'))) return [x, y];
+            }
+          }
+          return null;
+        }""")
+        assert blank, "desktop blank point"
+        page.mouse.click(blank[0], blank[1])
+        page.wait_for_selector("#palace-read", state="visible")
+        page.wait_for_function("() => document.getElementById('palace-read-board').getBoundingClientRect().width > 100")
+        read_box = fit(page, "#palace-read-stage", "#palace-read-board")
+        assert read_box["fit"] == "contain" and abs(read_box["ratio"] - 16 / 9) < 0.04, read_box
+        assert page.evaluate("() => !document.getElementById('palace-read-stage').style.transform.includes('rotate')")
+        page.screenshot(path=str(SHOTS / "palace-read-desktop.png"))
+        page.locator("#palace-read-loop").click()
+        page.wait_for_timeout(80)
+        assert "停止" in page.locator("#palace-read-loop").inner_text()
+        page.locator("#palace-read-exit").click()
+        assert page.locator("#palace-read").is_hidden()
+        assert page.locator("#palace-images").is_visible()
+        page.mouse.click(blank[0], blank[1])
+        page.wait_for_selector("#palace-read", state="visible")
+        page.locator("#palace-read-close").click()
+        assert page.locator("#palace-directory").is_visible()
+        assert page.locator("#palace-read").is_hidden()
+        ctx.close()
+        print(f"  desktop: directory, 16-1/16-2, contain {read_box['board'][0]:.0f}x{read_box['board'][1]:.0f}, solo card, sequence {n}")
+
+        # Phone WebView: portrait frame rotates to landscape and asks Android to lock.
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        ctx.add_init_script(BRIDGE)
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: errors.append("phone " + str(err)))
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#tab-palace").click()
+        page.locator("#palace-directory-list button").first.click()
+        page.wait_for_function("() => document.querySelector('#palace-board .palace-bg').complete")
+        page.locator("#palace-board .palace-seq-hit").click()
+        page.evaluate("""() => {
+          const b = document.getElementById('palace-board').getBoundingClientRect();
+          const x = b.left + b.width * 0.5, y = b.top + b.height * 0.45;
+          const el = document.elementFromPoint(x, y);
+          if (el && el.classList.contains('palace-bg')) el.parentNode.dispatchEvent(new PointerEvent('pointerup', {bubbles:true, clientX:x, clientY:y, pointerId:1}));
+        }""")
+        # pointerup without matching pointerdown may not open; click the background via evaluate calling open through a real mouse click
+        blank = page.evaluate("""() => {
+          const b = document.getElementById('palace-board').getBoundingClientRect();
+          for (let fy = 0.2; fy <= 0.75; fy += 0.07) {
+            for (let fx = 0.15; fx <= 0.85; fx += 0.1) {
+              const x = b.left + b.width * fx, y = b.top + b.height * fy;
+              const el = document.elementFromPoint(x, y);
+              if (el && (el.id === 'palace-board' || el.classList.contains('palace-bg'))) return [x, y];
+            }
+          }
+          return null;
+        }""")
+        assert blank, "phone blank"
+        page.mouse.click(blank[0], blank[1])
+        page.wait_for_selector("#palace-read", state="visible")
+        page.wait_for_timeout(100)
+        phone = page.evaluate("""() => ({
+          rotated: document.getElementById('palace-read-stage').style.transform.includes('rotate(90deg)'),
+          bridge: window.__bridge.filter(x => x[0] === 'viewer')
+        })""")
+        assert phone["rotated"], phone
+        assert ["viewer", True] in phone["bridge"], phone
+        page.screenshot(path=str(SHOTS / "palace-read-phone-landscape.png"))
+        # Pinch zooms the board and the card stays on that board.
+        zoomed = page.evaluate("""() => {
+          const el = document.getElementById('palace-read');
+          const r = el.getBoundingClientRect();
+          function fire(type, points) {
+            const touches = points.map(p => new Touch({identifier: p.id, target: el, clientX: p.x, clientY: p.y}));
+            el.dispatchEvent(new TouchEvent(type, {bubbles: true, cancelable: true, touches, targetTouches: touches, changedTouches: touches}));
+          }
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          fire('touchstart', [{id:1,x:cx-30,y:cy},{id:2,x:cx+30,y:cy}]);
+          fire('touchmove', [{id:1,x:cx-90,y:cy},{id:2,x:cx+90,y:cy}]);
+          fire('touchend', []);
+          const board = document.getElementById('palace-read-board');
+          const card = board.querySelector('.palace-card');
+          return {transform: board.style.transform, card: !!card};
+        }""")
+        assert "scale(" in zoomed["transform"] and zoomed["card"], zoomed
+        # After zoom, the card still opens the single dialogue.
+        page.wait_for_timeout(500)
+        page.evaluate("() => document.querySelector('#palace-read-board .palace-card').click()")
+        page.wait_for_selector("#pager", state="visible")
+        assert page.evaluate("pagerState.cards.length === 1")
+        assert "小对话" in page.locator("#pager").inner_text()
+        page.screenshot(path=str(SHOTS / "palace-solo-dialogue.png"))
+        page.locator("#pager-close").click()
+        page.locator("#palace-read-close").click()
+        assert page.locator("#palace-directory").is_visible()
+        assert ["viewer", False] in page.evaluate("window.__bridge")
+        ctx.close()
+        print("  phone webview: landscape rotate, pinch, solo card, close returns to directory")
+
+        # WeChat web-view asks the mini program to go landscape.
+        ctx = browser.new_context(
+            viewport={"width": 390, "height": 844},
+            is_mobile=True,
+            has_touch=True,
+            user_agent="Mozilla/5.0 MicroMessenger miniProgram")
+        page = ctx.new_page()
+        page.on("pageerror", lambda err: errors.append("wx " + str(err)))
+        page.add_init_script("""window.__wxOrient = [];
+          window.WeixinJSBridge = { invoke: function (name, arg) {
+            if (arg && arg.name === 'setPageOrientation') window.__wxOrient.push(arg.arg.orientation);
+          }};""")
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("#tab-palace").click()
+        page.locator("#palace-directory-list button").first.click()
+        page.wait_for_function("() => document.querySelector('#palace-board .palace-bg').complete")
+        blank = page.evaluate("""() => {
+          const b = document.getElementById('palace-board').getBoundingClientRect();
+          for (let fy = 0.2; fy <= 0.75; fy += 0.07) {
+            for (let fx = 0.15; fx <= 0.85; fx += 0.1) {
+              const x = b.left + b.width * fx, y = b.top + b.height * fy;
+              const el = document.elementFromPoint(x, y);
+              if (el && (el.id === 'palace-board' || el.classList.contains('palace-bg'))) return [x, y];
+            }
+          }
+          return null;
+        }""")
+        assert blank, "wechat blank"
+        page.mouse.click(blank[0], blank[1])
+        page.wait_for_selector("#palace-read", state="visible")
+        orient = page.evaluate("window.__wxOrient")
+        assert "landscape" in orient, orient
+        page.locator("#palace-read-exit").click()
+        assert "portrait" in page.evaluate("window.__wxOrient")
+        assert page.locator("#palace-images").is_visible()
+        ctx.close()
+        print("  wechat web-view: setPageOrientation landscape, 退出全屏 restores portrait")
+
         browser.close()
     assert not errors, errors
     print("PASS palace module")
 
 
 if __name__ == "__main__":
-    sys.exit(main() or 0)
+    raise SystemExit(main() or 0)

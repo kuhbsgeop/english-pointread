@@ -1201,24 +1201,35 @@
       .palace-module-hit{position:absolute;z-index:3;margin:0;padding:0;border:0;background:transparent;
         cursor:pointer;pointer-events:auto;}
       .palace-module-hit:focus-visible{outline:2px solid #fff;outline-offset:1px;}
-      .palace-module-hit.playing::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:14px;
-        border-radius:50%;transform:translate(-50%,6px);background:#E53935;border:2px solid #fff;
-        box-shadow:0 2px 6px rgba(0,0,0,.35);animation:palace-dot-blink .55s steps(1,end) infinite;}
-      /* Fullscreen point-read for the bottom module. Fits the current viewport
-         with object-fit contain in either orientation. It does not lock landscape. */
-      .palace-read{position:fixed;inset:0;z-index:60;background:#0d0f0e;touch-action:none;}
+      .palace-module .palace,.palace-read .palace{position:relative;margin:0 auto;border-radius:0;box-shadow:none;background:#101412;}
+      .palace-module .palace-bg,.palace-read .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
+      .palace-module .palace-card,.palace-module .palace-dot,.palace-read .palace-card,.palace-read .palace-dot{
+        outline:none;-webkit-tap-highlight-color:transparent;}
+      #palace-directory .palace-top{position:relative;}
+      #palace-directory,#palace-images{height:100%;}
+      #palace-directory{display:flex;flex-direction:column;}
+      #palace-images{position:relative;}
+      #palace-directory[hidden],#palace-images[hidden]{display:none!important;}
+      .palace-directory-list{overflow:auto;flex:1;padding:8px 12px 16px;
+        display:grid;gap:8px;align-content:start;}
+      .palace-directory-list button{display:flex;align-items:center;justify-content:space-between;gap:8px;
+        width:100%;text-align:left;min-height:52px;padding:10px 12px;border-radius:14px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;}
+      .palace-directory-list button small{color:var(--muted);font-weight:500;}
+      .palace-top .palace-back{width:auto;padding:0 10px;font-size:14px;}
+      /* Phone fullscreen rotates a portrait frame so the picture is landscape.
+         A computer window is not rotated; it just fits the current screen. */
+      .palace-read{position:fixed;inset:0;z-index:60;background:#0d0f0e;touch-action:none;overflow:hidden;}
       .palace-read[hidden]{display:none!important;}
-      .palace-read-stage{position:absolute;inset:0;}
-      .palace-read-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-        object-position:center;pointer-events:none;-webkit-user-drag:none;user-select:none;}
-      .palace-read-seq{position:absolute;z-index:2;margin:0;padding:0;border:0;background:transparent;cursor:pointer;}
-      .palace-read-once,.palace-read-close{position:absolute;z-index:5;top:max(8px, env(safe-area-inset-top));
-        min-height:38px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.62);
-        font:inherit;font-weight:700;cursor:pointer;}
-      .palace-read-once{left:max(8px, env(safe-area-inset-left));padding:0 12px;}
-      .palace-read-once.on{background:#E53935;}
-      .palace-read-close{right:max(8px, env(safe-area-inset-right));width:38px;font-size:26px;line-height:1;}
-      .palace-stage{cursor:zoom-in;}
+      .palace-read-stage{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;}
+      .palace-read-tools,.palace-read-exit{position:absolute;z-index:30;top:max(8px, env(safe-area-inset-top));
+        display:flex;gap:6px;}
+      .palace-read-tools{left:max(8px, env(safe-area-inset-left));}
+      .palace-read-exit{right:max(8px, env(safe-area-inset-right));}
+      .palace-read-tools button,.palace-read-exit button{min-height:36px;padding:0 10px;border:0;border-radius:12px;
+        color:#fff;background:rgba(20,22,21,.62);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+      .palace-read-tools button.on{background:#E53935;}
+      .palace-stage{cursor:zoom-in;display:flex;align-items:center;justify-content:center;}
       .palace-sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;flex-direction:column;height:48px;overflow:hidden;
         background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
         box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
@@ -1249,37 +1260,52 @@
 
       <div class="view" id="view-palace" hidden>
         <div class="palace-module" id="palace-module">
-          <div class="palace-top">
-            <button type="button" id="palace-prev" aria-label="上一张记忆宫殿">‹</button>
-            <div class="palace-top-titles">
-              <strong id="palace-module-title">记忆宫殿</strong>
-              <span id="palace-module-count"></span>
+          <div id="palace-directory">
+            <div class="palace-top">
+              <div class="palace-top-titles">
+                <strong>记忆宫殿</strong>
+                <span id="palace-directory-count"></span>
+              </div>
             </div>
-            <button type="button" id="palace-next" aria-label="下一张记忆宫殿">›</button>
+            <div id="palace-directory-list" class="palace-directory-list"></div>
           </div>
-          <div class="palace-stage" id="palace-stage">
-            <img id="palace-module-img" alt="" width="2560" height="1440" draggable="false" />
-            <div class="palace-hit-layer" id="palace-hit-layer"></div>
-          </div>
-          <div class="palace-sheet" id="palace-sheet">
-            <button type="button" class="palace-sheet-handle" id="palace-sheet-handle" aria-expanded="false" aria-controls="palace-sheet-body">
-              <i aria-hidden="true"></i>
-              <span id="palace-sheet-label">上拉查看单词</span>
-              <small id="palace-sheet-count"></small>
-            </button>
-            <div class="palace-sheet-body" id="palace-sheet-body"></div>
+          <div id="palace-images" hidden>
+            <div class="palace-top">
+              <button type="button" id="palace-back" class="palace-back">返回</button>
+              <button type="button" id="palace-prev" aria-label="上一张">‹</button>
+              <div class="palace-top-titles">
+                <strong id="palace-module-title">记忆宫殿</strong>
+                <span id="palace-module-count"></span>
+              </div>
+              <button type="button" id="palace-next" aria-label="下一张">›</button>
+            </div>
+            <div class="palace-stage" id="palace-stage">
+              <div class="palace" id="palace-board"></div>
+            </div>
+            <div class="palace-sheet" id="palace-sheet">
+              <button type="button" class="palace-sheet-handle" id="palace-sheet-handle" aria-expanded="false" aria-controls="palace-sheet-body">
+                <i aria-hidden="true"></i>
+                <span id="palace-sheet-label">上拉查看单词</span>
+                <small id="palace-sheet-count"></small>
+              </button>
+              <div class="palace-sheet-body" id="palace-sheet-body"></div>
+            </div>
           </div>
         </div>
       </div>
 
       <div id="palace-read" class="palace-read" hidden>
         <div class="palace-read-stage" id="palace-read-stage">
-          <img id="palace-read-img" alt="" width="2560" height="1440" draggable="false" />
-          <button type="button" id="palace-read-seq" class="palace-read-seq" aria-label="顺序连读"></button>
-          <div class="palace-hit-layer" id="palace-read-hits"></div>
+          <div class="palace" id="palace-read-board"></div>
         </div>
-        <button type="button" id="palace-read-once" class="palace-read-once">▶ 顺序连读</button>
-        <button type="button" id="palace-read-close" class="palace-read-close" aria-label="关闭全屏点读">×</button>
+        <div class="palace-read-tools">
+          <button type="button" id="palace-read-once">▶ 顺序读</button>
+          <button type="button" id="palace-read-loop">↻ 循环读</button>
+        </div>
+        <div class="palace-read-exit">
+          <button type="button" id="palace-read-exit">退出全屏</button>
+          <button type="button" id="palace-read-close">关闭</button>
+        </div>
       </div>
 
       <div class="view" id="view-home">
@@ -1446,8 +1472,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261206-palace-read-145"></script>
-    <script src="assets/palace_gallery.js?v=20261206-palace-read-145"></script>
+    <script src="assets/palace_scenes.js?v=20261206-palace-nav-146"></script>
+    <script src="assets/palace_gallery.js?v=20261206-palace-nav-146"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3181,7 +3207,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261206-palace-read-145";
+      var PALACE_ASSET_REVISION = "20261206-palace-nav-146";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -4498,6 +4524,7 @@
         pagerTopicLoop.hidden=true;
         pagerTopicOnce._idleLabel="▶ 整个主题读一遍";
         pagerTopicLoop._idleLabel="";
+        pagerTopicOnce.hidden = !!(pagerState && pagerState.solo);
         resetAutoBtns();
       }
       function playEntireTopic(repeat) {
@@ -4874,6 +4901,10 @@
             pagerTrack.style.transform = "translateX(0%)";
             return;
           }
+          if (pagerState.solo || pagerState.cards.length <= 1) {
+            pagerTrack.style.transform = "translateX(0%)";
+            return;
+          }
           var n = pagerState.cards.length;
           var target = pagerState.idx;
           if (dx <= -th) target = (target + 1) % n;
@@ -4897,7 +4928,8 @@
       document.addEventListener("keydown", function (e) {
         if (!palaceViewer.hidden) return;
         if (!pagerState) return;
-        if (e.key === "Escape") closePager();
+        if (e.key === "Escape") { closePager(); return; }
+        if (pagerState.solo) return;
         else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           if (e.target && e.target.closest && e.target.closest("input,textarea,select")) return;
           if (pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice) {
@@ -5271,10 +5303,12 @@
       });
 
       /* ================= 记忆宫殿底部模块 =================
-         Pictures swipe in official topic order. The sheet is that picture's
-         official words. A word opens the same full-screen card (小对话 included)
-         used by the topic directory. Card boxes on the picture do the same.
-         This view does not lock landscape; the picture uses object-fit contain. */
+         Directory first. A topic opens its palace pictures. Left/right changes
+         pictures. A blank tap opens fullscreen: phones go landscape (same
+         bridge as the topic viewer), a computer window only fits the screen.
+         A printed card opens that one word card and its 小对话, not the
+         swipe deck. The hidden bottom-center zone is the same 顺序连读 hit
+         the topic viewer uses. The blink sits on the label dot under the card. */
       (function initPalaceGallery() {
         var rows = (window.PALACE_GALLERY || []).map(function (item) {
           var topic = TOPIC_RECORDS[item.topicNo - 1] || null;
@@ -5293,16 +5327,23 @@
         }).filter(function (row) {
           return row.topic && row.words.length && row.item && row.item.image;
         });
-        var indexKey = "english-pointread:palace-gallery-index:v1";
-        var galleryIndex = 0;
-        try {
-          galleryIndex = parseInt(localStorage.getItem(indexKey) || "0", 10) || 0;
-        } catch (e) { galleryIndex = 0; }
-        if (galleryIndex < 0 || galleryIndex >= rows.length) galleryIndex = 0;
+        var topics = [];
+        rows.forEach(function (row) {
+          var last = topics[topics.length - 1];
+          if (!last || last.topicNo !== row.item.topicNo) {
+            topics.push({ topicNo: row.item.topicNo, topic: row.topic, rows: [row] });
+          } else last.rows.push(row);
+        });
+        var topicIndex = 0;
+        var imageIndex = 0;
         var sheetOpen = false;
+        var readOpen = false;
+        var directory = document.getElementById("palace-directory");
+        var directoryList = document.getElementById("palace-directory-list");
+        var directoryCount = document.getElementById("palace-directory-count");
+        var images = document.getElementById("palace-images");
         var stage = document.getElementById("palace-stage");
-        var img = document.getElementById("palace-module-img");
-        var hits = document.getElementById("palace-hit-layer");
+        var board = document.getElementById("palace-board");
         var titleEl = document.getElementById("palace-module-title");
         var countEl = document.getElementById("palace-module-count");
         var prevBtn = document.getElementById("palace-prev");
@@ -5312,164 +5353,184 @@
         var sheetLabel = document.getElementById("palace-sheet-label");
         var sheetCount = document.getElementById("palace-sheet-count");
         var sheetBody = document.getElementById("palace-sheet-body");
-        var suppressHit = false;
-        if (!stage || !rows.length) return;
+        var readLayer = document.getElementById("palace-read");
+        var readStage = document.getElementById("palace-read-stage");
+        var readBoard = document.getElementById("palace-read-board");
+        var readOnce = document.getElementById("palace-read-once");
+        var readLoop = document.getElementById("palace-read-loop");
+        var zoom = { scale: 1, x: 0, y: 0, gesture: null, touches: {}, suppress: false };
+        if (!directory || !rows.length) return;
 
-        function current() { return rows[galleryIndex]; }
+        function currentTopic() { return topics[topicIndex]; }
+        function current() {
+          var topic = currentTopic();
+          return topic && topic.rows[imageIndex];
+        }
+        function isHandset() {
+          if (window.EPAndroid && typeof window.EPAndroid.setPalaceViewer === "function") return true;
+          if (typeof wechatMiniProgram === "function" && wechatMiniProgram()) return true;
+          var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+          return !!(coarse && Math.min(window.innerWidth, window.innerHeight) < 800);
+        }
         function setSheet(open) {
           sheetOpen = !!open;
           sheet.classList.toggle("open", sheetOpen);
           handle.setAttribute("aria-expanded", sheetOpen ? "true" : "false");
           sheetLabel.textContent = sheetOpen ? "下拉收起单词" : "上拉查看单词";
           if (sheetOpen) refreshVisits();
-          requestAnimationFrame(layoutHits);
         }
         function refreshVisits() {
           var buttons = sheetBody.querySelectorAll("[data-word-id]");
           for (var i = 0; i < buttons.length; i++) {
-            var seen = !!visitedWords[buttons[i].getAttribute("data-word-id")];
-            buttons[i].classList.toggle("word-visited", seen);
+            buttons[i].classList.toggle("word-visited", !!visitedWords[buttons[i].getAttribute("data-word-id")]);
           }
         }
         window.refreshPalaceGalleryVisits = refreshVisits;
-        function openGalleryWord(row, wordId) {
+        function openSoloWord(row, wordId) {
           if (!row || !row.topic) return;
           var start = -1;
           row.topic.group.words.forEach(function (word, i) {
             if (word[3] === wordId) start = i;
           });
-          if (start < 0) return;
-          openTopicPager(row.topic, "words", start);
+          var card = start >= 0 ? row.topic.cards[start] : null;
+          if (!card) return;
+          openPager(row.topic._shortTitle || row.topic.group.name, [card], 0, "words", row.topic);
+          if (pagerState) {
+            pagerState.solo = true;
+            if (pagerTopicOnce) pagerTopicOnce.hidden = true;
+          }
         }
-        function layoutHits() {
-          var sw = stage.clientWidth, sh = stage.clientHeight;
+        function fitBoard(host, target) {
+          var sw = host.clientWidth, sh = host.clientHeight;
           if (!sw || !sh) return;
-          var scale = Math.min(sw / 2560, sh / 1440);
-          var w = 2560 * scale, h = 1440 * scale;
-          hits.style.left = ((sw - w) / 2) + "px";
-          hits.style.top = ((sh - h) / 2) + "px";
-          hits.style.width = w + "px";
-          hits.style.height = h + "px";
+          var bw = Math.floor(Math.min(sw, sh * 16 / 9));
+          var bh = Math.round(bw * 9 / 16);
+          target.style.width = bw + "px";
+          target.style.height = bh + "px";
+          sizePalaceBoard(target, bw);
         }
-        window.layoutPalaceGallery = function () {
-          layoutHits();
-          if (readOpen) layoutRead();
-          updateKeepAwake();
-        };
-        var readLayer = document.getElementById("palace-read");
-        var readStage = document.getElementById("palace-read-stage");
-        var readImg = document.getElementById("palace-read-img");
-        var readHits = document.getElementById("palace-read-hits");
-        var readSeq = document.getElementById("palace-read-seq");
-        var readOnce = document.getElementById("palace-read-once");
-        var readOpen = false;
-        var suppressReadHit = false;
-        function placeLayer(stageEl, layerEl) {
-          var sw = stageEl.clientWidth, sh = stageEl.clientHeight;
-          if (!sw || !sh) return null;
-          var scale = Math.min(sw / 2560, sh / 1440);
-          var w = 2560 * scale, h = 1440 * scale;
-          var left = (sw - w) / 2, top = (sh - h) / 2;
-          layerEl.style.left = left + "px";
-          layerEl.style.top = top + "px";
-          layerEl.style.width = w + "px";
-          layerEl.style.height = h + "px";
-          return {left: left, top: top, width: w, height: h};
-        }
-        function layoutRead() {
-          var box = placeLayer(readStage, readHits);
-          if (!box) return;
-          readSeq.style.left = (box.left + box.width * 0.28) + "px";
-          readSeq.style.top = (box.top + box.height * 0.36) + "px";
-          readSeq.style.width = (box.width * 0.44) + "px";
-          readSeq.style.height = (box.height * 0.28) + "px";
-        }
-        function paintHits(layer, row, onWord) {
-          layer.textContent = "";
+        function paintBoard(target, row, onBlank) {
+          target.textContent = "";
+          target.style.transform = "";
+          var img = document.createElement("img");
+          img.className = "palace-bg";
+          img.alt = (row.topic._shortTitle || row.topic.group.name) + " 记忆宫殿 " + row.item.id;
+          img.width = 2560;
+          img.height = 1440;
+          img.draggable = false;
+          img.src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
+          target.appendChild(img);
+          var spots = {};
           (row.item.hits || []).forEach(function (hit) {
-            if (!hit || !hit.id || !hit.w || !hit.h) return;
+            if (!hit || !hit.id) return;
             var known = false;
             for (var i = 0; i < row.words.length; i++) if (row.words[i].word[3] === hit.id) known = true;
             if (!known) return;
-            var button = document.createElement("button");
-            button.type = "button";
-            button.className = "palace-module-hit";
-            button.setAttribute("data-word-id", hit.id);
-            button.style.left = hit.x + "%";
-            button.style.top = hit.y + "%";
-            button.style.width = hit.w + "%";
-            button.style.height = hit.h + "%";
-            button.setAttribute("aria-label", "打开单词点读");
-            button.addEventListener("click", function (event) {
+            var spot = document.createElement("div");
+            spot.className = "palace-spot";
+            spot.setAttribute("data-a", hit.id);
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "palace-card";
+            card.style.left = hit.x + "%";
+            card.style.top = hit.y + "%";
+            card.style.width = hit.w + "%";
+            card.style.height = hit.h + "%";
+            card.setAttribute("aria-label", "词卡 " + hit.id);
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "palace-dot";
+            dot.style.left = (hit.dx != null ? hit.dx : hit.x + hit.w / 2) + "%";
+            dot.style.top = (hit.dy != null ? hit.dy : hit.y + hit.h) + "%";
+            dot.setAttribute("aria-label", "红点 " + hit.id);
+            function openWord(event) {
               event.stopPropagation();
-              if (onWord.suppress()) return;
-              onWord.open(hit.id);
+              if (zoom.suppress) return;
+              openSoloWord(row, hit.id);
+            }
+            card.addEventListener("click", openWord);
+            dot.addEventListener("click", openWord);
+            spot.appendChild(card);
+            spot.appendChild(dot);
+            target.appendChild(spot);
+            spots[hit.id] = spot;
+          });
+          var seq = document.createElement("button");
+          seq.type = "button";
+          seq.className = "palace-seq-hit";
+          seq.setAttribute("aria-label", "顺序读");
+          seq.addEventListener("click", function (event) {
+            event.stopPropagation();
+            if (zoom.suppress) return;
+            readOnce.click();
+          });
+          target.appendChild(seq);
+          target._spots = spots;
+          target._onBlank = onBlank;
+          if (!target._gestureBound) {
+            target._gestureBound = true;
+            target.addEventListener("pointerdown", function (event) {
+              if (event.pointerType === "mouse" && event.button !== 0) return;
+              target._tap = { id: event.pointerId, x: event.clientX, y: event.clientY };
             });
-            layer.appendChild(button);
-          });
+            target.addEventListener("pointerup", function (event) {
+              var tap = target._tap;
+              target._tap = null;
+              if (!tap || event.pointerId !== tap.id) return;
+              if (event.target && event.target.closest && event.target.closest("button")) return;
+              var dx = event.clientX - tap.x, dy = event.clientY - tap.y;
+              if (dx * dx + dy * dy > 100) {
+                if (target === board && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+                return;
+              }
+              if (zoom.suppress) return;
+              if (target._onBlank) target._onBlank();
+            });
+          }
+          return spots;
         }
-        /* Same chain as 主题目录 ▶ 顺序连读: official word order, 1.5s gap,
-           resume from the saved word, red/green blink on the word being read. */
-        function startGalleryRead() {
+        function applyZoom() {
+          var on = zoom.scale > 1.001 || zoom.x || zoom.y;
+          readBoard.style.transformOrigin = "center center";
+          readBoard.style.transform = on ? "translate(" + zoom.x + "px," + zoom.y + "px) scale(" + zoom.scale + ")" : "";
+        }
+        function clampZoom() {
+          if (zoom.scale < 1) zoom.scale = 1;
+          if (zoom.scale > 4) zoom.scale = 4;
+          if (zoom.scale <= 1) { zoom.scale = 1; zoom.x = 0; zoom.y = 0; return; }
+          var maxX = Math.max(0, (readBoard.offsetWidth * zoom.scale - readStage.clientWidth) / 2);
+          var maxY = Math.max(0, (readBoard.offsetHeight * zoom.scale - readStage.clientHeight) / 2);
+          if (zoom.x > maxX) zoom.x = maxX;
+          if (zoom.x < -maxX) zoom.x = -maxX;
+          if (zoom.y > maxY) zoom.y = maxY;
+          if (zoom.y < -maxY) zoom.y = -maxY;
+        }
+        function resetZoom() {
+          zoom.scale = 1; zoom.x = 0; zoom.y = 0; zoom.gesture = null;
+          applyZoom();
+        }
+        function readChain(loop) {
           var row = current();
-          if (!row || !readOpen) return;
+          if (!row) return;
+          var host = readOpen ? readBoard : board;
           var ids = row.words.map(function (entry) { return entry.word[3]; });
-          var els = ids.map(function (id) {
-            return readHits.querySelector('.palace-module-hit[data-word-id="' + id + '"]');
-          });
+          var els = ids.map(function (id) { return host._spots ? host._spots[id] : null; });
           var st = palaceState(row.topic);
           var start = 0;
-          if (st.resume && st.last) {
+          if (!loop && st.resume && st.last) {
             for (var i = 0; i < ids.length; i++) if (ids[i] === st.last) { start = i; break; }
             if (start >= ids.length - 1) start = 0;
           }
-          savePalaceState(row.topic, {loop: false});
+          savePalaceState(row.topic, { loop: !!loop });
           playChain(ids, els, PALACE_WORD_GAP_MS, {
+            loop: !!loop,
             start: start,
             onStep: function (i) { notePalaceWord(row.topic, ids[i], (row.item.part || 1) - 1); },
-            onDone: function () { savePalaceState(row.topic, {resume: false}); }
+            onDone: function () { if (!loop) savePalaceState(row.topic, { resume: false }); }
           });
         }
-        wireToggle(readOnce, "▶ 顺序连读", startGalleryRead);
-        function renderRead() {
-          var row = current();
-          if (!row) return;
-          var topicName = row.topic._shortTitle || row.topic.group.name;
-          readImg.alt = topicName + " 记忆宫殿 " + row.item.id + " 点读";
-          var src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
-          if (readImg.dataset.src !== src) {
-            readImg.dataset.src = src;
-            readImg.src = src;
-          }
-          paintHits(readHits, row, {
-            suppress: function () { return suppressReadHit; },
-            open: function (id) { openGalleryWord(row, id); }
-          });
-          requestAnimationFrame(layoutRead);
-        }
-        function openRead() {
-          readOpen = true;
-          readLayer.hidden = false;
-          renderRead();
-          updateKeepAwake();
-        }
-        function closeRead() {
-          if (!readOpen && readLayer.hidden) return;
-          stopPlayback();
-          readOpen = false;
-          readLayer.hidden = true;
-          updateKeepAwake();
-        }
-        window.closePalaceRead = closeRead;
-        document.getElementById("palace-read-close").addEventListener("click", function (event) {
-          event.stopPropagation();
-          closeRead();
-        });
-        readSeq.addEventListener("click", function (event) {
-          event.stopPropagation();
-          if (suppressReadHit) return;
-          readOnce.click();
-        });
+        wireToggle(readOnce, "▶ 顺序读", function () { readChain(false); });
+        wireToggle(readLoop, "↻ 循环读", function () { readChain(true); });
         function renderWords(row) {
           sheetBody.textContent = "";
           var grid = document.createElement("div");
@@ -5480,7 +5541,6 @@
             button.type = "button";
             button.className = "thumb word-thumb tap";
             button.setAttribute("data-word-id", word[3]);
-            button.setAttribute("aria-label", "单词 " + word[0] + "，" + word[2] + "。点按进入点读");
             if (visitedWords[word[3]]) button.classList.add("word-visited");
             var en = document.createElement("span");
             en.className = "t-word";
@@ -5494,84 +5554,142 @@
             button.appendChild(en);
             button.appendChild(ipa);
             button.appendChild(zh);
-            button.addEventListener("click", function () { openGalleryWord(row, word[3]); });
+            button.addEventListener("click", function () { openSoloWord(row, word[3]); });
             grid.appendChild(button);
           });
           sheetBody.appendChild(grid);
-          sheetCount.textContent = row.words.length + " 个词 · 点词进入小对话";
+          sheetCount.textContent = row.words.length + " 个词 · 点词单独读";
         }
-        function render() {
-          var row = current();
-          if (!row) return;
-          try { localStorage.setItem(indexKey, String(galleryIndex)); } catch (e) {}
-          var topicName = row.topic._shortTitle || row.topic.group.name;
-          titleEl.textContent = topicName;
-          countEl.textContent = row.item.id + " · " + (galleryIndex + 1) + " / " + rows.length;
-          img.alt = topicName + " 记忆宫殿 " + row.item.id;
-          var src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
-          if (img.dataset.src !== src) {
-            img.dataset.src = src;
-            img.src = src;
-          }
-          prevBtn.disabled = galleryIndex <= 0;
-          nextBtn.disabled = galleryIndex >= rows.length - 1;
-          paintHits(hits, row, {
-            suppress: function () { return suppressHit; },
-            open: function (id) { openGalleryWord(row, id); }
-          });
-          renderWords(row);
-          var ahead = rows[galleryIndex + 1];
-          if (ahead) {
-            var preload = new Image();
-            preload.src = ahead.item.image + "?v=" + PALACE_ASSET_REVISION;
-          }
-          requestAnimationFrame(layoutHits);
-        }
-        function step(delta) {
-          var next = galleryIndex + delta;
-          if (next < 0 || next >= rows.length) return;
+        function showDirectory() {
+          closeRead();
           stopPlayback();
-          galleryIndex = next;
-          render();
+          directory.hidden = false;
+          images.hidden = true;
+          directoryCount.textContent = topics.length + " 个主题";
+        }
+        function showImages() {
+          directory.hidden = true;
+          images.hidden = false;
+          renderImages();
+        }
+        function renderImages() {
+          var topic = currentTopic();
+          var row = current();
+          if (!topic || !row) return;
+          titleEl.textContent = row.topic._shortTitle || row.topic.group.name;
+          countEl.textContent = row.item.id + " · " + (imageIndex + 1) + " / " + topic.rows.length;
+          prevBtn.disabled = imageIndex <= 0;
+          nextBtn.disabled = imageIndex >= topic.rows.length - 1;
+          paintBoard(board, row, openRead);
+          renderWords(row);
+          requestAnimationFrame(function () { fitBoard(stage, board); });
           if (readOpen) renderRead();
         }
-        prevBtn.addEventListener("click", function () { step(-1); });
-        nextBtn.addEventListener("click", function () { step(1); });
-        img.addEventListener("load", layoutHits);
-        img.addEventListener("error", function () {
-          img.alt = "这张记忆宫殿图片没有加载";
-        });
-        var gesture = null;
-        stage.addEventListener("pointerdown", function (event) {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
-        });
-        stage.addEventListener("pointermove", function (event) {
-          if (!gesture || event.pointerId !== gesture.id) return;
-          var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-          if (dx * dx + dy * dy > 100) {
-            gesture.moved = true;
-            try { stage.setPointerCapture(event.pointerId); } catch (e) {}
-          }
-        });
-        stage.addEventListener("pointerup", function (event) {
-          if (!gesture || event.pointerId !== gesture.id) return;
-          var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-          var moved = gesture.moved;
-          var target = event.target;
-          gesture = null;
-          if (!moved) {
-            var tappedHit = target && target.closest && target.closest(".palace-module-hit");
-            if (!tappedHit) openRead();
+        function renderDirectory() {
+          directoryList.textContent = "";
+          topics.forEach(function (topic, index) {
+            var button = document.createElement("button");
+            button.type = "button";
+            var name = document.createElement("span");
+            name.textContent = (topic.topic._shortTitle || topic.topic.group.name);
+            var meta = document.createElement("small");
+            meta.textContent = String(topic.topicNo).padStart(2, "0") + " · " + topic.rows.length + " 张";
+            button.appendChild(name);
+            button.appendChild(meta);
+            button.addEventListener("click", function () {
+              topicIndex = index;
+              imageIndex = 0;
+              showImages();
+            });
+            directoryList.appendChild(button);
+          });
+          directoryCount.textContent = topics.length + " 个主题";
+        }
+        function step(delta) {
+          var topic = currentTopic();
+          if (!topic) return;
+          var next = imageIndex + delta;
+          if (next < 0 || next >= topic.rows.length) return;
+          stopPlayback();
+          resetZoom();
+          imageIndex = next;
+          renderImages();
+        }
+        function layoutRead() {
+          if (!readOpen) return;
+          var box = window.visualViewport;
+          var vw = box && box.width ? box.width : window.innerWidth;
+          var vh = box && box.height ? box.height : window.innerHeight;
+          var phone = isHandset();
+          var rotate = phone && vh > vw * 1.05;
+          var lw = rotate ? vh : vw;
+          var lh = rotate ? vw : vh;
+          readLayer.style.left = (box && box.offsetLeft ? box.offsetLeft : 0) + "px";
+          readLayer.style.top = (box && box.offsetTop ? box.offsetTop : 0) + "px";
+          readLayer.style.width = vw + "px";
+          readLayer.style.height = vh + "px";
+          readStage.style.width = lw + "px";
+          readStage.style.height = lh + "px";
+          readStage.style.transform = rotate ? "translateX(" + vw + "px) rotate(90deg)" : "none";
+          readLayer.classList.toggle("palace-read-rotated", rotate);
+          fitBoard(readStage, readBoard);
+          clampZoom();
+          applyZoom();
+        }
+        function renderRead() {
+          var row = current();
+          if (!row) return;
+          resetZoom();
+          paintBoard(readBoard, row, function () { stopPlayback(); });
+          requestAnimationFrame(layoutRead);
+        }
+        function phoneLandscape(on) {
+          if (!isHandset()) return;
+          if (window.EPAndroid && typeof window.EPAndroid.setPalaceViewer === "function") {
+            androidBridge("setPalaceViewer", !!on);
             return;
           }
-          suppressHit = true;
-          setTimeout(function () { suppressHit = false; }, 350);
-          if (Math.abs(dx) >= Math.abs(dy) && Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
-          else if (dy < -48) setSheet(true);
-          else if (dy > 48) setSheet(false);
+          if (typeof wechatSetOrientation === "function") wechatSetOrientation(on ? "landscape" : "portrait");
+        }
+        function openRead() {
+          stopPlayback();
+          readOpen = true;
+          readLayer.hidden = false;
+          phoneLandscape(true);
+          renderRead();
+          updateKeepAwake();
+          setTimeout(layoutRead, 80);
+          setTimeout(layoutRead, 280);
+          setTimeout(layoutRead, 700);
+        }
+        function closeRead() {
+          if (!readOpen && readLayer.hidden) return;
+          stopPlayback();
+          readOpen = false;
+          readLayer.hidden = true;
+          readStage.style.transform = "none";
+          resetZoom();
+          phoneLandscape(false);
+          updateKeepAwake();
+        }
+        window.closePalaceRead = closeRead;
+        window.layoutPalaceGallery = function () {
+          if (!images.hidden) fitBoard(stage, board);
+          layoutRead();
+          updateKeepAwake();
+        };
+        document.getElementById("palace-back").addEventListener("click", showDirectory);
+        prevBtn.addEventListener("click", function () { step(-1); });
+        nextBtn.addEventListener("click", function () { step(1); });
+        document.getElementById("palace-read-exit").addEventListener("click", function (event) {
+          event.stopPropagation();
+          closeRead();
         });
-        stage.addEventListener("pointercancel", function () { gesture = null; });
+        document.getElementById("palace-read-close").addEventListener("click", function (event) {
+          event.stopPropagation();
+          closeRead();
+          showDirectory();
+        });
         var sheetDrag = null;
         var sheetFromPointer = false;
         handle.addEventListener("pointerdown", function (event) {
@@ -5590,44 +5708,108 @@
           if (sheetFromPointer) { sheetFromPointer = false; event.preventDefault(); return; }
           setSheet(!sheetOpen);
         });
-        var readGesture = null;
-        readStage.addEventListener("pointerdown", function (event) {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          if (event.target.closest && event.target.closest(".palace-read-once,.palace-read-close")) return;
-          readGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
-        });
-        readStage.addEventListener("pointermove", function (event) {
-          if (!readGesture || event.pointerId !== readGesture.id) return;
-          var dx = event.clientX - readGesture.x, dy = event.clientY - readGesture.y;
-          if (dx * dx + dy * dy > 100) {
-            readGesture.moved = true;
-            try { readStage.setPointerCapture(event.pointerId); } catch (e) {}
+        function noteTouch(list) {
+          for (var i = 0; i < list.length; i++) {
+            zoom.touches[list[i].identifier] = { x: list[i].clientX, y: list[i].clientY };
           }
-        });
-        readStage.addEventListener("pointerup", function (event) {
-          if (!readGesture || event.pointerId !== readGesture.id) return;
-          var dx = event.clientX - readGesture.x;
-          var moved = readGesture.moved;
-          readGesture = null;
-          if (!moved) return;
-          suppressReadHit = true;
-          setTimeout(function () { suppressReadHit = false; }, 350);
-          if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
-        });
-        readStage.addEventListener("pointercancel", function () { readGesture = null; });
+        }
+        function dropTouch(list) {
+          for (var i = 0; i < list.length; i++) delete zoom.touches[list[i].identifier];
+        }
+        function span(a, b) {
+          var dx = a.x - b.x, dy = a.y - b.y;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+        readLayer.addEventListener("touchstart", function (event) {
+          if (!readOpen) return;
+          noteTouch(event.changedTouches);
+          var touches = event.touches;
+          if (touches.length >= 2) {
+            var a = zoom.touches[touches[0].identifier], b = zoom.touches[touches[1].identifier];
+            if (!a || !b) return;
+            zoom.gesture = { type: "pinch", dist: Math.max(1, span(a, b)), scale: zoom.scale, x: zoom.x, y: zoom.y,
+              mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+          } else if (touches.length === 1 && zoom.scale > 1) {
+            var one = zoom.touches[touches[0].identifier];
+            if (one) zoom.gesture = { type: "pan", x: one.x, y: one.y, px: zoom.x, py: zoom.y };
+          }
+        }, { passive: true });
+        readLayer.addEventListener("touchmove", function (event) {
+          if (!readOpen || !zoom.gesture) return;
+          if (event.cancelable) event.preventDefault();
+          noteTouch(event.changedTouches);
+          var touches = event.touches;
+          if (zoom.gesture.type === "pinch" && touches.length >= 2) {
+            var a = zoom.touches[touches[0].identifier], b = zoom.touches[touches[1].identifier];
+            if (!a || !b) return;
+            var dist = Math.max(1, span(a, b));
+            var next = zoom.gesture.scale * (dist / zoom.gesture.dist);
+            if (next < 1) next = 1;
+            if (next > 4) next = 4;
+            var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+            var local = readLayer.classList.contains("palace-read-rotated")
+              ? { x: my - zoom.gesture.my, y: -(mx - zoom.gesture.mx) }
+              : { x: mx - zoom.gesture.mx, y: my - zoom.gesture.my };
+            zoom.scale = next;
+            zoom.x = zoom.gesture.x + local.x;
+            zoom.y = zoom.gesture.y + local.y;
+            clampZoom();
+            applyZoom();
+            if (Math.abs(dist - zoom.gesture.dist) > 8) zoom.suppress = true;
+          } else if (zoom.gesture.type === "pan" && touches.length === 1) {
+            var p = zoom.touches[touches[0].identifier];
+            if (!p) return;
+            var delta = readLayer.classList.contains("palace-read-rotated")
+              ? { x: p.y - zoom.gesture.y, y: -(p.x - zoom.gesture.x) }
+              : { x: p.x - zoom.gesture.x, y: p.y - zoom.gesture.y };
+            zoom.x = zoom.gesture.px + delta.x;
+            zoom.y = zoom.gesture.py + delta.y;
+            clampZoom();
+            applyZoom();
+            if (Math.abs(p.x - zoom.gesture.x) > 8 || Math.abs(p.y - zoom.gesture.y) > 8) zoom.suppress = true;
+          }
+        }, { passive: false });
+        function endTouch(event) {
+          dropTouch(event.changedTouches);
+          if (!event.touches || !event.touches.length) zoom.gesture = null;
+          if (zoom.suppress) setTimeout(function () { zoom.suppress = false; }, 400);
+        }
+        readLayer.addEventListener("touchend", endTouch, { passive: true });
+        readLayer.addEventListener("touchcancel", endTouch, { passive: true });
+        readLayer.addEventListener("click", function (event) {
+          if (!zoom.suppress) return;
+          zoom.suppress = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }, true);
+        readLayer.addEventListener("wheel", function (event) {
+          if (!readOpen || (!event.ctrlKey && !event.metaKey)) return;
+          event.preventDefault();
+          var next = zoom.scale * (event.deltaY < 0 ? 1.08 : 0.92);
+          if (next < 1) next = 1;
+          if (next > 4) next = 4;
+          zoom.scale = next;
+          clampZoom();
+          applyZoom();
+        }, { passive: false });
         document.addEventListener("keydown", function (event) {
           if (viewPalace.hidden || pagerState || (palaceViewer && !palaceViewer.hidden)) return;
           if (event.target && event.target.closest && event.target.closest("input,textarea,select")) return;
           if (event.key === "Escape" && readOpen) { event.preventDefault(); closeRead(); return; }
+          if (images.hidden) return;
           if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
           else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
           else if (!readOpen && event.key === "ArrowUp") { event.preventDefault(); setSheet(true); }
           else if (!readOpen && event.key === "ArrowDown") { event.preventDefault(); setSheet(false); }
         });
-        window.addEventListener("resize", layoutHits);
-        window.addEventListener("orientationchange", function () { setTimeout(layoutHits, 60); });
-        if (window.ResizeObserver) new ResizeObserver(layoutHits).observe(stage);
-        render();
+        window.addEventListener("resize", function () { window.layoutPalaceGallery(); });
+        window.addEventListener("orientationchange", function () {
+          setTimeout(layoutRead, 80);
+          setTimeout(layoutRead, 280);
+        });
+        if (window.visualViewport) visualViewport.addEventListener("resize", layoutRead);
+        renderDirectory();
+        showDirectory();
         setSheet(false);
       })();
 

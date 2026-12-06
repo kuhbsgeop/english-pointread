@@ -138,14 +138,103 @@ def main():
             # close the word sheet so a printed card is not covered, then tap it
             page.locator("#palace-sheet-handle").click()
             page.wait_for_timeout(250)
-            page.locator(".palace-module-hit").first.click()
+            page.locator("#palace-hit-layer .palace-module-hit").first.click()
             page.wait_for_selector("#pager", state="visible")
             page.locator("#pager-close").click()
             assert page.locator("#palace-viewer").is_hidden()
+            # Blank tap on the picture opens the fitted fullscreen point-read.
+            # It must not ask Android to lock landscape.
+            blank = page.evaluate("""() => {
+              const stage = document.getElementById('palace-stage');
+              const r = stage.getBoundingClientRect();
+              const hits = document.getElementById('palace-hit-layer').getBoundingClientRect();
+              for (let fy = 0.35; fy <= 0.7; fy += 0.05) {
+                for (let fx = 0.35; fx <= 0.7; fx += 0.05) {
+                  const x = hits.left + hits.width * fx, y = hits.top + hits.height * fy;
+                  if (x < r.left || y < r.top || x > r.right || y > r.bottom) continue;
+                  const el = document.elementFromPoint(x, y);
+                  if (el === stage || el === document.getElementById('palace-module-img')) return [x, y];
+                }
+              }
+              return null;
+            }""")
+            assert blank, (label, "no blank point on the picture")
+            page.mouse.click(blank[0], blank[1])
+            page.wait_for_selector("#palace-read", state="visible")
+            page.wait_for_function("""() => {
+              const layer = document.getElementById('palace-read-hits');
+              return layer.getBoundingClientRect().width > 80;
+            }""")
+            read_fit = page.evaluate("""() => {
+              const stage = document.getElementById('palace-read-stage').getBoundingClientRect();
+              const hits = document.getElementById('palace-read-hits').getBoundingClientRect();
+              const img = document.getElementById('palace-read-img');
+              return {
+                fit: getComputedStyle(img).objectFit,
+                ratio: hits.width / hits.height,
+                fills: hits.width >= stage.width - 2 || hits.height >= stage.height - 2,
+                inside: hits.left >= stage.left - 1 && hits.right <= stage.right + 1 &&
+                        hits.top >= stage.top - 1 && hits.bottom <= stage.bottom + 1,
+                rotated: document.documentElement.classList.contains('pv-open'),
+                stage: [stage.width, stage.height],
+                hits: [hits.width, hits.height]
+              };
+            }""")
+            assert read_fit["fit"] == "contain", (label, read_fit)
+            assert abs(read_fit["ratio"] - 16 / 9) < 0.04, (label, read_fit)
+            assert read_fit["fills"] and read_fit["inside"], (label, read_fit)
+            assert not read_fit["rotated"], (label, "fullscreen must not use the landscape lock")
+            shot = Path("/opt/cursor/artifacts") / f"palace-read-{label}.png"
+            page.screenshot(path=str(shot))
+            # Card hotspot opens the existing small dialogue.
+            page.locator("#palace-read .palace-module-hit").first.click()
+            page.wait_for_selector("#pager", state="visible")
+            assert "小对话" in page.locator("#pager").inner_text()
+            page.screenshot(path=str(Path("/opt/cursor/artifacts") / f"palace-read-dialogue-{label}.png"))
+            page.locator("#pager-close").click()
+            page.wait_for_selector("#pager", state="hidden")
+            assert page.locator("#palace-read").is_visible()
+            # Center blank runs the same official-order chain as ▶ 顺序连读.
+            page.evaluate("""() => {
+              localStorage.removeItem('english_palace_state_v1');
+              window.__read = [];
+              playOne = function (id, done) {
+                window.__read.push(id);
+                setTimeout(done, 20);
+              };
+            }""")
+            page.locator("#palace-read-seq").click()
+            page.wait_for_function("() => window.__read && window.__read.length >= 1")
+            page.screenshot(path=str(Path("/opt/cursor/artifacts") / f"palace-read-sequence-{label}.png"))
+            expect = len(GALLERY[1]["wordIds"])
+            page.wait_for_function("(n) => window.__read && window.__read.length >= n", arg=expect)
+            heard = page.evaluate("window.__read")
+            assert heard == GALLERY[1]["wordIds"], (label, heard, GALLERY[1]["wordIds"])
+            assert "停止" in page.locator("#palace-read-once").inner_text()
+            # Second tap on the same control stops, matching wireToggle.
+            page.locator("#palace-read-once").click()
+            assert "顺序连读" in page.locator("#palace-read-once").inner_text()
+            # Swipe still changes the picture while the fullscreen reader is open.
+            read_box = page.locator("#palace-read-stage").bounding_box()
+            y = read_box["y"] + read_box["height"] * 0.62
+            page.mouse.move(read_box["x"] + read_box["width"] * 0.8, y)
+            page.mouse.down()
+            page.mouse.move(read_box["x"] + read_box["width"] * 0.25, y, steps=8)
+            page.mouse.up()
+            page.wait_for_timeout(80)
+            assert page.evaluate("""() => document.getElementById('palace-read-img').alt.includes('03')
+              || document.getElementById('palace-module-count').textContent.startsWith('03')""")
+            page.locator("#palace-read-close").click()
+            assert page.locator("#palace-read").is_hidden()
+            page.locator("#palace-sheet-handle").click()
+            page.wait_for_timeout(200)
+            assert page.locator("#palace-sheet").evaluate("el => el.classList.contains('open')")
             bridge = page.evaluate("window.__bridge")
             assert ["viewer", True] not in bridge, bridge
             ctx.close()
-            print(f"  {label}: {len(seen)} pictures, contain {box['hits'][0]:.0f}x{box['hits'][1]:.0f} in stage {box['stage'][0]:.0f}x{box['stage'][1]:.0f}")
+            print(f"  {label}: {len(seen)} pictures, gallery {box['hits'][0]:.0f}x{box['hits'][1]:.0f}, "
+                  f"fullscreen {read_fit['hits'][0]:.0f}x{read_fit['hits'][1]:.0f} in {read_fit['stage'][0]:.0f}x{read_fit['stage'][1]:.0f}, "
+                  f"顺序读 {len(heard)} words")
         browser.close()
     assert not errors, errors
     print("PASS palace module")

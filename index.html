@@ -1197,9 +1197,28 @@
       .palace-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
         object-position:center;background:transparent;user-select:none;-webkit-user-drag:none;
         pointer-events:none;}
-      .palace-hit-layer{position:absolute;z-index:2;touch-action:none;}
-      .palace-module-hit{position:absolute;margin:0;padding:0;border:0;background:transparent;cursor:pointer;}
+      .palace-hit-layer{position:absolute;z-index:2;touch-action:none;pointer-events:none;}
+      .palace-module-hit{position:absolute;z-index:3;margin:0;padding:0;border:0;background:transparent;
+        cursor:pointer;pointer-events:auto;}
       .palace-module-hit:focus-visible{outline:2px solid #fff;outline-offset:1px;}
+      .palace-module-hit.playing::after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:14px;
+        border-radius:50%;transform:translate(-50%,6px);background:#E53935;border:2px solid #fff;
+        box-shadow:0 2px 6px rgba(0,0,0,.35);animation:palace-dot-blink .55s steps(1,end) infinite;}
+      /* Fullscreen point-read for the bottom module. Fits the current viewport
+         with object-fit contain in either orientation. It does not lock landscape. */
+      .palace-read{position:fixed;inset:0;z-index:60;background:#0d0f0e;touch-action:none;}
+      .palace-read[hidden]{display:none!important;}
+      .palace-read-stage{position:absolute;inset:0;}
+      .palace-read-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+        object-position:center;pointer-events:none;-webkit-user-drag:none;user-select:none;}
+      .palace-read-seq{position:absolute;z-index:2;margin:0;padding:0;border:0;background:transparent;cursor:pointer;}
+      .palace-read-once,.palace-read-close{position:absolute;z-index:5;top:max(8px, env(safe-area-inset-top));
+        min-height:38px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.62);
+        font:inherit;font-weight:700;cursor:pointer;}
+      .palace-read-once{left:max(8px, env(safe-area-inset-left));padding:0 12px;}
+      .palace-read-once.on{background:#E53935;}
+      .palace-read-close{right:max(8px, env(safe-area-inset-right));width:38px;font-size:26px;line-height:1;}
+      .palace-stage{cursor:zoom-in;}
       .palace-sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;flex-direction:column;height:48px;overflow:hidden;
         background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
         box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
@@ -1251,6 +1270,16 @@
             <div class="palace-sheet-body" id="palace-sheet-body"></div>
           </div>
         </div>
+      </div>
+
+      <div id="palace-read" class="palace-read" hidden>
+        <div class="palace-read-stage" id="palace-read-stage">
+          <img id="palace-read-img" alt="" width="2560" height="1440" draggable="false" />
+          <button type="button" id="palace-read-seq" class="palace-read-seq" aria-label="顺序连读"></button>
+          <div class="palace-hit-layer" id="palace-read-hits"></div>
+        </div>
+        <button type="button" id="palace-read-once" class="palace-read-once">▶ 顺序连读</button>
+        <button type="button" id="palace-read-close" class="palace-read-close" aria-label="关闭全屏点读">×</button>
       </div>
 
       <div class="view" id="view-home">
@@ -1417,8 +1446,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261206-palace-tab-144"></script>
-    <script src="assets/palace_gallery.js?v=20261206-palace-tab-144"></script>
+    <script src="assets/palace_scenes.js?v=20261206-palace-read-145"></script>
+    <script src="assets/palace_gallery.js?v=20261206-palace-read-145"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3152,7 +3181,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261206-palace-tab-144";
+      var PALACE_ASSET_REVISION = "20261206-palace-read-145";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -4922,6 +4951,7 @@
         viewWords.hidden = name !== "words";
         viewPatterns.hidden = name !== "patterns";
         viewPalace.hidden = name !== "palace";
+        if (name !== "palace" && window.closePalaceRead) window.closePalaceRead();
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();
         for (var k in tabBtns) {
           if (tabBtns[k]) {
@@ -5323,8 +5353,123 @@
         }
         window.layoutPalaceGallery = function () {
           layoutHits();
+          if (readOpen) layoutRead();
           updateKeepAwake();
         };
+        var readLayer = document.getElementById("palace-read");
+        var readStage = document.getElementById("palace-read-stage");
+        var readImg = document.getElementById("palace-read-img");
+        var readHits = document.getElementById("palace-read-hits");
+        var readSeq = document.getElementById("palace-read-seq");
+        var readOnce = document.getElementById("palace-read-once");
+        var readOpen = false;
+        var suppressReadHit = false;
+        function placeLayer(stageEl, layerEl) {
+          var sw = stageEl.clientWidth, sh = stageEl.clientHeight;
+          if (!sw || !sh) return null;
+          var scale = Math.min(sw / 2560, sh / 1440);
+          var w = 2560 * scale, h = 1440 * scale;
+          var left = (sw - w) / 2, top = (sh - h) / 2;
+          layerEl.style.left = left + "px";
+          layerEl.style.top = top + "px";
+          layerEl.style.width = w + "px";
+          layerEl.style.height = h + "px";
+          return {left: left, top: top, width: w, height: h};
+        }
+        function layoutRead() {
+          var box = placeLayer(readStage, readHits);
+          if (!box) return;
+          readSeq.style.left = (box.left + box.width * 0.28) + "px";
+          readSeq.style.top = (box.top + box.height * 0.36) + "px";
+          readSeq.style.width = (box.width * 0.44) + "px";
+          readSeq.style.height = (box.height * 0.28) + "px";
+        }
+        function paintHits(layer, row, onWord) {
+          layer.textContent = "";
+          (row.item.hits || []).forEach(function (hit) {
+            if (!hit || !hit.id || !hit.w || !hit.h) return;
+            var known = false;
+            for (var i = 0; i < row.words.length; i++) if (row.words[i].word[3] === hit.id) known = true;
+            if (!known) return;
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "palace-module-hit";
+            button.setAttribute("data-word-id", hit.id);
+            button.style.left = hit.x + "%";
+            button.style.top = hit.y + "%";
+            button.style.width = hit.w + "%";
+            button.style.height = hit.h + "%";
+            button.setAttribute("aria-label", "打开单词点读");
+            button.addEventListener("click", function (event) {
+              event.stopPropagation();
+              if (onWord.suppress()) return;
+              onWord.open(hit.id);
+            });
+            layer.appendChild(button);
+          });
+        }
+        /* Same chain as 主题目录 ▶ 顺序连读: official word order, 1.5s gap,
+           resume from the saved word, red/green blink on the word being read. */
+        function startGalleryRead() {
+          var row = current();
+          if (!row || !readOpen) return;
+          var ids = row.words.map(function (entry) { return entry.word[3]; });
+          var els = ids.map(function (id) {
+            return readHits.querySelector('.palace-module-hit[data-word-id="' + id + '"]');
+          });
+          var st = palaceState(row.topic);
+          var start = 0;
+          if (st.resume && st.last) {
+            for (var i = 0; i < ids.length; i++) if (ids[i] === st.last) { start = i; break; }
+            if (start >= ids.length - 1) start = 0;
+          }
+          savePalaceState(row.topic, {loop: false});
+          playChain(ids, els, PALACE_WORD_GAP_MS, {
+            start: start,
+            onStep: function (i) { notePalaceWord(row.topic, ids[i], (row.item.part || 1) - 1); },
+            onDone: function () { savePalaceState(row.topic, {resume: false}); }
+          });
+        }
+        wireToggle(readOnce, "▶ 顺序连读", startGalleryRead);
+        function renderRead() {
+          var row = current();
+          if (!row) return;
+          var topicName = row.topic._shortTitle || row.topic.group.name;
+          readImg.alt = topicName + " 记忆宫殿 " + row.item.id + " 点读";
+          var src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
+          if (readImg.dataset.src !== src) {
+            readImg.dataset.src = src;
+            readImg.src = src;
+          }
+          paintHits(readHits, row, {
+            suppress: function () { return suppressReadHit; },
+            open: function (id) { openGalleryWord(row, id); }
+          });
+          requestAnimationFrame(layoutRead);
+        }
+        function openRead() {
+          readOpen = true;
+          readLayer.hidden = false;
+          renderRead();
+          updateKeepAwake();
+        }
+        function closeRead() {
+          if (!readOpen && readLayer.hidden) return;
+          stopPlayback();
+          readOpen = false;
+          readLayer.hidden = true;
+          updateKeepAwake();
+        }
+        window.closePalaceRead = closeRead;
+        document.getElementById("palace-read-close").addEventListener("click", function (event) {
+          event.stopPropagation();
+          closeRead();
+        });
+        readSeq.addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (suppressReadHit) return;
+          readOnce.click();
+        });
         function renderWords(row) {
           sheetBody.textContent = "";
           var grid = document.createElement("div");
@@ -5370,26 +5515,9 @@
           }
           prevBtn.disabled = galleryIndex <= 0;
           nextBtn.disabled = galleryIndex >= rows.length - 1;
-          hits.textContent = "";
-          (row.item.hits || []).forEach(function (hit) {
-            if (!hit || !hit.id || !hit.w || !hit.h) return;
-            var known = false;
-            for (var i = 0; i < row.words.length; i++) if (row.words[i].word[3] === hit.id) known = true;
-            if (!known) return;
-            var button = document.createElement("button");
-            button.type = "button";
-            button.className = "palace-module-hit";
-            button.style.left = hit.x + "%";
-            button.style.top = hit.y + "%";
-            button.style.width = hit.w + "%";
-            button.style.height = hit.h + "%";
-            button.setAttribute("aria-label", "打开单词点读");
-            button.addEventListener("click", function (event) {
-              event.stopPropagation();
-              if (suppressHit) return;
-              openGalleryWord(row, hit.id);
-            });
-            hits.appendChild(button);
+          paintHits(hits, row, {
+            suppress: function () { return suppressHit; },
+            open: function (id) { openGalleryWord(row, id); }
           });
           renderWords(row);
           var ahead = rows[galleryIndex + 1];
@@ -5405,6 +5533,7 @@
           stopPlayback();
           galleryIndex = next;
           render();
+          if (readOpen) renderRead();
         }
         prevBtn.addEventListener("click", function () { step(-1); });
         nextBtn.addEventListener("click", function () { step(1); });
@@ -5429,8 +5558,13 @@
           if (!gesture || event.pointerId !== gesture.id) return;
           var dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
           var moved = gesture.moved;
+          var target = event.target;
           gesture = null;
-          if (!moved) return;
+          if (!moved) {
+            var tappedHit = target && target.closest && target.closest(".palace-module-hit");
+            if (!tappedHit) openRead();
+            return;
+          }
           suppressHit = true;
           setTimeout(function () { suppressHit = false; }, 350);
           if (Math.abs(dx) >= Math.abs(dy) && Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
@@ -5456,13 +5590,39 @@
           if (sheetFromPointer) { sheetFromPointer = false; event.preventDefault(); return; }
           setSheet(!sheetOpen);
         });
+        var readGesture = null;
+        readStage.addEventListener("pointerdown", function (event) {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          if (event.target.closest && event.target.closest(".palace-read-once,.palace-read-close")) return;
+          readGesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        });
+        readStage.addEventListener("pointermove", function (event) {
+          if (!readGesture || event.pointerId !== readGesture.id) return;
+          var dx = event.clientX - readGesture.x, dy = event.clientY - readGesture.y;
+          if (dx * dx + dy * dy > 100) {
+            readGesture.moved = true;
+            try { readStage.setPointerCapture(event.pointerId); } catch (e) {}
+          }
+        });
+        readStage.addEventListener("pointerup", function (event) {
+          if (!readGesture || event.pointerId !== readGesture.id) return;
+          var dx = event.clientX - readGesture.x;
+          var moved = readGesture.moved;
+          readGesture = null;
+          if (!moved) return;
+          suppressReadHit = true;
+          setTimeout(function () { suppressReadHit = false; }, 350);
+          if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+        });
+        readStage.addEventListener("pointercancel", function () { readGesture = null; });
         document.addEventListener("keydown", function (event) {
           if (viewPalace.hidden || pagerState || (palaceViewer && !palaceViewer.hidden)) return;
           if (event.target && event.target.closest && event.target.closest("input,textarea,select")) return;
+          if (event.key === "Escape" && readOpen) { event.preventDefault(); closeRead(); return; }
           if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
           else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
-          else if (event.key === "ArrowUp") { event.preventDefault(); setSheet(true); }
-          else if (event.key === "ArrowDown") { event.preventDefault(); setSheet(false); }
+          else if (!readOpen && event.key === "ArrowUp") { event.preventDefault(); setSheet(true); }
+          else if (!readOpen && event.key === "ArrowDown") { event.preventDefault(); setSheet(false); }
         });
         window.addEventListener("resize", layoutHits);
         window.addEventListener("orientationchange", function () { setTimeout(layoutHits, 60); });

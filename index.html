@@ -1451,8 +1451,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261212-palace-shared-148"></script>
-    <script src="assets/palace_gallery.js?v=20261212-palace-shared-148"></script>
+    <script src="assets/palace_scenes.js?v=20261212-palace-paging-149"></script>
+    <script src="assets/palace_gallery.js?v=20261212-palace-paging-149"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3186,7 +3186,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261212-palace-shared-148";
+      var PALACE_ASSET_REVISION = "20261212-palace-paging-149";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -3602,8 +3602,10 @@
           board.hidden = i !== pvSceneIndex;
           pvWrap.appendChild(board);
         });
-        pvPrev.disabled = pvSceneIndex === 0;
-        pvNext.disabled = pvSceneIndex >= scenes.length - 1;
+        if (pvGallery) {
+          pvPrev.disabled = !palaceGallery.canStep(-1);
+          pvNext.disabled = !palaceGallery.canStep(1);
+        }
         sortPalaceRoute(pvRoute, pvTopic());
         if (!pvGallery && scenes.length > 1) {
           scenes.forEach(function (scene, i) {
@@ -3748,7 +3750,7 @@
         return false;
       }
       function bindPalaceGestures(host) {
-        var mouseStart = null;
+        var mouseStart = null, wheelTime = 0, wheelDistance = 0, wheelTurned = false;
         function onImage(e) { return host !== palaceViewer || e.target === host || pvWrap.contains(e.target); }
         host.addEventListener("touchstart", function (e) {
           if (!onImage(e)) return;
@@ -3779,8 +3781,9 @@
           if (!onImage(e) || e.pointerType !== "mouse" || e.button !== 0) return;
           pvSuppressClick = false;
           mouseStart = {x: e.clientX, y: e.clientY};
+          e.target.setPointerCapture(e.pointerId);
         });
-        host.addEventListener("pointerleave", function () { mouseStart = null; });
+        host.addEventListener("pointercancel", function () { mouseStart = null; });
         host.addEventListener("pointerup", function (e) {
           if (!onImage(e) || e.pointerType !== "mouse" || !mouseStart) return;
           var d = pvLocalDelta(e.clientX - mouseStart.x, e.clientY - mouseStart.y);
@@ -3794,11 +3797,28 @@
           e.stopPropagation();
         }, true);
         host.addEventListener("wheel", function (e) {
-          if (!onImage(e) || (!e.ctrlKey && !e.metaKey)) return;
+          if (!onImage(e)) return;
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            pvScale *= e.deltaY < 0 ? 1.08 : 0.92;
+            pvClampZoom();
+            pvApplyZoom();
+            return;
+          }
+          var gallery = palaceViewer.hidden ? palaceGallery : pvGallery;
+          if (!gallery || pvScale > 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
           e.preventDefault();
-          pvScale *= e.deltaY < 0 ? 1.08 : 0.92;
-          pvClampZoom();
-          pvApplyZoom();
+          if (e.timeStamp - wheelTime > 180) {
+            wheelDistance = 0;
+            wheelTurned = false;
+          }
+          wheelTime = e.timeStamp;
+          // One image per trackpad gesture, including its momentum events.
+          wheelDistance += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientWidth : 1);
+          if (!wheelTurned && Math.abs(wheelDistance) > 36) {
+            wheelTurned = true;
+            gallery.step(wheelDistance > 0 ? 1 : -1);
+          }
         }, {passive: false});
         ["gesturestart", "gesturechange", "contextmenu"].forEach(function (name) {
           host.addEventListener(name, function (e) { if (onImage(e)) e.preventDefault(); }, {passive: false});
@@ -3946,7 +3966,7 @@
         palaceViewer.hidden = false;
         palaceViewer.classList.toggle("pv-gallery", !!gallery);
         pvPrev.hidden = pvNext.hidden = pvDirectory.hidden = !gallery;
-        pvHide.disabled = !!gallery && !gallery.scenes.every(function (scene) { return scene.bgImage; });
+        pvHide.disabled = !!gallery && !gallery.hasBackgrounds;
         if (gallery) gallery.moveSheet(pvStage);
         document.documentElement.classList.add("pv-open");
         applyPalaceHide(!pvHide.disabled && !!palaceState(pvTopic()).hide);
@@ -5381,7 +5401,7 @@
         });
         if (!topics.length) return;
 
-        var active = null, imageIndex = 0, inlineRoute = [];
+        var active = null, topicIndex = 0, imageIndex = 0, inlineRoute = [];
         var inlineSequence = addPalaceSequenceHit(document.createDocumentFragment());
         wireToggle(inlineSequence, "", function () { readPalaceRoute(inlineRoute, false, active.topic); });
         var directory = document.getElementById("palace-directory");
@@ -5451,8 +5471,8 @@
           imageIndex = index;
           if (palaceViewer.hidden) pvResetZoom();
           count.textContent = active.numbers[index] + " · " + (index + 1) + " / " + active.scenes.length;
-          prev.disabled = index === 0;
-          next.disabled = index === active.scenes.length - 1;
+          prev.disabled = !canStep(-1);
+          next.disabled = !canStep(1);
           inlineRoute = [];
           var board = buildPalaceBoard(active.scenes[index], index, function () {
             openPalaceViewer(imageIndex, active);
@@ -5463,11 +5483,31 @@
           inlinePalace.replaceChildren(board);
           layout();
         }
+        function canStep(delta) {
+          return delta < 0 ? imageIndex > 0 || topicIndex > 0 :
+            imageIndex < active.scenes.length - 1 || topicIndex < topics.length - 1;
+        }
+        function selectTopic(index) {
+          topicIndex = index;
+          active = topics[index];
+          title.textContent = active.topic._shortTitle || active.topic.group.name;
+          setSheet(false);
+          sheetBody.scrollTop = 0;
+          if (pvGallery) {
+            pvGallery = active;
+            pvHide.disabled = !active.hasBackgrounds;
+          }
+          applyPalaceHide(active.hasBackgrounds && !!palaceState(active.topic).hide);
+          renderWords(active.topic);
+        }
         function step(delta) {
-          if (!active || images.hidden) return;
-          var index = imageIndex + delta;
-          if (index < 0 || index >= active.scenes.length) return;
+          if (!active || images.hidden || !canStep(delta)) return;
           stopPlayback();
+          var index = imageIndex + delta;
+          if (index < 0 || index >= active.scenes.length) {
+            selectTopic(topicIndex + delta);
+            index = delta < 0 ? active.scenes.length - 1 : 0;
+          }
           selectScene(index);
           if (pvGallery) {
             pvSceneIndex = index;
@@ -5482,7 +5522,8 @@
           images.hidden = true;
           directory.hidden = false;
         }
-        topics.forEach(function (entry) {
+        topics.forEach(function (entry, index) {
+          entry.hasBackgrounds = entry.scenes.every(function (scene) { return scene.bgImage; });
           var button = document.createElement("button");
           button.type = "button";
           var name = document.createElement("span");
@@ -5492,13 +5533,9 @@
           button.appendChild(name);
           button.appendChild(meta);
           button.addEventListener("click", function () {
-            active = entry;
             directory.hidden = true;
             images.hidden = false;
-            title.textContent = name.textContent;
-            setSheet(false);
-            applyPalaceHide(entry.scenes.every(function (scene) { return scene.bgImage; }) && !!palaceState(entry.topic).hide);
-            renderWords(entry.topic);
+            selectTopic(index);
             selectScene(0);
           });
           Object.assign(entry, {step: step, setSheet: setSheet, showDirectory: showDirectory, moveSheet: moveSheet});
@@ -5534,7 +5571,7 @@
           e.preventDefault();
         });
         window.addEventListener("resize", layout);
-        palaceGallery = {step: step, setSheet: setSheet, layout: layout};
+        palaceGallery = {step: step, canStep: canStep, setSheet: setSheet, layout: layout};
         window.refreshPalaceGalleryVisits = refreshVisits;
         setSheet(false);
       })();

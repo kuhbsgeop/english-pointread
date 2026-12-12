@@ -54,7 +54,10 @@ def blank(board):
       for (let y = .24; y < .78; y += .07) {
         for (let x = .28; x < .74; x += .07) {
           const px = r.left + x * r.width, py = r.top + y * r.height;
-          if (document.elementFromPoint(px, py) === board) return [px, py];
+          const offsets = [-10, 0, 10];
+          if (offsets.every(dx => offsets.every(dy => document.elementFromPoint(px + dx, py + dy) === board))) {
+            return [px, py];
+          }
         }
       }
       return null;
@@ -116,6 +119,48 @@ def check_point_read(page, board):
     assert page.evaluate("pagerState") is None
 
 
+def check_catalog_paging(page, url, cdp=None):
+    page.goto(url, wait_until="domcontentloaded")
+    page.locator("#tab-palace").click()
+    page.locator("#palace-directory-list button").first.click()
+    count = page.locator("#palace-module-count")
+    inline = page.locator("#palace-board")
+    expect(count).to_contain_text("01 ·")
+    if cdp:
+        swipe(inline, cdp, -90, 0)
+    else:
+        page.keyboard.press("ArrowRight")
+    expect(count).to_contain_text("02 ·", timeout=2000)
+    if cdp:
+        swipe(inline, cdp, 90, 0)
+    else:
+        x, y = blank(inline)
+        page.mouse.move(x, y)
+        page.mouse.wheel(-80, 0)
+    expect(count).to_contain_text("01 ·", timeout=2000)
+    x, y = blank(inline)
+    (page.touchscreen.tap if cdp else page.mouse.click)(x, y)
+    expect(page.locator("#palace-viewer")).to_be_visible()
+    full = page.locator("#pv-board-wrap .palace:visible")
+    if cdp:
+        swipe(full, cdp, 0, -90)
+    else:
+        x, y = blank(full)
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x - 90, y, steps=7)
+        page.mouse.up()
+    expect(full).to_have_attribute("data-scene", "palace_02")
+    expect(page.locator("#palace-module-title")).to_contain_text("核心动词")
+    assert page.locator("#palace-sheet-body button").evaluate_all(
+        "words => words.length === TOPIC_RECORDS[1].group.words.length")
+    page.keyboard.press("ArrowLeft")
+    expect(full).to_have_attribute("data-scene", "palace_01")
+    page.locator("#pv-close").click()
+    expect(count).to_contain_text("01 ·")
+    expect(page.locator("#palace-prev")).to_be_disabled()
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -125,6 +170,7 @@ def main():
         browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=True)
         desktop = browser.new_page(viewport={"width": 1280, "height": 800})
         desktop.on("pageerror", lambda err: errors.append(str(err)))
+        check_catalog_paging(desktop, url)
         open_topic(desktop, url)
         inline = desktop.locator("#palace-board")
         expected = inline.locator(".palace-spot").evaluate_all("""spots => {
@@ -165,6 +211,7 @@ def main():
             page = context.new_page()
             page.on("pageerror", lambda err: errors.append(f"{name}: {err}"))
             cdp = context.new_cdp_session(page)
+            check_catalog_paging(page, url, cdp)
             open_topic(page, url)
             inline = page.locator("#palace-board")
             swipe(inline, cdp, -95, 0)
@@ -200,7 +247,7 @@ def main():
             assert page.evaluate("window.__orientation") == ["landscape", "portrait"]
             context.close()
     assert not errors, errors
-    print("PASS shared palace boards, in-place audio, both gesture modes, complete glossary, Android and WeChat orientation")
+    print("PASS cross-topic touch/trackpad/mouse/keyboard paging, shared palace boards, in-place audio, both gesture modes, complete glossary, Android and WeChat orientation")
 
 
 if __name__ == "__main__":

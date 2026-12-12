@@ -997,6 +997,7 @@
       .topic-palace-head{display:flex;align-items:center;justify-content:space-between;
         gap:8px;flex-wrap:wrap;padding:0 14px;}
       .topic-palace-head h3{margin:0;font-size:16px;letter-spacing:-.02em;}
+      .topic-palace-tools{column-gap:10px;flex-wrap:wrap;max-width:100%;justify-content:flex-end;}
       .topic-palace-hide{display:inline-flex;align-items:center;gap:6px;font-size:13px;
         color:var(--muted);cursor:pointer;min-height:36px;}
       .topic-palace-hide input{width:18px;height:18px;margin:0;accent-color:var(--accent);}
@@ -1238,13 +1239,29 @@
         background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
         box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
       .palace-sheet.open{height:min(52%,420px);}
-      .palace-dialogue-trigger{position:absolute;z-index:6;transform:translate(-45%,-55%);
+      .palace-dialogue-trigger{position:absolute;z-index:8;transform:translate(-45%,-55%);
         display:grid;place-items:center;width:26px;height:26px;border:0;padding:0;
         background:transparent;color:#244738;font-family:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;}
       .palace-dialogue-trigger span{display:grid;place-items:center;width:17px;height:15px;
         border:1px solid rgba(32,68,52,.3);border-radius:5px;background:rgba(250,252,248,.88);}
       .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
-      .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue{display:none;}
+      .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue,
+      .hide-cards .palace-dialogue-tray,.hide-cards .palace-dialogue-bulk{display:none;}
+      .palace-dialogue-bulk{position:absolute;z-index:11;bottom:6px;left:50%;transform:translateX(-50%);
+        display:flex;gap:4px;}
+      .palace-dialogue-bulk button{border:0;border-radius:7px;padding:5px 7px;
+        background:rgba(26,42,34,.86);color:#fff;font:inherit;font-size:11px;cursor:pointer;}
+      .palace-dialogue-bulk button:disabled{opacity:.6;cursor:default;}
+      .palace-dialogue-tray{position:absolute;z-index:10;inset:auto 6px 35px;max-height:72%;
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));
+        align-items:start;gap:6px;padding:5px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+        background:rgba(25,38,33,.32);border-radius:9px;}
+      .palace-dialogue-tray[hidden]{display:none;}
+      .palace-dialogue-tray .palace-dialogue{position:relative;inset:auto!important;width:100%;max-width:none;}
+      .palace-dialogue-word{display:none;}
+      .palace-dialogue-tray .palace-dialogue-word{display:block;color:#245c43;margin-bottom:2px;}
+      .palace-dialogue-reopen{min-height:34px;padding:3px 7px;text-align:left;border:0;border-radius:8px;
+        background:rgba(249,250,246,.88);color:#245c43;font:inherit;font-weight:700;cursor:pointer;}
       .palace-dialogue{position:absolute;z-index:7;box-sizing:border-box;width:clamp(174px,23%,238px);
         max-width:calc(100% - 12px);padding:5px 7px;border:1px solid rgba(255,255,255,.66);
         border-radius:10px;background:rgba(249,250,246,.96);color:#15241e;
@@ -1406,10 +1423,10 @@
             </div>
             <div class="topic-detail-tools">
               <div class="topic-detail-nav" role="group" aria-label="切换主题">
-                <button id="topic-detail-prev" class="topic-step" type="button" aria-label="上一主题" title="上一主题" disabled>
+                <button id="topic-detail-prev" data-topic-step="-1" class="topic-step" type="button" aria-label="上一主题" title="上一主题" disabled>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg>
                 </button>
-                <button id="topic-detail-next" class="topic-step" type="button" aria-label="下一主题" title="下一主题" disabled>
+                <button id="topic-detail-next" data-topic-step="1" class="topic-step" type="button" aria-label="下一主题" title="下一主题" disabled>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 5.5 6-5.5 6"/></svg>
                 </button>
               </div>
@@ -1423,8 +1440,20 @@
           </div>
           <div id="topic-detail-words" class="topic-words-grid" aria-label="本主题全部单词"></div>
           <section id="topic-palace" class="topic-palace" hidden aria-label="记忆宫殿看图点读">
-            <div class="topic-palace-head"><h3>记忆宫殿 · 看图点读</h3>
-              <label class="topic-palace-hide"><input type="checkbox" id="topic-palace-hide"> 隐藏词卡自测</label></div>
+            <div class="topic-palace-head">
+              <h3>记忆宫殿 · 看图点读</h3>
+              <div class="topic-detail-tools topic-palace-tools">
+                <div class="topic-detail-nav" role="group" aria-label="从记忆宫殿切换主题">
+                  <button id="topic-palace-prev" data-topic-step="-1" class="topic-step" type="button" aria-label="上一主题" title="上一主题" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg>
+                  </button>
+                  <button id="topic-palace-next" data-topic-step="1" class="topic-step" type="button" aria-label="下一主题" title="下一主题" disabled>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 5.5 6-5.5 6"/></svg>
+                  </button>
+                </div>
+                <label class="topic-palace-hide"><input type="checkbox" id="topic-palace-hide"> 隐藏词卡自测</label>
+              </div>
+            </div>
             <p class="topic-palace-purpose">每个物品用中文意思或谐音提示一个词。点词卡、红点或物品听发音；点开图片空白处全屏查看，右上角 × 关闭。顺序连读按词目录走，词与词之间停 1.5 秒。</p>
             <p id="topic-palace-resume" class="topic-palace-resume" hidden></p>
             <div class="topic-palace-actions">
@@ -1498,8 +1527,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261212-palace-history-150"></script>
-    <script src="assets/palace_gallery.js?v=20261212-palace-history-150"></script>
+    <script src="assets/palace_scenes.js?v=20261212-topic-palace-step-151"></script>
+    <script src="assets/palace_gallery.js?v=20261212-topic-palace-step-151"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3232,7 +3261,7 @@
         region.hidden=false;
       }
       /* ---- Memory palace scenes are shared by both study entries. ---- */
-      var PALACE_ASSET_REVISION = "20261212-palace-history-150";
+      var PALACE_ASSET_REVISION = "20261212-topic-palace-step-151";
       var PALACE_WORD_GAP_MS = 1500;
       var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
@@ -3483,55 +3512,114 @@
         return route;
       }
       function addPalaceDialoguePreview(board, scene, sceneIndex, topic, id) {
-        var panel = document.createElement("section");
-        panel.className = "palace-dialogue";
-        panel.id = id;
-        panel.hidden = true;
-        panel.addEventListener("click", function (e) { e.stopPropagation(); });
-        var controls = document.createElement("div");
-        controls.className = "palace-dialogue-controls";
-        var play = document.createElement("button");
-        play.type = "button";
-        play.textContent = "▶";
-        play.setAttribute("aria-label", "播放对话");
-        var close = document.createElement("button");
-        close.type = "button";
-        close.textContent = "⌃";
-        close.setAttribute("aria-label", "收起对话");
-        controls.append(play, close);
-        var text = document.createElement("div");
-        panel.append(controls, text);
-        board.appendChild(panel);
+        var entries = [];
+        var playbackToken = null, playingEntry = null, batch = false;
+        var tray = document.createElement("div");
+        tray.className = "palace-dialogue-tray";
+        tray.hidden = true;
+        tray.setAttribute("aria-label", "已展开的对话");
+        var bulk = document.createElement("div");
+        bulk.className = "palace-dialogue-bulk";
+        var openAll = document.createElement("button");
+        var closeAll = document.createElement("button");
+        openAll.type = closeAll.type = "button";
+        openAll.textContent = "全部展开";
+        closeAll.textContent = "全部收起";
+        bulk.append(openAll, closeAll);
+        board.append(tray, bulk);
 
-        var current = null, rows = [], playbackToken = null;
-        function position() {
-          if (!current || panel.hidden || !board.clientWidth) return;
+        function place(visible) {
           var w = board.clientWidth, h = board.clientHeight;
-          var below = current.below;
-          var anchor = current.spot.object || current.spot.card;
-          var center = below ? anchor.x : current.spot.x;
-          var desiredX = below ? Math.min(76, Math.max(24, center)) : center;
-          var x = Math.min(w - panel.offsetWidth - 6, Math.max(6, w * desiredX / 100 - panel.offsetWidth / 2));
-          var y = below ? h * (anchor.y + anchor.h / 2 + 2) / 100 :
-            Math.min(h * .06, h * current.spot.card.y / 100 - panel.offsetHeight - 5);
-          panel.style.left = x + "px";
-          panel.style.top = Math.max(4, Math.min(h - panel.offsetHeight - 4, y)) + "px";
+          if (!w || !h) return false;
+          function rectangle(left, top, width, height) {
+            return {left:left, top:top, right:left + width, bottom:top + height};
+          }
+          var occupied = [rectangle(bulk.offsetLeft, bulk.offsetTop, bulk.offsetWidth, bulk.offsetHeight)];
+          return visible.every(function (entry) {
+            var panel = entry.panel;
+            if (panel.parentNode !== board) board.appendChild(panel);
+            var pw = panel.offsetWidth, ph = panel.offsetHeight;
+            var card = entry.spot.card;
+            var left = card.x * w / 100, top = card.y * h / 100;
+            var cw = card.w * w / 100, ch = card.h * h / 100;
+            var centeredX = left + (cw - pw) / 2, centeredY = top + (ch - ph) / 2;
+            var above = [centeredX, top - ph - 6], below = [centeredX, top + ch + 6];
+            var candidates = [
+              entry.below ? below : above, entry.below ? above : below,
+              [left + cw + 7, centeredY], [left - pw - 7, centeredY]
+            ];
+            var blocked = occupied.concat(rectangle(left, top, cw, ch));
+            var fit = candidates.map(function (candidate) {
+              return rectangle(
+                Math.max(4, Math.min(w - pw - 4, candidate[0])),
+                Math.max(4, Math.min(h - ph - 4, candidate[1])), pw, ph);
+            }).find(function (rect) {
+              return rect.right <= w && rect.bottom <= h && !palaceOverlaps(rect, blocked);
+            });
+            if (!fit) return false;
+            occupied.push(fit);
+            panel.style.left = fit.left + "px";
+            panel.style.top = fit.top + "px";
+            return true;
+          });
         }
-        function collapse(returnFocus) {
-          if (!current) return;
-          if (playbackToken === playToken) stopPlayback();
-          playbackToken = null;
-          current.trigger.setAttribute("aria-expanded", "false");
-          if (returnFocus) current.trigger.focus({preventScroll:true});
-          current = null;
+        function layout() {
+          var visible = entries.filter(function (entry) { return !entry.panel.hidden; });
+          openAll.disabled = visible.length === entries.length;
+          closeAll.disabled = !visible.length;
+          if (batch || !place(visible)) {
+            entries.forEach(function (entry) {
+              if (entry.panel.parentNode !== tray) tray.appendChild(entry.panel);
+              if (entry.reopen.parentNode !== tray) tray.appendChild(entry.reopen);
+              entry.reopen.hidden = !batch || !entry.panel.hidden;
+            });
+            tray.hidden = !visible.length;
+          } else {
+            tray.hidden = true;
+          }
+        }
+        function setOpen(entry, open) {
+          entry.panel.hidden = !open;
+          entry.trigger.setAttribute("aria-expanded", String(open));
+          if (!open && playingEntry === entry && playbackToken === playToken) stopPlayback();
+        }
+        function setAll(open) {
+          batch = open;
+          entries.forEach(function (entry) { setOpen(entry, open); });
+          layout();
+          if (open) tray.scrollTop = 0;
+        }
+        openAll.addEventListener("click", function () { setAll(true); });
+        closeAll.addEventListener("click", function () { setAll(false); });
+        board._positionDialogue = layout;
+        board._collapseDialogue = function () { setAll(false); };
+
+        scene.hotspots.forEach(function (spot, index) {
+          var card = WORD_CARD_BY_ID[spot.id];
+          var partner = wordScenePartner(card);
+          if (!spot.card || !card || !card._dialogLines || !partner) return;
+          var lines = card._dialogLines.slice(0, 2).concat(partner._dialogLines.slice(0, 2));
+          var panel = document.createElement("section");
+          panel.className = "palace-dialogue";
+          panel.id = id + "-" + spot.id;
           panel.hidden = true;
-        }
-        function show(trigger, hotspot, lines, below) {
-          var wasOpen = current && current.trigger === trigger;
-          collapse(false);
-          if (wasOpen) return;
-          current = {trigger:trigger, spot:hotspot, lines:lines, below:below};
-          rows = lines.map(function (line, i) {
+          panel.setAttribute("aria-label", spot.word + " 对话");
+          var title = document.createElement("strong");
+          title.className = "palace-dialogue-word";
+          title.textContent = spot.word;
+          var controls = document.createElement("div");
+          controls.className = "palace-dialogue-controls";
+          var play = document.createElement("button");
+          play.type = "button";
+          play.textContent = "▶";
+          play.setAttribute("aria-label", "播放对话");
+          var close = document.createElement("button");
+          close.type = "button";
+          close.textContent = "⌃";
+          close.setAttribute("aria-label", "收起对话");
+          controls.append(play, close);
+          var text = document.createElement("div");
+          var rows = lines.map(function (line, i) {
             var row = document.createElement("div");
             row.className = "palace-dialogue-row";
             if (i === 2) row.classList.add("section-start");
@@ -3544,35 +3632,8 @@
             row.append(en, zh);
             return row;
           });
-          text.replaceChildren.apply(text, rows);
-          panel.setAttribute("aria-label", hotspot.word + " 对话");
-          trigger.setAttribute("aria-expanded", "true");
-          panel.hidden = false;
-          position();
-        }
-        play.addEventListener("click", function () {
-          if (!current) return;
-          if (playbackToken === playToken) { stopPlayback(); playbackToken = null; return; }
-          notePalaceWord(topic, current.spot.id, sceneIndex);
-          playChain(current.lines.map(function (line) { return line[2]; }), rows, 650, {
-            onDone: function () { playbackToken = null; }
-          });
-          playbackToken = playToken;
-        });
-        close.addEventListener("click", function () { collapse(true); });
-        board.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && current) {
-            e.stopPropagation();
-            collapse(true);
-          }
-        });
-        board._positionDialogue = position;
-        board._collapseDialogue = collapse;
-        scene.hotspots.forEach(function (hotspot, index) {
-          var card = WORD_CARD_BY_ID[hotspot.id];
-          var partner = wordScenePartner(card);
-          if (!hotspot.card || !card || !card._dialogLines || !partner) return;
-          var lines = card._dialogLines.slice(0, 2).concat(partner._dialogLines.slice(0, 2));
+          text.append.apply(text, rows);
+          panel.append(controls, title, text);
           var trigger = document.createElement("button");
           trigger.type = "button";
           trigger.className = "palace-dialogue-trigger";
@@ -3580,17 +3641,57 @@
           icon.textContent = "…";
           icon.setAttribute("aria-hidden", "true");
           trigger.appendChild(icon);
-          trigger.setAttribute("aria-label", hotspot.word + " 的对话");
-          trigger.setAttribute("aria-controls", id);
+          trigger.setAttribute("aria-label", spot.word + " 的对话");
+          trigger.setAttribute("aria-controls", panel.id);
           trigger.setAttribute("aria-expanded", "false");
-          trigger.style.left = (hotspot.card.x + hotspot.card.w) + "%";
-          trigger.style.top = hotspot.card.y + "%";
+          trigger.style.left = (spot.card.x + spot.card.w) + "%";
+          trigger.style.top = spot.card.y + "%";
+          var reopen = document.createElement("button");
+          reopen.type = "button";
+          reopen.className = "palace-dialogue-reopen";
+          reopen.textContent = spot.word + " ＋";
+          reopen.setAttribute("aria-label", "展开 " + spot.word + " 对话");
+          reopen.hidden = true;
+          var entry = {spot:spot, trigger:trigger, panel:panel, reopen:reopen, below:index % 2 === 1};
+          entries.push(entry);
+          reopen.addEventListener("click", function () {
+            setOpen(entry, true);
+            layout();
+            play.focus({preventScroll:true});
+          });
           trigger.addEventListener("click", function (e) {
             e.stopPropagation();
-            show(trigger, hotspot, lines, index % 2 === 1);
+            setOpen(entry, panel.hidden);
+            if (entries.every(function (item) { return item.panel.hidden; })) batch = false;
+            layout();
+            if (!tray.hidden && !panel.hidden) tray.scrollTop = panel.offsetTop - 4;
           });
-          board.appendChild(trigger);
+          function collapse() {
+            setOpen(entry, false);
+            if (entries.every(function (item) { return item.panel.hidden; })) batch = false;
+            layout();
+            if (tray.hidden) trigger.focus({preventScroll:true});
+            else closeAll.focus({preventScroll:true});
+          }
+          close.addEventListener("click", collapse);
+          panel.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+              e.stopPropagation();
+              collapse();
+            }
+          });
+          play.addEventListener("click", function () {
+            if (playingEntry === entry && playbackToken === playToken) { stopPlayback(); return; }
+            notePalaceWord(topic, spot.id, sceneIndex);
+            playChain(lines.map(function (line) { return line[2]; }), rows, 650, {
+              onDone: function () { playingEntry = null; }
+            });
+            playingEntry = entry;
+            playbackToken = playToken;
+          });
+          board.append(panel, trigger);
         });
+        layout();
       }
       function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic, previewId) {
         var board = document.createElement("div");
@@ -3621,7 +3722,7 @@
           var tap = board._tap;
           board._tap = null;
           if (!tap || e.pointerId !== tap.id) return;
-          if (e.target && e.target.closest && e.target.closest("button,.palace-dialogue")) return;
+          if (e.target && e.target.closest && e.target.closest("button,.palace-dialogue,.palace-dialogue-tray")) return;
           var dx = e.clientX - tap.x, dy = e.clientY - tap.y;
           if (dx * dx + dy * dy > 100) return;
           e.stopPropagation();
@@ -3976,7 +4077,7 @@
         var mouseStart = null, wheelTime = 0, wheelDistance = 0, wheelTurned = false;
         function onImage(e) {
           return (host !== palaceViewer || e.target === host || pvWrap.contains(e.target)) &&
-            !(e.target.closest && e.target.closest(".palace-dialogue"));
+            !(e.target.closest && e.target.closest(".palace-dialogue,.palace-dialogue-tray,.palace-dialogue-bulk"));
         }
         host.addEventListener("touchstart", function (e) {
           if (!onImage(e)) return;
@@ -4310,20 +4411,19 @@
         if (index < 0) return null;
         return TOPIC_RECORDS[index + delta] || null;
       }
+      var topicStepButtons = topicDetail.querySelectorAll("[data-topic-step]");
       function syncTopicStepButtons() {
-        var prevBtn = document.getElementById("topic-detail-prev");
-        var nextBtn = document.getElementById("topic-detail-next");
-        var prevTopic = topicStepTarget(-1);
-        var nextTopic = topicStepTarget(1);
-        function label(topic, idle, edge) {
-          return topic ? idle + "：" + (topic._shortTitle || topic.group.name) : edge;
-        }
-        prevBtn.disabled = !prevTopic;
-        nextBtn.disabled = !nextTopic;
-        prevBtn.title = label(prevTopic, "上一主题", "已是第一个主题");
-        nextBtn.title = label(nextTopic, "下一主题", "已是最后一个主题");
-        prevBtn.setAttribute("aria-label", prevBtn.title);
-        nextBtn.setAttribute("aria-label", nextBtn.title);
+        var previous = topicStepTarget(-1);
+        var next = topicStepTarget(1);
+        topicStepButtons.forEach(function (button) {
+          var back = button.dataset.topicStep === "-1";
+          var target = back ? previous : next;
+          var label = back ? "上一主题" : "下一主题";
+          button.disabled = !target;
+          button.title = target ? label + "：" + (target._shortTitle || target.group.name) :
+            (back ? "已是第一个主题" : "已是最后一个主题");
+          button.setAttribute("aria-label", button.title);
+        });
       }
       function markActiveDirectoryTopic(topic) {
         var links = topicDirectoryList.querySelectorAll(".topic-link.active");
@@ -4366,11 +4466,10 @@
         openTopicCollection(target);
         return true;
       }
-      document.getElementById("topic-detail-prev").addEventListener("click", function () {
-        stepTopicCollection(-1);
-      });
-      document.getElementById("topic-detail-next").addEventListener("click", function () {
-        stepTopicCollection(1);
+      topicStepButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          stepTopicCollection(Number(button.dataset.topicStep));
+        });
       });
       function closeTopicCollection() {
         stopPlayback();

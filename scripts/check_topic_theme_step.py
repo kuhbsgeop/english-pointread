@@ -95,7 +95,7 @@ def main():
             page.on("pageerror", lambda err: errors.append(str(err)))
             page.route("**/*.{jpg,jpeg,png,webp,gif,mp3,wav}", lambda route: route.abort())
             page.add_init_script("localStorage.setItem('english_ielts_color_mode_v1','dark');")
-            page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="domcontentloaded")
+            page.goto(os.environ.get("TOPIC_STEP_TEST_URL", f"http://127.0.0.1:{server.server_port}/"), wait_until="domcontentloaded")
             page.locator("#tab-words").click()
             links = page.locator("#topic-directory-list .topic-link")
             count = links.count()
@@ -109,6 +109,34 @@ def main():
             first_title = page.locator("#topic-detail-title").inner_text()
             page.evaluate("() => document.getElementById('topic-detail-prev').click()")
             assert page.locator("#topic-detail-title").inner_text() == first_title
+
+            # The same topic arrows work from the palace heading, including on a narrow phone.
+            for width in (320, 390, 1280):
+                page.set_viewport_size({"width": width, "height": 844})
+                assert page.locator("#topic-palace-prev").is_disabled()
+                assert page.locator("#topic-palace-next").is_enabled()
+                assert page.locator("#topic-palace-next").get_attribute("aria-label") == (
+                    page.locator("#topic-detail-next").get_attribute("aria-label"))
+                assert page.locator("#topic-palace-next").evaluate("""button => {
+                    const rect = button.getBoundingClientRect();
+                    return rect.width >= 44 && rect.height >= 44 && rect.left >= 0 && rect.right <= innerWidth;
+                }""")
+                page.locator("#topic-palace-next").click()
+                assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == 1
+                assert page.locator("#topic-directory").is_hidden()
+                assert page.locator("#pager").is_hidden()
+                assert page.locator("#palace-viewer").is_hidden()
+                assert page.locator("#topic-detail-title").inner_text() != first_title
+                page.locator("#topic-palace-prev").click()
+                assert page.locator("#topic-detail-title").inner_text() == first_title
+            page.evaluate("() => openTopicCollection(TOPIC_RECORDS[41])")
+            page.locator("#topic-palace-next").click()
+            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == 42
+            assert page.locator("#topic-palace").is_hidden()
+            page.locator("#topic-detail-prev").click()
+            assert page.locator("#topic-palace").is_visible()
+            page.evaluate("() => openTopicCollection(TOPIC_RECORDS[0])")
+            page.set_viewport_size({"width": 390, "height": 844})
 
             # Real tap moves to the next theme and keeps the catalog page.
             page.locator("#topic-detail-next").click()
@@ -235,7 +263,7 @@ def main():
                     const i = TOPIC_RECORDS.indexOf(t);
                     const shown = [...document.querySelectorAll('#topic-detail-words .t-word')].map(el => el.textContent);
                     const seen = t.group.words.filter(w => visitedWords[w[3]]).length;
-                    const palaceData = window.PALACE_SCENES && PALACE_SCENES[t.group.name];
+                    const palaceData = palaceDataFor(t);
                     return {
                         i,
                         title: document.getElementById('topic-detail-title').textContent,

@@ -26,32 +26,33 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 
 def check_frame(page, board, full=False):
-    preview = board.locator(".palace-dialogue")
+    visible = board.locator(".palace-dialogue:visible")
     triggers = board.locator(".palace-dialogue-trigger")
     expect(triggers).to_have_count(14)
-    expect(preview).to_be_hidden()
-    geometry = {}
-    for word in ("we", "this"):
+    expect(visible).to_have_count(0)
+    for word in ("I", "we", "this"):
         trigger = board.get_by_role("button", name=f"{word} 的对话", exact=True)
         trigger.click()
-        expect(preview).to_be_visible()
-        expect(preview.locator(".palace-dialogue-row")).to_have_count(4)
-        expect(preview.get_by_role("button")).to_have_count(2)
-        assert preview.evaluate("""panel => {
-          const bounds = panel.closest('.palace');
-          return panel.offsetLeft >= 0 && panel.offsetTop >= 0 &&
-            panel.offsetLeft + panel.offsetWidth <= bounds.clientWidth &&
-            panel.offsetTop + panel.offsetHeight <= bounds.clientHeight &&
+        panel = board.get_by_role("region", name=f"{word} 对话", exact=True)
+        expect(panel).to_be_visible()
+        expect(panel.locator(".palace-dialogue-row")).to_have_count(4)
+        assert panel.evaluate("""panel => {
+          const board = panel.closest('.palace');
+          const trigger = board.querySelector('[aria-controls="' + panel.id + '"]');
+          const dx = Math.max(0, panel.offsetLeft - trigger.offsetLeft,
+                              trigger.offsetLeft - panel.offsetLeft - panel.offsetWidth);
+          const dy = Math.max(0, panel.offsetTop - trigger.offsetTop,
+                              trigger.offsetTop - panel.offsetTop - panel.offsetHeight);
+          return Math.hypot(dx, dy) < 63 && panel.parentElement === board &&
             +getComputedStyle(panel.querySelector('.palace-dialogue-zh')).opacity < .7 &&
             getComputedStyle(panel).backdropFilter.includes('blur');
-        }""")
-        geometry[word] = preview.evaluate("el => el.offsetTop / el.closest('.palace').clientHeight")
+        }"""), word
         if word == "we":
             page.evaluate("""() => {
               window.__heard = [];
               playOne = (id, done) => { window.__heard.push(id); setTimeout(done, 10); };
             }""")
-            preview.get_by_role("button", name="播放对话").click()
+            panel.get_by_role("button", name="播放对话").click()
             page.wait_for_function("window.__heard.length === 4")
             assert page.evaluate("""() => {
                 const card = WORD_CARD_BY_ID.w_we;
@@ -61,9 +62,20 @@ def check_frame(page, board, full=False):
             expect(page.locator("#pager")).to_be_hidden()
             if full:
                 expect(page.locator("#palace-viewer")).to_be_visible()
-    assert geometry["we"] > geometry["this"]
-    preview.get_by_role("button", name="收起对话").click()
-    expect(preview).to_be_hidden()
+        panel.get_by_role("button", name="收起对话").click()
+        expect(panel).to_be_hidden()
+
+    board.get_by_role("button", name="全部展开").click()
+    expect(visible).to_have_count(14)
+    tray = board.locator(".palace-dialogue-tray")
+    assert tray.evaluate("el => el.scrollHeight > el.clientHeight")
+    tray.get_by_role("region", name="I 对话", exact=True).get_by_role("button", name="收起对话").click()
+    expect(visible).to_have_count(13)
+    expect(board.get_by_role("button", name="I 的对话", exact=True)).to_have_attribute("aria-expanded", "false")
+    tray.get_by_role("button", name="展开 I 对话", exact=True).click()
+    expect(visible).to_have_count(14)
+    board.get_by_role("button", name="全部收起").click()
+    expect(visible).to_have_count(0)
 
 
 def main():
@@ -102,7 +114,7 @@ def main():
         expect(phone.locator("#palace-viewer")).to_be_visible()
         check_frame(phone, phone.locator("#pv-board-wrap .palace:visible"), full=True)
         phone.locator("#pv-close").click()
-        expect(inline.locator(".palace-dialogue")).to_be_hidden()
+        expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
     print("PASS isolated Episode 01, compact frosted overlay, both placements, mobile/fullscreen, four recorded clips without navigation")
 

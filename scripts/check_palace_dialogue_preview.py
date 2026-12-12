@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the isolated Episode 01 dialogue preview, including local playback."""
+"""Check the palace dialogue catalogue, controls, and in-place playback."""
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -102,11 +102,56 @@ def main():
             inline.get_by_role("button", name="we 的对话", exact=True).click()
             desktop.screenshot(path=shots)
         desktop.locator("#palace-next").click()
-        expect(inline.locator(".palace-dialogue-trigger")).to_have_count(0)
+        expect(inline.locator(".palace-dialogue-trigger")).not_to_have_count(0)
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
         desktop.locator("#palace-directory-list button").first.click()
-        expect(inline.locator(".palace-dialogue-trigger")).to_have_count(0)
+        expect(inline.locator(".palace-dialogue-trigger")).to_have_count(14)
+        coverage = desktop.evaluate("""() => {
+          const catalogue = Array.from(palaceCatalog.values());
+          const counts = catalogue.flatMap(entry => entry.scenes.map(scene => ({
+            id: scene.id, spots: scene.hotspots.length
+          })));
+          let buttons = 0;
+          for (const scene of counts) {
+            const board = document.getElementById('palace-board');
+            if (board.dataset.scene !== scene.id ||
+                board.querySelectorAll('.palace-dialogue-trigger').length !== scene.spots ||
+                board.querySelector('.palace-dialogue .palace-dialogue-row')) {
+              throw new Error('Gallery mismatch: ' + scene.id);
+            }
+            buttons += scene.spots;
+            document.getElementById('palace-next').click();
+          }
+          if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
+          return {images: counts.length, buttons};
+        }""")
+        assert coverage == {"images": 49, "buttons": 795}, coverage
+        desktop.locator("#tab-words").click()
+        assert desktop.evaluate("""() => {
+          const ids = new Set();
+          for (const entry of palaceCatalog.values()) {
+            openTopicCollection(entry.topic);
+            const boards = document.querySelectorAll('#topic-palace-scenes .palace');
+            if (boards.length !== entry.scenes.length) return false;
+            for (let i = 0; i < boards.length; i++) {
+              const triggers = boards[i].querySelectorAll('.palace-dialogue-trigger');
+              if (triggers.length !== entry.scenes[i].hotspots.length) return false;
+              for (const trigger of triggers) {
+                const id = trigger.getAttribute('aria-controls');
+                if (ids.has(id) || !boards[i].querySelector('#' + CSS.escape(id))) return false;
+                ids.add(id);
+              }
+            }
+            ids.clear();
+          }
+          return true;
+        }""")
+        last = desktop.locator("#topic-palace-scenes .palace")
+        last.locator(".palace-dialogue-trigger").first.click()
+        panel = last.locator(".palace-dialogue:visible")
+        expect(panel.locator(".palace-dialogue-row")).to_have_count(4)
+        expect(desktop.locator("#palace-viewer")).to_be_hidden()
         desktop.close()
 
         context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
@@ -124,7 +169,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS isolated Episode 01, compact frosted overlay, both placements, mobile/fullscreen, four recorded clips without navigation")
+    print("PASS 49 scenes / 795 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

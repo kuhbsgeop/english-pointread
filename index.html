@@ -1528,8 +1528,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261212-topic-palace-step-151"></script>
-    <script src="assets/palace_gallery.js?v=20261212-topic-palace-step-151"></script>
+    <script src="assets/palace_scenes.js?v=20261213-palace-dialogues-152"></script>
+    <script src="assets/palace_gallery.js?v=20261213-palace-dialogues-152"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3262,7 +3262,7 @@
         region.hidden=false;
       }
       /* ---- Memory palace scenes are shared by both study entries. ---- */
-      var PALACE_ASSET_REVISION = "20261212-topic-palace-step-151";
+      var PALACE_ASSET_REVISION = "20261213-palace-dialogues-152";
       var PALACE_WORD_GAP_MS = 1500;
       var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
@@ -3381,9 +3381,9 @@
         palaceViewer.classList.toggle("hide-cards", on);
         topicPalaceHide.checked = on;
         pvHide.checked = on;
-        if (on && PALACE_DIALOGUE_PREVIEW) {
+        if (on) {
           document.querySelectorAll(".palace").forEach(function (board) {
-            if (board._collapseDialogue) board._collapseDialogue(false);
+            if (board._collapseDialogue) board._collapseDialogue();
           });
         }
         var imgs = document.querySelectorAll(".palace-bg");
@@ -3402,7 +3402,10 @@
       function sizePalaces() {
         if (topicPalace.hidden) return;
         var boards = topicPalaceScenes.querySelectorAll(".palace");
-        for (var i = 0; i < boards.length; i++) sizePalaceBoard(boards[i], boards[i].clientWidth);
+        for (var i = 0; i < boards.length; i++) {
+          sizePalaceBoard(boards[i], boards[i].clientWidth);
+          if (boards[i]._positionDialogue) boards[i]._positionDialogue();
+        }
       }
       /* Keep every card fully inside its picture: flip below the dot when the
          card would cross the top edge, nudge inward at the left/right edges. */
@@ -3512,7 +3515,7 @@
         });
         return route;
       }
-      function addPalaceDialoguePreview(board, scene, sceneIndex, topic, id) {
+      function addPalaceDialogueControls(board, scene, sceneIndex, topic, id) {
         var entries = [];
         var playbackToken = null, playingEntry = null, batch = false;
         var tray = document.createElement("div");
@@ -3592,6 +3595,7 @@
           }
         }
         function setOpen(entry, open) {
+          if (open) entry.prepare();
           entry.panel.hidden = !open;
           entry.trigger.setAttribute("aria-expanded", String(open));
           if (!open && playingEntry === entry && playbackToken === playToken) stopPlayback();
@@ -3609,44 +3613,12 @@
 
         scene.hotspots.forEach(function (spot, index) {
           var card = WORD_CARD_BY_ID[spot.id];
-          var partner = wordScenePartner(card);
-          if (!spot.card || !card || !card._dialogLines || !partner) return;
-          var lines = card._dialogLines.slice(0, 2).concat(partner._dialogLines.slice(0, 2));
+          if (!spot.card || !card || !card._dialogLines || card._dialogLines.length < 2) return;
           var panel = document.createElement("section");
           panel.className = "palace-dialogue";
           panel.id = id + "-" + spot.id;
           panel.hidden = true;
           panel.setAttribute("aria-label", spot.word + " 对话");
-          var title = document.createElement("strong");
-          title.className = "palace-dialogue-word";
-          title.textContent = spot.word;
-          var controls = document.createElement("div");
-          controls.className = "palace-dialogue-controls";
-          var play = document.createElement("button");
-          play.type = "button";
-          play.textContent = "▶";
-          play.setAttribute("aria-label", "播放对话");
-          var close = document.createElement("button");
-          close.type = "button";
-          close.textContent = "⌃";
-          close.setAttribute("aria-label", "收起对话");
-          controls.append(play, close);
-          var text = document.createElement("div");
-          var rows = lines.map(function (line, i) {
-            var row = document.createElement("div");
-            row.className = "palace-dialogue-row";
-            if (i === 2) row.classList.add("section-start");
-            var en = document.createElement("span");
-            en.className = "palace-dialogue-en";
-            en.textContent = line[0];
-            var zh = document.createElement("span");
-            zh.className = "palace-dialogue-zh";
-            zh.textContent = line[1];
-            row.append(en, zh);
-            return row;
-          });
-          text.append.apply(text, rows);
-          panel.append(controls, title, text);
           var trigger = document.createElement("button");
           trigger.type = "button";
           trigger.className = "palace-dialogue-trigger";
@@ -3670,7 +3642,7 @@
           reopen.addEventListener("click", function () {
             setOpen(entry, true);
             layout();
-            play.focus({preventScroll:true});
+            panel.querySelector("button").focus({preventScroll:true});
           });
           trigger.addEventListener("click", function (e) {
             e.stopPropagation();
@@ -3686,27 +3658,68 @@
             if (tray.hidden) trigger.focus({preventScroll:true});
             else closeAll.focus({preventScroll:true});
           }
-          close.addEventListener("click", collapse);
-          panel.addEventListener("keydown", function (e) {
-            if (e.key === "Escape") {
-              e.stopPropagation();
-              collapse();
-            }
-          });
-          play.addEventListener("click", function () {
-            if (playingEntry === entry && playbackToken === playToken) { stopPlayback(); return; }
-            notePalaceWord(topic, spot.id, sceneIndex);
-            playChain(lines.map(function (line) { return line[2]; }), rows, 650, {
-              onDone: function () { playingEntry = null; }
+          entry.prepare = function () {
+            if (panel.childElementCount) return;
+            var partner = wordScenePartner(card);
+            var lines = card._dialogLines.slice(0, 2);
+            if (partner) lines = lines.concat(partner._dialogLines.slice(0, 2));
+            var title = document.createElement("strong");
+            title.className = "palace-dialogue-word";
+            title.textContent = spot.word;
+            var controls = document.createElement("div");
+            controls.className = "palace-dialogue-controls";
+            var play = document.createElement("button");
+            play.type = "button";
+            play.textContent = "▶";
+            play.setAttribute("aria-label", "播放对话");
+            var close = document.createElement("button");
+            close.type = "button";
+            close.textContent = "⌃";
+            close.setAttribute("aria-label", "收起对话");
+            controls.append(play, close);
+            var text = document.createElement("div");
+            var rows = lines.map(function (line, i) {
+              var row = document.createElement("div");
+              row.className = "palace-dialogue-row";
+              if (i === 2) row.classList.add("section-start");
+              var en = document.createElement("span");
+              en.className = "palace-dialogue-en";
+              en.textContent = line[0];
+              var zh = document.createElement("span");
+              zh.className = "palace-dialogue-zh";
+              zh.textContent = line[1];
+              row.append(en, zh);
+              return row;
             });
-            playingEntry = entry;
-            playbackToken = playToken;
-          });
+            text.append.apply(text, rows);
+            panel.append(controls, title, text);
+            close.addEventListener("click", collapse);
+            panel.addEventListener("keydown", function (e) {
+              if (e.key === "Escape") {
+                e.stopPropagation();
+                collapse();
+              }
+            });
+            play.addEventListener("click", function () {
+              if (playingEntry === entry && playbackToken === playToken) { stopPlayback(); return; }
+              notePalaceWord(topic, spot.id, sceneIndex);
+              playChain(lines.map(function (line) { return line[2]; }), rows, 650, {
+                onDone: function () { playingEntry = null; }
+              });
+              playingEntry = entry;
+              playbackToken = playToken;
+            });
+          };
           board.append(panel, trigger);
         });
+        if (!entries.length) {
+          tray.remove();
+          bulk.remove();
+          return;
+        }
         layout();
       }
-      function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic, previewId) {
+      function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic, surface) {
         var board = document.createElement("div");
         board.className = "palace";
         board.setAttribute("data-scene", scene.id);
@@ -3791,9 +3804,7 @@
           board.appendChild(spot);
           route.push({id: h.id, el: spot, scene: sceneIndex});
         });
-        if (PALACE_DIALOGUE_PREVIEW && previewId && scene.id === "palace_01") {
-          addPalaceDialoguePreview(board, scene, sceneIndex, topic, previewId);
-        }
+        addPalaceDialogueControls(board, scene, sceneIndex, topic, "palace-dialogue-" + surface + "-" + sceneIndex);
         return board;
       }
       function renderTopicPalace(topic) {
@@ -3817,7 +3828,10 @@
           caption.appendChild(no); caption.appendChild(where);
           var scroller = document.createElement("div");
           scroller.className = "palace-scroll";
-          var board = buildPalaceBoard(scene, sceneIndex, function () { openPalaceViewer(sceneIndex); }, palaceSpots, topic);
+          var board = buildPalaceBoard(scene, sceneIndex, function () {
+            if (board._collapseDialogue) board._collapseDialogue();
+            openPalaceViewer(sceneIndex);
+          }, palaceSpots, topic, "topic");
           scroller.appendChild(board);
           figure.appendChild(caption);
           figure.appendChild(scroller);
@@ -3925,7 +3939,7 @@
         var scenes = data.scenes;
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
         scenes.forEach(function (scene, i) {
-          var board = buildPalaceBoard(scene, i, stopPlayback, pvRoute, pvTopic(), pvGallery && "palace-dialogue-full");
+          var board = buildPalaceBoard(scene, i, stopPlayback, pvRoute, pvTopic(), "viewer");
           addPalaceSequenceHit(board, function (e) {
             e.stopPropagation();
             document.getElementById("pv-once").click();
@@ -5867,9 +5881,9 @@
           next.disabled = !canStep(1);
           inlineRoute = [];
           var board = buildPalaceBoard(active.scenes[index], index, function () {
-            if (board._collapseDialogue) board._collapseDialogue(false);
+            if (board._collapseDialogue) board._collapseDialogue();
             openPalaceViewer(imageIndex, active);
-          }, inlineRoute, active.topic, "palace-dialogue-inline");
+          }, inlineRoute, active.topic, "gallery");
           board.id = "palace-board";
           sortPalaceRoute(inlineRoute, active.topic);
           board.appendChild(inlineSequence);

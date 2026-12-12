@@ -1238,6 +1238,33 @@
         background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
         box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
       .palace-sheet.open{height:min(52%,420px);}
+      .palace-dialogue-trigger{position:absolute;z-index:6;transform:translate(-45%,-55%);
+        display:grid;place-items:center;width:26px;height:26px;border:0;padding:0;
+        background:transparent;color:#244738;font-family:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;}
+      .palace-dialogue-trigger span{display:grid;place-items:center;width:17px;height:15px;
+        border:1px solid rgba(32,68,52,.3);border-radius:5px;background:rgba(250,252,248,.88);}
+      .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
+      .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue{display:none;}
+      .palace-dialogue{position:absolute;z-index:7;box-sizing:border-box;width:clamp(174px,23%,238px);
+        max-width:calc(100% - 12px);padding:5px 7px;border:1px solid rgba(255,255,255,.66);
+        border-radius:10px;background:rgba(249,250,246,.96);color:#15241e;
+        box-shadow:0 3px 14px rgba(10,20,17,.25);font-size:clamp(10px,calc(var(--pw) * .013),14px);
+        line-height:1.13;user-select:none;}
+      @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+        .palace-dialogue{background:rgba(249,250,246,.76);
+          -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);}
+      }
+      .palace-dialogue-controls{float:right;display:flex;gap:3px;margin:0 0 2px 4px;}
+      .palace-dialogue-controls button{display:grid;place-items:center;width:21px;height:21px;
+        padding:0;border:0;border-radius:6px;background:rgba(24,80,59,.1);color:#164b36;
+        font:inherit;font-weight:750;cursor:pointer;}
+      .palace-dialogue-controls button:first-child{font-size:.84em;}
+      .palace-dialogue-row{padding:2px 0;transition:background .15s;}
+      .palace-dialogue-row.section-start{border-top:1px solid rgba(21,36,30,.14);}
+      .palace-dialogue-row.playing{background:rgba(37,144,93,.22);}
+      .palace-dialogue-en{display:block;font-weight:750;}
+      .palace-dialogue-zh{display:block;color:#28382f;opacity:.57;font-size:.87em;}
+      .palace-dialogue[hidden]{display:none;}
       .palace-sheet-handle{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
         gap:2px;height:48px;width:100%;border:0;background:transparent;color:var(--ink);cursor:pointer;touch-action:none;
         font:inherit;font-size:13px;font-weight:700;}
@@ -3207,6 +3234,7 @@
       /* ---- Memory palace scenes are shared by both study entries. ---- */
       var PALACE_ASSET_REVISION = "20261212-palace-history-150";
       var PALACE_WORD_GAP_MS = 1500;
+      var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
       var topicPalaceHide = document.getElementById("topic-palace-hide");
@@ -3323,6 +3351,11 @@
         palaceViewer.classList.toggle("hide-cards", on);
         topicPalaceHide.checked = on;
         pvHide.checked = on;
+        if (on && PALACE_DIALOGUE_PREVIEW) {
+          document.querySelectorAll(".palace").forEach(function (board) {
+            if (board._collapseDialogue) board._collapseDialogue(false);
+          });
+        }
         var imgs = document.querySelectorAll(".palace-bg");
         for (var i = 0; i < imgs.length; i++) {
           var review = imgs[i].getAttribute("data-review");
@@ -3449,7 +3482,117 @@
         });
         return route;
       }
-      function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic) {
+      function addPalaceDialoguePreview(board, scene, sceneIndex, topic, id) {
+        var panel = document.createElement("section");
+        panel.className = "palace-dialogue";
+        panel.id = id;
+        panel.hidden = true;
+        panel.addEventListener("click", function (e) { e.stopPropagation(); });
+        var controls = document.createElement("div");
+        controls.className = "palace-dialogue-controls";
+        var play = document.createElement("button");
+        play.type = "button";
+        play.textContent = "▶";
+        play.setAttribute("aria-label", "播放对话");
+        var close = document.createElement("button");
+        close.type = "button";
+        close.textContent = "⌃";
+        close.setAttribute("aria-label", "收起对话");
+        controls.append(play, close);
+        var text = document.createElement("div");
+        panel.append(controls, text);
+        board.appendChild(panel);
+
+        var current = null, rows = [], playbackToken = null;
+        function position() {
+          if (!current || panel.hidden || !board.clientWidth) return;
+          var w = board.clientWidth, h = board.clientHeight;
+          var below = current.below;
+          var anchor = current.spot.object || current.spot.card;
+          var center = below ? anchor.x : current.spot.x;
+          var desiredX = below ? Math.min(76, Math.max(24, center)) : center;
+          var x = Math.min(w - panel.offsetWidth - 6, Math.max(6, w * desiredX / 100 - panel.offsetWidth / 2));
+          var y = below ? h * (anchor.y + anchor.h / 2 + 2) / 100 :
+            Math.min(h * .06, h * current.spot.card.y / 100 - panel.offsetHeight - 5);
+          panel.style.left = x + "px";
+          panel.style.top = Math.max(4, Math.min(h - panel.offsetHeight - 4, y)) + "px";
+        }
+        function collapse(returnFocus) {
+          if (!current) return;
+          if (playbackToken === playToken) stopPlayback();
+          playbackToken = null;
+          current.trigger.setAttribute("aria-expanded", "false");
+          if (returnFocus) current.trigger.focus({preventScroll:true});
+          current = null;
+          panel.hidden = true;
+        }
+        function show(trigger, hotspot, lines, below) {
+          var wasOpen = current && current.trigger === trigger;
+          collapse(false);
+          if (wasOpen) return;
+          current = {trigger:trigger, spot:hotspot, lines:lines, below:below};
+          rows = lines.map(function (line, i) {
+            var row = document.createElement("div");
+            row.className = "palace-dialogue-row";
+            if (i === 2) row.classList.add("section-start");
+            var en = document.createElement("span");
+            en.className = "palace-dialogue-en";
+            en.textContent = line[0];
+            var zh = document.createElement("span");
+            zh.className = "palace-dialogue-zh";
+            zh.textContent = line[1];
+            row.append(en, zh);
+            return row;
+          });
+          text.replaceChildren.apply(text, rows);
+          panel.setAttribute("aria-label", hotspot.word + " 对话");
+          trigger.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+          position();
+        }
+        play.addEventListener("click", function () {
+          if (!current) return;
+          if (playbackToken === playToken) { stopPlayback(); playbackToken = null; return; }
+          notePalaceWord(topic, current.spot.id, sceneIndex);
+          playChain(current.lines.map(function (line) { return line[2]; }), rows, 650, {
+            onDone: function () { playbackToken = null; }
+          });
+          playbackToken = playToken;
+        });
+        close.addEventListener("click", function () { collapse(true); });
+        board.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && current) {
+            e.stopPropagation();
+            collapse(true);
+          }
+        });
+        board._positionDialogue = position;
+        board._collapseDialogue = collapse;
+        scene.hotspots.forEach(function (hotspot, index) {
+          var card = WORD_CARD_BY_ID[hotspot.id];
+          var partner = wordScenePartner(card);
+          if (!hotspot.card || !card || !card._dialogLines || !partner) return;
+          var lines = card._dialogLines.slice(0, 2).concat(partner._dialogLines.slice(0, 2));
+          var trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "palace-dialogue-trigger";
+          var icon = document.createElement("span");
+          icon.textContent = "…";
+          icon.setAttribute("aria-hidden", "true");
+          trigger.appendChild(icon);
+          trigger.setAttribute("aria-label", hotspot.word + " 的对话");
+          trigger.setAttribute("aria-controls", id);
+          trigger.setAttribute("aria-expanded", "false");
+          trigger.style.left = (hotspot.card.x + hotspot.card.w) + "%";
+          trigger.style.top = hotspot.card.y + "%";
+          trigger.addEventListener("click", function (e) {
+            e.stopPropagation();
+            show(trigger, hotspot, lines, index % 2 === 1);
+          });
+          board.appendChild(trigger);
+        });
+      }
+      function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic, previewId) {
         var board = document.createElement("div");
         board.className = "palace";
         board.setAttribute("data-scene", scene.id);
@@ -3478,7 +3621,7 @@
           var tap = board._tap;
           board._tap = null;
           if (!tap || e.pointerId !== tap.id) return;
-          if (e.target && e.target.closest && e.target.closest("button")) return;
+          if (e.target && e.target.closest && e.target.closest("button,.palace-dialogue")) return;
           var dx = e.clientX - tap.x, dy = e.clientY - tap.y;
           if (dx * dx + dy * dy > 100) return;
           e.stopPropagation();
@@ -3534,6 +3677,9 @@
           board.appendChild(spot);
           route.push({id: h.id, el: spot, scene: sceneIndex});
         });
+        if (PALACE_DIALOGUE_PREVIEW && previewId && scene.id === "palace_01") {
+          addPalaceDialoguePreview(board, scene, sceneIndex, topic, previewId);
+        }
         return board;
       }
       function renderTopicPalace(topic) {
@@ -3644,6 +3790,7 @@
         board.style.width = bw + "px";
         board.style.height = Math.floor(bw * 9 / 16) + "px";
         sizePalaceBoard(board, bw);
+        if (board._positionDialogue) board._positionDialogue();
       }
       var PV_MAX_SCALE = 4;
       var pvScale = 1, pvPanX = 0, pvPanY = 0, pvLayoutKey = "";
@@ -3664,7 +3811,7 @@
         var scenes = data.scenes;
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
         scenes.forEach(function (scene, i) {
-          var board = buildPalaceBoard(scene, i, stopPlayback, pvRoute, pvTopic());
+          var board = buildPalaceBoard(scene, i, stopPlayback, pvRoute, pvTopic(), pvGallery && "palace-dialogue-full");
           addPalaceSequenceHit(board, function (e) {
             e.stopPropagation();
             document.getElementById("pv-once").click();
@@ -3827,7 +3974,10 @@
       }
       function bindPalaceGestures(host) {
         var mouseStart = null, wheelTime = 0, wheelDistance = 0, wheelTurned = false;
-        function onImage(e) { return host !== palaceViewer || e.target === host || pvWrap.contains(e.target); }
+        function onImage(e) {
+          return (host !== palaceViewer || e.target === host || pvWrap.contains(e.target)) &&
+            !(e.target.closest && e.target.closest(".palace-dialogue"));
+        }
         host.addEventListener("touchstart", function (e) {
           if (!onImage(e)) return;
           if (e.touches.length === 1) pvSuppressClick = false;
@@ -4725,17 +4875,17 @@
           playEntireTopic(true);
         }
       });
-      function ensureWordScene(card) {
+      function wordScenePartner(card) {
         /* Every word gets a different recorded A/B exchange from the SAME
            theme, spaced half a theme apart. The shifted mapping is a bijection:
            consecutive cards never replay the same scene; a source dialogue
            returns only after >= 6 other words. The player uses existing audio
            IDs, with no new/unsynchronised generated speech. */
-        if (!card || !card.classList.contains("word-card") || card._scenePrepared) return;
+        if (!card || !card.classList.contains("word-card")) return null;
         var topic=card._topicRecord;
         var words=topic && topic.cards;
         var index=words ? words.indexOf(card) : -1;
-        if (index < 0 || words.length < 2) return;
+        if (index < 0 || words.length < 2) return null;
         if (!topic._scenePartners) {
           var assigned=[], used=Object.create(null);
           words.forEach(function(sourceCard,i) {
@@ -4764,7 +4914,13 @@
         var partner=topic._scenePartners[index];
         if (!partner || !partner._dialogLines || partner._dialogLines.length < 2 ||
             !card._dialogLines || card._dialogLines.length < 2 ||
-            partner._dialogLines[0][2] === card._dialogLines[0][2]) return;
+            partner._dialogLines[0][2] === card._dialogLines[0][2]) return null;
+        return partner;
+      }
+      function ensureWordScene(card) {
+        if (!card || card._scenePrepared) return;
+        var partner = wordScenePartner(card);
+        if (!partner) return;
         var scene=buildCardDlg(partner._dialogLines);
         if (!scene || !scene._ids || scene._ids.length < 2) return;
         scene.classList.add("review-dialogue");
@@ -5599,8 +5755,9 @@
           next.disabled = !canStep(1);
           inlineRoute = [];
           var board = buildPalaceBoard(active.scenes[index], index, function () {
+            if (board._collapseDialogue) board._collapseDialogue(false);
             openPalaceViewer(imageIndex, active);
-          }, inlineRoute, active.topic);
+          }, inlineRoute, active.topic, "palace-dialogue-inline");
           board.id = "palace-board";
           sortPalaceRoute(inlineRoute, active.topic);
           board.appendChild(inlineSequence);
@@ -5697,13 +5854,19 @@
         });
         window.addEventListener("resize", layout);
         palaceGallery = {step: step, canStep: canStep, setSheet: setSheet, layout: layout,
-          noteWord: noteWord, progress: progress, finishRoute: finishRoute};
+          noteWord: noteWord, progress: progress, finishRoute: finishRoute,
+          openPreview: function () { openTopic(0, 0); }};
         setSheet(false);
       })();
 
       /* A fresh launch (Android WebView, WeChat web-view, or H5) shows Home.
          Users can return to saved cards deliberately through the history UI. */
-      showView("home");
+      if (PALACE_DIALOGUE_PREVIEW && palaceGallery) {
+        showView("palace");
+        palaceGallery.openPreview();
+      } else {
+        showView("home");
+      }
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) showView("home");
       });

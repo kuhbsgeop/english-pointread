@@ -30,12 +30,23 @@ def check_frame(page, board, full=False, cdp=None):
     triggers = board.locator(".palace-dialogue-trigger")
     expect(triggers).to_have_count(14)
     expect(visible).to_have_count(0)
+    bulk = board.locator(".palace-dialogue-bulk")
+    assert bulk.evaluate("""el => el.offsetLeft <= 12 && el.offsetTop <= 64 &&
+      el.querySelectorAll('button').length === 2""")
+    expect(bulk.get_by_role("button", name="全部收起")).to_be_disabled()
+    before = board.bounding_box()
     for word in ("I", "we", "this"):
         trigger = board.get_by_role("button", name=f"{word} 的对话", exact=True)
         trigger.click()
         panel = board.get_by_role("region", name=f"{word} 对话", exact=True)
         expect(panel).to_be_visible()
         expect(panel.locator(".palace-dialogue-row")).to_have_count(4)
+        assert panel.locator(".palace-dialogue-focus").evaluate_all(
+            "(parts, word) => parts.length > 0 && parts.every(el => el.textContent.toLowerCase() === word)",
+            word.lower()), word
+        if word == "we":
+            assert panel.locator(".palace-dialogue-en").first.inner_text() == "Where do we go today?"
+            expect(panel.locator(".palace-dialogue-en").first.locator(".palace-dialogue-focus")).to_have_text("we")
         assert panel.evaluate("""panel => {
           const board = panel.closest('.palace');
           const trigger = board.querySelector('[aria-controls="' + panel.id + '"]');
@@ -67,18 +78,26 @@ def check_frame(page, board, full=False, cdp=None):
 
     board.get_by_role("button", name="全部展开").click()
     expect(visible).to_have_count(14)
+    assert board.bounding_box() == before
+    if not cdp:
+        positions = visible.evaluate_all("panels => panels.map(panel => panel.dataset.placement)")
+        assert "above" in positions and "below" in positions, positions
     tray = board.locator(".palace-dialogue-tray")
-    assert tray.evaluate("el => el.scrollHeight > el.clientHeight")
+    assert tray.evaluate("""el => el.offsetWidth <= 342 &&
+      el.offsetHeight <= el.closest('.palace').offsetHeight * .47 &&
+      el.scrollHeight > el.clientHeight""")
     if cdp:
         box = tray.bounding_box()
         x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
         touch(cdp, [(x, y)], [(x + 65, y)] if full else [(x, y - 60)])
         tray.evaluate("el => new Promise(requestAnimationFrame)")
         assert tray.evaluate("el => el.scrollTop > 0")
-    tray.get_by_role("region", name="I 对话", exact=True).get_by_role("button", name="收起对话").click()
+    overflow = tray.get_by_role("region").first
+    word = overflow.get_attribute("aria-label").removesuffix(" 对话")
+    overflow.get_by_role("button", name="收起对话").click()
     expect(visible).to_have_count(13)
-    expect(board.get_by_role("button", name="I 的对话", exact=True)).to_have_attribute("aria-expanded", "false")
-    tray.get_by_role("button", name="展开 I 对话", exact=True).click()
+    expect(board.get_by_role("button", name=f"{word} 的对话", exact=True)).to_have_attribute("aria-expanded", "false")
+    tray.get_by_role("button", name=f"展开 {word} 对话", exact=True).click()
     expect(visible).to_have_count(14)
     board.get_by_role("button", name="全部收起").click()
     expect(visible).to_have_count(0)
@@ -101,8 +120,18 @@ def main():
         if shots:
             inline.get_by_role("button", name="we 的对话", exact=True).click()
             desktop.screenshot(path=shots)
+        inline.get_by_role("button", name="全部展开").click()
+        desktop.locator("#tab-flashcards").click()
+        desktop.locator("#tab-palace").click()
+        expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
         desktop.locator("#palace-next").click()
         expect(inline.locator(".palace-dialogue-trigger")).not_to_have_count(0)
+        expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
+        desktop.locator("#palace-next").click()
+        desktop.set_viewport_size({"width":1440,"height":920})
+        inline.get_by_role("button", name="全部展开").click()
+        for word, side in (("car","above"), ("job","below"), ("money","below")):
+            expect(inline.get_by_role("region", name=f"{word} 对话", exact=True)).to_have_attribute("data-placement", side)
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
         desktop.locator("#palace-directory-list button").first.click()

@@ -1247,13 +1247,13 @@
       .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
       .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue,
       .hide-cards .palace-dialogue-tray,.hide-cards .palace-dialogue-bulk{display:none;}
-      .palace-dialogue-bulk{position:absolute;z-index:11;bottom:6px;left:50%;transform:translateX(-50%);
-        display:flex;gap:4px;}
-      .palace-dialogue-bulk button{border:0;border-radius:7px;padding:5px 7px;
+      .palace-dialogue-bulk{position:absolute;z-index:11;top:var(--dialogue-tools-top,6px);left:6px;display:flex;gap:4px;}
+      .palace-dialogue-bulk button{border:0;border-radius:7px;min-height:30px;padding:4px 8px;
         background:rgba(26,42,34,.86);color:#fff;font:inherit;font-size:11px;cursor:pointer;}
       .palace-dialogue-bulk button:disabled{opacity:.6;cursor:default;}
-      .palace-dialogue-tray{position:absolute;z-index:10;inset:auto 6px 35px;max-height:72%;
-        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));
+      .palace-dialogue-tray{position:absolute;z-index:10;top:calc(var(--dialogue-tools-top,6px) + 34px);left:6px;
+        width:min(340px,68%);height:min(46%,260px,max(0px,calc(100% - var(--dialogue-tools-top,6px) - 38px)));
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,153px),1fr));
         align-items:start;gap:6px;padding:5px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
         background:rgba(25,38,33,.32);border-radius:9px;}
       .palace-dialogue-tray[hidden]{display:none;}
@@ -1281,8 +1281,12 @@
       .palace-dialogue-row.section-start{border-top:1px solid rgba(21,36,30,.14);}
       .palace-dialogue-row.playing{background:rgba(37,144,93,.22);}
       .palace-dialogue-en{display:block;font-weight:750;}
+      .palace-dialogue-focus{color:#073b28;font-weight:900;background:rgba(37,119,78,.15);border-radius:3px;}
       .palace-dialogue-zh{display:block;color:#28382f;opacity:.57;font-size:.87em;}
       .palace-dialogue[hidden]{display:none;}
+      .palace-dialogues-batch > .palace-dialogue{width:clamp(146px,17%,210px);font-size:clamp(10px,calc(var(--pw) * .0108),12px);}
+      .palace-dialogues-batch > .palace-dialogue .palace-dialogue-word{
+        display:block;color:#245c43;margin-bottom:2px;}
       .palace-sheet-handle{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
         gap:2px;height:48px;width:100%;border:0;background:transparent;color:var(--ink);cursor:pointer;touch-action:none;
         font:inherit;font-size:13px;font-weight:700;}
@@ -1528,8 +1532,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261213-palace-dialogues-152"></script>
-    <script src="assets/palace_gallery.js?v=20261213-palace-dialogues-152"></script>
+    <script src="assets/palace_scenes.js?v=20261213-palace-layout-153"></script>
+    <script src="assets/palace_gallery.js?v=20261213-palace-layout-153"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3262,7 +3266,7 @@
         region.hidden=false;
       }
       /* ---- Memory palace scenes are shared by both study entries. ---- */
-      var PALACE_ASSET_REVISION = "20261213-palace-dialogues-152";
+      var PALACE_ASSET_REVISION = "20261213-palace-layout-153";
       var PALACE_WORD_GAP_MS = 1500;
       var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
@@ -3544,55 +3548,108 @@
         bulk.append(openAll, closeAll);
         board.append(tray, bulk);
 
-        function place(visible) {
-          var w = board.clientWidth, h = board.clientHeight;
-          if (!w || !h) return false;
-          function rectangle(left, top, width, height) {
-            return {left:left, top:top, right:left + width, bottom:top + height};
-          }
-          var occupied = [rectangle(bulk.offsetLeft, bulk.offsetTop, bulk.offsetWidth, bulk.offsetHeight)];
-          return visible.every(function (entry) {
+        function box(left, top, width, height) {
+          return {left:left, top:top, right:left + width, bottom:top + height};
+        }
+        function elementBox(element) {
+          return box(element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight);
+        }
+        function overlapArea(a, b) {
+          return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+            Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+        }
+        function place(visible, w, h, reserveTray) {
+          var occupied = [elementBox(bulk)];
+          if (reserveTray) occupied.push(elementBox(tray));
+          var wordBoxes = entries.map(function (entry) {
+            var c = entry.spot.card;
+            return box(c.x * w / 100, c.y * h / 100, c.w * w / 100, c.h * h / 100);
+          });
+          var props = entries.filter(function (entry) { return entry.spot.object; }).map(function (entry) {
+            var obj = entry.spot.object;
+            return box((obj.x - obj.w / 2) * w / 100, (obj.y - obj.h / 2) * h / 100,
+              obj.w * w / 100, obj.h * h / 100);
+          });
+          var placedArea = 0;
+          return visible.filter(function (entry) {
             var panel = entry.panel;
             if (panel.parentNode !== board) board.appendChild(panel);
             var pw = panel.offsetWidth, ph = panel.offsetHeight;
-            var card = entry.spot.card;
-            var left = card.x * w / 100, top = card.y * h / 100;
-            var cw = card.w * w / 100, ch = card.h * h / 100;
-            var centeredX = left + (cw - pw) / 2, centeredY = top + (ch - ph) / 2;
-            var above = [centeredX, top - ph - 6], below = [centeredX, top + ch + 6];
-            var candidates = [
-              entry.below ? below : above, entry.below ? above : below,
-              [left + cw + 7, centeredY], [left - pw - 7, centeredY]
-            ];
-            var blocked = occupied.concat(rectangle(left, top, cw, ch));
-            var fit = candidates.map(function (candidate) {
-              return rectangle(
-                Math.max(4, Math.min(w - pw - 4, candidate[0])),
-                Math.max(4, Math.min(h - ph - 4, candidate[1])), pw, ph);
-            }).find(function (rect) {
-              return rect.right <= w && rect.bottom <= h && !palaceOverlaps(rect, blocked);
+            var card = wordBoxes[entries.indexOf(entry)];
+            var centeredX = (card.left + card.right - pw) / 2;
+            var centeredY = (card.top + card.bottom - ph) / 2;
+            var xs = [centeredX], candidates = [];
+            var distances = [0];
+            if (visible.length > 1) {
+              xs.push(centeredX - pw * .25, centeredX + pw * .25, centeredX - pw * .5, centeredX + pw * .5);
+              distances.push(Math.min(48, ph * .4), Math.min(94, ph * .75));
+            }
+            distances.forEach(function (distance) {
+              (entry.below ? ["below", "above"] : ["above", "below"]).forEach(function (side) {
+                var y = side === "above" ? card.top - ph - 6 - distance : card.bottom + 6 + distance;
+                xs.forEach(function (x) { candidates.push([x, y, side]); });
+              });
             });
-            if (!fit) return false;
-            occupied.push(fit);
-            panel.style.left = fit.left + "px";
-            panel.style.top = fit.top + "px";
-            return true;
+            candidates.push([card.right + 7, centeredY, "side"], [card.left - pw - 7, centeredY, "side"]);
+            // Preserve the pilot's single-panel behavior. With several panels,
+            // protect nearby words and prefer the side with fewer objects.
+            var blocked = occupied.concat(visible.length > 1 ? wordBoxes : [card]);
+            var best = null, bestScore = Infinity;
+            candidates.forEach(function (candidate, index) {
+              var rect = box(Math.max(4, Math.min(w - pw - 4, candidate[0])),
+                Math.max(4, Math.min(h - ph - 4, candidate[1])), pw, ph);
+              if (rect.right > w || rect.bottom > h || palaceOverlaps(rect, blocked)) return;
+              if (candidate[2] === "above" && rect.bottom > card.top ||
+                  candidate[2] === "below" && rect.top < card.bottom) return;
+              var covered = visible.length > 1 ? props.reduce(function (sum, prop) {
+                return sum + overlapArea(rect, prop);
+              }, 0) : 0;
+              var distance = Math.max(0, card.left - rect.right, rect.left - card.right) +
+                Math.max(0, card.top - rect.bottom, rect.top - card.bottom);
+              var score = visible.length > 1 ? covered * .25 + distance * 7 + index * 8 : index;
+              if (score < bestScore) {
+                best = {rect:rect, side:candidate[2]};
+                bestScore = score;
+              }
+            });
+            if (!best || (visible.length > 1 && placedArea + pw * ph > w * h * .36)) return true;
+            placedArea += pw * ph;
+            occupied.push(best.rect);
+            panel.style.left = best.rect.left + "px";
+            panel.style.top = best.rect.top + "px";
+            panel.dataset.placement = best.side;
+            return false;
           });
         }
         function layout() {
           var visible = entries.filter(function (entry) { return !entry.panel.hidden; });
           openAll.disabled = visible.length === entries.length;
           closeAll.disabled = !visible.length;
-          if (batch || !place(visible)) {
-            entries.forEach(function (entry) {
-              if (entry.panel.parentNode !== tray) tray.appendChild(entry.panel);
-              if (entry.reopen.parentNode !== tray) tray.appendChild(entry.reopen);
-              entry.reopen.hidden = !batch || !entry.panel.hidden;
-            });
-            tray.hidden = !visible.length;
-          } else {
-            tray.hidden = true;
-          }
+          board.classList.toggle("palace-dialogues-batch", batch);
+          var w = board.clientWidth, h = board.clientHeight;
+          if (!w || !h) return;
+          var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
+          var top = bar ? Math.max(0, bar.offsetTop + bar.offsetHeight - board.offsetTop) : 0;
+          board.style.setProperty("--dialogue-tools-top", top + 6 + "px");
+          var scrollTop = tray.scrollTop;
+          var reopen = batch ? entries.filter(function (entry) {
+            return entry.panel.hidden && entry.wasInTray;
+          }) : [];
+          var spill = place(visible, w, h, false);
+          tray.hidden = !spill.length && !reopen.length;
+          if (!tray.hidden) spill = place(visible, w, h, true);
+          entries.forEach(function (entry) {
+            var spilled = spill.includes(entry);
+            if (spilled) {
+              tray.appendChild(entry.panel);
+              entry.panel.dataset.placement = "tray";
+            }
+            if (entry.reopen.parentNode !== tray) tray.appendChild(entry.reopen);
+            entry.reopen.hidden = !reopen.includes(entry);
+            if (!entry.panel.hidden) entry.wasInTray = spilled;
+          });
+          tray.hidden = !spill.length && !reopen.length;
+          if (!tray.hidden) tray.scrollTop = scrollTop;
         }
         function setOpen(entry, open) {
           if (open) entry.prepare();
@@ -3602,7 +3659,10 @@
         }
         function setAll(open) {
           batch = open;
-          entries.forEach(function (entry) { setOpen(entry, open); });
+          entries.forEach(function (entry) {
+            entry.wasInTray = false;
+            setOpen(entry, open);
+          });
           layout();
           if (open) tray.scrollTop = 0;
         }
@@ -3649,14 +3709,14 @@
             setOpen(entry, panel.hidden);
             if (entries.every(function (item) { return item.panel.hidden; })) batch = false;
             layout();
-            if (!tray.hidden && !panel.hidden) tray.scrollTop = panel.offsetTop - 4;
+            if (!panel.hidden && panel.parentNode === tray) tray.scrollTop = panel.offsetTop - 4;
           });
           function collapse() {
             setOpen(entry, false);
             if (entries.every(function (item) { return item.panel.hidden; })) batch = false;
             layout();
-            if (tray.hidden) trigger.focus({preventScroll:true});
-            else closeAll.focus({preventScroll:true});
+            if (!entry.reopen.hidden && !tray.hidden) entry.reopen.focus({preventScroll:true});
+            else trigger.focus({preventScroll:true});
           }
           entry.prepare = function () {
             if (panel.childElementCount) return;
@@ -3678,13 +3738,24 @@
             close.setAttribute("aria-label", "收起对话");
             controls.append(play, close);
             var text = document.createElement("div");
+            var literal = spot.word.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            var focusWord = new RegExp("\\b(" + literal + ")\\b", "gi");
             var rows = lines.map(function (line, i) {
               var row = document.createElement("div");
               row.className = "palace-dialogue-row";
               if (i === 2) row.classList.add("section-start");
               var en = document.createElement("span");
               en.className = "palace-dialogue-en";
-              en.textContent = line[0];
+              line[0].split(focusWord).forEach(function (part, i) {
+                if (i % 2 === 0) {
+                  en.append(part);
+                } else {
+                  var focus = document.createElement("strong");
+                  focus.className = "palace-dialogue-focus";
+                  focus.textContent = part;
+                  en.appendChild(focus);
+                }
+              });
               var zh = document.createElement("span");
               zh.className = "palace-dialogue-zh";
               zh.textContent = line[1];
@@ -4364,6 +4435,7 @@
       document.getElementById("pv-bar-toggle").addEventListener("click", function (e) {
         e.stopPropagation();
         setPvBarCollapsed(!document.getElementById("pv-bar").classList.contains("collapsed"));
+        pvLayout();
       });
       palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // backdrop / picture tap does not close
       wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { pvPlayRoute(false); });
@@ -5403,6 +5475,10 @@
         viewPhonics.hidden = name !== "phonics";
         viewWords.hidden = name !== "words";
         viewPatterns.hidden = name !== "patterns";
+        if (name !== "palace" && !viewPalace.hidden) {
+          var currentBoard = inlinePalace.firstElementChild;
+          if (currentBoard && currentBoard._collapseDialogue) currentBoard._collapseDialogue();
+        }
         viewPalace.hidden = name !== "palace";
         if (name !== "palace" && pvGallery) closePalaceViewer();
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();

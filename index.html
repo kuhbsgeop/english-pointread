@@ -3570,8 +3570,8 @@
             return box((obj.x - obj.w / 2) * w / 100, (obj.y - obj.h / 2) * h / 100,
               obj.w * w / 100, obj.h * h / 100);
           });
-          var placedArea = 0;
-          return visible.filter(function (entry) {
+          var multiple = visible.length > 1;
+          var choices = visible.map(function (entry) {
             var panel = entry.panel;
             if (panel.parentNode !== board) board.appendChild(panel);
             var pw = panel.offsetWidth, ph = panel.offsetHeight;
@@ -3580,44 +3580,136 @@
             var centeredY = (card.top + card.bottom - ph) / 2;
             var xs = [centeredX], candidates = [];
             var distances = [0];
-            if (visible.length > 1) {
+            if (multiple) {
               xs.push(centeredX - pw * .25, centeredX + pw * .25, centeredX - pw * .5, centeredX + pw * .5);
               distances.push(Math.min(48, ph * .4), Math.min(94, ph * .75));
             }
+            var sides = entry.below ? ["below", "above"] : ["above", "below"];
+            function addVertical(x, distance) {
+              sides.forEach(function (side) {
+                var y = side === "above" ? card.top - ph - 6 - distance : card.bottom + 6 + distance;
+                candidates.push([x, y, side]);
+              });
+            }
             distances.forEach(function (distance) {
-              (entry.below ? ["below", "above"] : ["above", "below"]).forEach(function (side) {
+              sides.forEach(function (side) {
                 var y = side === "above" ? card.top - ph - 6 - distance : card.bottom + 6 + distance;
                 xs.forEach(function (x) { candidates.push([x, y, side]); });
               });
             });
             candidates.push([card.right + 7, centeredY, "side"], [card.left - pw - 7, centeredY, "side"]);
-            // Preserve the pilot's single-panel behavior. With several panels,
-            // protect nearby words and prefer the side with fewer objects.
-            var blocked = occupied.concat(visible.length > 1 ? wordBoxes : [card]);
-            var best = null, bestScore = Infinity;
+            if (multiple) {
+              // Match the sides and corners of the card even in a dense row.
+              [card.left, card.right - pw, card.right + 7, card.left - pw - 7].forEach(function (x) {
+                distances.forEach(function (distance) { addVertical(x, distance); });
+              });
+              [centeredX - pw * .7, centeredX + pw * .7].concat(xs).forEach(function (x) {
+                addVertical(x, Math.min(134, ph));
+              });
+              [card.top, card.bottom - ph, centeredY - ph * .3, centeredY + ph * .3].forEach(function (y) {
+                candidates.push([card.right + 7, y, "side"], [card.left - pw - 7, y, "side"]);
+              });
+              // Snap to nearby free edges between the cards, including the
+              // bottom edge of a row whose cards sit at different heights.
+              wordBoxes.forEach(function (neighbor) {
+                if (neighbor === card || Math.abs(neighbor.top - card.top) > ph + 32 ||
+                    neighbor.right < card.left - pw || neighbor.left > card.right + pw) return;
+                xs.forEach(function (x) {
+                  if (neighbor.bottom >= card.bottom && neighbor.bottom - card.bottom <= 100)
+                    candidates.push([x, neighbor.bottom + 6, "below"]);
+                  if (neighbor.top <= card.top && card.top - neighbor.top <= 100)
+                    candidates.push([x, neighbor.top - ph - 6, "above"]);
+                });
+              });
+            }
+            var blocked = occupied.concat(multiple ? wordBoxes : [card]);
+            var seen = new Set();
+            var slots = [];
             candidates.forEach(function (candidate, index) {
-              var rect = box(Math.max(4, Math.min(w - pw - 4, candidate[0])),
-                Math.max(4, Math.min(h - ph - 4, candidate[1])), pw, ph);
-              if (rect.right > w || rect.bottom > h || palaceOverlaps(rect, blocked)) return;
-              if (candidate[2] === "above" && rect.bottom > card.top ||
-                  candidate[2] === "below" && rect.top < card.bottom) return;
-              var covered = visible.length > 1 ? props.reduce(function (sum, prop) {
+              var x = Math.round(Math.max(4, Math.min(w - pw - 4, candidate[0])));
+              var y = Math.round(Math.max(4, Math.min(h - ph - 4, candidate[1])));
+              var rect = box(x, y, pw, ph);
+              var side = candidate[2];
+              if (rect.right > w - 4 || rect.bottom > h - 4 || palaceOverlaps(rect, blocked)) return;
+              if (side === "above" && rect.bottom > card.top ||
+                  side === "below" && rect.top < card.bottom ||
+                  side === "side" && rect.left < card.right && rect.right > card.left) return;
+              var key = x + "," + y;
+              if (seen.has(key)) return;
+              seen.add(key);
+              var dx = Math.max(0, card.left - rect.right, rect.left - card.right);
+              var dy = Math.max(0, card.top - rect.bottom, rect.top - card.bottom);
+              var covered = multiple ? props.reduce(function (sum, prop) {
                 return sum + overlapArea(rect, prop);
               }, 0) : 0;
-              var distance = Math.max(0, card.left - rect.right, rect.left - card.right) +
-                Math.max(0, card.top - rect.bottom, rect.top - card.bottom);
-              var score = visible.length > 1 ? covered * .25 + distance * 7 + index * 8 : index;
-              if (score < bestScore) {
-                best = {rect:rect, side:candidate[2]};
-                bestScore = score;
-              }
+              var score = multiple ? covered * .25 + (dx + dy) * 7 + index * 8 : index;
+              slots.push({rect:rect, side:side, score:score});
             });
-            if (!best || (visible.length > 1 && placedArea + pw * ph > w * h * .36)) return true;
-            placedArea += pw * ph;
-            occupied.push(best.rect);
-            panel.style.left = best.rect.left + "px";
-            panel.style.top = best.rect.top + "px";
-            panel.dataset.placement = best.side;
+            slots.sort(function (a, b) { return a.score - b.score; });
+            return {entry:entry, area:pw * ph, slots:slots};
+          });
+
+          function pack(constrainedFirst) {
+            var remaining = choices.slice(), placed = new Map(), used = [], area = 0;
+            while (remaining.length) {
+              var options = remaining.map(function (choice) {
+                return choice.slots.filter(function (slot) { return !palaceOverlaps(slot.rect, used); });
+              });
+              // Let a word with only a few legal spots choose before a word
+              // that has room on several sides.
+              var next = constrainedFirst ? options.reduce(function (best, slots, index) {
+                return slots.length < options[best].length ? index : best;
+              }, 0) : 0;
+              var choice = remaining.splice(next, 1)[0], slot = options[next][0];
+              if (!slot || (multiple && area + choice.area > w * h * .36)) continue;
+              used.push(slot.rect);
+              placed.set(choice.entry, slot);
+              area += choice.area;
+            }
+            return placed;
+          }
+
+          var placed = pack(false);
+          if (placed.size < visible.length && multiple) {
+            var alternate = pack(true);
+            if (alternate.size > placed.size) placed = alternate;
+          }
+          // Before sending a panel to the tray, see whether shifting its
+          // one neighboring panel can make room for both.
+          if (multiple && placed.size < visible.length) {
+            var usedArea = choices.reduce(function (total, choice) {
+              return total + (placed.has(choice.entry) ? choice.area : 0);
+            }, 0);
+            choices.forEach(function (choice) {
+              if (placed.has(choice.entry) || usedArea + choice.area > w * h * .36) return;
+              choice.slots.some(function (slot) {
+                var occupants = Array.from(placed.entries());
+                var collisions = occupants.filter(function (pair) {
+                  return palaceOverlaps(slot.rect, [pair[1].rect]);
+                });
+                if (collisions.length !== 1) return false;
+                var moving = collisions[0][0];
+                var blocked = occupants.filter(function (pair) { return pair[0] !== moving; })
+                  .map(function (pair) { return pair[1].rect; });
+                blocked.push(slot.rect);
+                var partner = choices.find(function (other) { return other.entry === moving; });
+                var replacement = partner.slots.find(function (option) {
+                  return !palaceOverlaps(option.rect, blocked);
+                });
+                if (!replacement) return false;
+                placed.set(moving, replacement);
+                placed.set(choice.entry, slot);
+                usedArea += choice.area;
+                return true;
+              });
+            });
+          }
+          return visible.filter(function (entry) {
+            var slot = placed.get(entry);
+            if (!slot) return true;
+            entry.panel.style.left = slot.rect.left + "px";
+            entry.panel.style.top = slot.rect.top + "px";
+            entry.panel.dataset.placement = slot.side;
             return false;
           });
         }

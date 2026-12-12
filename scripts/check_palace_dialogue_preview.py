@@ -127,6 +127,35 @@ def main():
         desktop.locator("#palace-next").click()
         expect(inline.locator(".palace-dialogue-trigger")).not_to_have_count(0)
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
+        desktop.set_viewport_size({"width": 2545, "height": 1480})
+        expect(inline).to_have_attribute("data-scene", "palace_02")
+        inline.get_by_role("button", name="全部展开").click()
+        expect(inline.locator(".palace-dialogue:visible")).to_have_count(20)
+        expect(inline.locator(".palace-dialogue-tray")).to_be_hidden()
+        assert inline.evaluate("""board => {
+          const bounds = board.getBoundingClientRect();
+          const cards = [...board.querySelectorAll('.palace-card')].map(el => el.getBoundingClientRect());
+          const panels = [...board.querySelectorAll('.palace-dialogue:not([hidden])')];
+          const rects = panels.map(el => el.getBoundingClientRect());
+          const overlaps = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+            Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
+          return rects.every((r, i) => r.left >= bounds.left && r.right <= bounds.right &&
+            r.top >= bounds.top && r.bottom <= bounds.bottom &&
+            !cards.some(c => overlaps(c, r)) && !rects.slice(i + 1).some(c => overlaps(c, r)));
+        }""")
+        for word in ("see", "say"):
+            panel = inline.get_by_role("region", name=f"{word} 对话", exact=True)
+            trigger = inline.get_by_role("button", name=f"{word} 的对话", exact=True)
+            region, anchor = panel.bounding_box(), trigger.bounding_box()
+            distance = max(0, region["x"] - anchor["x"] - anchor["width"],
+                           anchor["x"] - region["x"] - region["width"])
+            distance += max(0, region["y"] - anchor["y"] - anchor["height"],
+                            anchor["y"] - region["y"] - region["height"])
+            assert distance <= 155, (word, distance)
+        layout_shot = os.environ.get("PALACE_DIALOGUE_LAYOUT_SHOT")
+        if layout_shot:
+            inline.locator(".palace-bg").evaluate("image => image.decode()")
+            inline.screenshot(path=layout_shot)
         desktop.locator("#palace-next").click()
         desktop.set_viewport_size({"width":1440,"height":920})
         inline.get_by_role("button", name="全部展开").click()

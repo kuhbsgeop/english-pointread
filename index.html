@@ -1025,6 +1025,7 @@
         width:max(10px,calc(var(--pw) * .00586));height:max(10px,calc(var(--pw) * .00586));
         transform:translate(-50%,-50%);border-radius:50%;background:#E53935;
         border:max(2px,calc(var(--pw) * .00098)) solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.36);}
+      .palace-module.hide-cards .palace[data-bg] .palace-dot::before,
       .topic-palace.hide-cards .palace-dot::before,
       .palace-viewer.hide-cards .palace-dot::before{opacity:1;}
       /* Playing: fixed-size red/green blink on the spot — no expanding rings. */
@@ -1037,6 +1038,7 @@
       @keyframes palace-dot-blink{0%,49%{background:#E53935;}50%,100%{background:#2E7D32;}}
       .palace-card{position:absolute;z-index:4;margin:0;padding:0;border:0;border-radius:10px;
         background:transparent;cursor:pointer;box-sizing:border-box;}
+      .palace-module.hide-cards .palace[data-bg] .palace-card,
       .topic-palace.hide-cards .palace-card,.palace-viewer.hide-cards .palace-card{opacity:0;pointer-events:none;}
       .topic-palace-resume{margin:-4px 14px 10px;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.45;
         color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);}
@@ -1051,11 +1053,11 @@
          size upward; it cannot shrink past that fit. */
       html.pv-open,html.pv-open body{overflow:hidden!important;overscroll-behavior:none;}
       .palace-viewer{position:fixed;left:0;top:0;z-index:10050;width:100%;height:100%;
-        height:100dvh;background:#0d0f0e;overflow:hidden;touch-action:none;
+        height:100dvh;background:#0d0f0e;overflow:hidden;
         overscroll-behavior:none;-webkit-user-select:none;user-select:none;
         -webkit-touch-callout:none;}
       .palace-viewer[hidden]{display:none!important;}
-      .pv-stage{position:absolute;left:0;top:0;transform-origin:0 0;touch-action:none;}
+      .pv-stage{position:absolute;left:0;top:0;transform-origin:0 0;}
       .pv-board-wrap{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;
         overflow:hidden;touch-action:none;}
       .palace-viewer .palace{min-width:0!important;flex:none;border-radius:0;box-shadow:none;touch-action:none;}
@@ -1063,7 +1065,7 @@
       /* Fullscreen bottom-center hit area: large tap target for 顺序连读,
          visually transparent so it does not distract from the picture. */
       .palace-seq-hit{position:absolute;left:30%;top:84%;width:34%;height:15%;z-index:5;
-        margin:0;padding:0;border:0;border-radius:50% / 42%;background:transparent;cursor:pointer;
+        margin:0;padding:0;border:0;border-radius:50% / 42%;background:transparent;cursor:pointer;color:transparent;
         -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;}
       .palace-seq-hit:focus-visible{outline:2px solid rgba(229,57,53,.45);outline-offset:2px;}
       .palace-seq-hit:active{background:rgba(255,255,255,.05);}
@@ -1193,18 +1195,10 @@
       .palace-top-titles strong{display:block;font-size:14px;font-weight:750;letter-spacing:-.02em;
         white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
       .palace-top-titles span{display:block;font-size:11px;opacity:.75;font-variant-numeric:tabular-nums;}
-      .palace-stage{position:absolute;inset:0;touch-action:none;}
-      .palace-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-        object-position:center;background:transparent;user-select:none;-webkit-user-drag:none;
-        pointer-events:none;}
-      .palace-hit-layer{position:absolute;z-index:2;touch-action:none;pointer-events:none;}
-      .palace-module-hit{position:absolute;z-index:3;margin:0;padding:0;border:0;background:transparent;
-        cursor:pointer;pointer-events:auto;}
-      .palace-module-hit:focus-visible{outline:2px solid #fff;outline-offset:1px;}
-      .palace-module .palace,.palace-read .palace{position:relative;margin:0 auto;border-radius:0;box-shadow:none;background:#101412;}
-      .palace-module .palace-bg,.palace-read .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
-      .palace-module .palace-card,.palace-module .palace-dot,.palace-read .palace-card,.palace-read .palace-dot{
-        outline:none;-webkit-tap-highlight-color:transparent;}
+      .palace-stage{position:absolute;inset:52px 0 48px;overflow:hidden;touch-action:none;
+        cursor:zoom-in;display:flex;align-items:center;justify-content:center;}
+      .palace-module .palace{min-width:0;flex:none;border-radius:0;box-shadow:none;}
+      .palace-module .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
       #palace-directory .palace-top{position:relative;}
       #palace-directory,#palace-images{height:100%;}
       #palace-directory{display:flex;flex-direction:column;}
@@ -1217,31 +1211,22 @@
         border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;}
       .palace-directory-list button small{color:var(--muted);font-weight:500;}
       .palace-top .palace-back{width:auto;padding:0 10px;font-size:14px;}
-      /* Phone fullscreen rotates a portrait frame so the picture is landscape.
-         A computer window is not rotated; it just fits the current screen. */
-      .palace-read{position:fixed;inset:0;z-index:60;background:#0d0f0e;touch-action:none;overflow:hidden;}
-      .palace-read[hidden]{display:none!important;}
-      .palace-read-stage{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center;}
-      .palace-read-nav{position:absolute;z-index:30;top:50%;transform:translateY(-50%);
-        width:40px;height:40px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.55);
+      .pv-gallery-nav{position:absolute;z-index:20;top:50%;transform:translateY(-50%);
+        width:40px;height:40px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.62);
         font-size:26px;line-height:1;cursor:pointer;}
-      .palace-read-nav.prev{left:max(8px, env(safe-area-inset-left));}
-      .palace-read-nav.next{right:max(8px, env(safe-area-inset-right));}
-      .palace-read-nav:disabled{opacity:.35;cursor:default;}
-      .palace-read-tools,.palace-read-exit{position:absolute;z-index:30;top:max(8px, env(safe-area-inset-top));
-        display:flex;gap:6px;}
-      .palace-read-tools{left:max(8px, env(safe-area-inset-left));}
-      .palace-read-exit{right:max(8px, env(safe-area-inset-right));}
-      .palace-read-tools button,.palace-read-exit button{min-height:36px;padding:0 10px;border:0;border-radius:12px;
-        color:#fff;background:rgba(20,22,21,.62);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
-      .palace-read-tools button.on{background:#E53935;}
-      .palace-stage{cursor:zoom-in;display:flex;align-items:center;justify-content:center;}
+      .pv-gallery-nav.prev{left:8px;}
+      .pv-gallery-nav.next{right:8px;}
+      .pv-gallery-close[hidden]{display:none;}
+      .pv-gallery-nav:disabled{opacity:.35;cursor:default;}
+      .pv-gallery-close{position:absolute;right:54px;top:8px;z-index:21;}
+      .palace-viewer.pv-gallery .pv-board-wrap{bottom:48px;}
+      .palace-viewer .palace-sheet{z-index:22;}
       .palace-sheet{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;flex-direction:column;height:48px;overflow:hidden;
         background:var(--surface);color:var(--ink);border-radius:16px 16px 0 0;
         box-shadow:0 -8px 24px rgba(0,0,0,.28);transition:height .2s ease;}
       .palace-sheet.open{height:min(52%,420px);}
       .palace-sheet-handle{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
-        gap:2px;height:48px;width:100%;border:0;background:transparent;color:var(--ink);cursor:pointer;
+        gap:2px;height:48px;width:100%;border:0;background:transparent;color:var(--ink);cursor:pointer;touch-action:none;
         font:inherit;font-size:13px;font-weight:700;}
       .palace-sheet-handle i{width:36px;height:4px;border-radius:99px;background:var(--muted);opacity:.55;}
       .palace-sheet-handle small{font-weight:500;color:var(--muted);font-size:11px;}
@@ -1286,7 +1271,6 @@
               <button type="button" id="palace-next" aria-label="下一张">›</button>
             </div>
             <div class="palace-stage" id="palace-stage">
-              <div class="palace" id="palace-board"></div>
             </div>
             <div class="palace-sheet" id="palace-sheet">
               <button type="button" class="palace-sheet-handle" id="palace-sheet-handle" aria-expanded="false" aria-controls="palace-sheet-body">
@@ -1297,22 +1281,6 @@
               <div class="palace-sheet-body" id="palace-sheet-body"></div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div id="palace-read" class="palace-read" hidden>
-        <div class="palace-read-stage" id="palace-read-stage">
-          <div class="palace" id="palace-read-board"></div>
-        </div>
-        <button type="button" id="palace-read-prev" class="palace-read-nav prev" aria-label="上一张">‹</button>
-        <button type="button" id="palace-read-next" class="palace-read-nav next" aria-label="下一张">›</button>
-        <div class="palace-read-tools">
-          <button type="button" id="palace-read-once">▶ 顺序读</button>
-          <button type="button" id="palace-read-loop">↻ 循环读</button>
-        </div>
-        <div class="palace-read-exit">
-          <button type="button" id="palace-read-exit">退出全屏</button>
-          <button type="button" id="palace-read-close">关闭</button>
         </div>
       </div>
 
@@ -1435,6 +1403,9 @@
     <div class="palace-viewer" id="palace-viewer" hidden role="dialog" aria-modal="true" aria-label="记忆宫殿全屏横屏">
       <div class="pv-stage" id="pv-stage">
         <div class="pv-board-wrap" id="pv-board-wrap"></div>
+        <button id="pv-gallery-prev" class="pv-gallery-nav prev" type="button" aria-label="上一张" hidden>‹</button>
+        <button id="pv-gallery-next" class="pv-gallery-nav next" type="button" aria-label="下一张" hidden>›</button>
+        <button id="pv-gallery-close" class="pv-btn pv-gallery-close" type="button" hidden>返回目录</button>
         <div class="pv-bar" id="pv-bar">
           <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="true" aria-controls="pv-bar-tools" aria-label="收起控件">«</button>
           <div class="pv-bar-tools" id="pv-bar-tools">
@@ -1480,8 +1451,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261206-palace-tap-147"></script>
-    <script src="assets/palace_gallery.js?v=20261206-palace-tap-147"></script>
+    <script src="assets/palace_scenes.js?v=20261212-palace-shared-148"></script>
+    <script src="assets/palace_gallery.js?v=20261212-palace-shared-148"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3215,7 +3186,7 @@
         region.hidden=false;
       }
       /* ---- memory palace (topics with window.PALACE_SCENES data only) ---- */
-      var PALACE_ASSET_REVISION = "20261206-palace-tap-147";
+      var PALACE_ASSET_REVISION = "20261212-palace-shared-148";
       var PALACE_WORD_GAP_MS = 1500;
       var topicPalace = document.getElementById("topic-palace");
       var topicPalaceScenes = document.getElementById("topic-palace-scenes");
@@ -3282,6 +3253,7 @@
       }
       function applyPalaceHide(on) {
         topicPalace.classList.toggle("hide-cards", on);
+        document.getElementById("palace-module").classList.toggle("hide-cards", on);
         palaceViewer.classList.toggle("hide-cards", on);
         topicPalaceHide.checked = on;
         pvHide.checked = on;
@@ -3411,7 +3383,7 @@
         });
         return route;
       }
-      function buildPalaceBoard(scene, sceneIndex, onBlank, route) {
+      function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic) {
         var board = document.createElement("div");
         board.className = "palace";
         board.setAttribute("data-scene", scene.id);
@@ -3423,7 +3395,10 @@
         var review = scene.reviewImage || scene.bgImage;
         var background = scene.bgImage;
         img.setAttribute("data-review", review);
-        img.setAttribute("data-bg", background);
+        if (background) {
+          board.setAttribute("data-bg", "");
+          img.setAttribute("data-bg", background);
+        }
         img.src = palaceShownSrc(review, background);
         img.addEventListener("load", function () { sizePalaces(); pvLayout(); });
         board.appendChild(img);
@@ -3452,7 +3427,7 @@
           function play(e) {
             e.stopPropagation();
             playClip(h.id, spot);
-            notePalaceWord(palaceTopic, h.id, sceneIndex);
+            notePalaceWord(topic, h.id, sceneIndex);
           }
           var label = h.word + (h.ipa ? " /" + h.ipa + "/" : "") + (h.zh ? " " + h.zh : "");
           if (h.object) {
@@ -3516,7 +3491,7 @@
           caption.appendChild(no); caption.appendChild(where);
           var scroller = document.createElement("div");
           scroller.className = "palace-scroll";
-          var board = buildPalaceBoard(scene, sceneIndex, function () { openPalaceViewer(sceneIndex); }, palaceSpots);
+          var board = buildPalaceBoard(scene, sceneIndex, function () { openPalaceViewer(sceneIndex); }, palaceSpots, topic);
           scroller.appendChild(board);
           figure.appendChild(caption);
           figure.appendChild(scroller);
@@ -3535,9 +3510,9 @@
       /* 连读 follows word-directory / flashcard order (sortPalaceRoute).
          Continues from the saved word when the last route was left unfinished,
          and saves progress at every step. */
-      function readPalaceRoute(route, loop) {
-        if (!route.length || !palaceTopic) return;
-        var topic = palaceTopic, st = palaceState(topic), start = 0;
+      function readPalaceRoute(route, loop, topic) {
+        if (!route.length || !topic) return;
+        var st = palaceState(topic), start = 0;
         if (st.resume && st.last) {
           for (var i = 0; i < route.length; i++) if (route[i].id === st.last) { start = i; break; }
           if (start >= route.length - 1) start = 0; // stopped on the final word: start a new round
@@ -3553,7 +3528,7 @@
           try { (card || el).scrollIntoView({block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth"}); } catch (e) {}
         }, onDone: function () { savePalaceState(topic, {resume: false}); }});
       }
-      function readTopicPalace(loop) { readPalaceRoute(palaceSpots, loop); }
+      function readTopicPalace(loop) { readPalaceRoute(palaceSpots, loop, palaceTopic); }
       wireToggle(document.getElementById("topic-palace-once"), "▶ 顺序连读", function () { readTopicPalace(false); });
       wireToggle(document.getElementById("topic-palace-loop"), "↻ 宫殿循环", function () { readTopicPalace(true); });
 
@@ -3573,7 +3548,33 @@
       var pvWrap = document.getElementById("pv-board-wrap");
       var pvHide = document.getElementById("pv-hide");
       var pvScenes = document.getElementById("pv-scenes");
-      var pvRoute = [], pvBoard = null, pvSceneIndex = 0;
+      var pvRoute = [], pvSceneIndex = 0, pvGallery = null;
+      var inlinePalace = document.getElementById("palace-stage");
+      var pvPrev = document.getElementById("pv-gallery-prev");
+      var pvNext = document.getElementById("pv-gallery-next");
+      var pvDirectory = document.getElementById("pv-gallery-close");
+      function pvTopic() { return pvGallery ? pvGallery.topic : palaceTopic; }
+      function pvImageHost() { return palaceViewer.hidden ? inlinePalace : pvWrap; }
+      function pvPlayRoute(loop) {
+        var route = pvGallery ? pvRoute.filter(function (spot) { return spot.scene === pvSceneIndex; }) : pvRoute;
+        readPalaceRoute(route, loop, pvTopic());
+      }
+      function addPalaceSequenceHit(board, play) {
+        var seqHit = document.createElement("button");
+        seqHit.type = "button";
+        seqHit.className = "palace-seq-hit";
+        seqHit.setAttribute("aria-label", "顺序连读");
+        if (play) seqHit.addEventListener("click", play);
+        board.appendChild(seqHit);
+        return seqHit;
+      }
+      function sizeFittedPalace(board, width, height) {
+        var bw = Math.floor(Math.min(width, height * 16 / 9));
+        if (!bw) return;
+        board.style.width = bw + "px";
+        board.style.height = Math.round(bw * 9 / 16) + "px";
+        sizePalaceBoard(board, bw);
+      }
       var PV_MAX_SCALE = 4;
       var pvScale = 1, pvPanX = 0, pvPanY = 0, pvLayoutKey = "";
       var pvTouches = {}, pvGesture = null, pvSuppressClick = false;
@@ -3584,33 +3585,27 @@
         try { b[name](arg); return true; } catch (e) { return false; }
       }
       function pvRender() {
-        pvScale = 1; pvPanX = 0; pvPanY = 0; pvGesture = null;
+        pvResetZoom();
         pvWrap.textContent = "";
-        pvRoute = []; pvBoard = null;
+        pvRoute = [];
         pvScenes.textContent = "";
-        var data = palaceDataFor(palaceTopic);
+        var data = pvGallery || palaceDataFor(palaceTopic);
         if (!data) return;
-        var scenes = data.scenes.slice(0, 2);
+        var scenes = pvGallery ? data.scenes : data.scenes.slice(0, 2);
         if (pvSceneIndex >= scenes.length) pvSceneIndex = 0;
         scenes.forEach(function (scene, i) {
-          var board = buildPalaceBoard(scene, i, function () { stopPlayback(); }, pvRoute);
-          /* Bottom-center transparent control: same as ▶ 顺序连读, large tap area. */
-          var seqHit = document.createElement("button");
-          seqHit.type = "button";
-          seqHit.className = "palace-seq-hit";
-          seqHit.setAttribute("aria-label", "顺序连读");
-          seqHit.title = "顺序连读";
-          seqHit.addEventListener("click", function (e) {
+          var board = buildPalaceBoard(scene, i, stopPlayback, pvRoute, pvTopic());
+          addPalaceSequenceHit(board, function (e) {
             e.stopPropagation();
             document.getElementById("pv-once").click();
           });
-          board.appendChild(seqHit);
           board.hidden = i !== pvSceneIndex;
           pvWrap.appendChild(board);
-          if (i === pvSceneIndex) pvBoard = board;
         });
-        sortPalaceRoute(pvRoute, palaceTopic);
-        if (scenes.length > 1) {
+        pvPrev.disabled = pvSceneIndex === 0;
+        pvNext.disabled = pvSceneIndex >= scenes.length - 1;
+        sortPalaceRoute(pvRoute, pvTopic());
+        if (!pvGallery && scenes.length > 1) {
           scenes.forEach(function (scene, i) {
             var b = document.createElement("button");
             b.type = "button";
@@ -3627,7 +3622,7 @@
           });
         }
         pvLayout();
-        showPalaceResume(palaceTopic);
+        showPalaceResume(pvTopic());
       }
       function pvViewportBox() {
         var vv = window.visualViewport;
@@ -3643,7 +3638,7 @@
         return vh > vw * 1.05;
       }
       function pvApplyZoom() {
-        var boards = pvWrap.querySelectorAll(".palace");
+        var boards = pvImageHost().querySelectorAll(".palace");
         var on = pvScale > 1.001 || pvPanX || pvPanY;
         var transform = on ? "translate(" + pvPanX + "px," + pvPanY + "px) scale(" + pvScale + ")" : "";
         for (var i = 0; i < boards.length; i++) {
@@ -3655,10 +3650,11 @@
         if (pvScale < 1) pvScale = 1;
         if (pvScale > PV_MAX_SCALE) pvScale = PV_MAX_SCALE;
         if (pvScale <= 1) { pvScale = 1; pvPanX = 0; pvPanY = 0; return; }
-        var board = pvWrap.querySelector(".palace:not([hidden])");
+        var host = pvImageHost();
+        var board = host.querySelector(".palace:not([hidden])");
         if (!board) return;
-        var maxX = Math.max(0, (board.offsetWidth * pvScale - pvStage.clientWidth) / 2);
-        var maxY = Math.max(0, (board.offsetHeight * pvScale - pvStage.clientHeight) / 2);
+        var maxX = Math.max(0, (board.offsetWidth * pvScale - host.clientWidth) / 2);
+        var maxY = Math.max(0, (board.offsetHeight * pvScale - host.clientHeight) / 2);
         if (pvPanX > maxX) pvPanX = maxX;
         if (pvPanX < -maxX) pvPanX = -maxX;
         if (pvPanY > maxY) pvPanY = maxY;
@@ -3671,7 +3667,7 @@
       /* Screen movement → stage-local movement. CSS rotate(90deg) maps
          local (dx, dy) onto screen (-dy, dx), so invert with (sy, -sx). */
       function pvLocalDelta(sx, sy) {
-        if (palaceViewer.classList.contains("pv-rotated")) return { x: sy, y: -sx };
+        if (!palaceViewer.hidden && palaceViewer.classList.contains("pv-rotated")) return { x: sy, y: -sx };
         return { x: sx, y: sy };
       }
       function pvTouchPos(id) { return pvTouches[id] || null; }
@@ -3679,7 +3675,7 @@
         var dx = a.x - b.x, dy = a.y - b.y;
         return Math.sqrt(dx * dx + dy * dy);
       }
-      function pvBeginGesture(touches) {
+      function pvBeginGesture(touches, allowSwipe) {
         if (!touches || touches.length >= 2) {
           var list = touches || [];
           if (list.length < 2) { pvGesture = null; return; }
@@ -3694,7 +3690,8 @@
           if (!one) { pvGesture = null; return; }
           pvGesture = { type: "pan", x: one.x, y: one.y, panX: pvPanX, panY: pvPanY };
         } else {
-          pvGesture = null;
+          var start = touches.length === 1 && pvTouchPos(touches[0].identifier);
+          pvGesture = allowSwipe && start ? {type: "swipe", x: start.x, y: start.y} : null;
         }
       }
       function pvMoveGesture(touches) {
@@ -3734,47 +3731,82 @@
       function pvDropTouches(list) {
         for (var i = 0; i < list.length; i++) delete pvTouches[list[i].identifier];
       }
-      palaceViewer.addEventListener("touchstart", function (e) {
-        if (palaceViewer.hidden) return;
-        pvNoteTouches(e.changedTouches);
-        pvBeginGesture(e.touches);
-      }, { passive: true });
-      palaceViewer.addEventListener("touchmove", function (e) {
-        if (palaceViewer.hidden) return;
-        if (e.cancelable) e.preventDefault();
-        pvNoteTouches(e.changedTouches);
-        pvMoveGesture(e.touches);
-      }, { passive: false });
-      function pvEndTouches(e) {
-        pvDropTouches(e.changedTouches);
-        if (!e.touches || e.touches.length === 0) pvGesture = null;
-        else pvBeginGesture(e.touches);
-        if (pvSuppressClick) setTimeout(function () { pvSuppressClick = false; }, 500);
+      function handlePalaceSwipe(dx, dy) {
+        var gallery = palaceViewer.hidden ? palaceGallery : pvGallery;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (gallery) gallery.step(dx < 0 ? 1 : -1);
+          else {
+            var button = pvScenes.children[pvSceneIndex + (dx < 0 ? 1 : -1)];
+            if (button) button.click();
+          }
+          return true;
+        }
+        if (gallery && dy < -36 && -dy > Math.abs(dx) * 1.2) {
+          gallery.setSheet(true);
+          return true;
+        }
+        return false;
       }
-      palaceViewer.addEventListener("touchend", pvEndTouches, { passive: true });
-      palaceViewer.addEventListener("touchcancel", pvEndTouches, { passive: true });
-      palaceViewer.addEventListener("gesturestart", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-      palaceViewer.addEventListener("gesturechange", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
-      palaceViewer.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-      palaceViewer.addEventListener("click", function (e) {
-        if (!pvSuppressClick) return;
-        /* A pinch or pan must not fire a hotspot, but × and the corner bar stay tappable. */
-        var keep = e.target && e.target.closest && e.target.closest("#pv-close, #pv-bar");
-        pvSuppressClick = false;
-        if (keep) return;
-        e.preventDefault();
-        e.stopPropagation();
-      }, true);
-      palaceViewer.addEventListener("wheel", function (e) {
-        if (palaceViewer.hidden || (!e.ctrlKey && !e.metaKey)) return;
-        e.preventDefault();
-        var next = pvScale * (e.deltaY < 0 ? 1.08 : 0.92);
-        if (next < 1) next = 1;
-        if (next > PV_MAX_SCALE) next = PV_MAX_SCALE;
-        pvScale = next;
-        pvClampZoom();
-        pvApplyZoom();
-      }, { passive: false });
+      function bindPalaceGestures(host) {
+        var mouseStart = null;
+        function onImage(e) { return host !== palaceViewer || e.target === host || pvWrap.contains(e.target); }
+        host.addEventListener("touchstart", function (e) {
+          if (!onImage(e)) return;
+          if (e.touches.length === 1) pvSuppressClick = false;
+          else pvSuppressClick = true;
+          pvNoteTouches(e.changedTouches);
+          pvBeginGesture(e.touches, e.touches.length === 1);
+        }, {passive: true});
+        host.addEventListener("touchmove", function (e) {
+          if (!onImage(e)) return;
+          if (e.cancelable) e.preventDefault();
+          pvNoteTouches(e.changedTouches);
+          pvMoveGesture(e.touches);
+        }, {passive: false});
+        function endTouches(e) {
+          if (!onImage(e)) return;
+          var gesture = pvGesture;
+          pvDropTouches(e.changedTouches);
+          pvBeginGesture(e.touches, false);
+          if (e.type !== "touchend" || !gesture || gesture.type !== "swipe" || e.touches.length) return;
+          var touch = e.changedTouches[0];
+          var d = pvLocalDelta(touch.clientX - gesture.x, touch.clientY - gesture.y);
+          if (handlePalaceSwipe(d.x, d.y)) pvSuppressClick = true;
+        }
+        host.addEventListener("touchend", endTouches, {passive: true});
+        host.addEventListener("touchcancel", endTouches, {passive: true});
+        host.addEventListener("pointerdown", function (e) {
+          if (!onImage(e) || e.pointerType !== "mouse" || e.button !== 0) return;
+          pvSuppressClick = false;
+          mouseStart = {x: e.clientX, y: e.clientY};
+        });
+        host.addEventListener("pointerleave", function () { mouseStart = null; });
+        host.addEventListener("pointerup", function (e) {
+          if (!onImage(e) || e.pointerType !== "mouse" || !mouseStart) return;
+          var d = pvLocalDelta(e.clientX - mouseStart.x, e.clientY - mouseStart.y);
+          mouseStart = null;
+          if (pvScale === 1 && handlePalaceSwipe(d.x, d.y)) pvSuppressClick = true;
+        });
+        host.addEventListener("click", function (e) {
+          if (!onImage(e) || !pvSuppressClick || e.detail === 0) return;
+          pvSuppressClick = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }, true);
+        host.addEventListener("wheel", function (e) {
+          if (!onImage(e) || (!e.ctrlKey && !e.metaKey)) return;
+          e.preventDefault();
+          pvScale *= e.deltaY < 0 ? 1.08 : 0.92;
+          pvClampZoom();
+          pvApplyZoom();
+        }, {passive: false});
+        ["gesturestart", "gesturechange", "contextmenu"].forEach(function (name) {
+          host.addEventListener(name, function (e) { if (onImage(e)) e.preventDefault(); }, {passive: false});
+        });
+      }
+      var palaceGallery = null;
+      bindPalaceGestures(palaceViewer);
+      bindPalaceGestures(inlinePalace);
       function pvLayout() {
         if (palaceViewer.hidden) return;
         var box = pvViewportBox();
@@ -3795,18 +3827,8 @@
         pvStage.style.height = lh + "px";
         palaceViewer.classList.toggle("pv-rotated", rotate);
         var boards = pvWrap.querySelectorAll(".palace");
-        if (boards.length) {
-          var bw = Math.floor(Math.min(lw, lh * 16 / 9));
-          var bh = Math.round(bw * 9 / 16);
-          /* measure in the stage's own (unrotated) frame, then turn it */
-          pvStage.style.transform = "none";
-          pvBoard = null;
-          for (var b = 0; b < boards.length; b++) {
-            boards[b].style.width = bw + "px";
-            boards[b].style.height = bh + "px";
-            sizePalaceBoard(boards[b], bw);
-            if (!boards[b].hidden) pvBoard = boards[b];
-          }
+        for (var b = 0; b < boards.length; b++) {
+          sizeFittedPalace(boards[b], pvWrap.clientWidth, pvWrap.clientHeight);
         }
         pvStage.style.transform = turn;
         pvClampZoom();
@@ -3913,15 +3935,21 @@
         btn.setAttribute("aria-label", collapsed ? "展开控件" : "收起控件");
         btn.textContent = collapsed ? "☰" : "«";
       }
-      function openPalaceViewer(sceneIndex) {
-        if (!palaceTopic) return;
+      function openPalaceViewer(sceneIndex, gallery) {
+        if (!gallery && !palaceTopic) return;
+        pvResetZoom();
+        pvGallery = gallery || null;
         stopPlayback();
         pvSceneIndex = sceneIndex || 0;
         pvLayoutKey = "";
         setPvBarCollapsed(false);
         palaceViewer.hidden = false;
+        palaceViewer.classList.toggle("pv-gallery", !!gallery);
+        pvPrev.hidden = pvNext.hidden = pvDirectory.hidden = !gallery;
+        pvHide.disabled = !!gallery && !gallery.scenes.every(function (scene) { return scene.bgImage; });
+        if (gallery) gallery.moveSheet(pvStage);
         document.documentElement.classList.add("pv-open");
-        applyPalaceHide(topicPalaceHide.checked);
+        applyPalaceHide(!pvHide.disabled && !!palaceState(pvTopic()).hide);
         pvRender();
         pvArmBackTrap();
         enterLandscape();
@@ -3930,12 +3958,14 @@
       function closePalaceViewer() {
         if (palaceViewer.hidden) return false;
         stopPlayback();
+        pvResetZoom();
         palaceViewer.hidden = true;
         document.documentElement.classList.remove("pv-open");
-        pvResetZoom();
         pvLayoutKey = "";
         pvWrap.textContent = "";
-        pvRoute = []; pvBoard = null;
+        pvRoute = [];
+        if (pvGallery) pvGallery.moveSheet();
+        pvGallery = null;
         pvStage.style.transform = "none";
         palaceViewer.style.left = "";
         palaceViewer.style.top = "";
@@ -3949,6 +3979,9 @@
         return true;
       }
       window.closePalaceViewer = closePalaceViewer;
+      pvPrev.addEventListener("click", function () { if (pvGallery) pvGallery.step(-1); });
+      pvNext.addEventListener("click", function () { if (pvGallery) pvGallery.step(1); });
+      pvDirectory.addEventListener("click", function () { if (pvGallery) pvGallery.showDirectory(); });
       window.__palaceZoom = function () { return { scale: pvScale, panX: pvPanX, panY: pvPanY }; };
       document.getElementById("pv-close").addEventListener("click", function (e) {
         e.stopPropagation();
@@ -3959,11 +3992,11 @@
         setPvBarCollapsed(!document.getElementById("pv-bar").classList.contains("collapsed"));
       });
       palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // backdrop / picture tap does not close
-      wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { readPalaceRoute(pvRoute, false); });
-      wireToggle(document.getElementById("pv-loop"), "↻ 循环", function () { readPalaceRoute(pvRoute, true); });
+      wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { pvPlayRoute(false); });
+      wireToggle(document.getElementById("pv-loop"), "↻ 循环", function () { pvPlayRoute(true); });
       function onPalaceHideChange(e) {
         applyPalaceHide(e.target.checked);
-        if (palaceTopic) savePalaceState(palaceTopic, {hide: e.target.checked});
+        if (pvTopic()) savePalaceState(pvTopic(), {hide: e.target.checked});
       }
       topicPalaceHide.addEventListener("change", onPalaceHideChange);
       pvHide.addEventListener("change", onPalaceHideChange);
@@ -4991,7 +5024,7 @@
         viewWords.hidden = name !== "words";
         viewPatterns.hidden = name !== "patterns";
         viewPalace.hidden = name !== "palace";
-        if (name !== "palace" && window.closePalaceRead) window.closePalaceRead();
+        if (name !== "palace" && pvGallery) closePalaceViewer();
         if (name !== "words" && activeCollectionTopic) closeTopicCollection();
         for (var k in tabBtns) {
           if (tabBtns[k]) {
@@ -5014,7 +5047,7 @@
           focusArea.tabIndex = -1;
           try { focusArea.focus({ preventScroll: true }); } catch (e) { focusArea.focus(); }
         }
-        if (name === "palace" && window.layoutPalaceGallery) window.layoutPalaceGallery();
+        if (name === "palace" && palaceGallery) palaceGallery.layout();
         updateKeepAwake();
       }
       tabBtns.phonics.addEventListener("click", function () { showView("phonics"); });
@@ -5318,517 +5351,191 @@
          swipe deck. The hidden bottom-center zone is the same 顺序连读 hit
          the topic viewer uses. The blink sits on the label dot under the card. */
       (function initPalaceGallery() {
-        var rows = (window.PALACE_GALLERY || []).map(function (item) {
-          var topic = TOPIC_RECORDS[item.topicNo - 1] || null;
-          var byId = {};
-          if (topic && topic.group && topic.group.words) {
-            topic.group.words.forEach(function (word, index) {
-              byId[word[3]] = { word: word, index: index };
+        var topics = [];
+        (window.PALACE_GALLERY || []).forEach(function (item) {
+          var topic = TOPIC_RECORDS[item.topicNo - 1];
+          if (!topic || !item.image) return;
+          var entry = topics[topics.length - 1];
+          if (!entry || entry.topicNo !== item.topicNo) {
+            entry = {topic: topic, topicNo: item.topicNo, scenes: [], numbers: []};
+            topics.push(entry);
+          }
+          var data = palaceDataFor(topic);
+          var scene = data && data.scenes.find(function (candidate) { return candidate.reviewImage === item.image; });
+          if (!scene) {
+            var wordsById = new Map(topic.group.words.map(function (word) { return [word[3], word]; }));
+            scene = {id: item.id, reviewImage: item.image, hotspots: []};
+            (item.hits || []).forEach(function (hit) {
+              var word = wordsById.get(hit.id);
+              if (!word) return;
+              scene.hotspots.push({
+                id: hit.id, word: word[0], ipa: word[1], zh: word[2],
+                card: {x: hit.x, y: hit.y, w: hit.w, h: hit.h},
+                x: hit.dx == null ? hit.x + hit.w / 2 : hit.dx,
+                y: hit.dy == null ? hit.y + hit.h : hit.dy
+              });
             });
           }
-          var words = [];
-          (item.wordIds || []).forEach(function (id) {
-            if (byId[id]) words.push(byId[id]);
-          });
-          words.sort(function (a, b) { return a.index - b.index; });
-          return { item: item, topic: topic, words: words };
-        }).filter(function (row) {
-          return row.topic && row.words.length && row.item && row.item.image;
+          entry.scenes.push(scene);
+          entry.numbers.push(item.id);
         });
-        var topics = [];
-        rows.forEach(function (row) {
-          var last = topics[topics.length - 1];
-          if (!last || last.topicNo !== row.item.topicNo) {
-            topics.push({ topicNo: row.item.topicNo, topic: row.topic, rows: [row] });
-          } else last.rows.push(row);
-        });
-        var topicIndex = 0;
-        var imageIndex = 0;
-        var sheetOpen = false;
-        var readOpen = false;
+        if (!topics.length) return;
+
+        var active = null, imageIndex = 0, inlineRoute = [];
+        var inlineSequence = addPalaceSequenceHit(document.createDocumentFragment());
+        wireToggle(inlineSequence, "", function () { readPalaceRoute(inlineRoute, false, active.topic); });
         var directory = document.getElementById("palace-directory");
         var directoryList = document.getElementById("palace-directory-list");
-        var directoryCount = document.getElementById("palace-directory-count");
         var images = document.getElementById("palace-images");
-        var stage = document.getElementById("palace-stage");
-        var board = document.getElementById("palace-board");
-        var titleEl = document.getElementById("palace-module-title");
-        var countEl = document.getElementById("palace-module-count");
-        var prevBtn = document.getElementById("palace-prev");
-        var nextBtn = document.getElementById("palace-next");
+        var title = document.getElementById("palace-module-title");
+        var count = document.getElementById("palace-module-count");
+        var prev = document.getElementById("palace-prev");
+        var next = document.getElementById("palace-next");
         var sheet = document.getElementById("palace-sheet");
         var handle = document.getElementById("palace-sheet-handle");
         var sheetLabel = document.getElementById("palace-sheet-label");
-        var sheetCount = document.getElementById("palace-sheet-count");
         var sheetBody = document.getElementById("palace-sheet-body");
-        var readLayer = document.getElementById("palace-read");
-        var readStage = document.getElementById("palace-read-stage");
-        var readBoard = document.getElementById("palace-read-board");
-        var readOnce = document.getElementById("palace-read-once");
-        var readLoop = document.getElementById("palace-read-loop");
-        var zoom = { scale: 1, x: 0, y: 0, gesture: null, touches: {}, suppress: false };
-        if (!directory || !rows.length) return;
 
-        function currentTopic() { return topics[topicIndex]; }
-        function current() {
-          var topic = currentTopic();
-          return topic && topic.rows[imageIndex];
-        }
-        function isHandset() {
-          if (window.EPAndroid && typeof window.EPAndroid.setPalaceViewer === "function") return true;
-          if (typeof wechatMiniProgram === "function" && wechatMiniProgram()) return true;
-          var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-          return !!(coarse && Math.min(window.innerWidth, window.innerHeight) < 800);
-        }
         function setSheet(open) {
-          sheetOpen = !!open;
-          sheet.classList.toggle("open", sheetOpen);
-          handle.setAttribute("aria-expanded", sheetOpen ? "true" : "false");
-          sheetLabel.textContent = sheetOpen ? "下拉收起单词" : "上拉查看单词";
-          if (sheetOpen) refreshVisits();
+          sheet.classList.toggle("open", open);
+          handle.setAttribute("aria-expanded", String(open));
+          sheetLabel.textContent = open ? "下拉收起单词" : "上拉查看单词";
+          sheetBody.inert = !open;
+          if (open) refreshVisits();
         }
         function refreshVisits() {
-          var buttons = sheetBody.querySelectorAll("[data-word-id]");
-          for (var i = 0; i < buttons.length; i++) {
-            buttons[i].classList.toggle("word-visited", !!visitedWords[buttons[i].getAttribute("data-word-id")]);
-          }
-        }
-        window.refreshPalaceGalleryVisits = refreshVisits;
-        /* Same as the topic-directory palace: a card or its dot reads that word
-           in place. It must not open #pager, which is the word-card flip UI. */
-        function pointRead(row, wordId, spot) {
-          if (!row || !wordId) return;
-          var el = spot;
-          if (!el && readOpen && readBoard._spots) el = readBoard._spots[wordId];
-          if (!el && board._spots) el = board._spots[wordId];
-          playClip(wordId, el || null);
-          notePalaceWord(row.topic, wordId, (row.item.part || 1) - 1);
-        }
-        function fitBoard(host, target) {
-          var sw = host.clientWidth, sh = host.clientHeight;
-          if (!sw || !sh) return;
-          var bw = Math.floor(Math.min(sw, sh * 16 / 9));
-          var bh = Math.round(bw * 9 / 16);
-          target.style.width = bw + "px";
-          target.style.height = bh + "px";
-          sizePalaceBoard(target, bw);
-        }
-        function paintBoard(target, row, onBlank) {
-          target.textContent = "";
-          target.style.transform = "";
-          var img = document.createElement("img");
-          img.className = "palace-bg";
-          img.alt = (row.topic._shortTitle || row.topic.group.name) + " 记忆宫殿 " + row.item.id;
-          img.width = 2560;
-          img.height = 1440;
-          img.draggable = false;
-          img.src = row.item.image + "?v=" + PALACE_ASSET_REVISION;
-          target.appendChild(img);
-          var spots = {};
-          (row.item.hits || []).forEach(function (hit) {
-            if (!hit || !hit.id) return;
-            var known = false;
-            for (var i = 0; i < row.words.length; i++) if (row.words[i].word[3] === hit.id) known = true;
-            if (!known) return;
-            var spot = document.createElement("div");
-            spot.className = "palace-spot";
-            spot.setAttribute("data-a", hit.id);
-            var card = document.createElement("button");
-            card.type = "button";
-            card.className = "palace-card";
-            card.style.left = hit.x + "%";
-            card.style.top = hit.y + "%";
-            card.style.width = hit.w + "%";
-            card.style.height = hit.h + "%";
-            card.setAttribute("aria-label", "词卡 " + hit.id);
-            var dot = document.createElement("button");
-            dot.type = "button";
-            dot.className = "palace-dot";
-            dot.style.left = (hit.dx != null ? hit.dx : hit.x + hit.w / 2) + "%";
-            dot.style.top = (hit.dy != null ? hit.dy : hit.y + hit.h) + "%";
-            dot.setAttribute("aria-label", "红点 " + hit.id);
-            function openWord(event) {
-              event.stopPropagation();
-              event.preventDefault();
-              if (zoom.suppress) return;
-              pointRead(row, hit.id, spot);
-            }
-            card.addEventListener("click", openWord);
-            dot.addEventListener("click", openWord);
-            spot.appendChild(card);
-            spot.appendChild(dot);
-            target.appendChild(spot);
-            spots[hit.id] = spot;
-          });
-          var seq = document.createElement("button");
-          seq.type = "button";
-          seq.className = "palace-seq-hit";
-          seq.setAttribute("aria-label", "顺序读");
-          seq.addEventListener("click", function (event) {
-            event.stopPropagation();
-            if (zoom.suppress) return;
-            readOnce.click();
-          });
-          target.appendChild(seq);
-          target._spots = spots;
-          target._onBlank = onBlank;
-          if (!target._gestureBound) {
-            target._gestureBound = true;
-            target.addEventListener("pointerdown", function (event) {
-              if (event.pointerType === "mouse" && event.button !== 0) return;
-              target._tap = { id: event.pointerId, x: event.clientX, y: event.clientY };
-            });
-            target.addEventListener("pointerup", function (event) {
-              var tap = target._tap;
-              target._tap = null;
-              if (!tap || event.pointerId !== tap.id) return;
-              if (event.target && event.target.closest && event.target.closest("button")) return;
-              var dx = event.clientX - tap.x, dy = event.clientY - tap.y;
-              if (dx * dx + dy * dy > 100) {
-                if ((target === board || target === readBoard) && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 36) {
-                  step(dx < 0 ? 1 : -1);
-                }
-                return;
-              }
-              if (zoom.suppress) return;
-              if (target._onBlank) target._onBlank();
-            });
-          }
-          return spots;
-        }
-        function applyZoom() {
-          var on = zoom.scale > 1.001 || zoom.x || zoom.y;
-          readBoard.style.transformOrigin = "center center";
-          readBoard.style.transform = on ? "translate(" + zoom.x + "px," + zoom.y + "px) scale(" + zoom.scale + ")" : "";
-        }
-        function clampZoom() {
-          if (zoom.scale < 1) zoom.scale = 1;
-          if (zoom.scale > 4) zoom.scale = 4;
-          if (zoom.scale <= 1) { zoom.scale = 1; zoom.x = 0; zoom.y = 0; return; }
-          var maxX = Math.max(0, (readBoard.offsetWidth * zoom.scale - readStage.clientWidth) / 2);
-          var maxY = Math.max(0, (readBoard.offsetHeight * zoom.scale - readStage.clientHeight) / 2);
-          if (zoom.x > maxX) zoom.x = maxX;
-          if (zoom.x < -maxX) zoom.x = -maxX;
-          if (zoom.y > maxY) zoom.y = maxY;
-          if (zoom.y < -maxY) zoom.y = -maxY;
-        }
-        function resetZoom() {
-          zoom.scale = 1; zoom.x = 0; zoom.y = 0; zoom.gesture = null;
-          applyZoom();
-        }
-        function readChain(loop) {
-          var row = current();
-          if (!row) return;
-          var host = readOpen ? readBoard : board;
-          var ids = row.words.map(function (entry) { return entry.word[3]; });
-          var els = ids.map(function (id) { return host._spots ? host._spots[id] : null; });
-          var st = palaceState(row.topic);
-          var start = 0;
-          if (!loop && st.resume && st.last) {
-            for (var i = 0; i < ids.length; i++) if (ids[i] === st.last) { start = i; break; }
-            if (start >= ids.length - 1) start = 0;
-          }
-          savePalaceState(row.topic, { loop: !!loop });
-          playChain(ids, els, PALACE_WORD_GAP_MS, {
-            loop: !!loop,
-            start: start,
-            onStep: function (i) { notePalaceWord(row.topic, ids[i], (row.item.part || 1) - 1); },
-            onDone: function () { if (!loop) savePalaceState(row.topic, { resume: false }); }
+          sheetBody.querySelectorAll("[data-word-id]").forEach(function (button) {
+            button.classList.toggle("word-visited", !!visitedWords[button.dataset.wordId]);
           });
         }
-        wireToggle(readOnce, "▶ 顺序读", function () { readChain(false); });
-        wireToggle(readLoop, "↻ 循环读", function () { readChain(true); });
-        function renderWords(row) {
-          sheetBody.textContent = "";
+        function renderWords(topic) {
           var grid = document.createElement("div");
           grid.className = "thumb-grid";
-          row.words.forEach(function (entry) {
-            var word = entry.word;
+          topic.group.words.forEach(function (word) {
             var button = document.createElement("button");
             button.type = "button";
             button.className = "thumb word-thumb tap";
-            button.setAttribute("data-word-id", word[3]);
-            if (visitedWords[word[3]]) button.classList.add("word-visited");
-            var en = document.createElement("span");
-            en.className = "t-word";
-            en.textContent = word[0];
-            var ipa = document.createElement("span");
-            ipa.className = "t-ipa";
-            ipa.textContent = word[1] ? "/" + word[1] + "/" : "";
-            var zh = document.createElement("span");
-            zh.className = "t-zh";
-            zh.textContent = word[2];
-            button.appendChild(en);
-            button.appendChild(ipa);
-            button.appendChild(zh);
-            button.addEventListener("click", function () { pointRead(row, word[3]); });
+            button.dataset.wordId = word[3];
+            [word[0], word[1] ? "/" + word[1] + "/" : "", word[2]].forEach(function (text, i) {
+              var span = document.createElement("span");
+              span.className = ["t-word", "t-ipa", "t-zh"][i];
+              span.textContent = text;
+              button.appendChild(span);
+            });
+            button.addEventListener("click", function () {
+              var route = pvGallery ? pvRoute.filter(function (spot) { return spot.scene === imageIndex; }) : inlineRoute;
+              var spot = route.find(function (hit) { return hit.id === word[3]; });
+              playClip(word[3], spot ? spot.el : button);
+              notePalaceWord(topic, word[3], imageIndex);
+            });
             grid.appendChild(button);
           });
-          sheetBody.appendChild(grid);
-          sheetCount.textContent = row.words.length + " 个词 · 点词直接点读";
+          sheetBody.replaceChildren(grid);
+          document.getElementById("palace-sheet-count").textContent = topic.group.words.length + " 个词";
+          refreshVisits();
         }
-        function showDirectory() {
-          closeRead();
-          stopPlayback();
-          directory.hidden = false;
-          images.hidden = true;
-          directoryCount.textContent = topics.length + " 个主题";
+        function moveSheet(host) {
+          setSheet(false);
+          (host || images).appendChild(sheet);
         }
-        function showImages() {
-          directory.hidden = true;
-          images.hidden = false;
-          renderImages();
+        function layout() {
+          var board = inlinePalace.firstElementChild;
+          if (!board) return;
+          sizeFittedPalace(board, inlinePalace.clientWidth, inlinePalace.clientHeight);
+          if (palaceViewer.hidden) {
+            pvClampZoom();
+            pvApplyZoom();
+          }
         }
-        function renderImages() {
-          var topic = currentTopic();
-          var row = current();
-          if (!topic || !row) return;
-          titleEl.textContent = row.topic._shortTitle || row.topic.group.name;
-          countEl.textContent = row.item.id + " · " + (imageIndex + 1) + " / " + topic.rows.length;
-          prevBtn.disabled = imageIndex <= 0;
-          nextBtn.disabled = imageIndex >= topic.rows.length - 1;
-          var readPrev = document.getElementById("palace-read-prev");
-          var readNext = document.getElementById("palace-read-next");
-          if (readPrev) readPrev.disabled = prevBtn.disabled;
-          if (readNext) readNext.disabled = nextBtn.disabled;
-          paintBoard(board, row, openRead);
-          renderWords(row);
-          requestAnimationFrame(function () { fitBoard(stage, board); });
-          if (readOpen) renderRead();
-        }
-        function renderDirectory() {
-          directoryList.textContent = "";
-          topics.forEach(function (topic, index) {
-            var button = document.createElement("button");
-            button.type = "button";
-            var name = document.createElement("span");
-            name.textContent = (topic.topic._shortTitle || topic.topic.group.name);
-            var meta = document.createElement("small");
-            meta.textContent = String(topic.topicNo).padStart(2, "0") + " · " + topic.rows.length + " 张";
-            button.appendChild(name);
-            button.appendChild(meta);
-            button.addEventListener("click", function () {
-              topicIndex = index;
-              imageIndex = 0;
-              showImages();
-            });
-            directoryList.appendChild(button);
-          });
-          directoryCount.textContent = topics.length + " 个主题";
+        function selectScene(index) {
+          imageIndex = index;
+          if (palaceViewer.hidden) pvResetZoom();
+          count.textContent = active.numbers[index] + " · " + (index + 1) + " / " + active.scenes.length;
+          prev.disabled = index === 0;
+          next.disabled = index === active.scenes.length - 1;
+          inlineRoute = [];
+          var board = buildPalaceBoard(active.scenes[index], index, function () {
+            openPalaceViewer(imageIndex, active);
+          }, inlineRoute, active.topic);
+          board.id = "palace-board";
+          sortPalaceRoute(inlineRoute, active.topic);
+          board.appendChild(inlineSequence);
+          inlinePalace.replaceChildren(board);
+          layout();
         }
         function step(delta) {
-          var topic = currentTopic();
-          if (!topic) return;
-          var next = imageIndex + delta;
-          if (next < 0 || next >= topic.rows.length) return;
+          if (!active || images.hidden) return;
+          var index = imageIndex + delta;
+          if (index < 0 || index >= active.scenes.length) return;
           stopPlayback();
-          resetZoom();
-          imageIndex = next;
-          renderImages();
-        }
-        function layoutRead() {
-          if (!readOpen) return;
-          var box = window.visualViewport;
-          var vw = box && box.width ? box.width : window.innerWidth;
-          var vh = box && box.height ? box.height : window.innerHeight;
-          var phone = isHandset();
-          var rotate = phone && vh > vw * 1.05;
-          var lw = rotate ? vh : vw;
-          var lh = rotate ? vw : vh;
-          readLayer.style.left = (box && box.offsetLeft ? box.offsetLeft : 0) + "px";
-          readLayer.style.top = (box && box.offsetTop ? box.offsetTop : 0) + "px";
-          readLayer.style.width = vw + "px";
-          readLayer.style.height = vh + "px";
-          readStage.style.width = lw + "px";
-          readStage.style.height = lh + "px";
-          readStage.style.transform = rotate ? "translateX(" + vw + "px) rotate(90deg)" : "none";
-          readLayer.classList.toggle("palace-read-rotated", rotate);
-          fitBoard(readStage, readBoard);
-          clampZoom();
-          applyZoom();
-        }
-        function renderRead() {
-          var row = current();
-          if (!row) return;
-          resetZoom();
-          paintBoard(readBoard, row, function () { stopPlayback(); });
-          requestAnimationFrame(layoutRead);
-        }
-        function phoneLandscape(on) {
-          if (!isHandset()) return;
-          if (window.EPAndroid && typeof window.EPAndroid.setPalaceViewer === "function") {
-            androidBridge("setPalaceViewer", !!on);
-            return;
+          selectScene(index);
+          if (pvGallery) {
+            pvSceneIndex = index;
+            pvRender();
           }
-          if (typeof wechatSetOrientation === "function") wechatSetOrientation(on ? "landscape" : "portrait");
         }
-        function openRead() {
+        function showDirectory() {
+          if (pvGallery) closePalaceViewer();
           stopPlayback();
-          readOpen = true;
-          readLayer.hidden = false;
-          phoneLandscape(true);
-          renderRead();
-          updateKeepAwake();
-          setTimeout(layoutRead, 80);
-          setTimeout(layoutRead, 280);
-          setTimeout(layoutRead, 700);
+          pvResetZoom();
+          setSheet(false);
+          images.hidden = true;
+          directory.hidden = false;
         }
-        function closeRead() {
-          if (!readOpen && readLayer.hidden) return;
-          stopPlayback();
-          readOpen = false;
-          readLayer.hidden = true;
-          readStage.style.transform = "none";
-          resetZoom();
-          phoneLandscape(false);
-          updateKeepAwake();
-        }
-        window.closePalaceRead = closeRead;
-        window.layoutPalaceGallery = function () {
-          if (!images.hidden) fitBoard(stage, board);
-          layoutRead();
-          updateKeepAwake();
-        };
+        topics.forEach(function (entry) {
+          var button = document.createElement("button");
+          button.type = "button";
+          var name = document.createElement("span");
+          name.textContent = entry.topic._shortTitle || entry.topic.group.name;
+          var meta = document.createElement("small");
+          meta.textContent = String(entry.topicNo).padStart(2, "0") + " · " + entry.scenes.length + " 张";
+          button.appendChild(name);
+          button.appendChild(meta);
+          button.addEventListener("click", function () {
+            active = entry;
+            directory.hidden = true;
+            images.hidden = false;
+            title.textContent = name.textContent;
+            setSheet(false);
+            applyPalaceHide(entry.scenes.every(function (scene) { return scene.bgImage; }) && !!palaceState(entry.topic).hide);
+            renderWords(entry.topic);
+            selectScene(0);
+          });
+          Object.assign(entry, {step: step, setSheet: setSheet, showDirectory: showDirectory, moveSheet: moveSheet});
+          directoryList.appendChild(button);
+        });
+        document.getElementById("palace-directory-count").textContent = topics.length + " 个主题";
         document.getElementById("palace-back").addEventListener("click", showDirectory);
-        prevBtn.addEventListener("click", function () { step(-1); });
-        nextBtn.addEventListener("click", function () { step(1); });
-        document.getElementById("palace-read-prev").addEventListener("click", function (event) {
-          event.stopPropagation();
-          step(-1);
+        prev.addEventListener("click", function () { step(-1); });
+        next.addEventListener("click", function () { step(1); });
+        var sheetStart = null;
+        handle.addEventListener("pointerdown", function (e) {
+          sheetStart = {id: e.pointerId, x: e.clientX, y: e.clientY};
+          handle.setPointerCapture(e.pointerId);
         });
-        document.getElementById("palace-read-next").addEventListener("click", function (event) {
-          event.stopPropagation();
-          step(1);
+        handle.addEventListener("pointerup", function (e) {
+          if (!sheetStart || sheetStart.id !== e.pointerId) return;
+          var d = pvLocalDelta(e.clientX - sheetStart.x, e.clientY - sheetStart.y);
+          sheetStart = null;
+          if (Math.abs(d.y) > 16) setSheet(d.y < 0);
+          else setSheet(!sheet.classList.contains("open"));
         });
-        document.getElementById("palace-read-exit").addEventListener("click", function (event) {
-          event.stopPropagation();
-          closeRead();
+        handle.addEventListener("pointercancel", function () { sheetStart = null; });
+        handle.addEventListener("click", function (e) {
+          if (e.detail === 0) setSheet(!sheet.classList.contains("open"));
         });
-        document.getElementById("palace-read-close").addEventListener("click", function (event) {
-          event.stopPropagation();
-          closeRead();
-          showDirectory();
+        document.addEventListener("keydown", function (e) {
+          if (viewPalace.hidden || images.hidden || pagerState) return;
+          if (e.target.closest && e.target.closest("input,textarea,select")) return;
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") step(e.key === "ArrowRight" ? 1 : -1);
+          else if (e.key === "ArrowUp" || e.key === "ArrowDown") setSheet(e.key === "ArrowUp");
+          else if (e.key === "Escape" && pvGallery) closePalaceViewer();
+          else return;
+          e.preventDefault();
         });
-        var sheetDrag = null;
-        var sheetFromPointer = false;
-        handle.addEventListener("pointerdown", function (event) {
-          sheetDrag = { id: event.pointerId, y: event.clientY };
-        });
-        handle.addEventListener("pointerup", function (event) {
-          if (!sheetDrag || event.pointerId !== sheetDrag.id) return;
-          var dy = event.clientY - sheetDrag.y;
-          sheetDrag = null;
-          sheetFromPointer = true;
-          if (dy < -16) setSheet(true);
-          else if (dy > 16) setSheet(false);
-          else setSheet(!sheetOpen);
-        });
-        handle.addEventListener("click", function (event) {
-          if (sheetFromPointer) { sheetFromPointer = false; event.preventDefault(); return; }
-          setSheet(!sheetOpen);
-        });
-        function noteTouch(list) {
-          for (var i = 0; i < list.length; i++) {
-            zoom.touches[list[i].identifier] = { x: list[i].clientX, y: list[i].clientY };
-          }
-        }
-        function dropTouch(list) {
-          for (var i = 0; i < list.length; i++) delete zoom.touches[list[i].identifier];
-        }
-        function span(a, b) {
-          var dx = a.x - b.x, dy = a.y - b.y;
-          return Math.sqrt(dx * dx + dy * dy);
-        }
-        readLayer.addEventListener("touchstart", function (event) {
-          if (!readOpen) return;
-          noteTouch(event.changedTouches);
-          var touches = event.touches;
-          if (touches.length >= 2) {
-            var a = zoom.touches[touches[0].identifier], b = zoom.touches[touches[1].identifier];
-            if (!a || !b) return;
-            zoom.gesture = { type: "pinch", dist: Math.max(1, span(a, b)), scale: zoom.scale, x: zoom.x, y: zoom.y,
-              mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
-          } else if (touches.length === 1 && zoom.scale > 1) {
-            var one = zoom.touches[touches[0].identifier];
-            if (one) zoom.gesture = { type: "pan", x: one.x, y: one.y, px: zoom.x, py: zoom.y };
-          }
-        }, { passive: true });
-        readLayer.addEventListener("touchmove", function (event) {
-          if (!readOpen || !zoom.gesture) return;
-          if (event.cancelable) event.preventDefault();
-          noteTouch(event.changedTouches);
-          var touches = event.touches;
-          if (zoom.gesture.type === "pinch" && touches.length >= 2) {
-            var a = zoom.touches[touches[0].identifier], b = zoom.touches[touches[1].identifier];
-            if (!a || !b) return;
-            var dist = Math.max(1, span(a, b));
-            var next = zoom.gesture.scale * (dist / zoom.gesture.dist);
-            if (next < 1) next = 1;
-            if (next > 4) next = 4;
-            var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-            var local = readLayer.classList.contains("palace-read-rotated")
-              ? { x: my - zoom.gesture.my, y: -(mx - zoom.gesture.mx) }
-              : { x: mx - zoom.gesture.mx, y: my - zoom.gesture.my };
-            zoom.scale = next;
-            zoom.x = zoom.gesture.x + local.x;
-            zoom.y = zoom.gesture.y + local.y;
-            clampZoom();
-            applyZoom();
-            if (Math.abs(dist - zoom.gesture.dist) > 8) zoom.suppress = true;
-          } else if (zoom.gesture.type === "pan" && touches.length === 1) {
-            var p = zoom.touches[touches[0].identifier];
-            if (!p) return;
-            var delta = readLayer.classList.contains("palace-read-rotated")
-              ? { x: p.y - zoom.gesture.y, y: -(p.x - zoom.gesture.x) }
-              : { x: p.x - zoom.gesture.x, y: p.y - zoom.gesture.y };
-            zoom.x = zoom.gesture.px + delta.x;
-            zoom.y = zoom.gesture.py + delta.y;
-            clampZoom();
-            applyZoom();
-            if (Math.abs(p.x - zoom.gesture.x) > 8 || Math.abs(p.y - zoom.gesture.y) > 8) zoom.suppress = true;
-          }
-        }, { passive: false });
-        function endTouch(event) {
-          dropTouch(event.changedTouches);
-          if (!event.touches || !event.touches.length) zoom.gesture = null;
-          if (zoom.suppress) setTimeout(function () { zoom.suppress = false; }, 400);
-        }
-        readLayer.addEventListener("touchend", endTouch, { passive: true });
-        readLayer.addEventListener("touchcancel", endTouch, { passive: true });
-        readLayer.addEventListener("click", function (event) {
-          if (!zoom.suppress) return;
-          zoom.suppress = false;
-          event.preventDefault();
-          event.stopPropagation();
-        }, true);
-        readLayer.addEventListener("wheel", function (event) {
-          if (!readOpen || (!event.ctrlKey && !event.metaKey)) return;
-          event.preventDefault();
-          var next = zoom.scale * (event.deltaY < 0 ? 1.08 : 0.92);
-          if (next < 1) next = 1;
-          if (next > 4) next = 4;
-          zoom.scale = next;
-          clampZoom();
-          applyZoom();
-        }, { passive: false });
-        document.addEventListener("keydown", function (event) {
-          if (viewPalace.hidden || pagerState || (palaceViewer && !palaceViewer.hidden)) return;
-          if (event.target && event.target.closest && event.target.closest("input,textarea,select")) return;
-          if (event.key === "Escape" && readOpen) { event.preventDefault(); closeRead(); return; }
-          if (images.hidden) return;
-          if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
-          else if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
-          else if (!readOpen && event.key === "ArrowUp") { event.preventDefault(); setSheet(true); }
-          else if (!readOpen && event.key === "ArrowDown") { event.preventDefault(); setSheet(false); }
-        });
-        window.addEventListener("resize", function () { window.layoutPalaceGallery(); });
-        window.addEventListener("orientationchange", function () {
-          setTimeout(layoutRead, 80);
-          setTimeout(layoutRead, 280);
-        });
-        if (window.visualViewport) visualViewport.addEventListener("resize", layoutRead);
-        renderDirectory();
-        showDirectory();
+        window.addEventListener("resize", layout);
+        palaceGallery = {step: step, setSheet: setSheet, layout: layout};
+        window.refreshPalaceGalleryVisits = refreshVisits;
         setSheet(false);
       })();
 

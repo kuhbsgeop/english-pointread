@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from check_palace_module import blank
+from check_palace_module import blank, touch
 from chrome_path import CHROME_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +25,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def check_frame(page, board, full=False):
+def check_frame(page, board, full=False, cdp=None):
     visible = board.locator(".palace-dialogue:visible")
     triggers = board.locator(".palace-dialogue-trigger")
     expect(triggers).to_have_count(14)
@@ -69,6 +69,12 @@ def check_frame(page, board, full=False):
     expect(visible).to_have_count(14)
     tray = board.locator(".palace-dialogue-tray")
     assert tray.evaluate("el => el.scrollHeight > el.clientHeight")
+    if cdp:
+        box = tray.bounding_box()
+        x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+        touch(cdp, [(x, y)], [(x + 65, y)] if full else [(x, y - 60)])
+        tray.evaluate("el => new Promise(requestAnimationFrame)")
+        assert tray.evaluate("el => el.scrollTop > 0")
     tray.get_by_role("region", name="I 对话", exact=True).get_by_role("button", name="收起对话").click()
     expect(visible).to_have_count(13)
     expect(board.get_by_role("button", name="I 的对话", exact=True)).to_have_attribute("aria-expanded", "false")
@@ -103,16 +109,18 @@ def main():
         expect(inline.locator(".palace-dialogue-trigger")).to_have_count(0)
         desktop.close()
 
-        phone = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        phone = context.new_page()
+        cdp = context.new_cdp_session(phone)
         phone.on("pageerror", lambda err: errors.append(str(err)))
         phone.add_init_script("window.EPAndroid={setPalaceViewer(){},setKeepScreenOn(){}};")
         phone.goto(url, wait_until="domcontentloaded")
         inline = phone.locator("#palace-board")
-        check_frame(phone, inline)
+        check_frame(phone, inline, cdp=cdp)
         x, y = blank(inline)
         phone.touchscreen.tap(x, y)
         expect(phone.locator("#palace-viewer")).to_be_visible()
-        check_frame(phone, phone.locator("#pv-board-wrap .palace:visible"), full=True)
+        check_frame(phone, phone.locator("#pv-board-wrap .palace:visible"), full=True, cdp=cdp)
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors

@@ -1257,6 +1257,7 @@
         align-items:start;gap:6px;padding:5px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
         background:rgba(25,38,33,.32);border-radius:9px;}
       .palace-dialogue-tray[hidden]{display:none;}
+      .pv-rotated .palace-dialogue-tray{touch-action:none;}
       .palace-dialogue-tray .palace-dialogue{position:relative;inset:auto!important;width:100%;max-width:none;}
       .palace-dialogue-word{display:none;}
       .palace-dialogue-tray .palace-dialogue-word{display:block;color:#245c43;margin-bottom:2px;}
@@ -3518,6 +3519,18 @@
         tray.className = "palace-dialogue-tray";
         tray.hidden = true;
         tray.setAttribute("aria-label", "已展开的对话");
+        var rotatedScroll = null;
+        tray.addEventListener("touchstart", function (e) {
+          var finger = e.touches.length === 1 && e.touches[0];
+          rotatedScroll = finger && !palaceViewer.hidden && palaceViewer.classList.contains("pv-rotated")
+            ? {x:finger.clientX, top:tray.scrollTop} : null;
+        }, {passive:true});
+        // CSS landscape in a portrait WebView rotates the scroll axis as well.
+        tray.addEventListener("touchmove", function (e) {
+          if (!rotatedScroll || e.touches.length !== 1) return;
+          if (e.cancelable) e.preventDefault();
+          tray.scrollTop = rotatedScroll.top + e.touches[0].clientX - rotatedScroll.x;
+        }, {passive:false});
         var bulk = document.createElement("div");
         bulk.className = "palace-dialogue-bulk";
         var openAll = document.createElement("button");

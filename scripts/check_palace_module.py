@@ -161,6 +161,74 @@ def check_catalog_paging(page, url, cdp=None):
     expect(page.locator("#palace-prev")).to_be_disabled()
 
 
+def check_history_and_catalog(page, url):
+    page.goto(url, wait_until="domcontentloaded")
+    page.locator("#tab-palace").click()
+    assert page.locator("#palace-directory-list button").evaluate_all("""buttons => {
+      const topics = TOPIC_RECORDS.filter(topic => palaceDataFor(topic));
+      return buttons.length === topics.length &&
+        buttons.every((button, index) => button.firstElementChild.textContent === topics[index]._shortTitle) &&
+        !palaceDataFor(TOPIC_RECORDS[42]) && !palaceDataFor(TOPIC_RECORDS[44]);
+    }""")
+    extra = page.evaluate("""() => {
+      const topic = TOPIC_RECORDS[34];
+      const extraImage = PALACE_GALLERY.find(scene => scene.topicNo === 35);
+      return { image: extraImage.image, name: topic.group.name };
+    }""")
+    page.locator("#tab-words").click()
+    page.locator("#topic-directory-list button").nth(34).click()
+    expect(page.locator("#topic-palace")).to_be_visible()
+    expect(page.locator("#topic-palace .palace-bg").first).to_have_attribute("data-review", extra["image"])
+    page.locator("#tab-palace").click()
+    page.locator("#palace-directory-list button").filter(has_text="16 · 2 张").click()
+    page.locator("#palace-next").click()
+    page.evaluate("playOne = (id, done) => setTimeout(done, 5)")
+    picture = page.locator("#palace-board")
+    word = picture.locator(".palace-spot").first.get_attribute("data-a")
+    picture.locator(".palace-card").first.click()
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#tab-palace").click()
+    page.locator("#palace-history-toggle").click()
+    record = page.locator("#palace-history-items button").first
+    expect(record).to_contain_text("图 16-2 · 已读 1/")
+    record.click()
+    expect(page.locator("#palace-module-count")).to_contain_text("16-2")
+    page.locator("#palace-sheet-handle").click()
+    expect(page.locator(f'#palace-sheet-body [data-word-id="{word}"]')).to_have_class(
+        "thumb word-thumb tap word-visited")
+    page.locator("#palace-back").click()
+    page.locator("#palace-history-toggle").click()
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    page.locator("#clear-palace-history").click()
+    expect(record).to_contain_text("图 16-2")
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("#clear-palace-history").click()
+    expect(page.locator("#palace-history-items")).to_contain_text("还没有学习记录")
+    assert page.evaluate("(word) => !!visitedWords[word]", word)
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#tab-palace").click()
+    page.locator("#palace-history-toggle").click()
+    expect(page.locator("#palace-history-items")).to_contain_text("还没有学习记录")
+
+
+def check_fullscreen_fit(page):
+    expect(page.locator("#pv-stage #palace-sheet")).to_be_hidden()
+    expect(page.locator("#pv-gallery-close")).to_have_count(0)
+    expect(page.locator("#pv-close")).to_be_visible()
+    assert page.evaluate("""() => {
+      const wrap = document.getElementById('pv-board-wrap');
+      const stage = document.getElementById('pv-stage');
+      const board = wrap.querySelector('.palace:not([hidden])');
+      const bounds = wrap.getBoundingClientRect();
+      const image = board.getBoundingClientRect();
+      const close = document.getElementById('pv-close').getBoundingClientRect();
+      return wrap.clientHeight === stage.clientHeight && wrap.clientWidth === stage.clientWidth &&
+        image.left >= bounds.left - 1 && image.right <= bounds.right + 1 &&
+        image.top >= bounds.top - 1 && image.bottom <= bounds.bottom + 1 &&
+        close.left >= 0 && close.top >= 0 && close.right <= innerWidth && close.bottom <= innerHeight;
+    }""")
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT)))
     Thread(target=server.serve_forever, daemon=True).start()
@@ -170,6 +238,7 @@ def main():
         browser = pw.chromium.launch(executable_path=CHROME_PATH, headless=True)
         desktop = browser.new_page(viewport={"width": 1280, "height": 800})
         desktop.on("pageerror", lambda err: errors.append(str(err)))
+        check_history_and_catalog(desktop, url)
         check_catalog_paging(desktop, url)
         open_topic(desktop, url)
         inline = desktop.locator("#palace-board")
@@ -193,6 +262,7 @@ def main():
         desktop.mouse.click(x, y)
         expect(desktop.locator("#palace-viewer")).to_be_visible()
         full = desktop.locator("#pv-board-wrap .palace:visible")
+        check_fullscreen_fit(desktop)
         check_point_read(desktop, full)
         desktop.locator("#pv-gallery-next").click()
         expect(full).to_have_attribute("data-scene", "palace_16b")
@@ -229,12 +299,14 @@ def main():
             expect(page.locator("#palace-viewer")).to_be_visible()
             expect(page.locator("#palace-viewer")).to_have_class("palace-viewer pv-gallery pv-rotated")
             full = page.locator("#pv-board-wrap .palace:visible")
+            check_fullscreen_fit(page)
             # The fallback frame is rotated 90 degrees. Its left and up map to screen up and right.
             swipe(full, cdp, 0, -100)
             expect(full).to_have_attribute("data-scene", "palace_16b")
             assert not page.locator("#palace-sheet").evaluate("el => el.classList.contains('open')")
             swipe(full, cdp, 90, 0)
             check_word_sheet(page, fullscreen=True)
+            check_fullscreen_fit(page)
             swipe(full, cdp, 0, 100)
             expect(full).to_have_attribute("data-scene", "palace_16a")
             x, y = blank(full)
@@ -247,7 +319,7 @@ def main():
             assert page.evaluate("window.__orientation") == ["landscape", "portrait"]
             context.close()
     assert not errors, errors
-    print("PASS cross-topic touch/trackpad/mouse/keyboard paging, shared palace boards, in-place audio, both gesture modes, complete glossary, Android and WeChat orientation")
+    print("PASS shared catalog and learning history, full-fit hidden sheet, touch/trackpad/mouse/keyboard paging, audio and mobile orientation")
 
 
 if __name__ == "__main__":

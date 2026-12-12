@@ -92,6 +92,7 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void applyImmersive(boolean immersive) {
         if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(!immersive);
             WindowInsetsController controller = getWindow().getInsetsController();
             if (controller == null) return;
             if (immersive) {

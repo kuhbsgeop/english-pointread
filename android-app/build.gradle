@@ -13,6 +13,7 @@ tasks.register('syncDownloadedLearningAssets', Sync) {
     from(rootProject.file('assets/vocab60.js')) { into 'assets' }
     /* 1.0.34: memory-palace data + clean background photos ship inside the APK (offline). */
     from(rootProject.file('assets/palace_scenes.js')) { into 'assets' }
+    from(rootProject.file('assets/palace_gallery.js')) { into 'assets' }
     from(rootProject.file('assets/scenes')) { include '*.webp'; into 'assets/scenes' }
     into downloadAssetDir
 }
@@ -31,8 +32,8 @@ android {
         applicationId 'com.liangziheikeji.englishpointread'
         minSdk 24
         targetSdk 34
-        versionCode 44
-        versionName '1.0.43'
+        versionCode 51
+        versionName '1.0.50'
     }
     signingConfigs {
         release {

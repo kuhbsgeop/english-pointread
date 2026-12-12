@@ -9,6 +9,25 @@
 - 确认图和录音继续沿用现有资源。校验了两种入口的 49 张图与 795 个词卡入口，1,655 个去重音频路径都存在。
 - 对话专项覆盖原处播放、贴近定位、单个和批量操作、手机与旋转全屏手势，正式设备实测待确认。
 
-## 发布与回滚
+## 三端发布
 
-发布前在 Windows 生产机备份正式网页、独立试用页和安卓 OTA 清单。按实际状态登记 H5、安卓 OTA、微信开发版上传、提审和正式发布。回滚时先恢复 OTA 清单，再恢复两个 HTML。已经安装的安卓设备通过更高 versionCode 的正式签名包修复。微信按开发版、审核版、正式版分别处理。
+发布源码为 `f0b7dbc1039dd00c1a599eaa73cd7ae60c908740`，已推送到 GitHub `cursor/memory-palace-tab-8f26`（PR #23）。暂存差异 Gitleaks 扫描通过。
+
+- 本地通过 `check_palace_dialogue_preview.py`、`check_palace_module.py`、`check_topic_theme_step.py`、H5 及微信入口 JS 语法、安卓 `assembleRelease` 和 `lintRelease`、正式签名及轻量包检查。
+- 正式入口和独立入口已部署到 Windows IIS，两个公网 HTML 都与发布源码一致。公网对话专项通过。第 47-2 张的词卡对话四句已在正式网址完成真实音频请求和播放。
+- 安卓 1.0.52 / 53 正式包已发布到 OTA。公网整包与本地构建逐字节一致，Windows 本机和公网清单返回同一版本与 SHA-256。
+- 微信 1.0.44 开发版于 2026-12-13 约 00:26（北京时间）从 Windows 正式工程上传，CI 返回成功。正式 AppID 为 `wxe4d3fc54862089bc`。生产机远程桌面仍断开，尚未提审，未取得审核单号。审核通过和正式发布待确认。
+
+IIS 发布前后处于运行状态。发布机验证正式页面、独立入口、OTA、已有图册与既有发音均返回 200。最近 12 分钟 IIS 点读站点 205 条请求的 5xx 为 0。静态页面和 OTA 清单无数据库依赖或变更。
+
+| 产物 | SHA-256 |
+| --- | --- |
+| 两个公开 HTML | `168544f616132c5240e600e3ca6249bcf3cca98a5fadecd7e09a8e780110a3d5` |
+| `EnglishCommunicationIELTS-1.0.52.apk` | `8211e12362d6b30c68948b719403352073d7b2d235072f2a232209f1d3954513` |
+| 微信工程 ZIP | `b54677ecb20777b7a3a3830e42e698ac7a136b657bf978d521192ff8e911a7f8` |
+
+安卓包正式证书 SHA-256 为 `ee3a7e6304ea3713995ca1f923be737cda0d57cda6024ec99bff924ba064f38a`。本地发布包位于原工作区的 `发布包/1.0.52/`。
+
+## 回滚
+
+正式网页、独立试用页和安卓 OTA 的备份目录为 `C:/PayPal/codex/english-pointread-release-backups/before-1.0.52-20261213`。微信正式工程备份为 `C:/PayPal/codex/english-pointread-release-backups/mini-before-1.0.44-20261213`。回滚时先恢复 OTA 清单，再恢复两个 HTML 并核对公网。已经安装的安卓设备通过更高 versionCode 的正式签名包修复。微信按开发版、审核版、正式版分别处理。

@@ -32,8 +32,9 @@ def check_frame(page, board, full=False, cdp=None):
     expect(visible).to_have_count(0)
     bulk = board.locator(".palace-dialogue-bulk")
     assert bulk.evaluate("""el => el.offsetLeft <= 12 && el.offsetTop <= 64 &&
-      el.querySelectorAll('button').length === 2""")
+      el.querySelectorAll('button').length === 3""")
     expect(bulk.get_by_role("button", name="全部收起")).to_be_disabled()
+    expect(bulk.locator(".palace-dialogue-lock")).to_have_attribute("aria-label", "解锁对话卡片位置")
     before = board.bounding_box()
     for word in ("I", "we", "this"):
         trigger = board.get_by_role("button", name=f"{word} 的对话", exact=True)

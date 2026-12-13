@@ -1251,6 +1251,11 @@
       .palace-dialogue-bulk button{border:0;border-radius:7px;min-height:30px;padding:4px 8px;
         background:rgba(26,42,34,.86);color:#fff;font:inherit;font-size:11px;cursor:pointer;}
       .palace-dialogue-bulk button:disabled{opacity:.6;cursor:default;}
+      .palace-dialogue-bulk .palace-dialogue-lock{display:grid;place-items:center;box-sizing:border-box;min-width:30px;width:30px;padding:4px 6px;font-size:14px;line-height:1;}
+      .palace-dialogue-bulk .palace-dialogue-lock[aria-pressed="true"]{background:rgba(64,111,81,.96);}
+      .palace-dialogues-unlocked .palace-dialogue:not([hidden]):not([data-placement="tray"]){cursor:grab;touch-action:none;}
+      .palace-dialogues-unlocked .palace-dialogue.is-dragging{cursor:grabbing;z-index:12;transition:none;}
+      .palace-dialogues-unlocked .palace-dialogue button{cursor:pointer;}
       .palace-dialogue-tray{position:absolute;z-index:10;top:calc(var(--dialogue-tools-top,6px) + 34px);left:6px;
         width:min(340px,68%);height:min(46%,260px,max(0px,calc(100% - var(--dialogue-tools-top,6px) - 38px)));
         display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,153px),1fr));
@@ -1532,8 +1537,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261213-palace-layout-154"></script>
-    <script src="assets/palace_gallery.js?v=20261213-palace-layout-154"></script>
+    <script src="assets/palace_scenes.js?v=20261213-palace-layout-155"></script>
+    <script src="assets/palace_gallery.js?v=20261213-palace-layout-155"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3266,7 +3271,7 @@
         region.hidden=false;
       }
       /* ---- Memory palace scenes are shared by both study entries. ---- */
-      var PALACE_ASSET_REVISION = "20261213-palace-layout-154";
+      var PALACE_ASSET_REVISION = "20261213-palace-layout-155";
       var PALACE_WORD_GAP_MS = 1500;
       var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
@@ -3333,6 +3338,53 @@
       var palaceStates = {};
       try { palaceStates = JSON.parse(localStorage.getItem(PALACE_STATE_KEY) || "{}") || {}; } catch (e) { palaceStates = {}; }
       function palaceKey(topic) { return topic && topic.group ? topic.group.name : ""; }
+      /* Dialogue-card layout is device-local: it is never uploaded or synced. */
+      var PALACE_DIALOGUE_LAYOUT_KEY = "english_palace_dialogue_layout_v1";
+      var palaceDialogueLayout = {locked:true, boards:{}};
+      try {
+        var savedDialogueLayout = JSON.parse(localStorage.getItem(PALACE_DIALOGUE_LAYOUT_KEY) || "null");
+        if (savedDialogueLayout && typeof savedDialogueLayout === "object") {
+          palaceDialogueLayout.locked = savedDialogueLayout.locked !== false;
+          if (savedDialogueLayout.boards && typeof savedDialogueLayout.boards === "object" && !Array.isArray(savedDialogueLayout.boards))
+            palaceDialogueLayout.boards = savedDialogueLayout.boards;
+        }
+      } catch (e) {}
+      function savePalaceDialogueLayout() {
+        try { localStorage.setItem(PALACE_DIALOGUE_LAYOUT_KEY, JSON.stringify(palaceDialogueLayout)); } catch (e) {}
+      }
+      function palaceDialogueBoardKey(topic, scene) {
+        return encodeURIComponent(palaceKey(topic)) + "::" + encodeURIComponent(String(scene && scene.id || ""));
+      }
+      function palaceDialoguePosition(topic, scene, spotId) {
+        var positions = palaceDialogueLayout.boards[palaceDialogueBoardKey(topic, scene)];
+        var saved = positions && positions[spotId];
+        if (!saved || !isFinite(Number(saved.x)) || !isFinite(Number(saved.y))) return null;
+        return {x:Math.max(0, Math.min(1, Number(saved.x))), y:Math.max(0, Math.min(1, Number(saved.y)))};
+      }
+      function savePalaceDialoguePosition(topic, scene, spotId, x, y) {
+        var key = palaceDialogueBoardKey(topic, scene);
+        if (!palaceDialogueLayout.boards[key] || typeof palaceDialogueLayout.boards[key] !== "object" || Array.isArray(palaceDialogueLayout.boards[key]))
+          palaceDialogueLayout.boards[key] = {};
+        palaceDialogueLayout.boards[key][spotId] = {x:Math.max(0, Math.min(1, x)), y:Math.max(0, Math.min(1, y))};
+        savePalaceDialogueLayout();
+      }
+      function syncPalaceDialogueLockUI() {
+        var locked = palaceDialogueLayout.locked !== false;
+        document.querySelectorAll(".palace-dialogue-lock").forEach(function (button) {
+          button.textContent = locked ? "🔒" : "🔓";
+          button.setAttribute("aria-label", locked ? "解锁对话卡片位置" : "锁定对话卡片位置");
+          button.setAttribute("aria-pressed", String(!locked));
+          button.title = locked ? "解锁后可拖动小对话卡片" : "锁定后固定小对话卡片位置";
+          var board = button.closest(".palace");
+          if (board) board.classList.toggle("palace-dialogues-unlocked", !locked);
+        });
+      }
+      function refreshPalaceDialogueBoards(key, except) {
+        document.querySelectorAll(".palace[data-dialogue-layout-key]").forEach(function (board) {
+          if (board !== except && board.getAttribute("data-dialogue-layout-key") === key && board._positionDialogue)
+            board._positionDialogue();
+        });
+      }
       function palaceState(topic) { return palaceStates[palaceKey(topic)] || {}; }
       function savePalaceState(topic, patch) {
         var key = palaceKey(topic);
@@ -3522,6 +3574,8 @@
       function addPalaceDialogueControls(board, scene, sceneIndex, topic, id) {
         var entries = [];
         var playbackToken = null, playingEntry = null, batch = false;
+        var dialogueLayoutKey = palaceDialogueBoardKey(topic, scene);
+        board.setAttribute("data-dialogue-layout-key", dialogueLayoutKey);
         var tray = document.createElement("div");
         tray.className = "palace-dialogue-tray";
         tray.hidden = true;
@@ -3542,10 +3596,26 @@
         bulk.className = "palace-dialogue-bulk";
         var openAll = document.createElement("button");
         var closeAll = document.createElement("button");
-        openAll.type = closeAll.type = "button";
+        var lockToggle = document.createElement("button");
+        openAll.type = closeAll.type = lockToggle.type = "button";
         openAll.textContent = "全部展开";
         closeAll.textContent = "全部收起";
-        bulk.append(openAll, closeAll);
+        lockToggle.className = "palace-dialogue-lock";
+        bulk.append(openAll, closeAll, lockToggle);
+        function syncBoardLock() {
+          var locked = palaceDialogueLayout.locked !== false;
+          board.classList.toggle("palace-dialogues-unlocked", !locked);
+          lockToggle.textContent = locked ? "🔒" : "🔓";
+          lockToggle.setAttribute("aria-label", locked ? "解锁对话卡片位置" : "锁定对话卡片位置");
+          lockToggle.setAttribute("aria-pressed", String(!locked));
+          lockToggle.title = locked ? "解锁后可拖动小对话卡片" : "锁定后固定小对话卡片位置";
+        }
+        syncBoardLock();
+        lockToggle.addEventListener("click", function () {
+          palaceDialogueLayout.locked = palaceDialogueLayout.locked === false;
+          savePalaceDialogueLayout();
+          syncPalaceDialogueLockUI();
+        });
         board.append(tray, bulk);
 
         function box(left, top, width, height) {
@@ -3561,6 +3631,10 @@
         function place(visible, w, h, reserveTray) {
           var occupied = [elementBox(bulk)];
           if (reserveTray) occupied.push(elementBox(tray));
+          entries.forEach(function (entry) {
+            if (!entry.panel.hidden && entry.panel.parentNode === board && palaceDialoguePosition(topic, scene, entry.spot.id))
+              occupied.push(elementBox(entry.panel));
+          });
           var wordBoxes = entries.map(function (entry) {
             var c = entry.spot.card;
             return box(c.x * w / 100, c.y * h / 100, c.w * w / 100, c.h * h / 100);
@@ -3570,7 +3644,7 @@
             return box((obj.x - obj.w / 2) * w / 100, (obj.y - obj.h / 2) * h / 100,
               obj.w * w / 100, obj.h * h / 100);
           });
-          var multiple = visible.length > 1;
+          var multiple = entries.filter(function (entry) { return !entry.panel.hidden; }).length > 1;
           var choices = visible.map(function (entry) {
             var panel = entry.panel;
             if (panel.parentNode !== board) board.appendChild(panel);
@@ -3718,6 +3792,7 @@
           openAll.disabled = visible.length === entries.length;
           closeAll.disabled = !visible.length;
           board.classList.toggle("palace-dialogues-batch", batch);
+          syncBoardLock();
           var w = board.clientWidth, h = board.clientHeight;
           if (!w || !h) return;
           var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
@@ -3727,9 +3802,23 @@
           var reopen = batch ? entries.filter(function (entry) {
             return entry.panel.hidden && entry.wasInTray;
           }) : [];
-          var spill = place(visible, w, h, false);
+          var manualVisible = visible.filter(function (entry) {
+            return !!palaceDialoguePosition(topic, scene, entry.spot.id);
+          });
+          manualVisible.forEach(function (entry) {
+            if (entry.panel.parentNode !== board) board.appendChild(entry.panel);
+            var saved = palaceDialoguePosition(topic, scene, entry.spot.id);
+            var maxX = Math.max(0, w - entry.panel.offsetWidth - 8);
+            var maxY = Math.max(0, h - entry.panel.offsetHeight - 8);
+            entry.panel.style.left = (4 + saved.x * maxX) + "px";
+            entry.panel.style.top = (4 + saved.y * maxY) + "px";
+            entry.panel.dataset.placement = "manual";
+            entry.wasInTray = false;
+          });
+          var automaticVisible = visible.filter(function (entry) { return manualVisible.indexOf(entry) < 0; });
+          var spill = place(automaticVisible, w, h, false);
           tray.hidden = !spill.length && !reopen.length;
-          if (!tray.hidden) spill = place(visible, w, h, true);
+          if (!tray.hidden) spill = place(automaticVisible, w, h, true);
           entries.forEach(function (entry) {
             var spilled = spill.includes(entry);
             if (spilled) {
@@ -3790,6 +3879,46 @@
           reopen.setAttribute("aria-label", "展开 " + spot.word + " 对话");
           reopen.hidden = true;
           var entry = {spot:spot, trigger:trigger, panel:panel, reopen:reopen, below:index % 2 === 1};
+          var dialogueDrag = null;
+          panel.addEventListener("pointerdown", function (e) {
+            if (palaceDialogueLayout.locked !== false || panel.parentNode !== board || e.isPrimary === false ||
+                (e.pointerType !== "touch" && e.button !== 0)) return;
+            if (e.target && e.target.closest && e.target.closest("button,a,input,select,textarea")) return;
+            dialogueDrag = {pointerId:e.pointerId, x:e.clientX, y:e.clientY, left:panel.offsetLeft, top:panel.offsetTop, moved:false};
+            panel.classList.add("is-dragging");
+            try { panel.setPointerCapture(e.pointerId); } catch (ignore) {}
+            if (e.cancelable) e.preventDefault();
+          });
+          panel.addEventListener("pointermove", function (e) {
+            if (!dialogueDrag || e.pointerId !== dialogueDrag.pointerId || palaceDialogueLayout.locked !== false) return;
+            var delta = pvLocalDelta(e.clientX - dialogueDrag.x, e.clientY - dialogueDrag.y);
+            var dx = delta.x, dy = delta.y;
+            if (!dialogueDrag.moved && dx * dx + dy * dy < 16) return;
+            dialogueDrag.moved = true;
+            if (e.cancelable) e.preventDefault();
+            var maxLeft = Math.max(4, board.clientWidth - panel.offsetWidth - 4);
+            var maxTop = Math.max(4, board.clientHeight - panel.offsetHeight - 4);
+            panel.style.left = Math.max(4, Math.min(maxLeft, dialogueDrag.left + dx)) + "px";
+            panel.style.top = Math.max(4, Math.min(maxTop, dialogueDrag.top + dy)) + "px";
+            panel.dataset.placement = "manual-draft";
+          });
+          function finishDialogueDrag(e) {
+            if (!dialogueDrag || e.pointerId !== dialogueDrag.pointerId) return;
+            var finished = dialogueDrag;
+            dialogueDrag = null;
+            panel.classList.remove("is-dragging");
+            if (!finished.moved) return;
+            var maxX = Math.max(0, board.clientWidth - panel.offsetWidth - 8);
+            var maxY = Math.max(0, board.clientHeight - panel.offsetHeight - 8);
+            var x = maxX ? (panel.offsetLeft - 4) / maxX : 0;
+            var y = maxY ? (panel.offsetTop - 4) / maxY : 0;
+            savePalaceDialoguePosition(topic, scene, entry.spot.id, x, y);
+            panel.dataset.placement = "manual";
+            entry.wasInTray = false;
+            refreshPalaceDialogueBoards(dialogueLayoutKey, board);
+          }
+          panel.addEventListener("pointerup", finishDialogueDrag);
+          panel.addEventListener("pointercancel", finishDialogueDrag);
           entries.push(entry);
           reopen.addEventListener("click", function () {
             setOpen(entry, true);

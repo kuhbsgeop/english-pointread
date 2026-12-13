@@ -1,0 +1,29 @@
+Create a new photorealistic architectural photograph, ideally 16:9 landscape, for an educational memory-palace background. Bright old Chinese family home's spacious indoor living room, skylight and side windows with warm natural daylight, pale cream plaster walls with understated wood trim, light stone floor, natural wood, slightly elevated 24 mm camera looking from the front with a clean view of left edge, back wall, right edge and bottom foreground. It is an actual visually coherent room, with natural ledges, consoles and floor supports, not a grid or a collage. Keep a broad uninterrupted empty floor in the middle. Each focal object has visual separation from its neighbors, strong silhouette, and empty wall or floor just above it for a caption overlaid later. Colorful accents and readable details at thumbnail size. Match all 18 focal groups below, one group per stop, in the exact order and approximate positions. Don't add decorative lookalikes or extra props. No people, no people figurines, no portraits. STRICTLY no text, digits, overlays, signage, arrows, dots, lines or watermarks. No pre-drawn cards. No objects cut off by edges. Leave about 4% horizontal margin and 8% top and bottom margin. Freeze this spatial plan and mentally count the four rows before finalizing.
+
+LEFT SIDE, from closer lower left toward back upper left, four separate groups, stagger from x 7% to 23% so each has air above it:
+1. Open wicker sewing basket with purple wool and two conspicuous straight knitting needles near viewer on the left at about (x 8%, y 69%).
+2. Single long dark wood walking cane with large bent hook, propped near the left edge at (x 11%, y 54%).
+3. A broad TWO-seat low rocking bench with paired natural linen cushions, on the left side around (x 17%, y 46%).
+4. One thick clearly open book, broad visible blank cream pages, angled on a small reading stand, around (x 24%, y 35%).
+
+BACK WALL, five objects in order left to right on low wood consoles or ledges, visually separated:
+5. Scarlet qipao dress with mandarin collar on a simple bare rail hanger (no mannequin), near (x 33%, y 30%).
+6. Oversized gold brass open pocket watch on a small dark wood rest, plain clock face without numerals, near (x 44%, y 31%).
+7. One big white folded paper airplane, unmistakable wings pointing diagonally, about (x 55%, y 33%).
+8. A single large clearly shaped indigo-purple satin ribbon bow, about (x 65%, y 34%).
+9. Bright blue spinning top with exposed pull cord on a rough dark circular wood slab, near back right (x 76%, y 35%).
+
+RIGHT SIDE, four groups from back toward camera, their positions stagger to avoid looking stacked:
+10. Distinct CORAL pink scallop-shell shaped music box held open with metal cylinder inside, on an aged wood support, about (x 86%, y 42%).
+11. Low wicker rocking baby cradle with arched rocker feet and a folded emerald green blanket, empty of people, (x 87%, y 54%).
+12. EXACTLY two identical bright yellow wind-up toy ducks together facing the same way, near (x 87%, y 64%).
+13. Large jade green comb visibly resting on a single pale stone step by the far right, clearly separated from the ducks, near (x 92%, y 72%).
+
+FRONT FOREGROUND, from right towards left along edge of the floor, five individually spaced groups:
+14. A single rugged brown work boot on two short dark iron step treads, at lower right about (x 82%, y 86%).
+15. A celadon pale green Chinese lidded tea cup and saucer on a dark tray with tiny tied pair of gold wedding bands, about (x 64%, y 86%).
+16. A distinct TALL bronze wine ewer with a clearly high long curved pouring spout, with tiny tied pair of gold wedding bands at its handle, about (x 49%, y 86%).
+17. Wide orange soup pot with loop handles, its lid visibly propped up with a little steam escaping, about (x 34%, y 86%).
+18. Deep blue bicycle with both wheels visible and a clearly visible small rear-mounted child safety seat, parked by the front entrance on the left about (x 19%, y 89%). Give it clearance so it does not touch the wool basket or the soup pot.
+
+Ensure the scene has no duplicated main objects and no generic person-shaped objects. Particularly protect the small identifiable paper airplane, purple bow, blue spinning top, open coral shell, twin yellow ducks and jade comb, making them prominent enough. Keep the established order, room unity, uncluttered central floor, and empty spots above the focal objects.

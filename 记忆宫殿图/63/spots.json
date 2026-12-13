@@ -1,17 +1,9 @@
 {
-  "version": "palace-batch1-overlay",
-  "topic": "fix",
+  "version": "palace-63-review-v2",
+  "topic": "63",
   "canvas": {
     "width": 2560,
     "height": 1440
-  },
-  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
-  "labelDotStyle": {
-    "role": "underCardLabel_notObjectHotspot",
-    "diameterPx": 15,
-    "outlinePx": 2.5,
-    "gapFromCardBottomToRingTopPx": 6,
-    "centerOffsetBelowCardPx": 16
   },
   "spots": [
     {
@@ -20,30 +12,29 @@
       "ipa": "ˈɡrændməðər",
       "zh": "奶奶；外婆",
       "objectAnchor": {
-        "xPct": 11.0,
-        "yPct": 50.3,
-        "xPx": 282,
-        "yPx": 724,
-        "note": "白发披肩老奶奶木人偶"
+        "xPct": 5.203,
+        "yPct": 53.135,
+        "xPx": 133,
+        "yPx": 765,
+        "note": "紫毛线的藤篮"
       },
       "labelDot": {
-        "xPct": 11.0,
-        "yPct": 50.3,
-        "xPx": 282,
-        "yPx": 724,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 5.203,
+        "yPct": 53.135,
+        "xPx": 133,
+        "yPx": 765
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          212.6,
-          644.7,
-          350.6,
-          708.3
+          59.7,
+          676.0,
+          206.7,
+          749.1
         ]
       },
-      "propNote": "白发披肩老奶奶木人偶"
+      "propNote": "紫毛线的藤篮"
     },
     {
       "wordId": "w63_grandfather",
@@ -51,30 +42,29 @@
       "ipa": "ˈɡrændfɑðər",
       "zh": "爷爷；外公",
       "objectAnchor": {
-        "xPct": 16,
-        "yPct": 60,
-        "xPx": 410,
-        "yPx": 864,
-        "note": "白胡子拄拐老爷爷木人偶"
+        "xPct": 10.227,
+        "yPct": 31.775,
+        "xPx": 262,
+        "yPx": 458,
+        "note": "弯柄木拐杖"
       },
       "labelDot": {
-        "xPct": 16.0,
-        "yPct": 41.1,
-        "xPx": 410,
-        "yPx": 592,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 10.227,
+        "yPct": 31.775,
+        "xPx": 262,
+        "yPx": 458
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          345.8,
-          512.2,
-          473.4,
-          575.8
+          194.3,
+          368.4,
+          329.3,
+          441.6
         ]
       },
-      "propNote": "白胡子拄拐老爷爷木人偶"
+      "propNote": "弯柄木拐杖"
     },
     {
       "wordId": "w63_grandparents",
@@ -82,30 +72,29 @@
       "ipa": "ˈɡrændperənts",
       "zh": "祖父母；外祖父母",
       "objectAnchor": {
-        "xPct": 21.2,
-        "yPct": 31.6,
-        "xPx": 543,
-        "yPx": 455,
-        "note": "挽手一对老人偶"
+        "xPct": 17.943,
+        "yPct": 37.62,
+        "xPx": 459,
+        "yPx": 542,
+        "note": "双座摇椅"
       },
       "labelDot": {
-        "xPct": 21.2,
-        "yPct": 31.6,
-        "xPx": 543,
-        "yPx": 455,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 17.943,
+        "yPct": 37.62,
+        "xPx": 459,
+        "yPx": 542
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          472.7,
-          375.4,
-          612.7,
-          439.0
+          383.6,
+          452.6,
+          535.1,
+          525.7
         ]
       },
-      "propNote": "挽手一对老人偶"
+      "propNote": "双座摇椅"
     },
     {
       "wordId": "w63_uncle",
@@ -113,30 +102,29 @@
       "ipa": "ˈʌŋkəl",
       "zh": "叔叔；舅舅；伯父",
       "objectAnchor": {
-        "xPct": 27.6,
-        "yPct": 28.6,
-        "xPx": 707,
-        "yPx": 412,
-        "note": "戴礼帽中年男人偶"
+        "xPct": 23.744,
+        "yPct": 28.374,
+        "xPx": 608,
+        "yPx": 409,
+        "note": "摊开的厚书"
       },
       "labelDot": {
-        "xPct": 27.6,
-        "yPct": 28.6,
-        "xPx": 707,
-        "yPx": 412,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 23.744,
+        "yPct": 28.374,
+        "xPx": 608,
+        "yPx": 409
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          653.1,
-          332.2,
-          760.1,
-          395.8
+          546.8,
+          319.4,
+          668.9,
+          392.6
         ]
       },
-      "propNote": "戴礼帽中年男人偶"
+      "propNote": "摊开的厚书"
     },
     {
       "wordId": "w63_aunt",
@@ -144,30 +132,29 @@
       "ipa": "ænt",
       "zh": "阿姨；姑姑；舅妈",
       "objectAnchor": {
-        "xPct": 36.5,
-        "yPct": 29.4,
-        "xPx": 934,
-        "yPx": 423,
-        "note": "提篮子中年女人偶"
+        "xPct": 32.775,
+        "yPct": 18.704,
+        "xPx": 839,
+        "yPx": 269,
+        "note": "红色旗袍"
       },
       "labelDot": {
-        "xPct": 36.5,
-        "yPct": 29.4,
-        "xPx": 934,
-        "yPx": 423,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 32.775,
+        "yPct": 18.704,
+        "xPx": 839,
+        "yPx": 269
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          880.9,
-          343.7,
-          987.9,
-          407.3
+          778.0,
+          180.2,
+          900.1,
+          253.3
         ]
       },
-      "propNote": "提篮子中年女人偶"
+      "propNote": "红色旗袍"
     },
     {
       "wordId": "w63_cousin",
@@ -175,30 +162,29 @@
       "ipa": "ˈkʌzən",
       "zh": "堂兄弟姐妹；表兄弟姐妹",
       "objectAnchor": {
-        "xPct": 43.0,
-        "yPct": 29.6,
-        "xPx": 1101,
-        "yPx": 426,
-        "note": "少年木人偶"
+        "xPct": 43.361,
+        "yPct": 21.892,
+        "xPx": 1110,
+        "yPx": 315,
+        "note": "打开的黄铜怀表"
       },
       "labelDot": {
-        "xPct": 43.0,
-        "yPct": 29.6,
-        "xPx": 1101,
-        "yPx": 426,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 43.361,
+        "yPct": 21.892,
+        "xPx": 1110,
+        "yPx": 315
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1031.5,
-          346.6,
-          1170.0,
-          410.2
+          1031.0,
+          226.1,
+          1189.1,
+          299.2
         ]
       },
-      "propNote": "少年木人偶"
+      "propNote": "打开的黄铜怀表"
     },
     {
       "wordId": "w63_nephew",
@@ -206,30 +192,29 @@
       "ipa": "ˈnefjuː",
       "zh": "侄子；外甥",
       "objectAnchor": {
-        "xPct": 49.2,
-        "yPct": 29.6,
-        "xPx": 1260,
-        "yPx": 426,
-        "note": "小男孩木人偶"
+        "xPct": 54.306,
+        "yPct": 28.799,
+        "xPx": 1390,
+        "yPx": 415,
+        "note": "白色纸飞机"
       },
       "labelDot": {
-        "xPct": 49.2,
-        "yPct": 29.6,
-        "xPx": 1260,
-        "yPx": 426,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 54.306,
+        "yPct": 28.799,
+        "xPx": 1390,
+        "yPx": 415
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1213.8,
-          346.6,
-          1305.3,
-          410.2
+          1340.7,
+          325.6,
+          1439.8,
+          398.7
         ]
       },
-      "propNote": "小男孩木人偶"
+      "propNote": "白色纸飞机"
     },
     {
       "wordId": "w63_niece",
@@ -237,30 +222,29 @@
       "ipa": "niːs",
       "zh": "侄女；外甥女",
       "objectAnchor": {
-        "xPct": 56.2,
-        "yPct": 31.3,
-        "xPx": 1439,
-        "yPx": 451,
-        "note": "扎辫子小女孩木人偶"
+        "xPct": 63.278,
+        "yPct": 28.905,
+        "xPx": 1620,
+        "yPx": 416,
+        "note": "靛紫色大蝴蝶结"
       },
       "labelDot": {
-        "xPct": 56.2,
-        "yPct": 31.3,
-        "xPx": 1439,
-        "yPx": 451,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 63.278,
+        "yPct": 28.905,
+        "xPx": 1620,
+        "yPx": 416
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1395.7,
-          371.1,
-          1481.7,
-          434.7
+          1570.9,
+          327.1,
+          1668.9,
+          400.2
         ]
       },
-      "propNote": "扎辫子小女孩木人偶"
+      "propNote": "靛紫色大蝴蝶结"
     },
     {
       "wordId": "w63_grandson",
@@ -268,30 +252,29 @@
       "ipa": "ˈɡrændsən",
       "zh": "孙子；外孙",
       "objectAnchor": {
-        "xPct": 63.3,
-        "yPct": 30.8,
-        "xPx": 1620,
-        "yPx": 444,
-        "note": "骑小木马小男孩"
+        "xPct": 72.967,
+        "yPct": 25.292,
+        "xPx": 1868,
+        "yPx": 364,
+        "note": "蓝色拉绳陀螺"
       },
       "labelDot": {
-        "xPct": 63.3,
-        "yPct": 30.8,
-        "xPx": 1620,
-        "yPx": 443,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 72.967,
+        "yPct": 25.292,
+        "xPx": 1868,
+        "yPx": 364
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1568.4,
-          363.9,
-          1672.6,
-          427.5
+          1810.2,
+          275.1,
+          1925.7,
+          348.2
         ]
       },
-      "propNote": "骑小木马小男孩"
+      "propNote": "蓝色拉绳陀螺"
     },
     {
       "wordId": "w63_granddaughter",
@@ -299,30 +282,29 @@
       "ipa": "ˈɡrændɔtər",
       "zh": "孙女；外孙女",
       "objectAnchor": {
-        "xPct": 71.6,
-        "yPct": 36.8,
-        "xPx": 1833,
-        "yPx": 530,
-        "note": "抱布娃娃小女孩"
+        "xPct": 87.38,
+        "yPct": 18.491,
+        "xPx": 2237,
+        "yPx": 266,
+        "note": "珊瑚色贝壳音乐盒"
       },
       "labelDot": {
-        "xPct": 71.6,
-        "yPct": 36.8,
-        "xPx": 1833,
-        "yPx": 530,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 87.38,
+        "yPct": 18.491,
+        "xPx": 2237,
+        "yPx": 266
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1756.1,
-          450.3,
-          1909.8,
-          513.9
+          2154.7,
+          177.1,
+          2319.2,
+          250.3
         ]
       },
-      "propNote": "抱布娃娃小女孩"
+      "propNote": "珊瑚色贝壳音乐盒"
     },
     {
       "wordId": "w63_grandchild",
@@ -330,30 +312,29 @@
       "ipa": "ˈɡrændtʃaɪld",
       "zh": "孙子或孙女",
       "objectAnchor": {
-        "xPct": 76.6,
-        "yPct": 41.3,
-        "xPx": 1961,
-        "yPx": 595,
-        "note": "小推车里的幼儿人偶"
+        "xPct": 89.533,
+        "yPct": 37.938,
+        "xPx": 2292,
+        "yPx": 546,
+        "note": "铺绿毯的藤摇篮"
       },
       "labelDot": {
-        "xPct": 76.6,
-        "yPct": 41.3,
-        "xPx": 1961,
-        "yPx": 595,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 89.533,
+        "yPct": 37.938,
+        "xPx": 2292,
+        "yPx": 546
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1903.4,
-          515.1,
-          2018.5,
-          578.7
+          2228.8,
+          457.2,
+          2355.3,
+          530.3
         ]
       },
-      "propNote": "小推车里的幼儿人偶"
+      "propNote": "铺绿毯的藤摇篮"
     },
     {
       "wordId": "w63_twin",
@@ -361,30 +342,29 @@
       "ipa": "twɪn",
       "zh": "双胞胎（之一）",
       "objectAnchor": {
-        "xPct": 84.7,
-        "yPct": 40.6,
-        "xPx": 2168,
-        "yPx": 585,
-        "note": "两个一样并排小人偶"
+        "xPct": 82.955,
+        "yPct": 52.497,
+        "xPx": 2124,
+        "yPx": 756,
+        "note": "双发条鸭中的右边一只"
       },
       "labelDot": {
-        "xPct": 84.7,
-        "yPct": 40.6,
-        "xPx": 2168,
-        "yPx": 585,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 82.955,
+        "yPct": 52.497,
+        "xPx": 2124,
+        "yPx": 756
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2120.1,
-          505.0,
-          2216.6,
-          568.6
+          2068.6,
+          666.8,
+          2178.7,
+          740.0
         ]
       },
-      "propNote": "两个一样并排小人偶"
+      "propNote": "双发条鸭中的右边一只"
     },
     {
       "wordId": "w63_stepmother",
@@ -392,30 +372,29 @@
       "ipa": "ˈstepməðər",
       "zh": "继母",
       "objectAnchor": {
-        "xPct": 91.4,
-        "yPct": 45.8,
-        "xPx": 2340,
-        "yPx": 660,
-        "note": "门口台阶旁女人偶"
+        "xPct": 94.079,
+        "yPct": 59.192,
+        "xPx": 2408,
+        "yPx": 852,
+        "note": "石阶上的翡翠梳"
       },
       "labelDot": {
-        "xPct": 91.4,
-        "yPct": 45.8,
-        "xPx": 2340,
-        "yPx": 659,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 94.079,
+        "yPct": 59.192,
+        "xPx": 2408,
+        "yPx": 852
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2277.5,
-          579.9,
-          2402.2,
-          643.5
+          2341.9,
+          763.2,
+          2474.9,
+          836.4
         ]
       },
-      "propNote": "门口台阶旁女人偶"
+      "propNote": "石阶上的翡翠梳"
     },
     {
       "wordId": "w63_stepfather",
@@ -423,30 +402,29 @@
       "ipa": "ˈstepfɑðər",
       "zh": "继父",
       "objectAnchor": {
-        "xPct": 84.2,
-        "yPct": 59.6,
-        "xPx": 2156,
-        "yPx": 858,
-        "note": "提工具箱男人偶"
+        "xPct": 85.108,
+        "yPct": 69.926,
+        "xPx": 2179,
+        "yPx": 1007,
+        "note": "铁踏梯上的棕色工靴"
       },
       "labelDot": {
-        "xPct": 84.2,
-        "yPct": 59.6,
-        "xPx": 2156,
-        "yPx": 858,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 85.108,
+        "yPct": 69.926,
+        "xPx": 2179,
+        "yPx": 1007
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2098.3,
-          778.6,
-          2212.7,
-          842.2
+          2118.2,
+          917.8,
+          2239.3,
+          990.9
         ]
       },
-      "propNote": "提工具箱男人偶"
+      "propNote": "铁踏梯上的棕色工靴"
     },
     {
       "wordId": "w63_mother_in_law",
@@ -454,30 +432,29 @@
       "ipa": "ˈmʌðər ɪn lɔ",
       "zh": "岳母；婆婆",
       "objectAnchor": {
-        "xPct": 73.0,
-        "yPct": 61.5,
-        "xPx": 1869,
-        "yPx": 886,
-        "note": "端茶盘女人偶"
+        "xPct": 63.636,
+        "yPct": 76.302,
+        "xPx": 1629,
+        "yPx": 1099,
+        "note": "婚戒托盘上的青瓷盖碗"
       },
       "labelDot": {
-        "xPct": 73.0,
-        "yPct": 61.5,
-        "xPx": 1869,
-        "yPx": 886,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 63.636,
+        "yPct": 76.302,
+        "xPx": 1629,
+        "yPx": 1099
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1796.2,
-          806.0,
-          1941.4,
-          869.6
+          1551.8,
+          1009.6,
+          1706.4,
+          1082.7
         ]
       },
-      "propNote": "端茶盘女人偶"
+      "propNote": "婚戒托盘上的青瓷盖碗"
     },
     {
       "wordId": "w63_father_in_law",
@@ -485,30 +462,29 @@
       "ipa": "ˈfɑðər ɪn lɔ",
       "zh": "岳父；公公",
       "objectAnchor": {
-        "xPct": 56.0,
-        "yPct": 58.7,
-        "xPx": 1434,
-        "yPx": 845,
-        "note": "拿烟斗男人偶"
+        "xPct": 50.598,
+        "yPct": 63.762,
+        "xPx": 1295,
+        "yPx": 918,
+        "note": "系婚戒的高嘴铜酒壶"
       },
       "labelDot": {
-        "xPct": 56.0,
-        "yPct": 58.7,
-        "xPx": 1434,
-        "yPx": 845,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 50.598,
+        "yPct": 63.762,
+        "xPx": 1295,
+        "yPx": 918
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1366.1,
-          765.6,
-          1501.1,
-          829.2
+          1224.0,
+          829.0,
+          1366.6,
+          902.2
         ]
       },
-      "propNote": "拿烟斗男人偶"
+      "propNote": "系婚戒的高嘴铜酒壶"
     },
     {
       "wordId": "w63_mum",
@@ -516,30 +492,29 @@
       "ipa": "mʌm",
       "zh": "妈妈（口语）",
       "objectAnchor": {
-        "xPct": 38.6,
-        "yPct": 60.6,
-        "xPx": 988,
-        "yPx": 873,
-        "note": "系围裙妈妈人偶"
+        "xPct": 37.261,
+        "yPct": 75.983,
+        "xPx": 954,
+        "yPx": 1094,
+        "note": "橙色汤锅"
       },
       "labelDot": {
-        "xPct": 38.6,
-        "yPct": 60.6,
-        "xPx": 988,
-        "yPx": 873,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 37.261,
+        "yPct": 75.983,
+        "xPx": 954,
+        "yPx": 1094
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          945.2,
-          793.0,
-          1031.2,
-          856.6
+          904.9,
+          1005.0,
+          1002.9,
+          1078.2
         ]
       },
-      "propNote": "系围裙妈妈人偶"
+      "propNote": "橙色汤锅"
     },
     {
       "wordId": "w63_dad",
@@ -547,30 +522,29 @@
       "ipa": "dæd",
       "zh": "爸爸（口语）",
       "objectAnchor": {
-        "xPct": 25.2,
-        "yPct": 58.6,
-        "xPx": 645,
-        "yPx": 844,
-        "note": "穿外套爸爸人偶"
+        "xPct": 23.325,
+        "yPct": 68.757,
+        "xPx": 597,
+        "yPx": 990,
+        "note": "有儿童座椅的深蓝自行车"
       },
       "labelDot": {
-        "xPct": 25.2,
-        "yPct": 58.6,
-        "xPx": 645,
-        "yPx": 844,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 23.325,
+        "yPct": 68.757,
+        "xPx": 597,
+        "yPx": 990
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          602.1,
-          764.2,
-          688.1,
-          827.8
+          548.1,
+          901.0,
+          646.1,
+          974.1
         ]
       },
-      "propNote": "穿外套爸爸人偶"
+      "propNote": "有儿童座椅的深蓝自行车"
     }
   ]
 }

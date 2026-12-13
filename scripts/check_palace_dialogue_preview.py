@@ -187,7 +187,7 @@ def main():
           if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
           return {images: counts.length, buttons};
         }""")
-        assert coverage == {"images": 87, "buttons": 1529}, coverage
+        assert coverage == {"images": 88, "buttons": 1549}, coverage
         desktop.locator("#tab-words").click()
         assert desktop.evaluate("""() => {
           const ids = new Set();
@@ -230,7 +230,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS 87 scenes / 1529 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
+    print("PASS 88 scenes / 1549 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

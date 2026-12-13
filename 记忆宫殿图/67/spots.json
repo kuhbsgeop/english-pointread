@@ -1,0 +1,610 @@
+{
+  "version": "palace-67-courthouse-overlay-v1",
+  "topic": "67",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "w67_legal",
+      "word": "legal",
+      "ipa": "ˈliːɡəl",
+      "zh": "合法的；法律的",
+      "objectAnchor": {
+        "xPct": 10.945,
+        "yPct": 56.217,
+        "xPx": 280,
+        "yPx": 810,
+        "note": "无字深蓝厚法典"
+      },
+      "labelDot": {
+        "xPct": 10.945,
+        "yPct": 56.217,
+        "xPx": 280,
+        "yPx": 810
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          225.2,
+          720.4,
+          335.2,
+          793.5
+        ]
+      },
+      "propNote": "无字深蓝厚法典"
+    },
+    {
+      "wordId": "w67_illegal",
+      "word": "illegal",
+      "ipa": "ɪˈliːɡəl",
+      "zh": "非法的",
+      "objectAnchor": {
+        "xPct": 8.612,
+        "yPct": 37.62,
+        "xPx": 220,
+        "yPx": 542,
+        "note": "红色斜杠禁止牌"
+      },
+      "labelDot": {
+        "xPct": 8.612,
+        "yPct": 37.62,
+        "xPx": 220,
+        "yPx": 542
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          176.4,
+          452.6,
+          264.6,
+          525.7
+        ]
+      },
+      "propNote": "红色斜杠禁止牌"
+    },
+    {
+      "wordId": "w67_offender",
+      "word": "offender",
+      "ipa": "əˈfendər",
+      "zh": "违法者",
+      "objectAnchor": {
+        "xPct": 13.876,
+        "yPct": 32.519,
+        "xPx": 355,
+        "yPx": 468,
+        "note": "矮铁栏模型里的木质人偶"
+      },
+      "labelDot": {
+        "xPct": 13.876,
+        "yPct": 32.519,
+        "xPx": 355,
+        "yPx": 468
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          302.9,
+          379.1,
+          407.5,
+          452.3
+        ]
+      },
+      "propNote": "矮铁栏模型里的木质人偶"
+    },
+    {
+      "wordId": "w67_victim",
+      "word": "victim",
+      "ipa": "ˈvɪktəm",
+      "zh": "受害者",
+      "objectAnchor": {
+        "xPct": 19.139,
+        "yPct": 28.587,
+        "xPx": 490,
+        "yPx": 412,
+        "note": "吊带内缠白绷带的手臂模型"
+      },
+      "labelDot": {
+        "xPct": 19.139,
+        "yPct": 28.587,
+        "xPx": 490,
+        "yPx": 412
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          445.9,
+          322.5,
+          534.0,
+          395.6
+        ]
+      },
+      "propNote": "吊带内缠白绷带的手臂模型"
+    },
+    {
+      "wordId": "w67_theft",
+      "word": "theft",
+      "ipa": "θeft",
+      "zh": "盗窃",
+      "objectAnchor": {
+        "xPct": 26.136,
+        "yPct": 21.998,
+        "xPx": 669,
+        "yPx": 317,
+        "note": "敞开的空皮钱包"
+      },
+      "labelDot": {
+        "xPct": 26.136,
+        "yPct": 21.998,
+        "xPx": 669,
+        "yPx": 317
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          625.0,
+          227.6,
+          713.2,
+          300.8
+        ]
+      },
+      "propNote": "敞开的空皮钱包"
+    },
+    {
+      "wordId": "w67_violence",
+      "word": "violence",
+      "ipa": "ˈvaɪələns",
+      "zh": "暴力",
+      "objectAnchor": {
+        "xPct": 33.074,
+        "yPct": 26.036,
+        "xPx": 847,
+        "yPx": 375,
+        "note": "断成两截的木棍"
+      },
+      "labelDot": {
+        "xPct": 33.074,
+        "yPct": 26.036,
+        "xPx": 847,
+        "yPx": 375
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          794.2,
+          285.8,
+          899.2,
+          358.9
+        ]
+      },
+      "propNote": "断成两截的木棍"
+    },
+    {
+      "wordId": "w67_court",
+      "word": "court",
+      "ipa": "kɔrt",
+      "zh": "法院",
+      "objectAnchor": {
+        "xPct": 44.199,
+        "yPct": 15.515,
+        "xPx": 1131,
+        "yPx": 223,
+        "note": "带柱廊的法院建筑模型"
+      },
+      "labelDot": {
+        "xPct": 44.199,
+        "yPct": 15.515,
+        "xPx": 1131,
+        "yPx": 223
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1087.4,
+          134.3,
+          1175.6,
+          207.4
+        ]
+      },
+      "propNote": "带柱廊的法院建筑模型"
+    },
+    {
+      "wordId": "w67_lawyer",
+      "word": "lawyer",
+      "ipa": "ˈlɔjər",
+      "zh": "律师",
+      "objectAnchor": {
+        "xPct": 53.888,
+        "yPct": 12.115,
+        "xPx": 1380,
+        "yPx": 174,
+        "note": "黑色律师袍与暗红公文包"
+      },
+      "labelDot": {
+        "xPct": 53.888,
+        "yPct": 12.115,
+        "xPx": 1380,
+        "yPx": 174
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1335.4,
+          85.3,
+          1423.6,
+          158.5
+        ]
+      },
+      "propNote": "黑色律师袍与暗红公文包"
+    },
+    {
+      "wordId": "w67_justice",
+      "word": "justice",
+      "ipa": "ˈdʒʌstəs",
+      "zh": "正义；司法",
+      "objectAnchor": {
+        "xPct": 63.397,
+        "yPct": 16.366,
+        "xPx": 1623,
+        "yPx": 236,
+        "note": "双盘齐平的黄铜天平"
+      },
+      "labelDot": {
+        "xPct": 63.397,
+        "yPct": 16.366,
+        "xPx": 1623,
+        "yPx": 236
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1578.7,
+          146.5,
+          1667.2,
+          219.7
+        ]
+      },
+      "propNote": "双盘齐平的黄铜天平"
+    },
+    {
+      "wordId": "w67_legislation",
+      "word": "legislation",
+      "ipa": "ledʒəˈsleɪʃən",
+      "zh": "立法",
+      "objectAnchor": {
+        "xPct": 72.309,
+        "yPct": 21.148,
+        "xPx": 1851,
+        "yPx": 305,
+        "note": "展开的空白羊皮卷"
+      },
+      "labelDot": {
+        "xPct": 72.309,
+        "yPct": 21.148,
+        "xPx": 1851,
+        "yPx": 305
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1789.3,
+          215.4,
+          1912.9,
+          288.5
+        ]
+      },
+      "propNote": "展开的空白羊皮卷"
+    },
+    {
+      "wordId": "w67_judge",
+      "word": "judge",
+      "ipa": "dʒʌdʒ",
+      "zh": "法官",
+      "objectAnchor": {
+        "xPct": 80.144,
+        "yPct": 23.486,
+        "xPx": 2052,
+        "yPx": 338,
+        "note": "木法槌和圆底座"
+      },
+      "labelDot": {
+        "xPct": 80.144,
+        "yPct": 23.486,
+        "xPx": 2052,
+        "yPx": 338
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2007.6,
+          249.1,
+          2095.8,
+          322.2
+        ]
+      },
+      "propNote": "木法槌和圆底座"
+    },
+    {
+      "wordId": "w67_jury",
+      "word": "jury",
+      "ipa": "ˈdʒʊri",
+      "zh": "陪审团",
+      "objectAnchor": {
+        "xPct": 91.148,
+        "yPct": 29.118,
+        "xPx": 2333,
+        "yPx": 419,
+        "note": "并排的空木质陪审椅"
+      },
+      "labelDot": {
+        "xPct": 91.148,
+        "yPct": 29.118,
+        "xPx": 2333,
+        "yPx": 419
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2289.3,
+          330.2,
+          2377.5,
+          403.3
+        ]
+      },
+      "propNote": "并排的空木质陪审椅"
+    },
+    {
+      "wordId": "w67_guilty",
+      "word": "guilty",
+      "ipa": "ˈɡɪlti",
+      "zh": "有罪的",
+      "objectAnchor": {
+        "xPct": 88.636,
+        "yPct": 46.546,
+        "xPx": 2269,
+        "yPx": 670,
+        "note": "扣在木质脚模上的铁脚镣"
+      },
+      "labelDot": {
+        "xPct": 88.636,
+        "yPct": 46.546,
+        "xPx": 2269,
+        "yPx": 670
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2225.0,
+          581.1,
+          2313.2,
+          654.3
+        ]
+      },
+      "propNote": "扣在木质脚模上的铁脚镣"
+    },
+    {
+      "wordId": "w67_innocent",
+      "word": "innocent",
+      "ipa": "ˈɪnəsənt",
+      "zh": "无罪的；无辜的",
+      "objectAnchor": {
+        "xPct": 91.866,
+        "yPct": 55.685,
+        "xPx": 2352,
+        "yPx": 802,
+        "note": "立在栏杆上的白鸽"
+      },
+      "labelDot": {
+        "xPct": 91.866,
+        "yPct": 55.685,
+        "xPx": 2352,
+        "yPx": 802
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2296.8,
+          712.7,
+          2406.8,
+          785.9
+        ]
+      },
+      "propNote": "立在栏杆上的白鸽"
+    },
+    {
+      "wordId": "w67_arrest",
+      "word": "arrest",
+      "ipa": "ərˈest",
+      "zh": "逮捕",
+      "objectAnchor": {
+        "xPct": 83.134,
+        "yPct": 66.419,
+        "xPx": 2128,
+        "yPx": 956,
+        "note": "两环张开的银色手铐"
+      },
+      "labelDot": {
+        "xPct": 83.134,
+        "yPct": 66.419,
+        "xPx": 2128,
+        "yPx": 956
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2084.1,
+          867.3,
+          2172.3,
+          940.4
+        ]
+      },
+      "propNote": "两环张开的银色手铐"
+    },
+    {
+      "wordId": "w67_murder",
+      "word": "murder",
+      "ipa": "ˈmɜrdər",
+      "zh": "谋杀",
+      "objectAnchor": {
+        "xPct": 77.153,
+        "yPct": 79.065,
+        "xPx": 1975,
+        "yPx": 1139,
+        "note": "搭着黑布的深色案件箱"
+      },
+      "labelDot": {
+        "xPct": 77.153,
+        "yPct": 79.065,
+        "xPx": 1975,
+        "yPx": 1139
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1928.3,
+          1049.4,
+          2021.9,
+          1122.5
+        ]
+      },
+      "propNote": "搭着黑布的深色案件箱"
+    },
+    {
+      "wordId": "w67_burglary",
+      "word": "burglary",
+      "ipa": "ˈbɜrɡləri",
+      "zh": "入室盗窃",
+      "objectAnchor": {
+        "xPct": 60.048,
+        "yPct": 69.288,
+        "xPx": 1537,
+        "yPx": 998,
+        "note": "边框破损、窗扇半开的木窗模型"
+      },
+      "labelDot": {
+        "xPct": 60.048,
+        "yPct": 69.288,
+        "xPx": 1537,
+        "yPx": 998
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1485.0,
+          908.6,
+          1589.5,
+          981.7
+        ]
+      },
+      "propNote": "边框破损、窗扇半开的木窗模型"
+    },
+    {
+      "wordId": "w67_fraud",
+      "word": "fraud",
+      "ipa": "frɔd",
+      "zh": "诈骗",
+      "objectAnchor": {
+        "xPct": 47.309,
+        "yPct": 78.533,
+        "xPx": 1211,
+        "yPx": 1131,
+        "note": "白面具与一叠空白纸"
+      },
+      "labelDot": {
+        "xPct": 47.309,
+        "yPct": 78.533,
+        "xPx": 1211,
+        "yPx": 1131
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1167.0,
+          1041.7,
+          1255.2,
+          1114.9
+        ]
+      },
+      "propNote": "白面具与一叠空白纸"
+    },
+    {
+      "wordId": "w67_witness",
+      "word": "witness",
+      "ipa": "ˈwɪtnəs",
+      "zh": "证人",
+      "objectAnchor": {
+        "xPct": 33.852,
+        "yPct": 67.8,
+        "xPx": 867,
+        "yPx": 976,
+        "note": "证人栏里举起的木雕右手"
+      },
+      "labelDot": {
+        "xPct": 33.852,
+        "yPct": 67.8,
+        "xPx": 867,
+        "yPx": 976
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          817.6,
+          887.2,
+          915.6,
+          960.3
+        ]
+      },
+      "propNote": "证人栏里举起的木雕右手"
+    },
+    {
+      "wordId": "w67_trial",
+      "word": "trial",
+      "ipa": "ˈtraɪəl",
+      "zh": "审判；审讯",
+      "objectAnchor": {
+        "xPct": 14.892,
+        "yPct": 78.533,
+        "xPx": 381,
+        "yPx": 1131,
+        "note": "摆着两份案卷的审判桌"
+      },
+      "labelDot": {
+        "xPct": 14.892,
+        "yPct": 78.533,
+        "xPx": 381,
+        "yPx": 1131
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          337.2,
+          1041.7,
+          425.3,
+          1114.9
+        ]
+      },
+      "propNote": "摆着两份案卷的审判桌"
+    }
+  ]
+}

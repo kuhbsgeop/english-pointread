@@ -1215,7 +1215,7 @@
       .palace-directory-list button{display:flex;align-items:center;justify-content:space-between;gap:8px;
         width:100%;text-align:left;min-height:52px;padding:10px 12px;border-radius:14px;
         border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;}
-      .palace-directory-list button small{color:var(--muted);font-weight:500;}
+      .palace-directory-list button small{color:var(--muted);font-weight:500;flex-shrink:0;white-space:nowrap;}
       .palace-top .palace-back{width:auto;padding:0 10px;font-size:14px;}
       .pv-gallery-nav{position:absolute;z-index:20;top:50%;transform:translateY(-50%);
         width:40px;height:40px;border:0;border-radius:12px;color:#fff;background:rgba(20,22,21,.62);
@@ -1537,8 +1537,8 @@
     <script src="assets/vocab60.js?v=20261129-vocab-139"></script>
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
-    <script src="assets/palace_scenes.js?v=20261213-palace-art-156"></script>
-    <script src="assets/palace_gallery.js?v=20261213-palace-art-156"></script>
+    <script src="assets/palace_scenes.js?v=20261214-palace-directory-157"></script>
+    <script src="assets/palace_gallery.js?v=20261214-palace-directory-157"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3004,7 +3004,7 @@
         if (topic.directoryButton) {
           topic.directoryButton.classList.toggle("has-visited", seen > 0);
           topic.directoryButton.classList.toggle("fully-visited", seen === total);
-          topic.directoryButton.setAttribute("aria-label", topic._shortTitle +
+          topic.directoryButton.setAttribute("aria-label", topic._directoryTitle +
             "，" + total + " 个单词，已浏览 " + seen + " 个");
         }
         (topic.wordThumbnails || []).forEach(function (thumb) {
@@ -3065,9 +3065,11 @@
           var shortTitle = g.name.replace(/^\s*(?:第[一二三四五六七八九十百\d]+[课组篇单元节章]?|\d+[.、：:）)\-])\s*/g, "").trim();
           shortTitle = shortTitle.replace(/^(?:高频词(?:汇)?|主题|雅思|在线学习|核心动词|动作动词|日常名词)\s*[·:：—-]\s*/g, "").trim();
           shortTitle = shortTitle.replace(/话题$/, "").trim();
-          directoryButton.textContent = shortTitle || g.name;
-          directoryButton.title = g.name + " · " + g.words.length + " 词";
           topicRecord._shortTitle = shortTitle || g.name;
+          var directoryTitle = topicRecord._shortTitle.replace(/^\d+\s+/, "");
+          topicRecord._directoryTitle = String(TOPIC_RECORDS.length).padStart(2, "0") + " - " + directoryTitle;
+          directoryButton.textContent = topicRecord._directoryTitle;
+          directoryButton.title = topicRecord._directoryTitle + " · " + g.words.length + " 词";
           topicRecord.directoryButton = directoryButton;
           var visitedLabel = document.createElement("small");
           visitedLabel.className = "topic-visited-label";
@@ -3271,7 +3273,7 @@
         region.hidden=false;
       }
       /* ---- Memory palace scenes are shared by both study entries. ---- */
-      var PALACE_ASSET_REVISION = "20261213-palace-art-156";
+      var PALACE_ASSET_REVISION = "20261214-palace-directory-157";
       var PALACE_WORD_GAP_MS = 1500;
       var PALACE_DIALOGUE_PREVIEW = /\/palace-dialogue-preview\.html$/.test(location.pathname);
       var topicPalace = document.getElementById("topic-palace");
@@ -6237,9 +6239,9 @@
           var button = document.createElement("button");
           button.type = "button";
           var name = document.createElement("span");
-          name.textContent = entry.topic._shortTitle || entry.topic.group.name;
+          name.textContent = entry.topic._directoryTitle;
           var meta = document.createElement("small");
-          meta.textContent = String(entry.topicNo).padStart(2, "0") + " · " + entry.scenes.length + " 张";
+          meta.textContent = entry.topic.group.words.length + " 词 · " + entry.scenes.length + " 张";
           button.appendChild(name);
           button.appendChild(meta);
           button.addEventListener("click", function () { openTopic(index, 0); });

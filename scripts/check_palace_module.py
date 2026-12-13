@@ -32,7 +32,7 @@ def open_topic(page, url):
     page.locator("#tab-palace").click()
     directory = page.locator("#palace-directory-list button")
     assert directory.count() >= 40
-    directory.filter(has_text="16 · 2 张").click()
+    directory.filter(has_text="16 - ").click()
     expect(page.locator("#palace-module-count")).to_contain_text("16-1")
     expect(page.locator("#palace-viewer")).to_be_hidden()
     image = page.locator("#palace-board .palace-bg")
@@ -166,9 +166,14 @@ def check_history_and_catalog(page, url):
     page.locator("#tab-palace").click()
     assert page.locator("#palace-directory-list button").evaluate_all("""buttons => {
       const topics = TOPIC_RECORDS.filter(topic => palaceDataFor(topic));
-      return buttons.length === 67 && buttons.length === topics.length &&
-        buttons.every((button, index) => button.firstElementChild.textContent === topics[index]._shortTitle) &&
-        TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 67)) &&
+      return buttons.length === 68 && buttons.length === topics.length &&
+        buttons.every((button, index) => {
+          const record = topics[index], entry = palaceDataFor(record);
+          return button.firstElementChild.textContent ===
+            String(entry.topicNo).padStart(2, '0') + ' - ' + record._shortTitle.replace(/^[0-9]+ +/, '') &&
+            button.lastElementChild.textContent === record.group.words.length + ' 词 · ' + entry.scenes.length + ' 张';
+        }) &&
+        TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 68)) &&
         [42, 43, 45, 46, 47, 54, 57, 62].every(no =>
           palaceDataFor(TOPIC_RECORDS[no - 1]).scenes.length === 2
         );
@@ -183,7 +188,7 @@ def check_history_and_catalog(page, url):
     expect(page.locator("#topic-palace")).to_be_visible()
     expect(page.locator("#topic-palace .palace-bg").first).to_have_attribute("data-review", extra["image"])
     page.locator("#tab-palace").click()
-    page.locator("#palace-directory-list button").filter(has_text="16 · 2 张").click()
+    page.locator("#palace-directory-list button").filter(has_text="16 - ").click()
     page.locator("#palace-next").click()
     page.evaluate("playOne = (id, done) => setTimeout(done, 5)")
     picture = page.locator("#palace-board")
@@ -272,7 +277,7 @@ def main():
         desktop.locator("#pv-close").click()
         expect(desktop.locator("#palace-module-count")).to_contain_text("16-2")
         desktop.locator("#palace-back").click()
-        desktop.locator("#palace-directory-list button").filter(has_text="62 · 2 张").click()
+        desktop.locator("#palace-directory-list button").filter(has_text="62 - ").click()
         expect(desktop.locator("#palace-module-count")).to_contain_text("62-1")
         check_point_read(desktop, inline)
         desktop.locator("#palace-next").click()

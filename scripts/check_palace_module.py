@@ -272,8 +272,11 @@ def main():
         desktop.locator("#pv-close").click()
         expect(desktop.locator("#palace-module-count")).to_contain_text("16-2")
         desktop.locator("#palace-back").click()
-        desktop.locator("#palace-directory-list button").filter(has_text="47 · 1 张").click()
-        expect(desktop.locator("#palace-module-count")).to_contain_text("47-2")
+        desktop.locator("#palace-directory-list button").filter(has_text="62 · 2 张").click()
+        expect(desktop.locator("#palace-module-count")).to_contain_text("62-1")
+        check_point_read(desktop, inline)
+        desktop.locator("#palace-next").click()
+        expect(desktop.locator("#palace-module-count")).to_contain_text("62-2")
         check_point_read(desktop, inline)
         desktop.close()
 

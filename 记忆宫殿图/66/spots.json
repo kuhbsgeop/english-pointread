@@ -1,17 +1,9 @@
 {
-  "version": "palace-batch1-overlay",
-  "topic": "fix2",
+  "version": "palace-66-object-overlay-v2",
+  "topic": "66",
   "canvas": {
     "width": 2560,
     "height": 1440
-  },
-  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
-  "labelDotStyle": {
-    "role": "underCardLabel_notObjectHotspot",
-    "diameterPx": 15,
-    "outlinePx": 2.5,
-    "gapFromCardBottomToRingTopPx": 6,
-    "centerOffsetBelowCardPx": 16
   },
   "spots": [
     {
@@ -20,30 +12,29 @@
       "ipa": "sæd",
       "zh": "难过的；悲伤的",
       "objectAnchor": {
-        "xPct": 9.5,
-        "yPct": 57,
-        "xPx": 243,
-        "yPx": 821,
-        "note": "低垂柳枝"
+        "xPct": 5.682,
+        "yPct": 59.192,
+        "xPx": 145,
+        "yPx": 852,
+        "note": "蓝手帕上的玻璃泪滴"
       },
       "labelDot": {
-        "xPct": 9.5,
-        "yPct": 49.1,
-        "xPx": 243,
-        "yPx": 707,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 5.682,
+        "yPct": 59.192,
+        "xPx": 145,
+        "yPx": 852
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          194.9,
-          627.4,
-          291.4,
-          691.0
+          90.4,
+          763.2,
+          200.5,
+          836.4
         ]
       },
-      "propNote": "低垂柳枝"
+      "propNote": "蓝手帕上的玻璃泪滴"
     },
     {
       "wordId": "w66_excited",
@@ -51,30 +42,29 @@
       "ipa": "ɪkˈsaɪtəd",
       "zh": "兴奋的",
       "objectAnchor": {
-        "xPct": 22.5,
-        "yPct": 54.5,
-        "xPx": 576,
-        "yPx": 785,
-        "note": "后腿站起的小狗"
+        "xPct": 9.629,
+        "yPct": 39.639,
+        "xPx": 247,
+        "yPx": 571,
+        "note": "带白色烟柱的橙色玩具火箭"
       },
       "labelDot": {
-        "xPct": 22.5,
-        "yPct": 44.6,
-        "xPx": 576,
-        "yPx": 642,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 9.629,
+        "yPct": 39.639,
+        "xPx": 247,
+        "yPx": 571
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          533.1,
-          562.6,
-          618.9,
-          626.2
+          199.5,
+          481.7,
+          293.5,
+          554.8
         ]
       },
-      "propNote": "后腿站起的小狗"
+      "propNote": "带白色烟柱的橙色玩具火箭"
     },
     {
       "wordId": "w66_embarrassed",
@@ -82,30 +72,29 @@
       "ipa": "ɪmˈberəst",
       "zh": "尴尬的",
       "objectAnchor": {
-        "xPct": 18,
-        "yPct": 34.5,
-        "xPx": 461,
-        "yPx": 497,
-        "note": "双手捂脸的小木偶"
+        "xPct": 16.268,
+        "yPct": 46.865,
+        "xPx": 416,
+        "yPx": 675,
+        "note": "候船长椅上打翻并洒出咖啡的红杯"
       },
       "labelDot": {
-        "xPct": 18.0,
-        "yPct": 27.6,
-        "xPx": 461,
-        "yPx": 397,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 16.268,
+        "yPct": 46.865,
+        "xPx": 416,
+        "yPx": 675
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          393.2,
-          317.8,
-          528.4,
-          381.4
+          342.2,
+          585.7,
+          490.7,
+          658.9
         ]
       },
-      "propNote": "双手捂脸的小木偶"
+      "propNote": "候船长椅上打翻并洒出咖啡的红杯"
     },
     {
       "wordId": "w66_bored",
@@ -113,30 +102,29 @@
       "ipa": "bɔrd",
       "zh": "无聊的",
       "objectAnchor": {
-        "xPct": 28,
-        "yPct": 31,
-        "xPx": 717,
-        "yPx": 446,
-        "note": "托腮打哈欠木偶和棋盘"
+        "xPct": 21.83,
+        "yPct": 25.292,
+        "xPx": 559,
+        "yPx": 364,
+        "note": "空座旁漏完的沙漏"
       },
       "labelDot": {
-        "xPct": 28.0,
-        "yPct": 23.6,
-        "xPx": 717,
-        "yPx": 340,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 21.83,
+        "yPct": 25.292,
+        "xPx": 559,
+        "yPx": 364
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          678.8,
-          260.2,
-          754.8,
-          323.8
+          514.8,
+          275.1,
+          602.9,
+          348.2
         ]
       },
-      "propNote": "托腮打哈欠木偶和棋盘"
+      "propNote": "空座旁漏完的沙漏"
     },
     {
       "wordId": "w66_jealous",
@@ -144,30 +132,29 @@
       "ipa": "ˈdʒeləs",
       "zh": "嫉妒的",
       "objectAnchor": {
-        "xPct": 31.5,
-        "yPct": 12.5,
-        "xPx": 806,
-        "yPx": 180,
-        "note": "醋坛（玻璃坛）"
+        "xPct": 25.957,
+        "yPct": 14.559,
+        "xPx": 664,
+        "yPx": 210,
+        "note": "陶瓷醋壶与小醋碟"
       },
       "labelDot": {
-        "xPct": 31.5,
-        "yPct": 6.6,
-        "xPx": 806,
-        "yPx": 95,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 25.957,
+        "yPct": 14.559,
+        "xPx": 664,
+        "yPx": 210
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          764.0,
-          15.4,
-          848.8,
-          79.0
+          617.5,
+          120.5,
+          711.5,
+          193.6
         ]
       },
-      "propNote": "醋坛（玻璃坛）"
+      "propNote": "陶瓷醋壶与小醋碟"
     },
     {
       "wordId": "w66_disappointed",
@@ -175,30 +162,29 @@
       "ipa": "dɪsəˈpɔɪntɪd",
       "zh": "失望的",
       "objectAnchor": {
-        "xPct": 38,
-        "yPct": 21.5,
-        "xPx": 973,
-        "yPx": 310,
-        "note": "打开却空着的礼物盒"
+        "xPct": 36.005,
+        "yPct": 18.491,
+        "xPx": 922,
+        "yPx": 266,
+        "note": "低柱下垂的泄气银色气球"
       },
       "labelDot": {
-        "xPct": 38.0,
-        "yPct": 16.6,
-        "xPx": 973,
-        "yPx": 239,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 36.005,
+        "yPct": 18.491,
+        "xPx": 922,
+        "yPx": 266
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          904.9,
-          159.4,
-          1040.7,
-          223.0
+          847.5,
+          177.1,
+          996.0,
+          250.3
         ]
       },
-      "propNote": "打开却空着的礼物盒"
+      "propNote": "低柱下垂的泄气银色气球"
     },
     {
       "wordId": "w66_surprised",
@@ -206,30 +192,29 @@
       "ipa": "sərˈpraɪzd",
       "zh": "吃惊的",
       "objectAnchor": {
-        "xPct": 46.5,
-        "yPct": 16.5,
+        "xPct": 46.471,
+        "yPct": 16.259,
         "xPx": 1190,
-        "yPx": 238,
-        "note": "惊吓盒"
+        "yPx": 234,
+        "note": "裂开蛋壳里的蓝色机械鸟"
       },
       "labelDot": {
-        "xPct": 46.5,
-        "yPct": 10.6,
+        "xPct": 46.471,
+        "yPct": 16.259,
         "xPx": 1190,
-        "yPx": 153,
-        "role": "underCardLabel_notObjectHotspot"
+        "yPx": 234
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1138.2,
-          73.0,
-          1242.6,
-          136.6
+          1131.9,
+          145.0,
+          1247.4,
+          218.1
         ]
       },
-      "propNote": "惊吓盒"
+      "propNote": "裂开蛋壳里的蓝色机械鸟"
     },
     {
       "wordId": "w66_confused",
@@ -237,30 +222,29 @@
       "ipa": "kənˈfjuːzd",
       "zh": "困惑的",
       "objectAnchor": {
-        "xPct": 55.0,
-        "yPct": 22.5,
-        "xPx": 1408,
-        "yPx": 324,
-        "note": "迷宫模型"
+        "xPct": 54.725,
+        "yPct": 22.423,
+        "xPx": 1401,
+        "yPx": 323,
+        "note": "几条岔开的铁轨模型"
       },
       "labelDot": {
-        "xPct": 55.0,
-        "yPct": 22.5,
-        "xPx": 1408,
-        "yPx": 324,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 54.725,
+        "yPct": 22.423,
+        "xPx": 1401,
+        "yPx": 323
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1357.2,
-          244.4,
-          1458.8,
-          308.0
+          1344.2,
+          233.7,
+          1457.7,
+          306.9
         ]
       },
-      "propNote": "迷宫模型"
+      "propNote": "几条岔开的铁轨模型"
     },
     {
       "wordId": "w66_grateful",
@@ -268,30 +252,29 @@
       "ipa": "ˈɡreɪtfəl",
       "zh": "感激的",
       "objectAnchor": {
-        "xPct": 65.5,
-        "yPct": 16.5,
-        "xPx": 1677,
-        "yPx": 238,
-        "note": "捧着的花束"
+        "xPct": 64.713,
+        "yPct": 12.965,
+        "xPx": 1657,
+        "yPx": 187,
+        "note": "系空白感谢卡的橙色救生圈"
       },
       "labelDot": {
-        "xPct": 65.5,
-        "yPct": 10.6,
-        "xPx": 1677,
-        "yPx": 153,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 64.713,
+        "yPct": 12.965,
+        "xPx": 1657,
+        "yPx": 187
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1630.4,
-          73.0,
-          1723.2,
-          136.6
+          1607.6,
+          97.6,
+          1705.7,
+          170.7
         ]
       },
-      "propNote": "捧着的花束"
+      "propNote": "系空白感谢卡的橙色救生圈"
     },
     {
       "wordId": "w66_frightened",
@@ -299,30 +282,29 @@
       "ipa": "ˈfraɪtənd",
       "zh": "害怕的",
       "objectAnchor": {
-        "xPct": 74.5,
-        "yPct": 24.5,
-        "xPx": 1907,
-        "yPx": 353,
-        "note": "缩成球的刺猬"
+        "xPct": 74.761,
+        "yPct": 16.259,
+        "xPx": 1914,
+        "yPx": 234,
+        "note": "翻倒的陶盆与探出的兔耳"
       },
       "labelDot": {
-        "xPct": 74.5,
-        "yPct": 19.6,
-        "xPx": 1907,
-        "yPx": 282,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 74.761,
+        "yPct": 16.259,
+        "xPx": 1914,
+        "yPx": 234
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1849.6,
-          202.6,
-          1964.8,
-          266.2
+          1852.9,
+          145.0,
+          1974.9,
+          218.1
         ]
       },
-      "propNote": "缩成球的刺猬"
+      "propNote": "翻倒的陶盆与探出的兔耳"
     },
     {
       "wordId": "w66_annoyed",
@@ -330,30 +312,29 @@
       "ipa": "əˈnɔɪd",
       "zh": "恼火的",
       "objectAnchor": {
-        "xPct": 87.5,
-        "yPct": 11.5,
-        "xPx": 2240,
-        "yPx": 166,
-        "note": "手臂模型上的大蚊子"
+        "xPct": 83.433,
+        "yPct": 18.597,
+        "xPx": 2136,
+        "yPx": 268,
+        "note": "双铃闹钟和耳塞"
       },
       "labelDot": {
-        "xPct": 87.5,
-        "yPct": 6.6,
-        "xPx": 2240,
-        "yPx": 95,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 83.433,
+        "yPct": 18.597,
+        "xPx": 2136,
+        "yPx": 268
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2191.3,
-          15.4,
-          2288.7,
-          79.0
+          2082.4,
+          178.7,
+          2189.4,
+          251.8
         ]
       },
-      "propNote": "手臂模型上的大蚊子"
+      "propNote": "双铃闹钟和耳塞"
     },
     {
       "wordId": "w66_cheerful",
@@ -361,30 +342,29 @@
       "ipa": "ˈtʃɪrfəl",
       "zh": "愉快的",
       "objectAnchor": {
-        "xPct": 81.2,
-        "yPct": 23.0,
-        "xPx": 2079,
-        "yPx": 331,
-        "note": "短枝上的小鸟"
+        "xPct": 93.6,
+        "yPct": 15.834,
+        "xPx": 2396,
+        "yPx": 228,
+        "note": "彩虹风车"
       },
       "labelDot": {
-        "xPct": 81.2,
-        "yPct": 23.0,
-        "xPx": 2079,
-        "yPx": 331,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 93.6,
+        "yPct": 15.834,
+        "xPx": 2396,
+        "yPx": 228
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2031.3,
-          251.6,
-          2126.1,
-          315.2
+          2344.9,
+          138.9,
+          2447.4,
+          212.0
         ]
       },
-      "propNote": "短枝上的小鸟"
+      "propNote": "彩虹风车"
     },
     {
       "wordId": "w66_relaxed",
@@ -392,30 +372,29 @@
       "ipa": "rɪˈlækst",
       "zh": "放松的",
       "objectAnchor": {
-        "xPct": 92,
-        "yPct": 39,
-        "xPx": 2355,
-        "yPx": 562,
-        "note": "搭着薄毯的躺椅"
+        "xPct": 84.629,
+        "yPct": 42.721,
+        "xPx": 2167,
+        "yPx": 615,
+        "note": "架在两柱间的帆布吊床"
       },
       "labelDot": {
-        "xPct": 92.0,
-        "yPct": 30.6,
-        "xPx": 2355,
-        "yPx": 441,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 84.629,
+        "yPct": 42.721,
+        "xPx": 2167,
+        "yPx": 615
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2311.5,
-          361.0,
-          2398.9,
-          424.6
+          2119.0,
+          526.0,
+          2214.0,
+          599.2
         ]
       },
-      "propNote": "搭着薄毯的躺椅"
+      "propNote": "架在两柱间的帆布吊床"
     },
     {
       "wordId": "w66_delighted",
@@ -423,30 +402,29 @@
       "ipa": "dɪˈlaɪtəd",
       "zh": "高兴的；欣喜的",
       "objectAnchor": {
-        "xPct": 90.5,
-        "yPct": 52.5,
-        "xPx": 2317,
-        "yPx": 756,
-        "note": "插着小蜡烛的小蛋糕"
+        "xPct": 95.275,
+        "yPct": 39.745,
+        "xPx": 2439,
+        "yPx": 572,
+        "note": "发光的金色星星灯"
       },
       "labelDot": {
-        "xPct": 90.5,
-        "yPct": 45.6,
-        "xPx": 2317,
-        "yPx": 657,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 95.275,
+        "yPct": 39.745,
+        "xPx": 2439,
+        "yPx": 572
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2264.1,
-          577.0,
-          2369.5,
-          640.6
+          2382.3,
+          483.2,
+          2495.8,
+          556.3
         ]
       },
-      "propNote": "插着小蜡烛的小蛋糕"
+      "propNote": "发光的金色星星灯"
     },
     {
       "wordId": "w66_satisfied",
@@ -454,30 +432,29 @@
       "ipa": "ˈsætəsfaɪd",
       "zh": "满意的",
       "objectAnchor": {
-        "xPct": 94,
-        "yPct": 66.5,
-        "xPx": 2406,
-        "yPx": 958,
-        "note": "竖拇指手模型"
+        "xPct": 92.105,
+        "yPct": 57.067,
+        "xPx": 2358,
+        "yPx": 822,
+        "note": "嵌着亮黄色最后一块的拼图"
       },
       "labelDot": {
-        "xPct": 94.0,
-        "yPct": 57.6,
-        "xPx": 2406,
-        "yPx": 829,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 92.105,
+        "yPct": 57.067,
+        "xPx": 2358,
+        "yPx": 822
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2358.0,
-          749.8,
-          2454.8,
-          813.4
+          2304.9,
+          732.6,
+          2410.9,
+          805.8
         ]
       },
-      "propNote": "竖拇指手模型"
+      "propNote": "嵌着亮黄色最后一块的拼图"
     },
     {
       "wordId": "w66_ashamed",
@@ -485,30 +462,29 @@
       "ipa": "əˈʃeɪmd",
       "zh": "羞愧的",
       "objectAnchor": {
-        "xPct": 21.5,
-        "yPct": 85.5,
-        "xPx": 550,
-        "yPx": 1231,
-        "note": "埋脸围巾的小木偶"
+        "xPct": 80.144,
+        "yPct": 71.095,
+        "xPx": 2052,
+        "yPx": 1024,
+        "note": "摔断的银奖杯与空白道歉信封"
       },
       "labelDot": {
-        "xPct": 21.5,
-        "yPct": 76.6,
-        "xPx": 550,
-        "yPx": 1103,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 80.144,
+        "yPct": 71.095,
+        "xPx": 2052,
+        "yPx": 1024
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          499.6,
-          1023.4,
-          601.2,
-          1087.0
+          1995.9,
+          934.6,
+          2107.4,
+          1007.8
         ]
       },
-      "propNote": "埋脸围巾的小木偶"
+      "propNote": "摔断的银奖杯与空白道歉信封"
     },
     {
       "wordId": "w66_curious",
@@ -516,30 +492,29 @@
       "ipa": "ˈkjʊriəs",
       "zh": "好奇的",
       "objectAnchor": {
-        "xPct": 37.5,
-        "yPct": 85.5,
-        "xPx": 960,
-        "yPx": 1231,
-        "note": "探头张望的猫"
+        "xPct": 59.749,
+        "yPct": 75.558,
+        "xPx": 1530,
+        "yPx": 1088,
+        "note": "罩住海贝的圆柄放大镜"
       },
       "labelDot": {
-        "xPct": 37.5,
-        "yPct": 76.6,
-        "xPx": 960,
-        "yPx": 1103,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 59.749,
+        "yPct": 75.558,
+        "xPx": 1530,
+        "yPx": 1088
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          916.6,
-          1023.4,
-          1003.4,
-          1087.0
+          1481.0,
+          998.9,
+          1578.1,
+          1072.0
         ]
       },
-      "propNote": "探头张望的猫"
+      "propNote": "罩住海贝的圆柄放大镜"
     },
     {
       "wordId": "w66_frustrated",
@@ -547,30 +522,29 @@
       "ipa": "ˈfrʌstreɪtəd",
       "zh": "沮丧的；懊恼的",
       "objectAnchor": {
-        "xPct": 55.5,
-        "yPct": 89.5,
-        "xPx": 1421,
-        "yPx": 1289,
-        "note": "乱绳结"
+        "xPct": 45.993,
+        "yPct": 77.577,
+        "xPx": 1177,
+        "yPx": 1117,
+        "note": "夹着弯钥匙的旧锁"
       },
       "labelDot": {
-        "xPct": 55.5,
-        "yPct": 82.6,
-        "xPx": 1421,
-        "yPx": 1189,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 45.993,
+        "yPct": 77.577,
+        "xPx": 1177,
+        "yPx": 1117
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1365.1,
-          1109.8,
-          1476.6,
-          1173.4
+          1118.6,
+          1028.0,
+          1236.2,
+          1101.1
         ]
       },
-      "propNote": "乱绳结"
+      "propNote": "夹着弯钥匙的旧锁"
     },
     {
       "wordId": "w66_optimistic",
@@ -578,30 +552,29 @@
       "ipa": "ɑptəˈmɪstɪk",
       "zh": "乐观的",
       "objectAnchor": {
-        "xPct": 71.5,
-        "yPct": 78.5,
-        "xPx": 1830,
-        "yPx": 1130,
-        "note": "向日葵"
+        "xPct": 33.134,
+        "yPct": 79.702,
+        "xPx": 848,
+        "yPx": 1148,
+        "note": "从裂石里生长的嫩芽"
       },
       "labelDot": {
-        "xPct": 71.5,
-        "yPct": 67.6,
-        "xPx": 1830,
-        "yPx": 973,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 33.134,
+        "yPct": 79.702,
+        "xPx": 848,
+        "yPx": 1148
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          1775.4,
-          893.8,
-          1885.4,
-          957.4
+          788.7,
+          1058.6,
+          907.7,
+          1131.7
         ]
       },
-      "propNote": "向日葵"
+      "propNote": "从裂石里生长的嫩芽"
     },
     {
       "wordId": "w66_love",
@@ -609,30 +582,29 @@
       "ipa": "lʌv",
       "zh": "爱；热爱",
       "objectAnchor": {
-        "xPct": 84.5,
-        "yPct": 81.5,
-        "xPx": 2163,
-        "yPx": 1174,
-        "note": "红色木雕爱心"
+        "xPct": 16.746,
+        "yPct": 85.228,
+        "xPx": 429,
+        "yPx": 1227,
+        "note": "心形红色珐琅挂坠"
       },
       "labelDot": {
-        "xPct": 84.5,
-        "yPct": 72.6,
-        "xPx": 2163,
-        "yPx": 1045,
-        "role": "underCardLabel_notObjectHotspot"
+        "xPct": 16.746,
+        "yPct": 85.228,
+        "xPx": 429,
+        "yPx": 1227
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.5,
+        "cardScale": 0.58,
         "boxPx": [
-          2125.2,
-          965.8,
-          2201.2,
-          1029.4
+          384.6,
+          1138.1,
+          472.8,
+          1211.3
         ]
       },
-      "propNote": "红色木雕爱心"
+      "propNote": "心形红色珐琅挂坠"
     }
   ]
 }

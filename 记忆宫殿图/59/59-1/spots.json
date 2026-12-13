@@ -1,0 +1,359 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_proportion",
+      "word": "proportion",
+      "ipa": "prəˈpɔrʃən",
+      "zh": "比例",
+      "objectAnchor": {
+        "xPct": 14.8,
+        "yPct": 70,
+        "xPx": 379,
+        "yPx": 1008,
+        "note": "一个分成大小两块的圆饼，旁边单独放着其中一块"
+      },
+      "labelDot": {
+        "xPct": 14.8,
+        "yPct": 66.7,
+        "xPx": 379,
+        "yPx": 960,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          320.9,
+          880.8,
+          436.9,
+          944.4
+        ]
+      },
+      "propNote": "一个分成大小两块的圆饼，旁边单独放着其中一块"
+    },
+    {
+      "wordId": "i45w_overall",
+      "word": "overall",
+      "ipa": "ˈoʊvərɔl",
+      "zh": "总体的；总体上",
+      "objectAnchor": {
+        "xPct": 20.6,
+        "yPct": 53,
+        "xPx": 527,
+        "yPx": 763,
+        "note": "几块拼成一个完整整体的拼板"
+      },
+      "labelDot": {
+        "xPct": 20.6,
+        "yPct": 49.2,
+        "xPx": 527,
+        "yPx": 708,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          479.1,
+          628.8,
+          575.6,
+          692.4
+        ]
+      },
+      "propNote": "几块拼成一个完整整体的拼板"
+    },
+    {
+      "wordId": "i45w_fluctuate",
+      "word": "fluctuate",
+      "ipa": "ˈflʌktʃəweɪt",
+      "zh": "波动",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 40,
+        "xPx": 691,
+        "yPx": 576,
+        "note": "一条上下起伏的波浪形木条"
+      },
+      "labelDot": {
+        "xPct": 27.0,
+        "yPct": 36.4,
+        "xPx": 691,
+        "yPx": 524,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          640.0,
+          444.5,
+          742.4,
+          508.1
+        ]
+      },
+      "propNote": "一条上下起伏的波浪形木条"
+    },
+    {
+      "wordId": "i45w_fluctuation",
+      "word": "fluctuation",
+      "ipa": "fləktʃuːˈeɪʃən",
+      "zh": "波动",
+      "objectAnchor": {
+        "xPct": 34.7,
+        "yPct": 30,
+        "xPx": 888,
+        "yPx": 432,
+        "note": "一个浮在起伏水面上的浮标"
+      },
+      "labelDot": {
+        "xPct": 34.7,
+        "yPct": 29.0,
+        "xPx": 888,
+        "yPx": 418,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          828.7,
+          338.0,
+          947.9,
+          401.6
+        ]
+      },
+      "propNote": "一个浮在起伏水面上的浮标"
+    },
+    {
+      "wordId": "i45w_steady",
+      "word": "steady",
+      "ipa": "ˈstedi",
+      "zh": "稳定的",
+      "objectAnchor": {
+        "xPct": 47.0,
+        "yPct": 24,
+        "xPx": 1203,
+        "yPx": 346,
+        "note": "一个宽底、放得很稳的方块"
+      },
+      "labelDot": {
+        "xPct": 47.0,
+        "yPct": 21.1,
+        "xPx": 1203,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1162.8,
+          224.2,
+          1243.6,
+          287.8
+        ]
+      },
+      "propNote": "一个宽底、放得很稳的方块"
+    },
+    {
+      "wordId": "i45w_steadily",
+      "word": "steadily",
+      "ipa": "ˈstedəli",
+      "zh": "稳步地",
+      "objectAnchor": {
+        "xPct": 57.4,
+        "yPct": 29,
+        "xPx": 1469,
+        "yPx": 418,
+        "note": "一排间距均匀、笔直向前的脚印"
+      },
+      "labelDot": {
+        "xPct": 57.4,
+        "yPct": 28.0,
+        "xPx": 1469,
+        "yPx": 403,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1423.8,
+          323.6,
+          1515.1,
+          387.2
+        ]
+      },
+      "propNote": "一排间距均匀、笔直向前的脚印"
+    },
+    {
+      "wordId": "i45w_sharp",
+      "word": "sharp",
+      "ipa": "ʃɑrp",
+      "zh": "急剧的；锋利的",
+      "objectAnchor": {
+        "xPct": 68.8,
+        "yPct": 30,
+        "xPx": 1761,
+        "yPx": 432,
+        "note": "一把锋利的小刀"
+      },
+      "labelDot": {
+        "xPct": 68.8,
+        "yPct": 29.5,
+        "xPx": 1761,
+        "yPx": 425,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1713.0,
+          345.2,
+          1809.5,
+          408.8
+        ]
+      },
+      "propNote": "一把锋利的小刀"
+    },
+    {
+      "wordId": "i45w_sharply",
+      "word": "sharply",
+      "ipa": "ˈʃɑrpli",
+      "zh": "急剧地",
+      "objectAnchor": {
+        "xPct": 79.6,
+        "yPct": 27,
+        "xPx": 2038,
+        "yPx": 389,
+        "note": "一段陡直下落的坡，小球正从坡上冲下去"
+      },
+      "labelDot": {
+        "xPct": 79.6,
+        "yPct": 23.3,
+        "xPx": 2038,
+        "yPx": 335,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1994.2,
+          255.9,
+          2081.3,
+          319.5
+        ]
+      },
+      "propNote": "一段陡直下落的坡，小球正从坡上冲下去"
+    },
+    {
+      "wordId": "i45w_gradual",
+      "word": "gradual",
+      "ipa": "ˈɡrædʒuːəl",
+      "zh": "逐渐的",
+      "objectAnchor": {
+        "xPct": 83.8,
+        "yPct": 53,
+        "xPx": 2145,
+        "yPx": 763,
+        "note": "一段很缓的斜坡"
+      },
+      "labelDot": {
+        "xPct": 83.8,
+        "yPct": 51.3,
+        "xPx": 2145,
+        "yPx": 739,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2098.5,
+          659.1,
+          2192.1,
+          722.7
+        ]
+      },
+      "propNote": "一段很缓的斜坡"
+    },
+    {
+      "wordId": "i45w_gradually",
+      "word": "gradually",
+      "ipa": "ˈɡrædʒuːəli",
+      "zh": "逐渐地",
+      "objectAnchor": {
+        "xPct": 89.0,
+        "yPct": 68,
+        "xPx": 2278,
+        "yPx": 979,
+        "note": "一个沿着缓坡慢慢往上走的小人偶"
+      },
+      "labelDot": {
+        "xPct": 89.0,
+        "yPct": 67.3,
+        "xPx": 2278,
+        "yPx": 969,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2226.1,
+          889.5,
+          2330.7,
+          953.1
+        ]
+      },
+      "propNote": "一个沿着缓坡慢慢往上走的小人偶"
+    },
+    {
+      "wordId": "i45w_dramatic",
+      "word": "dramatic",
+      "ipa": "drəˈmætɪk",
+      "zh": "巨大的；戏剧性的",
+      "objectAnchor": {
+        "xPct": 61.0,
+        "yPct": 69,
+        "xPx": 1562,
+        "yPx": 994,
+        "note": "一张戏剧面具，旁边是落差很大的两级台阶"
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 67.4,
+        "xPx": 1562,
+        "yPx": 971,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1508.1,
+          890.9,
+          1615.1,
+          954.5
+        ]
+      },
+      "propNote": "一张戏剧面具，旁边是落差很大的两级台阶"
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "fix",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_hobby",
+      "word": "hobby",
+      "ipa": "ˈhɑbi",
+      "zh": "爱好",
+      "objectAnchor": {
+        "xPct": 8.8,
+        "yPct": 74.5,
+        "xPx": 225,
+        "yPx": 1073,
+        "note": "一个打开的爱好收藏盒"
+      },
+      "labelDot": {
+        "xPct": 8.8,
+        "yPct": 73.6,
+        "xPx": 225,
+        "yPx": 1060,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          187.2,
+          980.2,
+          263.4,
+          1043.8
+        ]
+      },
+      "propNote": "一个打开的爱好收藏盒"
+    },
+    {
+      "wordId": "i45w_leisure",
+      "word": "leisure",
+      "ipa": "ˈliʒər",
+      "zh": "休闲",
+      "objectAnchor": {
+        "xPct": 13.5,
+        "yPct": 54,
+        "xPx": 346,
+        "yPx": 778,
+        "note": "一把躺椅"
+      },
+      "labelDot": {
+        "xPct": 13.5,
+        "yPct": 53.1,
+        "xPx": 346,
+        "yPx": 765,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          304.9,
+          685.0,
+          386.3,
+          748.6
+        ]
+      },
+      "propNote": "一把躺椅"
+    },
+    {
+      "wordId": "i45w_activity",
+      "word": "activity",
+      "ipa": "ækˈtɪvəti",
+      "zh": "活动",
+      "objectAnchor": {
+        "xPct": 16.6,
+        "yPct": 26.3,
+        "xPx": 425,
+        "yPx": 379,
+        "note": "一个可以转动的活动转盘"
+      },
+      "labelDot": {
+        "xPct": 16.6,
+        "yPct": 25.4,
+        "xPx": 425,
+        "yPx": 366,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          383.2,
+          288.5,
+          466.7,
+          349.7
+        ]
+      },
+      "propNote": "一个可以转动的活动转盘"
+    },
+    {
+      "wordId": "i45w_football",
+      "word": "football",
+      "ipa": "ˈfʊtˌbɔl",
+      "zh": "足球",
+      "objectAnchor": {
+        "xPct": 23.8,
+        "yPct": 46.5,
+        "xPx": 609,
+        "yPx": 670,
+        "note": "一只足球"
+      },
+      "labelDot": {
+        "xPct": 23.8,
+        "yPct": 45.6,
+        "xPx": 609,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          564.0,
+          577.0,
+          654.5,
+          640.6
+        ]
+      },
+      "propNote": "一只足球"
+    },
+    {
+      "wordId": "i45w_basketball",
+      "word": "basketball",
+      "ipa": "ˈbæskətˌbɔl",
+      "zh": "篮球",
+      "objectAnchor": {
+        "xPct": 30.8,
+        "yPct": 45,
+        "xPx": 788,
+        "yPx": 648,
+        "note": "一只篮球"
+      },
+      "labelDot": {
+        "xPct": 30.8,
+        "yPct": 44.1,
+        "xPx": 788,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          734.9,
+          557.8,
+          842.1,
+          619.0
+        ]
+      },
+      "propNote": "一只篮球"
+    },
+    {
+      "wordId": "i45w_tennis",
+      "word": "tennis",
+      "ipa": "ˈtɛnɪs",
+      "zh": "网球",
+      "objectAnchor": {
+        "xPct": 25.8,
+        "yPct": 26.5,
+        "xPx": 660,
+        "yPx": 382,
+        "note": "一只网球拍，旁边放一只网球"
+      },
+      "labelDot": {
+        "xPct": 25.8,
+        "yPct": 25.6,
+        "xPx": 660,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          621.9,
+          289.0,
+          699.1,
+          352.6
+        ]
+      },
+      "propNote": "一只网球拍，旁边放一只网球"
+    },
+    {
+      "wordId": "i45w_badminton",
+      "word": "badminton",
+      "ipa": "ˈbædmɪntən",
+      "zh": "羽毛球",
+      "objectAnchor": {
+        "xPct": 35.2,
+        "yPct": 29.5,
+        "xPx": 901,
+        "yPx": 425,
+        "note": "一只羽毛球拍，旁边放一只羽毛球"
+      },
+      "labelDot": {
+        "xPct": 35.2,
+        "yPct": 28.6,
+        "xPx": 901,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          845.4,
+          334.6,
+          956.8,
+          395.8
+        ]
+      },
+      "propNote": "一只羽毛球拍，旁边放一只羽毛球"
+    },
+    {
+      "wordId": "i45w_swimming",
+      "word": "swimming",
+      "ipa": "ˈswɪmɪŋ",
+      "zh": "游泳",
+      "objectAnchor": {
+        "xPct": 42.8,
+        "yPct": 42.5,
+        "xPx": 1096,
+        "yPx": 612,
+        "note": "一个游泳圈"
+      },
+      "labelDot": {
+        "xPct": 42.8,
+        "yPct": 41.6,
+        "xPx": 1096,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1039.3,
+          519.4,
+          1152.1,
+          583.0
+        ]
+      },
+      "propNote": "一个游泳圈"
+    },
+    {
+      "wordId": "i45w_cycling",
+      "word": "cycling",
+      "ipa": "ˈsaɪklɪŋ",
+      "zh": "骑车",
+      "objectAnchor": {
+        "xPct": 50.7,
+        "yPct": 28.5,
+        "xPx": 1298,
+        "yPx": 410,
+        "note": "一辆自行车"
+      },
+      "labelDot": {
+        "xPct": 50.7,
+        "yPct": 27.6,
+        "xPx": 1298,
+        "yPx": 397,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1256.2,
+          317.8,
+          1339.7,
+          381.4
+        ]
+      },
+      "propNote": "一辆自行车"
+    },
+    {
+      "wordId": "i45w_running",
+      "word": "running",
+      "ipa": "ˈrʌnɪŋ",
+      "zh": "跑步",
+      "objectAnchor": {
+        "xPct": 61.8,
+        "yPct": 39.6,
+        "xPx": 1582,
+        "yPx": 570,
+        "note": "一双跑鞋"
+      },
+      "labelDot": {
+        "xPct": 61.8,
+        "yPct": 38.7,
+        "xPx": 1582,
+        "yPx": 557,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1536.2,
+          477.6,
+          1627.9,
+          541.2
+        ]
+      },
+      "propNote": "一双跑鞋"
+    },
+    {
+      "wordId": "i45w_walking",
+      "word": "walking",
+      "ipa": "ˈwɔkɪŋ",
+      "zh": "散步",
+      "objectAnchor": {
+        "xPct": 68.2,
+        "yPct": 41.3,
+        "xPx": 1746,
+        "yPx": 595,
+        "note": "一双散步鞋"
+      },
+      "labelDot": {
+        "xPct": 68.2,
+        "yPct": 40.4,
+        "xPx": 1746,
+        "yPx": 582,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1700.0,
+          502.1,
+          1791.8,
+          565.7
+        ]
+      },
+      "propNote": "一双散步鞋"
+    },
+    {
+      "wordId": "i45w_gym",
+      "word": "gym",
+      "ipa": "dʒɪm",
+      "zh": "健身房",
+      "objectAnchor": {
+        "xPct": 73.4,
+        "yPct": 42.1,
+        "xPx": 1879,
+        "yPx": 606,
+        "note": "一只哑铃"
+      },
+      "labelDot": {
+        "xPct": 73.4,
+        "yPct": 41.2,
+        "xPx": 1879,
+        "yPx": 593,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1841.0,
+          513.6,
+          1917.0,
+          577.2
+        ]
+      },
+      "propNote": "一只哑铃"
+    },
+    {
+      "wordId": "i45w_club",
+      "word": "club",
+      "ipa": "klʌb",
+      "zh": "俱乐部",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 20.5,
+        "xPx": 1830,
+        "yPx": 295,
+        "note": "一块俱乐部会徽牌"
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 19.6,
+        "xPx": 1830,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1792.4,
+          202.6,
+          1868.4,
+          266.2
+        ]
+      },
+      "propNote": "一块俱乐部会徽牌"
+    },
+    {
+      "wordId": "i45w_festival",
+      "word": "festival",
+      "ipa": "ˈfɛstəvəl",
+      "zh": "节日",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 8.2,
+        "xPx": 2189,
+        "yPx": 118,
+        "note": "一串节日灯笼"
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 7.3,
+        "xPx": 2189,
+        "yPx": 105,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2145.2,
+          25.5,
+          2232.4,
+          89.1
+        ]
+      },
+      "propNote": "一串节日灯笼"
+    },
+    {
+      "wordId": "i45w_celebration",
+      "word": "celebration",
+      "ipa": "ˌsɛləˈbreɪʃən",
+      "zh": "庆祝活动",
+      "objectAnchor": {
+        "xPct": 83.8,
+        "yPct": 35.5,
+        "xPx": 2145,
+        "yPx": 511,
+        "note": "一个庆祝蛋糕"
+      },
+      "labelDot": {
+        "xPct": 83.8,
+        "yPct": 34.6,
+        "xPx": 2145,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2089.7,
+          423.4,
+          2200.8,
+          482.2
+        ]
+      },
+      "propNote": "一个庆祝蛋糕"
+    },
+    {
+      "wordId": "i45w_party",
+      "word": "party",
+      "ipa": "ˈpɑrti",
+      "zh": "聚会",
+      "objectAnchor": {
+        "xPct": 92.6,
+        "yPct": 23.4,
+        "xPx": 2371,
+        "yPx": 337,
+        "note": "一束彩色气球"
+      },
+      "labelDot": {
+        "xPct": 92.6,
+        "yPct": 22.5,
+        "xPx": 2371,
+        "yPx": 324,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2332.6,
+          244.4,
+          2408.6,
+          308.0
+        ]
+      },
+      "propNote": "一束彩色气球"
+    },
+    {
+      "wordId": "i45w_concert",
+      "word": "concert",
+      "ipa": "ˈkɑnsərt",
+      "zh": "音乐会",
+      "objectAnchor": {
+        "xPct": 93.7,
+        "yPct": 48.8,
+        "xPx": 2399,
+        "yPx": 703,
+        "note": "一把小提琴"
+      },
+      "labelDot": {
+        "xPct": 93.7,
+        "yPct": 47.9,
+        "xPx": 2399,
+        "yPx": 690,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2354.5,
+          610.1,
+          2443.0,
+          673.7
+        ]
+      },
+      "propNote": "一把小提琴"
+    },
+    {
+      "wordId": "i45w_performance",
+      "word": "performance",
+      "ipa": "pərˈfɔrməns",
+      "zh": "表演",
+      "objectAnchor": {
+        "xPct": 91.2,
+        "yPct": 67.5,
+        "xPx": 2335,
+        "yPx": 972,
+        "note": "一座带幕布的小舞台"
+      },
+      "labelDot": {
+        "xPct": 91.2,
+        "yPct": 66.6,
+        "xPx": 2335,
+        "yPx": 959,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2273.0,
+          884.2,
+          2396.4,
+          943.0
+        ]
+      },
+      "propNote": "一座带幕布的小舞台"
+    },
+    {
+      "wordId": "i45w_theatre",
+      "word": "theatre",
+      "ipa": "ˈθiətər",
+      "zh": "剧院",
+      "objectAnchor": {
+        "xPct": 59.5,
+        "yPct": 69.5,
+        "xPx": 1523,
+        "yPx": 1001,
+        "note": "一只剧院面具"
+      },
+      "labelDot": {
+        "xPct": 59.5,
+        "yPct": 68.6,
+        "xPx": 1523,
+        "yPx": 988,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1479.3,
+          908.2,
+          1567.1,
+          971.8
+        ]
+      },
+      "propNote": "一只剧院面具"
+    },
+    {
+      "wordId": "i45w_cinema",
+      "word": "cinema",
+      "ipa": "ˈsɪnəmə",
+      "zh": "电影院",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 75.3,
+        "xPx": 1946,
+        "yPx": 1084,
+        "note": "一排电影院座椅"
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 74.4,
+        "xPx": 1946,
+        "yPx": 1071,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1902.6,
+          991.7,
+          1988.6,
+          1055.3
+        ]
+      },
+      "propNote": "一排电影院座椅"
+    },
+    {
+      "wordId": "i45w_film",
+      "word": "film",
+      "ipa": "fɪlm",
+      "zh": "电影",
+      "objectAnchor": {
+        "xPct": 29,
+        "yPct": 71.5,
+        "xPx": 742,
+        "yPx": 1030,
+        "note": "一卷胶片"
+      },
+      "labelDot": {
+        "xPct": 29.0,
+        "yPct": 70.6,
+        "xPx": 742,
+        "yPx": 1017,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          704.4,
+          937.0,
+          780.4,
+          1000.6
+        ]
+      },
+      "propNote": "一卷胶片"
+    },
+    {
+      "wordId": "i45w_movie",
+      "word": "movie",
+      "ipa": "ˈmuvi",
+      "zh": "电影",
+      "objectAnchor": {
+        "xPct": 46.0,
+        "yPct": 67.3,
+        "xPx": 1178,
+        "yPx": 969,
+        "note": "一台电影放映机"
+      },
+      "labelDot": {
+        "xPct": 46.0,
+        "yPct": 66.4,
+        "xPx": 1178,
+        "yPx": 956,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1139.6,
+          876.5,
+          1215.6,
+          940.1
+        ]
+      },
+      "propNote": "一台电影放映机"
+    }
+  ]
+}

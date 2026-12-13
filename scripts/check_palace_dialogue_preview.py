@@ -160,8 +160,10 @@ def main():
         desktop.locator("#palace-next").click()
         desktop.set_viewport_size({"width":1440,"height":920})
         inline.get_by_role("button", name="全部展开").click()
-        for word, side in (("car","above"), ("job","below"), ("money","below")):
-            expect(inline.get_by_role("region", name=f"{word} 对话", exact=True)).to_have_attribute("data-placement", side)
+        expect(inline).to_have_attribute("data-scene", "palace_03")
+        expect(inline.locator(".palace-dialogue:visible")).to_have_count(12)
+        for word in ("car", "job", "money"):
+            expect(inline.get_by_role("region", name=f"{word} 对话", exact=True)).to_be_visible()
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
         desktop.locator("#palace-directory-list button").first.click()
@@ -185,7 +187,7 @@ def main():
           if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
           return {images: counts.length, buttons};
         }""")
-        assert coverage == {"images": 49, "buttons": 795}, coverage
+        assert coverage == {"images": 87, "buttons": 1529}, coverage
         desktop.locator("#tab-words").click()
         assert desktop.evaluate("""() => {
           const ids = new Set();
@@ -228,7 +230,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS 49 scenes / 795 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
+    print("PASS 87 scenes / 1529 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

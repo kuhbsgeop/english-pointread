@@ -1,0 +1,524 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "46",
+  "part": "46-2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_interest",
+      "word": "interest",
+      "ipa": "ˈɪntrəst",
+      "zh": "利息；兴趣",
+      "objectAnchor": {
+        "xPct": 9.6,
+        "yPct": 59.2
+      },
+      "labelDot": {
+        "xPct": 9.6,
+        "yPct": 58.3,
+        "xPx": 246,
+        "yPx": 839
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          200.1,
+          759.9,
+          291.4,
+          823.5
+        ]
+      },
+      "propNote": "花盆里长出硬币的小苗"
+    },
+    {
+      "wordId": "i45w_tax",
+      "word": "tax",
+      "ipa": "tæks",
+      "zh": "税",
+      "objectAnchor": {
+        "xPct": 24.0,
+        "yPct": 57.2
+      },
+      "labelDot": {
+        "xPct": 24.0,
+        "yPct": 56.3,
+        "xPx": 614,
+        "yPx": 811
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          576.4,
+          731.1,
+          652.4,
+          794.7
+        ]
+      },
+      "propNote": "空白税单和旁边的硬币"
+    },
+    {
+      "wordId": "i45w_profit",
+      "word": "profit",
+      "ipa": "ˈprɑfət",
+      "zh": "利润",
+      "objectAnchor": {
+        "xPct": 13.0,
+        "yPct": 43.0
+      },
+      "labelDot": {
+        "xPct": 13.0,
+        "yPct": 42.1,
+        "xPx": 333,
+        "yPx": 606
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          294.8,
+          526.6,
+          370.8,
+          590.2
+        ]
+      },
+      "propNote": "装满金币的木箱"
+    },
+    {
+      "wordId": "i45w_loss",
+      "word": "loss",
+      "ipa": "lɔs",
+      "zh": "损失",
+      "objectAnchor": {
+        "xPct": 22.0,
+        "yPct": 31.5
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 30.6,
+        "xPx": 563,
+        "yPx": 441
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          525.2,
+          361.0,
+          601.2,
+          424.6
+        ]
+      },
+      "propNote": "漏出硬币的麻袋"
+    },
+    {
+      "wordId": "i45w_product",
+      "word": "product",
+      "ipa": "ˈprɑdəkt",
+      "zh": "产品",
+      "objectAnchor": {
+        "xPct": 30.5,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 30.5,
+        "yPct": 18.6,
+        "xPx": 781,
+        "yPx": 268
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          735.5,
+          188.2,
+          826.1,
+          251.8
+        ]
+      },
+      "propNote": "系蝴蝶结的产品盒"
+    },
+    {
+      "wordId": "i45w_appointment",
+      "word": "appointment",
+      "ipa": "əˈpɔɪntmənt",
+      "zh": "预约",
+      "objectAnchor": {
+        "xPct": 36.8,
+        "yPct": 21.5
+      },
+      "labelDot": {
+        "xPct": 36.8,
+        "yPct": 20.6,
+        "xPx": 942,
+        "yPx": 297
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          874.2,
+          217.0,
+          1009.9,
+          280.6
+        ]
+      },
+      "propNote": "空白台历和预约卡"
+    },
+    {
+      "wordId": "i45w_part_time",
+      "word": "part-time",
+      "ipa": "ˈpɑrtˌtaɪm",
+      "zh": "兼职的",
+      "objectAnchor": {
+        "xPct": 45.2,
+        "yPct": 21.8
+      },
+      "labelDot": {
+        "xPct": 45.2,
+        "yPct": 20.9,
+        "xPx": 1157,
+        "yPx": 301
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1104.7,
+          221.3,
+          1209.6,
+          284.9
+        ]
+      },
+      "propNote": "只涂了一半色块的时钟"
+    },
+    {
+      "wordId": "i45w_full_time",
+      "word": "full-time",
+      "ipa": "ˈfʊlˌtaɪm",
+      "zh": "全职的",
+      "objectAnchor": {
+        "xPct": 53.0,
+        "yPct": 21.8
+      },
+      "labelDot": {
+        "xPct": 53.0,
+        "yPct": 20.9,
+        "xPx": 1357,
+        "yPx": 301
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1308.4,
+          221.3,
+          1405.2,
+          284.9
+        ]
+      },
+      "propNote": "涂满整圈色块的时钟"
+    },
+    {
+      "wordId": "i45w_retire",
+      "word": "retire",
+      "ipa": "rɪˈtaɪr",
+      "zh": "退休",
+      "objectAnchor": {
+        "xPct": 58.8,
+        "yPct": 16.0
+      },
+      "labelDot": {
+        "xPct": 58.8,
+        "yPct": 15.1,
+        "xPx": 1505,
+        "yPx": 217
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1467.3,
+          137.8,
+          1543.3,
+          201.4
+        ]
+      },
+      "propNote": "摇椅和草帽"
+    },
+    {
+      "wordId": "i45w_unemployed",
+      "word": "unemployed",
+      "ipa": "ˌʌnɪmˈplɔɪd",
+      "zh": "失业的",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 21.5
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 20.6,
+        "xPx": 1702,
+        "yPx": 297
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1637.3,
+          217.0,
+          1767.5,
+          280.6
+        ]
+      },
+      "propNote": "空工具箱和叠好的工作外套"
+    },
+    {
+      "wordId": "i45w_flexible",
+      "word": "flexible",
+      "ipa": "ˈfleksəbəl",
+      "zh": "灵活的",
+      "objectAnchor": {
+        "xPct": 76.2,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 76.2,
+        "yPct": 18.6,
+        "xPx": 1951,
+        "yPx": 268
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1907.0,
+          188.2,
+          1994.4,
+          251.8
+        ]
+      },
+      "propNote": "弹簧"
+    },
+    {
+      "wordId": "i45w_temporary",
+      "word": "temporary",
+      "ipa": "ˈtempərˌeri",
+      "zh": "临时的",
+      "objectAnchor": {
+        "xPct": 81.0,
+        "yPct": 19.8
+      },
+      "labelDot": {
+        "xPct": 81.0,
+        "yPct": 18.9,
+        "xPx": 2074,
+        "yPx": 272
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2016.2,
+          192.5,
+          2131.0,
+          256.1
+        ]
+      },
+      "propNote": "纸质临时牌"
+    },
+    {
+      "wordId": "i45w_permanent",
+      "word": "permanent",
+      "ipa": "ˈpɜrmənənt",
+      "zh": "长期的；永久的",
+      "objectAnchor": {
+        "xPct": 90.0,
+        "yPct": 23.5
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 22.6,
+        "xPx": 2304,
+        "yPx": 325
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2244.3,
+          245.8,
+          2363.7,
+          309.4
+        ]
+      },
+      "propNote": "石刻名牌"
+    },
+    {
+      "wordId": "i45w_promotion",
+      "word": "promotion",
+      "ipa": "prəˈmoʊʃən",
+      "zh": "晋升；促销",
+      "objectAnchor": {
+        "xPct": 74.5,
+        "yPct": 37.5
+      },
+      "labelDot": {
+        "xPct": 74.5,
+        "yPct": 36.6,
+        "xPx": 1907,
+        "yPx": 527
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1850.1,
+          447.4,
+          1964.3,
+          511.0
+        ]
+      },
+      "propNote": "凳上的奖牌"
+    },
+    {
+      "wordId": "i45w_workload",
+      "word": "workload",
+      "ipa": "ˈwɜrkˌloʊd",
+      "zh": "工作量",
+      "objectAnchor": {
+        "xPct": 82.2,
+        "yPct": 36.2
+      },
+      "labelDot": {
+        "xPct": 82.2,
+        "yPct": 35.3,
+        "xPx": 2104,
+        "yPx": 508
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2052.1,
+          428.7,
+          2156.5,
+          492.3
+        ]
+      },
+      "propNote": "高高一叠文件"
+    },
+    {
+      "wordId": "i45w_unemployment",
+      "word": "unemployment",
+      "ipa": "ˌʌnɪmˈplɔɪmənt",
+      "zh": "失业",
+      "objectAnchor": {
+        "xPct": 92.5,
+        "yPct": 45.5
+      },
+      "labelDot": {
+        "xPct": 92.5,
+        "yPct": 44.6,
+        "xPx": 2368,
+        "yPx": 642
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2290.6,
+          562.6,
+          2445.4,
+          626.2
+        ]
+      },
+      "propNote": "拉下卷帘的小店模型"
+    },
+    {
+      "wordId": "i45w_invest",
+      "word": "invest",
+      "ipa": "ɪnˈvest",
+      "zh": "投资",
+      "objectAnchor": {
+        "xPct": 94.2,
+        "yPct": 63.2
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 62.3,
+        "xPx": 2412,
+        "yPx": 897
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2376.6,
+          822.2,
+          2446.5,
+          881.1
+        ]
+      },
+      "propNote": "土里有硬币的花盆"
+    },
+    {
+      "wordId": "i45w_investment",
+      "word": "investment",
+      "ipa": "ɪnˈvestmənt",
+      "zh": "投资",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 57.5
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 56.6,
+        "xPx": 2010,
+        "yPx": 815
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1948.6,
+          735.4,
+          2070.6,
+          799.0
+        ]
+      },
+      "propNote": "长出金币的小树"
+    },
+    {
+      "wordId": "i45w_workplace",
+      "word": "workplace",
+      "ipa": "ˈwɜrkˌpleɪs",
+      "zh": "工作场所",
+      "objectAnchor": {
+        "xPct": 69.5,
+        "yPct": 63.0
+      },
+      "labelDot": {
+        "xPct": 69.5,
+        "yPct": 62.1,
+        "xPx": 1779,
+        "yPx": 894
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1722.7,
+          814.6,
+          1835.7,
+          878.2
+        ]
+      },
+      "propNote": "微型办公桌"
+    }
+  ]
+}

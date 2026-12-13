@@ -1,0 +1,194 @@
+[
+  {
+    "word": "improvement",
+    "cxPct": 9.2,
+    "topPct": 84.5,
+    "ayPct": 92,
+    "lx": 235.5,
+    "ly": 1203.8
+  },
+  {
+    "word": "success",
+    "cxPct": 15.5,
+    "topPct": 62,
+    "ayPct": 74,
+    "lx": 396.8,
+    "ly": 879.8
+  },
+  {
+    "word": "failure",
+    "cxPct": 12,
+    "topPct": 36,
+    "ayPct": 48,
+    "lx": 307.2,
+    "ly": 505.4
+  },
+  {
+    "word": "positive",
+    "cxPct": 8.5,
+    "topPct": 50,
+    "ayPct": 60,
+    "lx": 217.6,
+    "ly": 707.0
+  },
+  {
+    "word": "negative",
+    "cxPct": 17.5,
+    "topPct": 46,
+    "ayPct": 56,
+    "lx": 448.0,
+    "ly": 649.4
+  },
+  {
+    "word": "attitude",
+    "cxPct": 23,
+    "topPct": 26,
+    "ayPct": 40,
+    "lx": 588.8,
+    "ly": 361.4
+  },
+  {
+    "word": "behavior",
+    "cxPct": 30,
+    "topPct": 34,
+    "ayPct": 44,
+    "lx": 768.0,
+    "ly": 476.6
+  },
+  {
+    "word": "behaviour",
+    "cxPct": 35.2,
+    "topPct": 30.5,
+    "ayPct": 42,
+    "lx": 901.1,
+    "ly": 426.2
+  },
+  {
+    "word": "decision",
+    "cxPct": 44.8,
+    "topPct": 24.8,
+    "ayPct": 40,
+    "lx": 1146.9,
+    "ly": 344.1
+  },
+  {
+    "word": "respect",
+    "cxPct": 54,
+    "topPct": 30,
+    "ayPct": 42,
+    "lx": 1382.4,
+    "ly": 419.0
+  },
+  {
+    "word": "trust",
+    "cxPct": 62.5,
+    "topPct": 30,
+    "ayPct": 42,
+    "lx": 1600.0,
+    "ly": 419.0
+  },
+  {
+    "word": "freedom",
+    "cxPct": 69.2,
+    "topPct": 24.5,
+    "ayPct": 38,
+    "lx": 1771.5,
+    "ly": 339.8
+  },
+  {
+    "word": "safety",
+    "cxPct": 74.2,
+    "topPct": 37.5,
+    "ayPct": 46,
+    "lx": 1899.5,
+    "ly": 527.0
+  },
+  {
+    "word": "crime",
+    "cxPct": 71.8,
+    "topPct": 47.5,
+    "ayPct": 56,
+    "lx": 1838.1,
+    "ly": 671.0
+  },
+  {
+    "word": "housing",
+    "cxPct": 82,
+    "topPct": 44,
+    "ayPct": 56,
+    "lx": 2099.2,
+    "ly": 620.6
+  },
+  {
+    "word": "development",
+    "cxPct": 87,
+    "topPct": 52,
+    "ayPct": 64,
+    "lx": 2227.2,
+    "ly": 735.8
+  },
+  {
+    "word": "economic",
+    "cxPct": 91.5,
+    "topPct": 60,
+    "ayPct": 72,
+    "lx": 2342.4,
+    "ly": 851.0
+  },
+  {
+    "word": "cultural",
+    "cxPct": 83,
+    "topPct": 68,
+    "ayPct": 80,
+    "lx": 2124.8,
+    "ly": 966.2
+  },
+  {
+    "word": "funding",
+    "cxPct": 90.5,
+    "topPct": 82,
+    "ayPct": 94,
+    "lx": 2316.8,
+    "ly": 1167.8
+  },
+  {
+    "word": "immigration",
+    "cxPct": 75.5,
+    "topPct": 82,
+    "ayPct": 94,
+    "lx": 1932.8,
+    "ly": 1167.8
+  },
+  {
+    "word": "criminal",
+    "cxPct": 64,
+    "topPct": 78,
+    "ayPct": 92,
+    "lx": 1638.4,
+    "ly": 1110.2
+  },
+  {
+    "word": "punishment",
+    "cxPct": 55.8,
+    "topPct": 80,
+    "ayPct": 94,
+    "lx": 1428.5,
+    "ly": 1139.0
+  },
+  {
+    "word": "prison",
+    "cxPct": 40.5,
+    "topPct": 80,
+    "ayPct": 94,
+    "lx": 1036.8,
+    "ly": 1139.0
+  },
+  {
+    "word": "welfare",
+    "cxPct": 26.5,
+    "topPct": 82,
+    "ayPct": 94,
+    "lx": 678.4,
+    "ly": 1167.8
+  }
+]

@@ -166,9 +166,12 @@ def check_history_and_catalog(page, url):
     page.locator("#tab-palace").click()
     assert page.locator("#palace-directory-list button").evaluate_all("""buttons => {
       const topics = TOPIC_RECORDS.filter(topic => palaceDataFor(topic));
-      return buttons.length === topics.length &&
+      return buttons.length === 66 && buttons.length === topics.length &&
         buttons.every((button, index) => button.firstElementChild.textContent === topics[index]._shortTitle) &&
-        !palaceDataFor(TOPIC_RECORDS[42]) && !palaceDataFor(TOPIC_RECORDS[44]);
+        TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 66)) &&
+        [42, 43, 45, 46, 47, 54, 57, 62].every(no =>
+          palaceDataFor(TOPIC_RECORDS[no - 1]).scenes.length === 2
+        );
     }""")
     extra = page.evaluate("""() => {
       const topic = TOPIC_RECORDS[34];

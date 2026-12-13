@@ -1,0 +1,762 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_noisy",
+      "word": "noisy",
+      "ipa": "ˈnɔɪzi",
+      "zh": "吵闹的",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 65,
+        "xPx": 282,
+        "yPx": 936,
+        "note": "一面正在敲的大鼓，旁边放两根鼓槌"
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 64.1,
+        "xPx": 282,
+        "yPx": 923,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          243.6,
+          843.4,
+          319.6,
+          907.0
+        ]
+      },
+      "propNote": "一面正在敲的大鼓，旁边放两根鼓槌"
+    },
+    {
+      "wordId": "i45w_crowded",
+      "word": "crowded",
+      "ipa": "ˈkraʊdɪd",
+      "zh": "拥挤的",
+      "objectAnchor": {
+        "xPct": 9.8,
+        "yPct": 45,
+        "xPx": 251,
+        "yPx": 648,
+        "note": "一盒挤满小人偶的盒子"
+      },
+      "labelDot": {
+        "xPct": 9.8,
+        "yPct": 44.1,
+        "xPx": 251,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          202.5,
+          555.4,
+          299.2,
+          619.0
+        ]
+      },
+      "propNote": "一盒挤满小人偶的盒子"
+    },
+    {
+      "wordId": "i45w_peaceful",
+      "word": "peaceful",
+      "ipa": "ˈpisfəl",
+      "zh": "宁静的",
+      "objectAnchor": {
+        "xPct": 22.5,
+        "yPct": 19,
+        "xPx": 576,
+        "yPx": 274,
+        "note": "一只安静卧着的白鸽"
+      },
+      "labelDot": {
+        "xPct": 22.5,
+        "yPct": 18.1,
+        "xPx": 576,
+        "yPx": 261,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          530.0,
+          183.4,
+          622.0,
+          244.6
+        ]
+      },
+      "propNote": "一只安静卧着的白鸽"
+    },
+    {
+      "wordId": "i45w_useful",
+      "word": "useful",
+      "ipa": "ˈjusfəl",
+      "zh": "有用的",
+      "objectAnchor": {
+        "xPct": 23.5,
+        "yPct": 50,
+        "xPx": 602,
+        "yPx": 720,
+        "note": "一把打开的多功能工具"
+      },
+      "labelDot": {
+        "xPct": 23.5,
+        "yPct": 49.1,
+        "xPx": 602,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          563.4,
+          627.4,
+          639.8,
+          691.0
+        ]
+      },
+      "propNote": "一把打开的多功能工具"
+    },
+    {
+      "wordId": "i45w_useless",
+      "word": "useless",
+      "ipa": "ˈjusləs",
+      "zh": "无用的",
+      "objectAnchor": {
+        "xPct": 27.5,
+        "yPct": 63,
+        "xPx": 704,
+        "yPx": 907,
+        "note": "一只坏掉、灯丝断开的灯泡"
+      },
+      "labelDot": {
+        "xPct": 27.5,
+        "yPct": 62.1,
+        "xPx": 704,
+        "yPx": 894,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          661.0,
+          814.6,
+          747.0,
+          878.2
+        ]
+      },
+      "propNote": "一只坏掉、灯丝断开的灯泡"
+    },
+    {
+      "wordId": "i45w_important",
+      "word": "important",
+      "ipa": "ɪmˈpɔrtnt",
+      "zh": "重要的",
+      "objectAnchor": {
+        "xPct": 13.2,
+        "yPct": 36.8,
+        "xPx": 338,
+        "yPx": 530,
+        "note": "一枚红色印章，旁边放一份盖了印的文件"
+      },
+      "labelDot": {
+        "xPct": 13.2,
+        "yPct": 35.9,
+        "xPx": 338,
+        "yPx": 517,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          287.0,
+          442.1,
+          388.8,
+          500.9
+        ]
+      },
+      "propNote": "一枚红色印章，旁边放一份盖了印的文件"
+    },
+    {
+      "wordId": "i45w_necessary",
+      "word": "necessary",
+      "ipa": "ˈnɛsəˌsɛri",
+      "zh": "必要的",
+      "objectAnchor": {
+        "xPct": 30.8,
+        "yPct": 12.2,
+        "xPx": 788,
+        "yPx": 176,
+        "note": "一把钥匙"
+      },
+      "labelDot": {
+        "xPct": 30.8,
+        "yPct": 11.3,
+        "xPx": 788,
+        "yPx": 163,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          738.4,
+          87.8,
+          838.5,
+          146.7
+        ]
+      },
+      "propNote": "一把钥匙"
+    },
+    {
+      "wordId": "i45w_possible",
+      "word": "possible",
+      "ipa": "ˈpɑsəbl",
+      "zh": "可能的",
+      "objectAnchor": {
+        "xPct": 38.5,
+        "yPct": 10,
+        "xPx": 986,
+        "yPx": 144,
+        "note": "一扇半开的小门"
+      },
+      "labelDot": {
+        "xPct": 38.5,
+        "yPct": 9.1,
+        "xPx": 986,
+        "yPx": 131,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          941.3,
+          53.8,
+          1029.9,
+          115.0
+        ]
+      },
+      "propNote": "一扇半开的小门"
+    },
+    {
+      "wordId": "i45w_impossible",
+      "word": "impossible",
+      "ipa": "ɪmˈpɑsəbl",
+      "zh": "不可能的",
+      "objectAnchor": {
+        "xPct": 47.5,
+        "yPct": 10,
+        "xPx": 1216,
+        "yPx": 144,
+        "note": "一扇上了锁、关死的小门"
+      },
+      "labelDot": {
+        "xPct": 47.5,
+        "yPct": 9.1,
+        "xPx": 1216,
+        "yPx": 131,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          1167.9,
+          60.9,
+          1264.1,
+          115.0
+        ]
+      },
+      "propNote": "一扇上了锁、关死的小门"
+    },
+    {
+      "wordId": "i45w_likely",
+      "word": "likely",
+      "ipa": "ˈlaɪkli",
+      "zh": "很可能的",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 13,
+        "xPx": 1446,
+        "yPx": 187,
+        "note": "一支扎在靶心附近的飞镖"
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 12.1,
+        "xPx": 1446,
+        "yPx": 174,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1408.4,
+          94.6,
+          1484.4,
+          158.2
+        ]
+      },
+      "propNote": "一支扎在靶心附近的飞镖"
+    },
+    {
+      "wordId": "i45w_unlikely",
+      "word": "unlikely",
+      "ipa": "ʌnˈlaɪkli",
+      "zh": "不太可能的",
+      "objectAnchor": {
+        "xPct": 64.5,
+        "yPct": 14,
+        "xPx": 1651,
+        "yPx": 202,
+        "note": "一支远远偏离靶子的飞镖"
+      },
+      "labelDot": {
+        "xPct": 64.5,
+        "yPct": 13.1,
+        "xPx": 1651,
+        "yPx": 189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1607.4,
+          111.4,
+          1695.0,
+          172.6
+        ]
+      },
+      "propNote": "一支远远偏离靶子的飞镖"
+    },
+    {
+      "wordId": "i45w_simple",
+      "word": "simple",
+      "ipa": "ˈsɪmpl",
+      "zh": "简单的",
+      "objectAnchor": {
+        "xPct": 72,
+        "yPct": 17.5,
+        "xPx": 1843,
+        "yPx": 252,
+        "note": "一块单独的正方体积木"
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 16.6,
+        "xPx": 1843,
+        "yPx": 239,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1803.1,
+          159.4,
+          1883.3,
+          223.0
+        ]
+      },
+      "propNote": "一块单独的正方体积木"
+    },
+    {
+      "wordId": "i45w_complex",
+      "word": "complex",
+      "ipa": "ˈkɑmplɛks",
+      "zh": "复杂的",
+      "objectAnchor": {
+        "xPct": 81.5,
+        "yPct": 18.5,
+        "xPx": 2086,
+        "yPx": 266,
+        "note": "一个立体迷宫模型"
+      },
+      "labelDot": {
+        "xPct": 81.5,
+        "yPct": 17.6,
+        "xPx": 2086,
+        "yPx": 253,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2041.1,
+          176.2,
+          2131.7,
+          237.4
+        ]
+      },
+      "propNote": "一个立体迷宫模型"
+    },
+    {
+      "wordId": "i45w_common",
+      "word": "common",
+      "ipa": "ˈkɑmən",
+      "zh": "常见的",
+      "objectAnchor": {
+        "xPct": 86,
+        "yPct": 31.5,
+        "xPx": 2202,
+        "yPx": 454,
+        "note": "几只一模一样的普通白杯子"
+      },
+      "labelDot": {
+        "xPct": 86.0,
+        "yPct": 30.6,
+        "xPx": 2202,
+        "yPx": 441,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2152.5,
+          361.0,
+          2250.7,
+          424.6
+        ]
+      },
+      "propNote": "几只一模一样的普通白杯子"
+    },
+    {
+      "wordId": "i45w_special",
+      "word": "special",
+      "ipa": "ˈspɛʃəl",
+      "zh": "特别的",
+      "objectAnchor": {
+        "xPct": 87,
+        "yPct": 41.5,
+        "xPx": 2227,
+        "yPx": 598,
+        "note": "一枚星星奖章"
+      },
+      "labelDot": {
+        "xPct": 87.0,
+        "yPct": 40.6,
+        "xPx": 2227,
+        "yPx": 585,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2185.9,
+          505.0,
+          2268.5,
+          568.6
+        ]
+      },
+      "propNote": "一枚星星奖章"
+    },
+    {
+      "wordId": "i45w_similar",
+      "word": "similar",
+      "ipa": "ˈsɪmələr",
+      "zh": "相似的",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 48.5,
+        "xPx": 2266,
+        "yPx": 698,
+        "note": "两个几乎一样的红苹果"
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 47.6,
+        "xPx": 2266,
+        "yPx": 685,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2224.4,
+          605.8,
+          2306.8,
+          669.4
+        ]
+      },
+      "propNote": "两个几乎一样的红苹果"
+    },
+    {
+      "wordId": "i45w_different",
+      "word": "different",
+      "ipa": "ˈdɪfrənt",
+      "zh": "不同的",
+      "objectAnchor": {
+        "xPct": 89.2,
+        "yPct": 57,
+        "xPx": 2284,
+        "yPx": 821,
+        "note": "一个苹果和一个橙子放在一起"
+      },
+      "labelDot": {
+        "xPct": 89.2,
+        "yPct": 56.1,
+        "xPx": 2284,
+        "yPx": 808,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2236.4,
+          730.6,
+          2330.6,
+          791.8
+        ]
+      },
+      "propNote": "一个苹果和一个橙子放在一起"
+    },
+    {
+      "wordId": "i45w_equal",
+      "word": "equal",
+      "ipa": "ˈikwəl",
+      "zh": "相等的",
+      "objectAnchor": {
+        "xPct": 90.2,
+        "yPct": 69,
+        "xPx": 2309,
+        "yPx": 994,
+        "note": "一架两端平衡的天平"
+      },
+      "labelDot": {
+        "xPct": 90.2,
+        "yPct": 68.1,
+        "xPx": 2309,
+        "yPx": 981,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2271.1,
+          901.0,
+          2347.1,
+          964.6
+        ]
+      },
+      "propNote": "一架两端平衡的天平"
+    },
+    {
+      "wordId": "i45w_fair",
+      "word": "fair",
+      "ipa": "fɛr",
+      "zh": "公平的",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 85.5,
+        "xPx": 1830,
+        "yPx": 1231,
+        "note": "一只裁判哨，旁边两份一样大的蛋糕"
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 84.6,
+        "xPx": 1830,
+        "yPx": 1218,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1792.4,
+          1138.6,
+          1868.4,
+          1202.2
+        ]
+      },
+      "propNote": "一只裁判哨，旁边两份一样大的蛋糕"
+    },
+    {
+      "wordId": "i45w_unfair",
+      "word": "unfair",
+      "ipa": "ʌnˈfɛr",
+      "zh": "不公平的",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 77.5,
+        "xPx": 2048,
+        "yPx": 1116,
+        "note": "一架明显倾斜的天平，一边堆得多、一边很少"
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 76.6,
+        "xPx": 2048,
+        "yPx": 1103,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2010.0,
+          1023.4,
+          2086.0,
+          1087.0
+        ]
+      },
+      "propNote": "一架明显倾斜的天平，一边堆得多、一边很少"
+    },
+    {
+      "wordId": "i45w_expensive",
+      "word": "expensive",
+      "ipa": "ɪkˈspɛnsɪv",
+      "zh": "昂贵的",
+      "objectAnchor": {
+        "xPct": 56,
+        "yPct": 83.5,
+        "xPx": 1434,
+        "yPx": 1202,
+        "note": "一条钻石项链"
+      },
+      "labelDot": {
+        "xPct": 56.0,
+        "yPct": 82.6,
+        "xPx": 1434,
+        "yPx": 1189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1383.3,
+          1114.6,
+          1483.9,
+          1173.4
+        ]
+      },
+      "propNote": "一条钻石项链"
+    },
+    {
+      "wordId": "i45w_affordable",
+      "word": "affordable",
+      "ipa": "əˈfɔrdəbl",
+      "zh": "负担得起的",
+      "objectAnchor": {
+        "xPct": 44.5,
+        "yPct": 80,
+        "xPx": 1139,
+        "yPx": 1152,
+        "note": "一个普通帆布袋，旁边放几枚硬币"
+      },
+      "labelDot": {
+        "xPct": 44.5,
+        "yPct": 79.1,
+        "xPx": 1139,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          1092.3,
+          1068.9,
+          1186.1,
+          1123.0
+        ]
+      },
+      "propNote": "一个普通帆布袋，旁边放几枚硬币"
+    },
+    {
+      "wordId": "i45w_valuable",
+      "word": "valuable",
+      "ipa": "ˈvæljəbl",
+      "zh": "有价值的",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 83.5,
+        "xPx": 550,
+        "yPx": 1202,
+        "note": "一根金条"
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 82.6,
+        "xPx": 550,
+        "yPx": 1189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          504.6,
+          1112.2,
+          596.2,
+          1173.4
+        ]
+      },
+      "propNote": "一根金条"
+    },
+    {
+      "wordId": "i45w_successful",
+      "word": "successful",
+      "ipa": "səkˈsɛsfəl",
+      "zh": "成功的",
+      "objectAnchor": {
+        "xPct": 32,
+        "yPct": 77,
+        "xPx": 819,
+        "yPx": 1109,
+        "note": "一座奖杯"
+      },
+      "labelDot": {
+        "xPct": 32.0,
+        "yPct": 76.1,
+        "xPx": 819,
+        "yPx": 1096,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          771.0,
+          1023.3,
+          867.4,
+          1079.8
+        ]
+      },
+      "propNote": "一座奖杯"
+    }
+  ]
+}

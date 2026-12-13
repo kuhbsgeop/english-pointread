@@ -1,0 +1,790 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "41",
+  "part": "41-2",
+  "revision": "v2-repin",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "i45w_personality",
+      "word": "personality",
+      "ipa": "ˌpərsəˈnælɪti",
+      "zh": "性格",
+      "objectAnchor": {
+        "xPct": 14.0,
+        "yPct": 28.0,
+        "xPx": 358,
+        "yPx": 403,
+        "note": "石凳上几张不同表情的面具"
+      },
+      "objectTop": {
+        "xPct": 16.8,
+        "yPct": 31.4
+      },
+      "labelDot": {
+        "xPct": 16.8,
+        "yPct": 30.5,
+        "xPx": 430,
+        "yPx": 439,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          371.2,
+          360.7,
+          488.9,
+          423.2
+        ]
+      },
+      "propNote": "石凳上几张不同表情的面具"
+    },
+    {
+      "wordId": "i45w_address",
+      "word": "address",
+      "ipa": "ˈædres",
+      "zh": "住址",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 48.0,
+        "xPx": 205,
+        "yPx": 691,
+        "note": "石柱上的空白信封与无号门牌"
+      },
+      "objectTop": {
+        "xPct": 10.2,
+        "yPct": 42.4
+      },
+      "labelDot": {
+        "xPct": 10.2,
+        "yPct": 41.5,
+        "xPx": 261,
+        "yPx": 598,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          217.3,
+          519.1,
+          305.0,
+          581.6
+        ]
+      },
+      "propNote": "石柱上的空白信封与无号门牌"
+    },
+    {
+      "wordId": "i45w_surname",
+      "word": "surname",
+      "ipa": "ˈsɜrˌneɪm",
+      "zh": "姓",
+      "objectAnchor": {
+        "xPct": 10.0,
+        "yPct": 62.0,
+        "xPx": 256,
+        "yPx": 893,
+        "note": "石阶上的姓氏印章与朱砂盒"
+      },
+      "objectTop": {
+        "xPct": 14.1,
+        "yPct": 62.0
+      },
+      "labelDot": {
+        "xPct": 14.1,
+        "yPct": 61.1,
+        "xPx": 361,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          312.6,
+          801.4,
+          409.3,
+          863.8
+        ]
+      },
+      "propNote": "石阶上的姓氏印章与朱砂盒"
+    },
+    {
+      "wordId": "i45w_nationality",
+      "word": "nationality",
+      "ipa": "ˌnæʃəˈnæləti",
+      "zh": "国籍",
+      "objectAnchor": {
+        "xPct": 4.0,
+        "yPct": 70.0,
+        "xPx": 102,
+        "yPx": 1008,
+        "note": "池边的纯色小旗"
+      },
+      "objectTop": {
+        "xPct": 4.8,
+        "yPct": 63.0
+      },
+      "labelDot": {
+        "xPct": 4.8,
+        "yPct": 62.1,
+        "xPx": 123,
+        "yPx": 894,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          65.5,
+          815.8,
+          180.2,
+          878.2
+        ]
+      },
+      "propNote": "池边的纯色小旗"
+    },
+    {
+      "wordId": "i45w_occupation",
+      "word": "occupation",
+      "ipa": "ˌɑkjəˈpeɪʃən",
+      "zh": "职业",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 80.0,
+        "xPx": 205,
+        "yPx": 1152,
+        "note": "托盘上的厨师帽、扳手等职业工具"
+      },
+      "objectTop": {
+        "xPct": 13.4,
+        "yPct": 76.8
+      },
+      "labelDot": {
+        "xPct": 13.4,
+        "yPct": 75.9,
+        "xPx": 343,
+        "yPx": 1093,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          285.2,
+          1014.5,
+          400.9,
+          1076.9
+        ]
+      },
+      "propNote": "托盘上的厨师帽、扳手等职业工具"
+    },
+    {
+      "wordId": "i45w_personal",
+      "word": "personal",
+      "ipa": "ˈpɜrsɪnəl",
+      "zh": "个人的",
+      "objectAnchor": {
+        "xPct": 12.0,
+        "yPct": 68.0,
+        "xPx": 307,
+        "yPx": 979,
+        "note": "（未单独看到上锁日记，改用石柱下私章）"
+      },
+      "objectTop": {
+        "xPct": 17.4,
+        "yPct": 67.4
+      },
+      "labelDot": {
+        "xPct": 17.4,
+        "yPct": 66.5,
+        "xPx": 445,
+        "yPx": 958,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          397.7,
+          879.1,
+          493.2,
+          941.6
+        ]
+      },
+      "propNote": "（未单独看到上锁日记，改用石柱下私章）"
+    },
+    {
+      "wordId": "i45w_single",
+      "word": "single",
+      "ipa": "ˈsɪŋɡəl",
+      "zh": "单身的；单个的",
+      "objectAnchor": {
+        "xPct": 32.0,
+        "yPct": 31.0,
+        "xPx": 819,
+        "yPx": 446,
+        "note": "廊上单独一只茶杯"
+      },
+      "objectTop": {
+        "xPct": 34.0,
+        "yPct": 35.9
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 35.0,
+        "xPx": 870,
+        "yPx": 504,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          824.1,
+          425.5,
+          916.7,
+          488.0
+        ]
+      },
+      "propNote": "廊上单独一只茶杯"
+    },
+    {
+      "wordId": "i45w_married",
+      "word": "married",
+      "ipa": "ˈmerid",
+      "zh": "已婚的",
+      "objectAnchor": {
+        "xPct": 42.0,
+        "yPct": 33.0,
+        "xPx": 1075,
+        "yPx": 475,
+        "note": "粉垫上的一对婚礼戒指"
+      },
+      "objectTop": {
+        "xPct": 43.4,
+        "yPct": 36.5
+      },
+      "labelDot": {
+        "xPct": 43.4,
+        "yPct": 35.6,
+        "xPx": 1111,
+        "yPx": 513,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1066.2,
+          434.2,
+          1155.9,
+          496.6
+        ]
+      },
+      "propNote": "粉垫上的一对婚礼戒指"
+    },
+    {
+      "wordId": "i45w_friendly",
+      "word": "friendly",
+      "ipa": "ˈfrendli",
+      "zh": "友好的",
+      "objectAnchor": {
+        "xPct": 50.0,
+        "yPct": 34.0,
+        "xPx": 1280,
+        "yPx": 490,
+        "note": "向日葵与一盘迎客点心"
+      },
+      "objectTop": {
+        "xPct": 51.6,
+        "yPct": 37.3
+      },
+      "labelDot": {
+        "xPct": 51.6,
+        "yPct": 36.4,
+        "xPx": 1321,
+        "yPx": 524,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1276.9,
+          445.7,
+          1365.0,
+          508.1
+        ]
+      },
+      "propNote": "向日葵与一盘迎客点心"
+    },
+    {
+      "wordId": "i45w_honest",
+      "word": "honest",
+      "ipa": "ˈɑnəst",
+      "zh": "诚实的",
+      "objectAnchor": {
+        "xPct": 60.0,
+        "yPct": 32.0,
+        "xPx": 1536,
+        "yPx": 461,
+        "note": "廊上的公平小天平"
+      },
+      "objectTop": {
+        "xPct": 63.0,
+        "yPct": 29.5
+      },
+      "labelDot": {
+        "xPct": 63.0,
+        "yPct": 28.6,
+        "xPx": 1613,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1572.5,
+          333.4,
+          1653.1,
+          395.8
+        ]
+      },
+      "propNote": "廊上的公平小天平"
+    },
+    {
+      "wordId": "i45w_responsible",
+      "word": "responsible",
+      "ipa": "rɪˈspɑnsəbəl",
+      "zh": "负责任的",
+      "objectAnchor": {
+        "xPct": 62.0,
+        "yPct": 39.0,
+        "xPx": 1587,
+        "yPx": 562,
+        "note": "廊上的一大串钥匙与空白责任牌"
+      },
+      "objectTop": {
+        "xPct": 66.2,
+        "yPct": 40.5
+      },
+      "labelDot": {
+        "xPct": 66.2,
+        "yPct": 39.6,
+        "xPx": 1695,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1635.1,
+          491.8,
+          1754.3,
+          554.2
+        ]
+      },
+      "propNote": "廊上的一大串钥匙与空白责任牌"
+    },
+    {
+      "wordId": "i45w_independent",
+      "word": "independent",
+      "ipa": "ˌɪndɪˈpendənt",
+      "zh": "独立的",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 32.0,
+        "xPx": 1792,
+        "yPx": 461,
+        "note": "廊上单独放置的手提箱与手杖"
+      },
+      "objectTop": {
+        "xPct": 73.2,
+        "yPct": 32.5
+      },
+      "labelDot": {
+        "xPct": 73.2,
+        "yPct": 31.6,
+        "xPx": 1874,
+        "yPx": 455,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1809.3,
+          376.6,
+          1938.6,
+          439.0
+        ]
+      },
+      "propNote": "廊上单独放置的手提箱与手杖"
+    },
+    {
+      "wordId": "i45w_private",
+      "word": "private",
+      "ipa": "ˈpraɪvət",
+      "zh": "私人的",
+      "objectAnchor": {
+        "xPct": 90.0,
+        "yPct": 32.0,
+        "xPx": 2304,
+        "yPx": 461,
+        "note": "右廊放下窗帘的上锁抽屉柜"
+      },
+      "objectTop": {
+        "xPct": 90.0,
+        "yPct": 22.0
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 21.1,
+        "xPx": 2304,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          2262.5,
+          225.4,
+          2345.5,
+          287.8
+        ]
+      },
+      "propNote": "右廊放下窗帘的上锁抽屉柜"
+    },
+    {
+      "wordId": "i45w_social",
+      "word": "social",
+      "ipa": "ˈsoʊʃəl",
+      "zh": "社交的；社会的",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 50.0,
+        "xPx": 1946,
+        "yPx": 720,
+        "note": "（茶杯圈成图中改为右廊茶盘）"
+      },
+      "objectTop": {
+        "xPct": 77.6,
+        "yPct": 50.1
+      },
+      "labelDot": {
+        "xPct": 77.6,
+        "yPct": 49.2,
+        "xPx": 1987,
+        "yPx": 708,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1940.2,
+          630.0,
+          2032.9,
+          692.4
+        ]
+      },
+      "propNote": "（茶杯圈成图中改为右廊茶盘）"
+    },
+    {
+      "wordId": "i45w_support",
+      "word": "support",
+      "ipa": "səˈpɔrt",
+      "zh": "支持",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 44.0,
+        "xPx": 1997,
+        "yPx": 634,
+        "note": "木凳上用支架撑着的盆栽"
+      },
+      "objectTop": {
+        "xPct": 78.0,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 37.1,
+        "xPx": 1997,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1952.7,
+          455.8,
+          2040.9,
+          518.2
+        ]
+      },
+      "propNote": "木凳上用支架撑着的盆栽"
+    },
+    {
+      "wordId": "i45w_introduce",
+      "word": "introduce",
+      "ipa": "ˌɪntrəˈduːs",
+      "zh": "介绍",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 54.0,
+        "xPx": 1792,
+        "yPx": 778,
+        "note": "小凳托盘上两张相对的空白名片"
+      },
+      "objectTop": {
+        "xPct": 72.4,
+        "yPct": 49.5
+      },
+      "labelDot": {
+        "xPct": 72.4,
+        "yPct": 48.6,
+        "xPx": 1853,
+        "yPx": 700,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1801.6,
+          621.4,
+          1905.3,
+          683.8
+        ]
+      },
+      "propNote": "小凳托盘上两张相对的空白名片"
+    },
+    {
+      "wordId": "i45w_invite",
+      "word": "invite",
+      "ipa": "ɪnˈvaɪt",
+      "zh": "邀请",
+      "objectAnchor": {
+        "xPct": 72.0,
+        "yPct": 59.0,
+        "xPx": 1843,
+        "yPx": 850,
+        "note": "庭院石地上的蜡封请柬"
+      },
+      "objectTop": {
+        "xPct": 73.2,
+        "yPct": 59.9
+      },
+      "labelDot": {
+        "xPct": 73.2,
+        "yPct": 59.0,
+        "xPx": 1874,
+        "yPx": 850,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1836.7,
+          771.1,
+          1911.2,
+          833.6
+        ]
+      },
+      "propNote": "庭院石地上的蜡封请柬"
+    },
+    {
+      "wordId": "i45w_elderly",
+      "word": "elderly",
+      "ipa": "ˈeldərli",
+      "zh": "年长的；老年人",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 72.0,
+        "xPx": 1792,
+        "yPx": 1037,
+        "note": "石地上的手杖与老花镜"
+      },
+      "objectTop": {
+        "xPct": 71.6,
+        "yPct": 72.3
+      },
+      "labelDot": {
+        "xPct": 71.6,
+        "yPct": 71.4,
+        "xPx": 1833,
+        "yPx": 1028,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1786.7,
+          949.7,
+          1879.3,
+          1012.1
+        ]
+      },
+      "propNote": "石地上的手杖与老花镜"
+    },
+    {
+      "wordId": "i45w_generation",
+      "word": "generation",
+      "ipa": "ˌdʒenərˈeɪʃən",
+      "zh": "一代人",
+      "objectAnchor": {
+        "xPct": 62.0,
+        "yPct": 83.0,
+        "xPx": 1587,
+        "yPx": 1195,
+        "note": "三双大中小鞋子排成一列"
+      },
+      "objectTop": {
+        "xPct": 63.5,
+        "yPct": 82.1
+      },
+      "labelDot": {
+        "xPct": 63.5,
+        "yPct": 81.2,
+        "xPx": 1626,
+        "yPx": 1169,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          1568.1,
+          1090.8,
+          1683.1,
+          1153.2
+        ]
+      },
+      "propNote": "三双大中小鞋子排成一列"
+    },
+    {
+      "wordId": "i45w_gender",
+      "word": "gender",
+      "ipa": "ˈdʒendər",
+      "zh": "性别",
+      "objectAnchor": {
+        "xPct": 86.0,
+        "yPct": 63.0,
+        "xPx": 2202,
+        "yPx": 907,
+        "note": "并排的男鞋与女鞋"
+      },
+      "objectTop": {
+        "xPct": 86.4,
+        "yPct": 62.5
+      },
+      "labelDot": {
+        "xPct": 86.4,
+        "yPct": 61.6,
+        "xPx": 2212,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          2170.8,
+          808.6,
+          2252.9,
+          871.0
+        ]
+      },
+      "propNote": "并排的男鞋与女鞋"
+    },
+    {
+      "wordId": "i45w_childhood",
+      "word": "childhood",
+      "ipa": "ˈtʃaɪldˌhʊd",
+      "zh": "童年",
+      "objectAnchor": {
+        "xPct": 92.0,
+        "yPct": 78.0,
+        "xPx": 2355,
+        "yPx": 1123,
+        "note": "木摇马与拨浪鼓"
+      },
+      "objectTop": {
+        "xPct": 90.4,
+        "yPct": 73.7
+      },
+      "labelDot": {
+        "xPct": 90.4,
+        "yPct": 72.8,
+        "xPx": 2314,
+        "yPx": 1048,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          2261.7,
+          969.9,
+          2366.8,
+          1032.3
+        ]
+      },
+      "propNote": "木摇马与拨浪鼓"
+    },
+    {
+      "wordId": "i45w_sibling",
+      "word": "sibling",
+      "ipa": "ˈsɪblɪŋ",
+      "zh": "兄弟姐妹",
+      "objectAnchor": {
+        "xPct": 80.0,
+        "yPct": 84.0,
+        "xPx": 2048,
+        "yPx": 1210,
+        "note": "近处石座上牵手的两个布娃娃"
+      },
+      "objectTop": {
+        "xPct": 80.4,
+        "yPct": 82.9
+      },
+      "labelDot": {
+        "xPct": 80.4,
+        "yPct": 82.0,
+        "xPx": 2058,
+        "yPx": 1181,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          2019.1,
+          1102.3,
+          2097.4,
+          1164.8
+        ]
+      },
+      "propNote": "近处石座上牵手的两个布娃娃"
+    }
+  ],
+  "note": "用户确认的重钉版。只改词卡和红点，底图未换。未发布，未改应用内资源。"
+}

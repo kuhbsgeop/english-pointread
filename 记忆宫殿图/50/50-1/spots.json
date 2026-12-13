@@ -1,0 +1,483 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_laptop",
+      "word": "laptop",
+      "ipa": "ˈlæptɑp",
+      "zh": "笔记本电脑",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 52,
+        "xPx": 243,
+        "yPx": 749,
+        "note": "一台打开的笔记本电脑"
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 51.1,
+        "xPx": 243,
+        "yPx": 736,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          203.9,
+          656.2,
+          282.5,
+          719.8
+        ]
+      },
+      "propNote": "一台打开的笔记本电脑"
+    },
+    {
+      "wordId": "i45w_smartphone",
+      "word": "smartphone",
+      "ipa": "ˈsmɑrtˌfoʊn",
+      "zh": "智能手机",
+      "objectAnchor": {
+        "xPct": 20.5,
+        "yPct": 56.5,
+        "xPx": 525,
+        "yPx": 814,
+        "note": "一部智能手机"
+      },
+      "labelDot": {
+        "xPct": 20.5,
+        "yPct": 55.6,
+        "xPx": 525,
+        "yPx": 801,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          464.1,
+          723.4,
+          585.5,
+          784.6
+        ]
+      },
+      "propNote": "一部智能手机"
+    },
+    {
+      "wordId": "i45w_headphone",
+      "word": "headphone",
+      "ipa": "ˈhedˌfoʊn",
+      "zh": "耳机",
+      "objectAnchor": {
+        "xPct": 14.8,
+        "yPct": 40,
+        "xPx": 379,
+        "yPx": 576,
+        "note": "一副头戴式耳机"
+      },
+      "labelDot": {
+        "xPct": 14.8,
+        "yPct": 39.1,
+        "xPx": 379,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          318.9,
+          483.4,
+          438.9,
+          547.0
+        ]
+      },
+      "propNote": "一副头戴式耳机"
+    },
+    {
+      "wordId": "i45w_offline",
+      "word": "offline",
+      "ipa": "ˌɔfˈlaɪn",
+      "zh": "离线的",
+      "objectAnchor": {
+        "xPct": 25.5,
+        "yPct": 38.5,
+        "xPx": 653,
+        "yPx": 554,
+        "note": "一根拔下来的网线插头（底图呈盘起的线缆/接头形态）"
+      },
+      "labelDot": {
+        "xPct": 25.5,
+        "yPct": 37.6,
+        "xPx": 653,
+        "yPx": 541,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          613.1,
+          461.8,
+          692.5,
+          525.4
+        ]
+      },
+      "propNote": "一根拔下来的网线插头（底图呈盘起的线缆/接头形态）"
+    },
+    {
+      "wordId": "i45w_network",
+      "word": "network",
+      "ipa": "ˈnetˌwərk",
+      "zh": "网络",
+      "objectAnchor": {
+        "xPct": 36.5,
+        "yPct": 22.5,
+        "xPx": 934,
+        "yPx": 324,
+        "note": "一张渔网"
+      },
+      "labelDot": {
+        "xPct": 36.5,
+        "yPct": 21.6,
+        "xPx": 934,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          886.2,
+          231.4,
+          982.6,
+          295.0
+        ]
+      },
+      "propNote": "一张渔网"
+    },
+    {
+      "wordId": "i45w_browser",
+      "word": "browser",
+      "ipa": "ˈbraʊzər",
+      "zh": "浏览器",
+      "objectAnchor": {
+        "xPct": 50.5,
+        "yPct": 26.5,
+        "xPx": 1293,
+        "yPx": 382,
+        "note": "一块显示网页窗口的屏幕"
+      },
+      "labelDot": {
+        "xPct": 50.5,
+        "yPct": 25.6,
+        "xPx": 1293,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1246.1,
+          289.0,
+          1339.5,
+          352.6
+        ]
+      },
+      "propNote": "一块显示网页窗口的屏幕"
+    },
+    {
+      "wordId": "i45w_programme",
+      "word": "programme",
+      "ipa": "ˈproʊˌɡræm",
+      "zh": "程序；节目",
+      "objectAnchor": {
+        "xPct": 62.5,
+        "yPct": 25.5,
+        "xPx": 1600,
+        "yPx": 367,
+        "note": "一台正在播出节目的小电视"
+      },
+      "labelDot": {
+        "xPct": 62.5,
+        "yPct": 24.6,
+        "xPx": 1600,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1541.1,
+          277.0,
+          1658.9,
+          338.2
+        ]
+      },
+      "propNote": "一台正在播出节目的小电视"
+    },
+    {
+      "wordId": "i45w_access",
+      "word": "access",
+      "ipa": "ˈæksɛs",
+      "zh": "访问；使用权",
+      "objectAnchor": {
+        "xPct": 73,
+        "yPct": 27.5,
+        "xPx": 1869,
+        "yPx": 396,
+        "note": "一张门禁卡（底图为墙上门禁读卡面板）"
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 26.6,
+        "xPx": 1869,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1825.8,
+          303.4,
+          1911.8,
+          367.0
+        ]
+      },
+      "propNote": "一张门禁卡（底图为墙上门禁读卡面板）"
+    },
+    {
+      "wordId": "i45w_security",
+      "word": "security",
+      "ipa": "sɪˈkjʊrəti",
+      "zh": "安全",
+      "objectAnchor": {
+        "xPct": 75.5,
+        "yPct": 36,
+        "xPx": 1933,
+        "yPx": 518,
+        "note": "一把挂锁"
+      },
+      "labelDot": {
+        "xPct": 75.5,
+        "yPct": 35.1,
+        "xPx": 1933,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1886.4,
+          425.8,
+          1979.2,
+          489.4
+        ]
+      },
+      "propNote": "一把挂锁"
+    },
+    {
+      "wordId": "i45w_privacy",
+      "word": "privacy",
+      "ipa": "ˈpraɪvəsi",
+      "zh": "隐私",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 16.5,
+        "xPx": 2330,
+        "yPx": 238,
+        "note": "一道拉上的帘子"
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 15.6,
+        "xPx": 2330,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2286.5,
+          145.0,
+          2372.7,
+          208.6
+        ]
+      },
+      "propNote": "一道拉上的帘子"
+    },
+    {
+      "wordId": "i45w_text",
+      "word": "text",
+      "ipa": "tekst",
+      "zh": "文字；短信",
+      "objectAnchor": {
+        "xPct": 82.5,
+        "yPct": 44.5,
+        "xPx": 2112,
+        "yPx": 641,
+        "note": "一部显示短信气泡的手机"
+      },
+      "labelDot": {
+        "xPct": 82.5,
+        "yPct": 43.6,
+        "xPx": 2112,
+        "yPx": 628,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2074.0,
+          548.2,
+          2150.0,
+          611.8
+        ]
+      },
+      "propNote": "一部显示短信气泡的手机"
+    },
+    {
+      "wordId": "i45w_recording",
+      "word": "recording",
+      "ipa": "rɪˈkɔrdɪŋ",
+      "zh": "录音",
+      "objectAnchor": {
+        "xPct": 77.5,
+        "yPct": 51.5,
+        "xPx": 1984,
+        "yPx": 742,
+        "note": "一支录音笔"
+      },
+      "labelDot": {
+        "xPct": 77.5,
+        "yPct": 50.6,
+        "xPx": 1984,
+        "yPx": 729,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1933.8,
+          651.4,
+          2034.2,
+          712.6
+        ]
+      },
+      "propNote": "一支录音笔"
+    },
+    {
+      "wordId": "i45w_stream",
+      "word": "stream",
+      "ipa": "striːm",
+      "zh": "流媒体",
+      "objectAnchor": {
+        "xPct": 87,
+        "yPct": 62,
+        "xPx": 2227,
+        "yPx": 893,
+        "note": "一块正在播放视频的平板"
+      },
+      "labelDot": {
+        "xPct": 87.0,
+        "yPct": 61.1,
+        "xPx": 2227,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2185.1,
+          800.2,
+          2269.3,
+          863.8
+        ]
+      },
+      "propNote": "一块正在播放视频的平板"
+    },
+    {
+      "wordId": "i45w_news",
+      "word": "news",
+      "ipa": "nuːz",
+      "zh": "新闻",
+      "objectAnchor": {
+        "xPct": 68,
+        "yPct": 79,
+        "xPx": 1741,
+        "yPx": 1138,
+        "note": "一份报纸"
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 78.1,
+        "xPx": 1741,
+        "yPx": 1125,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1702.8,
+          1045.0,
+          1778.8,
+          1108.6
+        ]
+      },
+      "propNote": "一份报纸"
+    },
+    {
+      "wordId": "i45w_article",
+      "word": "article",
+      "ipa": "ˈɑrtɪkəl",
+      "zh": "文章",
+      "objectAnchor": {
+        "xPct": 34.5,
+        "yPct": 81,
+        "xPx": 883,
+        "yPx": 1166,
+        "note": "一叠打印出来的文稿"
+      },
+      "labelDot": {
+        "xPct": 34.5,
+        "yPct": 80.1,
+        "xPx": 883,
+        "yPx": 1153,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          843.9,
+          1073.8,
+          922.5,
+          1137.4
+        ]
+      },
+      "propNote": "一叠打印出来的文稿"
+    }
+  ]
+}

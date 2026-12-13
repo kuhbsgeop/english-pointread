@@ -1,0 +1,578 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "45",
+  "part": "45-2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_confirm",
+      "word": "confirm",
+      "ipa": "kənˈfɜrm",
+      "zh": "确认",
+      "objectAnchor": {
+        "xPct": 9.4,
+        "yPct": 79.0
+      },
+      "labelDot": {
+        "xPct": 9.4,
+        "yPct": 78.1,
+        "xPx": 240.6,
+        "yPx": 1124.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          195.4,
+          1045.0,
+          285.9,
+          1108.6
+        ]
+      },
+      "propNote": "一枚确认印章和空白确认单"
+    },
+    {
+      "wordId": "i45w_form",
+      "word": "form",
+      "ipa": "fɔrm",
+      "zh": "表格",
+      "objectAnchor": {
+        "xPct": 16.0,
+        "yPct": 69.5
+      },
+      "labelDot": {
+        "xPct": 16.0,
+        "yPct": 68.6,
+        "xPx": 409.6,
+        "yPx": 987.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          371.6,
+          908.2,
+          447.6,
+          971.8
+        ]
+      },
+      "propNote": "空白表格和笔"
+    },
+    {
+      "wordId": "i45w_detail",
+      "word": "detail",
+      "ipa": "ˈdiːteɪl",
+      "zh": "细节",
+      "objectAnchor": {
+        "xPct": 14.6,
+        "yPct": 57.2
+      },
+      "labelDot": {
+        "xPct": 14.6,
+        "yPct": 56.3,
+        "xPx": 373.8,
+        "yPx": 810.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          335.8,
+          731.1,
+          411.8,
+          794.7
+        ]
+      },
+      "propNote": "放大镜下的小模型细节"
+    },
+    {
+      "wordId": "i45w_require",
+      "word": "require",
+      "ipa": "rɪˈkwaɪər",
+      "zh": "要求",
+      "objectAnchor": {
+        "xPct": 20.4,
+        "yPct": 44.5
+      },
+      "labelDot": {
+        "xPct": 20.4,
+        "yPct": 43.6,
+        "xPx": 522.2,
+        "yPx": 627.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          478.9,
+          548.2,
+          565.5,
+          611.8
+        ]
+      },
+      "propNote": "必带物品篮，里面是护照和毛巾"
+    },
+    {
+      "wordId": "i45w_request",
+      "word": "request",
+      "ipa": "rɪˈkwest",
+      "zh": "请求",
+      "objectAnchor": {
+        "xPct": 5.2,
+        "yPct": 44.7
+      },
+      "labelDot": {
+        "xPct": 5.2,
+        "yPct": 43.8,
+        "xPx": 133.1,
+        "yPx": 630.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          88.5,
+          551.1,
+          177.8,
+          614.7
+        ]
+      },
+      "propNote": "服务铃和空白请求卡"
+    },
+    {
+      "wordId": "i45w_prefer",
+      "word": "prefer",
+      "ipa": "prəˈfɜr",
+      "zh": "更喜欢",
+      "objectAnchor": {
+        "xPct": 10.6,
+        "yPct": 33.2
+      },
+      "labelDot": {
+        "xPct": 10.6,
+        "yPct": 32.3,
+        "xPx": 271.4,
+        "yPx": 465.1
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          233.1,
+          385.5,
+          309.6,
+          449.1
+        ]
+      },
+      "propNote": "并排的两把椅子，其中一把放着靠垫"
+    },
+    {
+      "wordId": "i45w_recommend",
+      "word": "recommend",
+      "ipa": "ˌrekəˈmend",
+      "zh": "推荐",
+      "objectAnchor": {
+        "xPct": 30.0,
+        "yPct": 25.2
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 24.3,
+        "xPx": 768.0,
+        "yPx": 349.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          704.9,
+          270.3,
+          831.1,
+          333.9
+        ]
+      },
+      "propNote": "推荐用的风景照片立牌"
+    },
+    {
+      "wordId": "i45w_suggest",
+      "word": "suggest",
+      "ipa": "səˈdʒest",
+      "zh": "建议",
+      "objectAnchor": {
+        "xPct": 39.7,
+        "yPct": 31.8
+      },
+      "labelDot": {
+        "xPct": 39.7,
+        "yPct": 30.9,
+        "xPx": 1016.3,
+        "yPx": 444.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          970.8,
+          365.3,
+          1061.9,
+          428.9
+        ]
+      },
+      "propNote": "一只建议木盒"
+    },
+    {
+      "wordId": "i45w_tourist",
+      "word": "tourist",
+      "ipa": "ˈtʊrəst",
+      "zh": "游客",
+      "objectAnchor": {
+        "xPct": 31.8,
+        "yPct": 45.2
+      },
+      "labelDot": {
+        "xPct": 31.8,
+        "yPct": 44.3,
+        "xPx": 814.1,
+        "yPx": 637.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          773.2,
+          558.3,
+          855.0,
+          621.9
+        ]
+      },
+      "propNote": "草帽、相机和无字地图"
+    },
+    {
+      "wordId": "i45w_tourism",
+      "word": "tourism",
+      "ipa": "ˈtʊrɪzəm",
+      "zh": "旅游业",
+      "objectAnchor": {
+        "xPct": 44.6,
+        "yPct": 31.6
+      },
+      "labelDot": {
+        "xPct": 44.6,
+        "yPct": 30.7,
+        "xPx": 1141.8,
+        "yPx": 442.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1096.3,
+          362.4,
+          1187.2,
+          426.0
+        ]
+      },
+      "propNote": "只放风景照片的旅游展架"
+    },
+    {
+      "wordId": "i45w_attraction",
+      "word": "attraction",
+      "ipa": "əˈtrækʃən",
+      "zh": "景点",
+      "objectAnchor": {
+        "xPct": 53.6,
+        "yPct": 32.4
+      },
+      "labelDot": {
+        "xPct": 53.6,
+        "yPct": 31.5,
+        "xPx": 1372.2,
+        "yPx": 453.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1317.1,
+          374.0,
+          1427.2,
+          437.6
+        ]
+      },
+      "propNote": "一座小亭子模型"
+    },
+    {
+      "wordId": "i45w_landmark",
+      "word": "landmark",
+      "ipa": "ˈlændˌmɑrk",
+      "zh": "地标",
+      "objectAnchor": {
+        "xPct": 79.8,
+        "yPct": 33.0
+      },
+      "labelDot": {
+        "xPct": 79.8,
+        "yPct": 32.1,
+        "xPx": 2042.9,
+        "yPx": 462.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1989.7,
+          382.6,
+          2096.1,
+          446.2
+        ]
+      },
+      "propNote": "一座小灯塔模型"
+    },
+    {
+      "wordId": "i45w_gallery",
+      "word": "gallery",
+      "ipa": "ˈɡæləri",
+      "zh": "美术馆",
+      "objectAnchor": {
+        "xPct": 94.2,
+        "yPct": 13.6
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 12.7,
+        "xPx": 2411.5,
+        "yPx": 182.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2370.1,
+          103.2,
+          2452.9,
+          166.8
+        ]
+      },
+      "propNote": "墙上的一组画"
+    },
+    {
+      "wordId": "i45w_exhibition",
+      "word": "exhibition",
+      "ipa": "ˌeksəˈbɪʃən",
+      "zh": "展览",
+      "objectAnchor": {
+        "xPct": 92.0,
+        "yPct": 37.0
+      },
+      "labelDot": {
+        "xPct": 92.0,
+        "yPct": 36.1,
+        "xPx": 2355.2,
+        "yPx": 519.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2299.9,
+          440.2,
+          2410.5,
+          503.8
+        ]
+      },
+      "propNote": "玻璃展柜里的陶器"
+    },
+    {
+      "wordId": "i45w_lake",
+      "word": "lake",
+      "ipa": "leɪk",
+      "zh": "湖",
+      "objectAnchor": {
+        "xPct": 66.0,
+        "yPct": 35.0
+      },
+      "labelDot": {
+        "xPct": 66.0,
+        "yPct": 34.1,
+        "xPx": 1689.6,
+        "yPx": 491.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1651.6,
+          411.4,
+          1727.6,
+          475.0
+        ]
+      },
+      "propNote": "驿站外的一片小湖"
+    },
+    {
+      "wordId": "i45w_island",
+      "word": "island",
+      "ipa": "ˈaɪlənd",
+      "zh": "岛",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 34.6
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 33.7,
+        "xPx": 1996.8,
+        "yPx": 485.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1958.8,
+          405.6,
+          2034.8,
+          469.2
+        ]
+      },
+      "propNote": "湖中的小岛"
+    },
+    {
+      "wordId": "i45w_countryside",
+      "word": "countryside",
+      "ipa": "ˈkʌntriˌsaɪd",
+      "zh": "乡村",
+      "objectAnchor": {
+        "xPct": 87.0,
+        "yPct": 68.6
+      },
+      "labelDot": {
+        "xPct": 87.0,
+        "yPct": 67.7,
+        "xPx": 2227.2,
+        "yPx": 974.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2164.4,
+          895.2,
+          2290.0,
+          958.8
+        ]
+      },
+      "propNote": "远处的田野和农舍"
+    },
+    {
+      "wordId": "i45w_explore",
+      "word": "explore",
+      "ipa": "ɪksˈplɔr",
+      "zh": "探索",
+      "objectAnchor": {
+        "xPct": 66.6,
+        "yPct": 69.4
+      },
+      "labelDot": {
+        "xPct": 66.6,
+        "yPct": 68.5,
+        "xPx": 1705.0,
+        "yPx": 986.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1661.1,
+          906.8,
+          1748.8,
+          970.4
+        ]
+      },
+      "propNote": "望远镜、罗盘和手杖"
+    },
+    {
+      "wordId": "i45w_souvenir",
+      "word": "souvenir",
+      "ipa": "ˌsuːvəˈnɪr",
+      "zh": "纪念品",
+      "objectAnchor": {
+        "xPct": 40.4,
+        "yPct": 79.4
+      },
+      "labelDot": {
+        "xPct": 40.4,
+        "yPct": 78.5,
+        "xPx": 1034.2,
+        "yPx": 1130.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          985.2,
+          1050.8,
+          1083.3,
+          1114.4
+        ]
+      },
+      "propNote": "雪花玻璃球"
+    },
+    {
+      "wordId": "i45w_destination",
+      "word": "destination",
+      "ipa": "ˌdestəˈneɪʃən",
+      "zh": "目的地",
+      "objectAnchor": {
+        "xPct": 54.8,
+        "yPct": 79.6
+      },
+      "labelDot": {
+        "xPct": 54.8,
+        "yPct": 78.7,
+        "xPx": 1402.9,
+        "yPx": 1133.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1341.9,
+          1053.6,
+          1463.9,
+          1117.2
+        ]
+      },
+      "propNote": "钉在空白地图上的目的地针"
+    },
+    {
+      "wordId": "i45w_sightseeing",
+      "word": "sightseeing",
+      "ipa": "ˌsaɪtˈsiːɪŋ",
+      "zh": "观光",
+      "objectAnchor": {
+        "xPct": 28.5,
+        "yPct": 68.6
+      },
+      "labelDot": {
+        "xPct": 28.5,
+        "yPct": 67.7,
+        "xPx": 729.6,
+        "yPx": 974.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          668.0,
+          895.2,
+          791.2,
+          958.8
+        ]
+      },
+      "propNote": "观景双筒望远镜"
+    }
+  ]
+}

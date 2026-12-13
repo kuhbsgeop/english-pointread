@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "35",
+  "part": "35",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w9_attend",
+      "word": "attend",
+      "ipa": "əˈtend",
+      "zh": "出席；参加",
+      "objectAnchor": {
+        "xPct": 27.4,
+        "yPct": 75.0,
+        "xPx": 701,
+        "yPx": 1080,
+        "note": "前排折叠椅上的空白签到板与笔"
+      },
+      "objectTop": {
+        "xPct": 27.4,
+        "yPct": 70.0
+      },
+      "labelDot": {
+        "xPct": 27.4,
+        "yPct": 69.097,
+        "xPx": 701,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          651.9,
+          901.1,
+          751.0,
+          979.0
+        ]
+      },
+      "propNote": "前排折叠椅上的空白签到板与笔"
+    },
+    {
+      "wordId": "w9_join",
+      "word": "join",
+      "ipa": "dʒɔɪn",
+      "zh": "加入；参加",
+      "objectAnchor": {
+        "xPct": 8.6,
+        "yPct": 64.8,
+        "xPx": 220,
+        "yPx": 933,
+        "note": "左侧草地上几乎扣合的两块拼图"
+      },
+      "objectTop": {
+        "xPct": 8.6,
+        "yPct": 58.8
+      },
+      "labelDot": {
+        "xPct": 8.6,
+        "yPct": 57.897,
+        "xPx": 220,
+        "yPx": 834,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          173.0,
+          739.8,
+          267.3,
+          817.7
+        ]
+      },
+      "propNote": "左侧草地上几乎扣合的两块拼图"
+    },
+    {
+      "wordId": "w9_participate",
+      "word": "participate",
+      "ipa": "pɑrˈtɪsəˌpeɪt",
+      "zh": "参与",
+      "objectAnchor": {
+        "xPct": 16.4,
+        "yPct": 50.0,
+        "xPx": 420,
+        "yPx": 720,
+        "note": "石阶上的参与绶带与空白发言木板"
+      },
+      "objectTop": {
+        "xPct": 16.4,
+        "yPct": 42.0
+      },
+      "labelDot": {
+        "xPct": 16.4,
+        "yPct": 41.097,
+        "xPx": 420,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          347.3,
+          497.9,
+          492.4,
+          575.8
+        ]
+      },
+      "propNote": "石阶上的参与绶带与空白发言木板"
+    },
+    {
+      "wordId": "w9_present",
+      "word": "present",
+      "ipa": "prɪˈzent",
+      "zh": "展示；介绍",
+      "objectAnchor": {
+        "xPct": 10.6,
+        "yPct": 29.2,
+        "xPx": 271,
+        "yPx": 420,
+        "note": "左后石阶上的木讲台"
+      },
+      "objectTop": {
+        "xPct": 10.6,
+        "yPct": 18.2
+      },
+      "labelDot": {
+        "xPct": 10.6,
+        "yPct": 17.297,
+        "xPx": 271,
+        "yPx": 249,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          216.6,
+          155.2,
+          326.1,
+          233.1
+        ]
+      },
+      "propNote": "左后石阶上的木讲台"
+    },
+    {
+      "wordId": "w9_review",
+      "word": "review",
+      "ipa": "rɪˈvjuː",
+      "zh": "复习；回顾",
+      "objectAnchor": {
+        "xPct": 22.6,
+        "yPct": 32.6,
+        "xPx": 579,
+        "yPx": 469,
+        "note": "讲台旁支架上的空白小白板"
+      },
+      "objectTop": {
+        "xPct": 22.6,
+        "yPct": 24.6
+      },
+      "labelDot": {
+        "xPct": 22.6,
+        "yPct": 23.697,
+        "xPx": 579,
+        "yPx": 341,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          529.2,
+          247.3,
+          628.0,
+          325.2
+        ]
+      },
+      "propNote": "讲台旁支架上的空白小白板"
+    },
+    {
+      "wordId": "w9_revise",
+      "word": "revise",
+      "ipa": "rɪˈvaɪz",
+      "zh": "修改；复习",
+      "objectAnchor": {
+        "xPct": 37.0,
+        "yPct": 36.2,
+        "xPx": 947,
+        "yPx": 521,
+        "note": "中后石阶上摊开的空白复习卡片盒"
+      },
+      "objectTop": {
+        "xPct": 37.0,
+        "yPct": 30.2
+      },
+      "labelDot": {
+        "xPct": 37.0,
+        "yPct": 29.297,
+        "xPx": 947,
+        "yPx": 422,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          900.1,
+          328.0,
+          994.3,
+          405.9
+        ]
+      },
+      "propNote": "中后石阶上摊开的空白复习卡片盒"
+    },
+    {
+      "wordId": "w9_highlight",
+      "word": "highlight",
+      "ipa": "ˈhaɪlaɪt",
+      "zh": "标出重点",
+      "objectAnchor": {
+        "xPct": 56.4,
+        "yPct": 36.2,
+        "xPx": 1444,
+        "yPx": 521,
+        "note": "右后石阶上有黄色色带的打开的书"
+      },
+      "objectTop": {
+        "xPct": 56.4,
+        "yPct": 32.2
+      },
+      "labelDot": {
+        "xPct": 56.4,
+        "yPct": 31.297,
+        "xPx": 1444,
+        "yPx": 451,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1381.5,
+          356.8,
+          1506.2,
+          434.7
+        ]
+      },
+      "propNote": "右后石阶上有黄色色带的打开的书"
+    },
+    {
+      "wordId": "w9_summarize",
+      "word": "summarize",
+      "ipa": "ˈsʌməˌraɪz",
+      "zh": "总结；概括",
+      "objectAnchor": {
+        "xPct": 68.0,
+        "yPct": 26.2,
+        "xPx": 1741,
+        "yPx": 377,
+        "note": "后排石墙上的空白便利贴金字塔"
+      },
+      "objectTop": {
+        "xPct": 68.0,
+        "yPct": 22.2
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 21.297,
+        "xPx": 1741,
+        "yPx": 307,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1668.0,
+          212.8,
+          1813.6,
+          290.7
+        ]
+      },
+      "propNote": "后排石墙上的空白便利贴金字塔"
+    },
+    {
+      "wordId": "w9_spell",
+      "word": "spell",
+      "ipa": "spel",
+      "zh": "拼写；拼读",
+      "objectAnchor": {
+        "xPct": 78.4,
+        "yPct": 25.0,
+        "xPx": 2007,
+        "yPx": 360,
+        "note": "后排石阶上带蜜蜂小像的空白奖杯"
+      },
+      "objectTop": {
+        "xPct": 78.4,
+        "yPct": 18.0
+      },
+      "labelDot": {
+        "xPct": 78.712,
+        "yPct": 17.097,
+        "xPx": 2015,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1967.9,
+          152.3,
+          2062.2,
+          230.2
+        ]
+      },
+      "propNote": "后排石阶上带蜜蜂小像的空白奖杯"
+    },
+    {
+      "wordId": "w9_pronounce",
+      "word": "pronounce",
+      "ipa": "prəˈnaʊns",
+      "zh": "发音；读出",
+      "objectAnchor": {
+        "xPct": 76.8,
+        "yPct": 39.0,
+        "xPx": 1966,
+        "yPx": 562,
+        "note": "右后石阶上的口腔发音模型"
+      },
+      "objectTop": {
+        "xPct": 76.8,
+        "yPct": 33.0
+      },
+      "labelDot": {
+        "xPct": 77.425,
+        "yPct": 32.097,
+        "xPx": 1982,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1911.1,
+          368.3,
+          2053.0,
+          446.2
+        ]
+      },
+      "propNote": "右后石阶上的口腔发音模型"
+    },
+    {
+      "wordId": "w9_translate",
+      "word": "translate",
+      "ipa": "trænsˈleɪt",
+      "zh": "翻译",
+      "objectAnchor": {
+        "xPct": 91.0,
+        "yPct": 31.6,
+        "xPx": 2330,
+        "yPx": 455,
+        "note": "右后石阶上并排的两本厚词典"
+      },
+      "objectTop": {
+        "xPct": 91.0,
+        "yPct": 26.6
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 25.697,
+        "xPx": 2330,
+        "yPx": 370,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2267.2,
+          276.1,
+          2392.0,
+          354.0
+        ]
+      },
+      "propNote": "右后石阶上并排的两本厚词典"
+    },
+    {
+      "wordId": "w9_copy",
+      "word": "copy",
+      "ipa": "ˈkɑpi",
+      "zh": "抄写；复制",
+      "objectAnchor": {
+        "xPct": 88.2,
+        "yPct": 47.4,
+        "xPx": 2258,
+        "yPx": 683,
+        "note": "右侧木箱上的复印机与空白出纸"
+      },
+      "objectTop": {
+        "xPct": 88.2,
+        "yPct": 40.4
+      },
+      "labelDot": {
+        "xPct": 88.2,
+        "yPct": 39.497,
+        "xPx": 2258,
+        "yPx": 569,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2210.8,
+          474.8,
+          2305.0,
+          552.8
+        ]
+      },
+      "propNote": "右侧木箱上的复印机与空白出纸"
+    },
+    {
+      "wordId": "w9_paste",
+      "word": "paste",
+      "ipa": "peɪst",
+      "zh": "粘贴",
+      "objectAnchor": {
+        "xPct": 90.6,
+        "yPct": 58.2,
+        "xPx": 2319,
+        "yPx": 838,
+        "note": "右前折叠椅上的彩色拼贴板"
+      },
+      "objectTop": {
+        "xPct": 90.6,
+        "yPct": 52.2
+      },
+      "labelDot": {
+        "xPct": 90.6,
+        "yPct": 51.297,
+        "xPx": 2319,
+        "yPx": 739,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2272.2,
+          644.8,
+          2366.5,
+          722.7
+        ]
+      },
+      "propNote": "右前折叠椅上的彩色拼贴板"
+    },
+    {
+      "wordId": "w9_drag",
+      "word": "drag",
+      "ipa": "dræɡ",
+      "zh": "拖动；拖拽",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 72.6,
+        "xPx": 1792,
+        "yPx": 1045,
+        "note": "右前方带轮的文件箱"
+      },
+      "objectTop": {
+        "xPct": 70.0,
+        "yPct": 65.6
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 64.697,
+        "xPx": 1792,
+        "yPx": 932,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1744.9,
+          837.7,
+          1839.1,
+          915.6
+        ]
+      },
+      "propNote": "右前方带轮的文件箱"
+    },
+    {
+      "wordId": "w9_scroll",
+      "word": "scroll",
+      "ipa": "skroʊl",
+      "zh": "滚动（页面）",
+      "objectAnchor": {
+        "xPct": 76.6,
+        "yPct": 87.6,
+        "xPx": 1961,
+        "yPx": 1261,
+        "note": "右前石沿上半展开的空白卷轴"
+      },
+      "objectTop": {
+        "xPct": 76.6,
+        "yPct": 82.6
+      },
+      "labelDot": {
+        "xPct": 76.6,
+        "yPct": 81.697,
+        "xPx": 1961,
+        "yPx": 1176,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1908.2,
+          1082.5,
+          2013.7,
+          1160.4
+        ]
+      },
+      "propNote": "右前石沿上半展开的空白卷轴"
+    }
+  ]
+}

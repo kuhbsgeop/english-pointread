@@ -1,18 +1,18 @@
 {
-  "version": "natural-scene-varied-supports",
+  "version": "palace-batch1-overlay",
   "topic": "03",
-  "part": "03",
-  "revision": "v4",
+  "revision": "v6-cardfix",
   "canvas": {
     "width": 2560,
     "height": 1440
   },
+  "note": "预览叠图层。topPct=background 网格实测冠顶，extraRaise=0。未重新生成、未搬物、未改Mac。",
   "labelDotStyle": {
-    "redDiameterPx": 15,
-    "outerWhiteDiameterPx": 20,
-    "cardBottomToOuterRingTopPx": 6,
-    "dotCenterBelowCardBottomPx": 16,
-    "minRingBottomToObjectTopPx": 3
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
   },
   "spots": [
     {
@@ -21,34 +21,30 @@
       "ipa": "mæn",
       "zh": "男人",
       "objectAnchor": {
-        "xPct": 13.4,
-        "yPct": 58.0,
-        "xPx": 343,
-        "yPx": 835,
-        "note": "左前人行道上站立的男人"
-      },
-      "objectTop": {
-        "xPct": 13.4,
-        "yPct": 41.5
+        "xPct": 7.0,
+        "yPct": 50.0,
+        "xPx": 179,
+        "yPx": 720,
+        "note": "男人头发正上方，对准头顶中心"
       },
       "labelDot": {
-        "xPct": 13.4,
-        "yPct": 40.597,
-        "xPx": 343,
-        "yPx": 585,
+        "xPct": 7.0,
+        "yPct": 37.1,
+        "xPx": 179,
+        "yPx": 534,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          295.9,
-          490.7,
-          390.2,
-          568.6
+          135.1,
+          445.1,
+          223.3,
+          518.2
         ]
       },
-      "propNote": "左前人行道上站立的男人"
+      "propNote": "男人头发正上方，对准头顶中心"
     },
     {
       "wordId": "w_woman",
@@ -56,34 +52,30 @@
       "ipa": "ˈwʊmən",
       "zh": "女人",
       "objectAnchor": {
-        "xPct": 23.2,
-        "yPct": 58.5,
-        "xPx": 594,
-        "yPx": 842,
-        "note": "左侧草坪木椅上读书的女人"
-      },
-      "objectTop": {
-        "xPct": 23.2,
-        "yPct": 47.8
+        "xPct": 15.0,
+        "yPct": 58.0,
+        "xPx": 384,
+        "yPx": 835,
+        "note": "坐着女人头发正上方"
       },
       "labelDot": {
-        "xPct": 23.2,
-        "yPct": 46.897,
-        "xPx": 594,
-        "yPx": 675,
+        "xPct": 15.0,
+        "yPct": 49.1,
+        "xPx": 384,
+        "yPx": 707,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          540.6,
-          581.4,
-          647.2,
-          659.3
+          334.3,
+          617.9,
+          433.7,
+          691.0
         ]
       },
-      "propNote": "左侧草坪木椅上读书的女人"
+      "propNote": "坐着女人头发正上方"
     },
     {
       "wordId": "w_people",
@@ -91,34 +83,30 @@
       "ipa": "ˈpiːpl",
       "zh": "人；人们",
       "objectAnchor": {
-        "xPct": 20.0,
-        "yPct": 38.0,
-        "xPx": 512,
-        "yPx": 547,
-        "note": "左后方信箱旁站着交谈的三个人"
-      },
-      "objectTop": {
-        "xPct": 20.0,
-        "yPct": 32.0
+        "xPct": 28.0,
+        "yPct": 50.0,
+        "xPx": 717,
+        "yPx": 720,
+        "note": "三人组中深蓝衣男子头顶"
       },
       "labelDot": {
-        "xPct": 20.0,
-        "yPct": 31.097,
-        "xPx": 512,
-        "yPx": 448,
+        "xPct": 28.0,
+        "yPct": 41.1,
+        "xPx": 717,
+        "yPx": 592,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.6,
+        "cardScale": 0.58,
         "boxPx": [
-          464.3,
-          356.3,
-          559.7,
-          431.8
+          670.4,
+          502.7,
+          763.2,
+          575.8
         ]
       },
-      "propNote": "左后方信箱旁站着交谈的三个人"
+      "propNote": "三人组中深蓝衣男子头顶"
     },
     {
       "wordId": "w_time",
@@ -126,34 +114,30 @@
       "ipa": "taɪm",
       "zh": "时间",
       "objectAnchor": {
-        "xPct": 32.2,
-        "yPct": 47.0,
-        "xPx": 824,
-        "yPx": 677,
-        "note": "花坛边砖座上的石日晷"
-      },
-      "objectTop": {
-        "xPct": 32.2,
-        "yPct": 40.0
+        "xPct": 36.8,
+        "yPct": 57.0,
+        "xPx": 942,
+        "yPx": 821,
+        "note": "石盆/日晷顶球最高沿"
       },
       "labelDot": {
-        "xPct": 32.2,
-        "yPct": 39.097,
-        "xPx": 824,
-        "yPx": 563,
+        "xPct": 36.8,
+        "yPct": 53.1,
+        "xPx": 942,
+        "yPx": 765,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          777.2,
-          469.1,
-          871.4,
-          547.0
+          898.0,
+          675.5,
+          986.2,
+          748.6
         ]
       },
-      "propNote": "花坛边砖座上的石日晷"
+      "propNote": "石盆/日晷顶球最高沿"
     },
     {
       "wordId": "w_day",
@@ -161,34 +145,30 @@
       "ipa": "deɪ",
       "zh": "天；日子",
       "objectAnchor": {
-        "xPct": 43.4,
-        "yPct": 38.0,
-        "xPx": 1111,
-        "yPx": 547,
-        "note": "后方花坛里画架上的无字月历格"
-      },
-      "objectTop": {
-        "xPct": 43.4,
-        "yPct": 28.0
+        "xPct": 43.2,
+        "yPct": 53.0,
+        "xPx": 1106,
+        "yPx": 763,
+        "note": "画架日历板顶边中心"
       },
       "labelDot": {
-        "xPct": 43.4,
-        "yPct": 27.097,
-        "xPx": 1111,
-        "yPx": 390,
+        "xPct": 43.2,
+        "yPct": 47.6,
+        "xPx": 1106,
+        "yPx": 685,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          1063.9,
-          296.3,
-          1158.2,
-          374.2
+          1061.8,
+          596.3,
+          1150.0,
+          669.4
         ]
       },
-      "propNote": "后方花坛里画架上的无字月历格"
+      "propNote": "画架日历板顶边中心"
     },
     {
       "wordId": "w_water",
@@ -196,34 +176,30 @@
       "ipa": "ˈwɔtər",
       "zh": "水",
       "objectAnchor": {
-        "xPct": 52.0,
-        "yPct": 47.0,
-        "xPx": 1331,
-        "yPx": 677,
-        "note": "后方的小型花园喷泉"
-      },
-      "objectTop": {
-        "xPct": 52.0,
-        "yPct": 39.5
+        "xPct": 49.5,
+        "yPct": 58.0,
+        "xPx": 1267,
+        "yPx": 835,
+        "note": "喷泉最高石沿/顶盆中心"
       },
       "labelDot": {
-        "xPct": 52.0,
-        "yPct": 38.597,
-        "xPx": 1331,
-        "yPx": 556,
+        "xPct": 49.5,
+        "yPct": 50.7,
+        "xPx": 1267,
+        "yPx": 730,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          1284.1,
-          461.9,
-          1378.3,
-          539.8
+          1223.1,
+          640.9,
+          1311.3,
+          714.0
         ]
       },
-      "propNote": "后方的小型花园喷泉"
+      "propNote": "喷泉最高石沿/顶盆中心"
     },
     {
       "wordId": "w_food",
@@ -231,34 +207,30 @@
       "ipa": "fuːd",
       "zh": "食物",
       "objectAnchor": {
-        "xPct": 59.8,
-        "yPct": 50.5,
-        "xPx": 1531,
-        "yPx": 727,
-        "note": "车道边小木桌上的野餐篮和水果"
-      },
-      "objectTop": {
-        "xPct": 59.8,
-        "yPct": 44.5
+        "xPct": 58.0,
+        "yPct": 63.0,
+        "xPx": 1485,
+        "yPx": 907,
+        "note": "野餐篮提手最高点"
       },
       "labelDot": {
-        "xPct": 59.8,
-        "yPct": 43.597,
-        "xPx": 1531,
-        "yPx": 628,
+        "xPct": 58.0,
+        "yPct": 58.6,
+        "xPx": 1485,
+        "yPx": 844,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.6,
+        "cardScale": 0.58,
         "boxPx": [
-          1485.3,
-          536.3,
-          1576.5,
-          611.8
+          1440.7,
+          754.7,
+          1528.9,
+          827.8
         ]
       },
-      "propNote": "车道边小木桌上的野餐篮和水果"
+      "propNote": "野餐篮提手最高点"
     },
     {
       "wordId": "w_car",
@@ -266,34 +238,30 @@
       "ipa": "kɑr",
       "zh": "汽车",
       "objectAnchor": {
-        "xPct": 75.0,
-        "yPct": 50.0,
-        "xPx": 1920,
-        "yPx": 720,
-        "note": "车道上的红色轿车"
-      },
-      "objectTop": {
-        "xPct": 75.0,
-        "yPct": 41.8
+        "xPct": 76.5,
+        "yPct": 54.0,
+        "xPx": 1958,
+        "yPx": 778,
+        "note": "轿车车顶最高点中心"
       },
       "labelDot": {
-        "xPct": 74.219,
-        "yPct": 40.897,
-        "xPx": 1900,
-        "yPx": 589,
+        "xPct": 76.5,
+        "yPct": 45.1,
+        "xPx": 1958,
+        "yPx": 649,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
         "cardScale": 0.58,
         "boxPx": [
-          1855.9,
-          499.8,
-          1944.1,
-          572.9
+          1914.3,
+          560.3,
+          2002.5,
+          633.4
         ]
       },
-      "propNote": "车道上的红色轿车"
+      "propNote": "轿车车顶最高点中心"
     },
     {
       "wordId": "w_house",
@@ -301,34 +269,30 @@
       "ipa": "haʊs",
       "zh": "房子",
       "objectAnchor": {
-        "xPct": 91.5,
-        "yPct": 28.0,
-        "xPx": 2342,
-        "yPx": 403,
-        "note": "右侧奶油色 bungalow 的右山墙与房屋"
-      },
-      "objectTop": {
-        "xPct": 91.5,
-        "yPct": 17.5
+        "xPct": 67.0,
+        "yPct": 36.0,
+        "xPx": 1715,
+        "yPx": 518,
+        "note": "门廊山墙最高点（落在房子本体）"
       },
       "labelDot": {
-        "xPct": 91.5,
-        "yPct": 16.597,
-        "xPx": 2342,
-        "yPx": 239,
+        "xPct": 67.0,
+        "yPct": 20.1,
+        "xPx": 1715,
+        "yPx": 289,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
         "cardScale": 0.58,
         "boxPx": [
-          2298.3,
-          149.9,
-          2386.5,
-          223.0
+          1671.1,
+          200.3,
+          1759.3,
+          273.4
         ]
       },
-      "propNote": "右侧奶油色 bungalow 的右山墙与房屋"
+      "propNote": "门廊山墙最高点（落在房子本体）"
     },
     {
       "wordId": "w_job",
@@ -336,34 +300,30 @@
       "ipa": "dʒɑb",
       "zh": "工作（职业）",
       "objectAnchor": {
-        "xPct": 90.0,
-        "yPct": 42.0,
-        "xPx": 2304,
-        "yPx": 605,
-        "note": "右侧树篱旁修剪绿篱的园丁"
-      },
-      "objectTop": {
-        "xPct": 90.0,
-        "yPct": 31.5
+        "xPct": 86.3,
+        "yPct": 48.0,
+        "xPx": 2209,
+        "yPx": 691,
+        "note": "园丁帽冠正上方"
       },
       "labelDot": {
-        "xPct": 91.562,
-        "yPct": 30.597,
-        "xPx": 2344,
-        "yPx": 441,
+        "xPct": 86.3,
+        "yPct": 38.9,
+        "xPx": 2209,
+        "yPx": 560,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.56,
+        "cardScale": 0.58,
         "boxPx": [
-          2296.9,
-          353.8,
-          2391.1,
-          424.6
+          2160.3,
+          471.0,
+          2258.3,
+          544.1
         ]
       },
-      "propNote": "右侧树篱旁修剪绿篱的园丁"
+      "propNote": "园丁帽冠正上方"
     },
     {
       "wordId": "w_money",
@@ -371,34 +331,30 @@
       "ipa": "ˈmʌni",
       "zh": "钱",
       "objectAnchor": {
-        "xPct": 93.0,
-        "yPct": 57.5,
-        "xPx": 2381,
-        "yPx": 828,
-        "note": "右侧支架上打开的钱盒"
-      },
-      "objectTop": {
-        "xPct": 93.0,
-        "yPct": 52.0
+        "xPct": 80.0,
+        "yPct": 68.5,
+        "xPx": 2048,
+        "yPx": 986,
+        "note": "打开钱盒盒盖最高沿中心（仍在园丁左，未右移修路线）"
       },
       "labelDot": {
-        "xPct": 93.0,
-        "yPct": 51.097,
-        "xPx": 2381,
-        "yPx": 736,
+        "xPct": 80.0,
+        "yPct": 61.5,
+        "xPx": 2048,
+        "yPx": 886,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
         "cardScale": 0.58,
         "boxPx": [
-          2334.1,
-          646.7,
-          2427.5,
-          719.8
+          2001.3,
+          796.4,
+          2094.7,
+          869.6
         ]
       },
-      "propNote": "右侧支架上打开的钱盒"
+      "propNote": "打开钱盒盒盖最高沿中心（仍在园丁左，未右移修路线）"
     },
     {
       "wordId": "w_friend",
@@ -406,34 +362,30 @@
       "ipa": "frend",
       "zh": "朋友",
       "objectAnchor": {
-        "xPct": 86.8,
-        "yPct": 75.0,
-        "xPx": 2222,
-        "yPx": 1080,
-        "note": "右前长椅上并坐交谈的两位朋友"
-      },
-      "objectTop": {
-        "xPct": 86.8,
-        "yPct": 61.5
+        "xPct": 91.6,
+        "yPct": 62.0,
+        "xPx": 2345,
+        "yPx": 893,
+        "note": "两位朋友头顶之间，紧贴较高者发顶"
       },
       "labelDot": {
-        "xPct": 86.8,
-        "yPct": 60.597,
-        "xPx": 2222,
-        "yPx": 873,
+        "xPct": 91.6,
+        "yPct": 52.1,
+        "xPx": 2345,
+        "yPx": 750,
         "role": "underCardLabel_notObjectHotspot"
       },
       "card": {
         "cardPos": "above",
-        "cardScale": 0.62,
+        "cardScale": 0.58,
         "boxPx": [
-          2175.0,
-          778.7,
-          2269.2,
-          856.6
+          2300.9,
+          661.1,
+          2389.0,
+          734.2
         ]
       },
-      "propNote": "右前长椅上并坐交谈的两位朋友"
+      "propNote": "两位朋友头顶之间，紧贴较高者发顶"
     }
   ]
 }

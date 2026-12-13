@@ -1,0 +1,524 @@
+{
+  "version": "palace-batch-overlay",
+  "topic": 49,
+  "part": "49-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_natural",
+      "word": "natural",
+      "ipa": "ˈnætʃərəl",
+      "zh": "自然的",
+      "objectAnchor": {
+        "xPct": 15.5,
+        "yPct": 71.5
+      },
+      "labelDot": {
+        "xPct": 15.5,
+        "yPct": 70.597,
+        "xPx": 396.8,
+        "yPx": 1016.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          353.6,
+          937.0,
+          440.0,
+          1000.6
+        ]
+      },
+      "propNote": "一块带青苔、石头和小草的自然景石"
+    },
+    {
+      "wordId": "i45w_wildlife",
+      "word": "wildlife",
+      "ipa": "ˈwaɪldˌlaɪf",
+      "zh": "野生动植物",
+      "objectAnchor": {
+        "xPct": 6.8,
+        "yPct": 50.5
+      },
+      "labelDot": {
+        "xPct": 6.8,
+        "yPct": 49.597,
+        "xPx": 174.1,
+        "yPx": 714.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          128.2,
+          634.6,
+          219.9,
+          698.2
+        ]
+      },
+      "propNote": "一只小鹿模型和一只鸟"
+    },
+    {
+      "wordId": "i45w_tree",
+      "word": "tree",
+      "ipa": "triː",
+      "zh": "树",
+      "objectAnchor": {
+        "xPct": 10.7,
+        "yPct": 33.6
+      },
+      "labelDot": {
+        "xPct": 10.7,
+        "yPct": 32.697,
+        "xPx": 273.9,
+        "yPx": 470.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          235.9,
+          391.2,
+          311.9,
+          454.8
+        ]
+      },
+      "propNote": "一棵小树"
+    },
+    {
+      "wordId": "i45w_coast",
+      "word": "coast",
+      "ipa": "koʊst",
+      "zh": "海岸",
+      "objectAnchor": {
+        "xPct": 19.5,
+        "yPct": 42.6
+      },
+      "labelDot": {
+        "xPct": 19.5,
+        "yPct": 41.697,
+        "xPx": 499.2,
+        "yPx": 600.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          461.2,
+          520.8,
+          537.2,
+          584.4
+        ]
+      },
+      "propNote": "一座带沙滩和海水的海岸沙盘"
+    },
+    {
+      "wordId": "i45w_desert",
+      "word": "desert",
+      "ipa": "ˈdɛzərt",
+      "zh": "沙漠",
+      "objectAnchor": {
+        "xPct": 26.2,
+        "yPct": 32.5
+      },
+      "labelDot": {
+        "xPct": 26.2,
+        "yPct": 31.597,
+        "xPx": 670.7,
+        "yPx": 455.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          631.5,
+          375.4,
+          710.0,
+          439.0
+        ]
+      },
+      "propNote": "一座小沙丘模型"
+    },
+    {
+      "wordId": "i45w_storm",
+      "word": "storm",
+      "ipa": "stɔrm",
+      "zh": "暴风雨",
+      "objectAnchor": {
+        "xPct": 38.8,
+        "yPct": 9.5
+      },
+      "labelDot": {
+        "xPct": 38.8,
+        "yPct": 8.597,
+        "xPx": 993.3,
+        "yPx": 123.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          956.8,
+          46.6,
+          1029.8,
+          107.8
+        ]
+      },
+      "propNote": "一团带闪电的乌云道具"
+    },
+    {
+      "wordId": "i45w_flood",
+      "word": "flood",
+      "ipa": "flʌd",
+      "zh": "洪水",
+      "objectAnchor": {
+        "xPct": 35.5,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 35.5,
+        "yPct": 31.097,
+        "xPx": 908.8,
+        "yPx": 447.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          870.8,
+          368.2,
+          946.8,
+          431.8
+        ]
+      },
+      "propNote": "一个被水漫过的小屋模型"
+    },
+    {
+      "wordId": "i45w_drought",
+      "word": "drought",
+      "ipa": "draʊt",
+      "zh": "干旱",
+      "objectAnchor": {
+        "xPct": 48.8,
+        "yPct": 36.2
+      },
+      "labelDot": {
+        "xPct": 48.8,
+        "yPct": 35.297,
+        "xPx": 1249.3,
+        "yPx": 508.3
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1202.9,
+          428.7,
+          1295.7,
+          492.3
+        ]
+      },
+      "propNote": "一块干裂的土地和枯草"
+    },
+    {
+      "wordId": "i45w_sunshine",
+      "word": "sunshine",
+      "ipa": "ˈsʌnˌʃaɪn",
+      "zh": "阳光",
+      "objectAnchor": {
+        "xPct": 64.2,
+        "yPct": 16.8
+      },
+      "labelDot": {
+        "xPct": 64.2,
+        "yPct": 15.897,
+        "xPx": 1643.5,
+        "yPx": 228.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1595.8,
+          151.7,
+          1691.2,
+          212.9
+        ]
+      },
+      "propNote": "一个太阳模型和一株向日葵"
+    },
+    {
+      "wordId": "i45w_power",
+      "word": "power",
+      "ipa": "ˈpaʊər",
+      "zh": "电力；权力",
+      "objectAnchor": {
+        "xPct": 70.8,
+        "yPct": 32.6
+      },
+      "labelDot": {
+        "xPct": 70.8,
+        "yPct": 31.697,
+        "xPx": 1812.5,
+        "yPx": 456.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1773.9,
+          376.8,
+          1851.1,
+          440.4
+        ]
+      },
+      "propNote": "一只电箱，旁边放一节电池"
+    },
+    {
+      "wordId": "i45w_electric",
+      "word": "electric",
+      "ipa": "ɪˈlɛktrɪk",
+      "zh": "用电的",
+      "objectAnchor": {
+        "xPct": 79.2,
+        "yPct": 28.6
+      },
+      "labelDot": {
+        "xPct": 79.2,
+        "yPct": 27.697,
+        "xPx": 2027.5,
+        "yPx": 398.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1986.1,
+          321.6,
+          2069.0,
+          382.8
+        ]
+      },
+      "propNote": "一个插头和一只小台灯"
+    },
+    {
+      "wordId": "i45w_plastic",
+      "word": "plastic",
+      "ipa": "ˈplæstɪk",
+      "zh": "塑料",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 39
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 38.097,
+        "xPx": 2304.0,
+        "yPx": 548.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2264.0,
+          469.0,
+          2344.0,
+          532.6
+        ]
+      },
+      "propNote": "几只塑料瓶"
+    },
+    {
+      "wordId": "i45w_paper",
+      "word": "paper",
+      "ipa": "ˈpeɪpər",
+      "zh": "纸",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 53.5
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 52.597,
+        "xPx": 2329.6,
+        "yPx": 757.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2291.6,
+          677.8,
+          2367.6,
+          741.4
+        ]
+      },
+      "propNote": "一叠白纸"
+    },
+    {
+      "wordId": "i45w_glass",
+      "word": "glass",
+      "ipa": "ɡlæs",
+      "zh": "玻璃",
+      "objectAnchor": {
+        "xPct": 94.1,
+        "yPct": 59.2
+      },
+      "labelDot": {
+        "xPct": 94.1,
+        "yPct": 58.297,
+        "xPx": 2409.0,
+        "yPx": 839.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2371.0,
+          759.9,
+          2447.0,
+          823.5
+        ]
+      },
+      "propNote": "一只透明玻璃杯"
+    },
+    {
+      "wordId": "i45w_damage",
+      "word": "damage",
+      "ipa": "ˈdæmɪdʒ",
+      "zh": "破坏",
+      "objectAnchor": {
+        "xPct": 80.5,
+        "yPct": 76.5
+      },
+      "labelDot": {
+        "xPct": 80.5,
+        "yPct": 75.597,
+        "xPx": 2060.8,
+        "yPx": 1088.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2014.6,
+          1009.0,
+          2107.0,
+          1072.6
+        ]
+      },
+      "propNote": "一只被砸裂的木箱"
+    },
+    {
+      "wordId": "i45w_harm",
+      "word": "harm",
+      "ipa": "hɑrm",
+      "zh": "伤害",
+      "objectAnchor": {
+        "xPct": 72.8,
+        "yPct": 80.5
+      },
+      "labelDot": {
+        "xPct": 72.8,
+        "yPct": 79.597,
+        "xPx": 1863.7,
+        "yPx": 1146.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1825.7,
+          1066.6,
+          1901.7,
+          1130.2
+        ]
+      },
+      "propNote": "一片被撕破的叶子，旁边放一张创可贴"
+    },
+    {
+      "wordId": "i45w_global",
+      "word": "global",
+      "ipa": "ˈɡloʊbəl",
+      "zh": "全球的",
+      "objectAnchor": {
+        "xPct": 64.8,
+        "yPct": 70.8
+      },
+      "labelDot": {
+        "xPct": 64.8,
+        "yPct": 69.897,
+        "xPx": 1658.9,
+        "yPx": 1006.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1619.6,
+          926.9,
+          1698.2,
+          990.5
+        ]
+      },
+      "propNote": "一个地球仪"
+    },
+    {
+      "wordId": "i45w_sustainable",
+      "word": "sustainable",
+      "ipa": "səˈsteɪnəbəl",
+      "zh": "可持续的",
+      "objectAnchor": {
+        "xPct": 53.8,
+        "yPct": 70.3
+      },
+      "labelDot": {
+        "xPct": 53.8,
+        "yPct": 69.397,
+        "xPx": 1377.3,
+        "yPx": 999.3
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1319.2,
+          922.1,
+          1435.3,
+          983.3
+        ]
+      },
+      "propNote": "一个循环箭头和一株幼苗"
+    },
+    {
+      "wordId": "i45w_resource",
+      "word": "resource",
+      "ipa": "ˈrisɔrs",
+      "zh": "资源",
+      "objectAnchor": {
+        "xPct": 32.5,
+        "yPct": 74.5
+      },
+      "labelDot": {
+        "xPct": 32.5,
+        "yPct": 73.597,
+        "xPx": 832.0,
+        "yPx": 1059.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          783.0,
+          980.2,
+          881.0,
+          1043.8
+        ]
+      },
+      "propNote": "一只装着木料、水和矿石的资源箱"
+    }
+  ]
+}

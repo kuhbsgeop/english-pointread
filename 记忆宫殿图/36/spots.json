@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "36",
+  "part": "36",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w9_schedule",
+      "word": "schedule",
+      "ipa": "ˈskedʒuːl",
+      "zh": "日程；时间表",
+      "objectAnchor": {
+        "xPct": 7.6,
+        "yPct": 67.0,
+        "xPx": 195,
+        "yPx": 965,
+        "note": "左前矮凳上的空白色块日程板"
+      },
+      "objectTop": {
+        "xPct": 7.6,
+        "yPct": 58.0
+      },
+      "labelDot": {
+        "xPct": 7.6,
+        "yPct": 57.097,
+        "xPx": 195,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          133.4,
+          728.3,
+          255.7,
+          806.2
+        ]
+      },
+      "propNote": "左前矮凳上的空白色块日程板"
+    },
+    {
+      "wordId": "w9_calendar",
+      "word": "calendar",
+      "ipa": "ˈkæləndər",
+      "zh": "日历",
+      "objectAnchor": {
+        "xPct": 22.0,
+        "yPct": 65.6,
+        "xPx": 563,
+        "yPx": 945,
+        "note": "工具箱上的空白台历"
+      },
+      "objectTop": {
+        "xPct": 22.0,
+        "yPct": 57.6
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 56.697,
+        "xPx": 563,
+        "yPx": 816,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          503.0,
+          722.5,
+          623.4,
+          800.4
+        ]
+      },
+      "propNote": "工具箱上的空白台历"
+    },
+    {
+      "wordId": "w9_weekly",
+      "word": "weekly",
+      "ipa": "ˈwiːkli",
+      "zh": "每周的",
+      "objectAnchor": {
+        "xPct": 24.2,
+        "yPct": 76.8,
+        "xPx": 620,
+        "yPx": 1106,
+        "note": "工具箱里的七日彩格盒"
+      },
+      "objectTop": {
+        "xPct": 24.2,
+        "yPct": 72.8
+      },
+      "labelDot": {
+        "xPct": 24.825,
+        "yPct": 71.897,
+        "xPx": 636,
+        "yPx": 1035,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          583.6,
+          941.4,
+          687.4,
+          1019.3
+        ]
+      },
+      "propNote": "工具箱里的七日彩格盒"
+    },
+    {
+      "wordId": "w9_daily",
+      "word": "daily",
+      "ipa": "ˈdeɪli",
+      "zh": "每日的",
+      "objectAnchor": {
+        "xPct": 34.0,
+        "yPct": 72.0,
+        "xPx": 870,
+        "yPx": 1037,
+        "note": "椅边地上的一叠无字日报"
+      },
+      "objectTop": {
+        "xPct": 34.0,
+        "yPct": 68.0
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 67.097,
+        "xPx": 870,
+        "yPx": 966,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          823.3,
+          872.3,
+          917.5,
+          950.2
+        ]
+      },
+      "propNote": "椅边地上的一叠无字日报"
+    },
+    {
+      "wordId": "w9_due",
+      "word": "due",
+      "ipa": "duː",
+      "zh": "到期的；应交的",
+      "objectAnchor": {
+        "xPct": 39.0,
+        "yPct": 48.6,
+        "xPx": 998,
+        "yPx": 700,
+        "note": "窗台上的红色到期戳"
+      },
+      "objectTop": {
+        "xPct": 39.0,
+        "yPct": 45.6
+      },
+      "labelDot": {
+        "xPct": 39.0,
+        "yPct": 44.697,
+        "xPx": 998,
+        "yPx": 644,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          939.1,
+          549.7,
+          1057.7,
+          627.6
+        ]
+      },
+      "propNote": "窗台上的红色到期戳"
+    },
+    {
+      "wordId": "w9_late",
+      "word": "late",
+      "ipa": "leɪt",
+      "zh": "晚的；迟到的",
+      "objectAnchor": {
+        "xPct": 44.0,
+        "yPct": 16.2,
+        "xPx": 1126,
+        "yPx": 233,
+        "note": "墙上的空白钟面木圈"
+      },
+      "objectTop": {
+        "xPct": 44.0,
+        "yPct": 11.2
+      },
+      "labelDot": {
+        "xPct": 44.0,
+        "yPct": 10.297,
+        "xPx": 1126,
+        "yPx": 148,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1073.6,
+          54.4,
+          1179.2,
+          132.3
+        ]
+      },
+      "propNote": "墙上的空白钟面木圈"
+    },
+    {
+      "wordId": "w9_early",
+      "word": "early",
+      "ipa": "ˈɜrli",
+      "zh": "早的；提前",
+      "objectAnchor": {
+        "xPct": 51.0,
+        "yPct": 38.0,
+        "xPx": 1306,
+        "yPx": 547,
+        "note": "工作台上的公鸡摆件"
+      },
+      "objectTop": {
+        "xPct": 51.0,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 51.0,
+        "yPct": 31.097,
+        "xPx": 1306,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1258.5,
+          353.9,
+          1352.7,
+          431.8
+        ]
+      },
+      "propNote": "工作台上的公鸡摆件"
+    },
+    {
+      "wordId": "w9_progress",
+      "word": "progress",
+      "ipa": "ˈprɑɡres",
+      "zh": "进步；进展",
+      "objectAnchor": {
+        "xPct": 57.0,
+        "yPct": 33.2,
+        "xPx": 1459,
+        "yPx": 478,
+        "note": "工作台上逐级加高的木塔"
+      },
+      "objectTop": {
+        "xPct": 57.0,
+        "yPct": 24.2
+      },
+      "labelDot": {
+        "xPct": 57.0,
+        "yPct": 23.297,
+        "xPx": 1459,
+        "yPx": 335,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1399.2,
+          241.6,
+          1519.2,
+          319.5
+        ]
+      },
+      "propNote": "工作台上逐级加高的木塔"
+    },
+    {
+      "wordId": "w9_goal",
+      "word": "goal",
+      "ipa": "ɡoʊl",
+      "zh": "目标",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 39.2,
+        "xPx": 1792,
+        "yPx": 564,
+        "note": "工作台右侧的桌面小球门"
+      },
+      "objectTop": {
+        "xPct": 70.0,
+        "yPct": 34.2
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 33.297,
+        "xPx": 1792,
+        "yPx": 479,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1744.9,
+          385.6,
+          1839.1,
+          463.5
+        ]
+      },
+      "propNote": "工作台右侧的桌面小球门"
+    },
+    {
+      "wordId": "w9_step",
+      "word": "step",
+      "ipa": "step",
+      "zh": "步骤；一步",
+      "objectAnchor": {
+        "xPct": 64.0,
+        "yPct": 58.0,
+        "xPx": 1638,
+        "yPx": 835,
+        "note": "地面上的三层木踏凳"
+      },
+      "objectTop": {
+        "xPct": 64.0,
+        "yPct": 49.0
+      },
+      "labelDot": {
+        "xPct": 64.0,
+        "yPct": 48.097,
+        "xPx": 1638,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1591.3,
+          598.7,
+          1685.5,
+          676.6
+        ]
+      },
+      "propNote": "地面上的三层木踏凳"
+    },
+    {
+      "wordId": "w9_level",
+      "word": "level",
+      "ipa": "ˈlevəl",
+      "zh": "水平；等级",
+      "objectAnchor": {
+        "xPct": 86.4,
+        "yPct": 53.2,
+        "xPx": 2212,
+        "yPx": 766,
+        "note": "沙漏架中层平台上的木水平仪"
+      },
+      "objectTop": {
+        "xPct": 86.4,
+        "yPct": 50.2
+      },
+      "labelDot": {
+        "xPct": 86.4,
+        "yPct": 49.297,
+        "xPx": 2212,
+        "yPx": 710,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2164.7,
+          616.0,
+          2259.0,
+          693.9
+        ]
+      },
+      "propNote": "沙漏架中层平台上的木水平仪"
+    },
+    {
+      "wordId": "w9_hour",
+      "word": "hour",
+      "ipa": "ˈaʊər",
+      "zh": "小时",
+      "objectAnchor": {
+        "xPct": 84.0,
+        "yPct": 23.2,
+        "xPx": 2150,
+        "yPx": 334,
+        "note": "高架上的大沙漏"
+      },
+      "objectTop": {
+        "xPct": 84.0,
+        "yPct": 12.2
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 11.297,
+        "xPx": 2150,
+        "yPx": 163,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2103.3,
+          68.8,
+          2197.5,
+          146.7
+        ]
+      },
+      "propNote": "高架上的大沙漏"
+    },
+    {
+      "wordId": "w9_month",
+      "word": "month",
+      "ipa": "mʌnθ",
+      "zh": "月份；月",
+      "objectAnchor": {
+        "xPct": 93.8,
+        "yPct": 46.3,
+        "xPx": 2401,
+        "yPx": 667,
+        "note": "右侧柜顶上的月相圆牌"
+      },
+      "objectTop": {
+        "xPct": 93.8,
+        "yPct": 41.3
+      },
+      "labelDot": {
+        "xPct": 93.8,
+        "yPct": 40.397,
+        "xPx": 2401,
+        "yPx": 582,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2352.0,
+          487.8,
+          2450.5,
+          565.7
+        ]
+      },
+      "propNote": "右侧柜顶上的月相圆牌"
+    },
+    {
+      "wordId": "w9_year",
+      "word": "year",
+      "ipa": "jɪr",
+      "zh": "年",
+      "objectAnchor": {
+        "xPct": 93.0,
+        "yPct": 78.0,
+        "xPx": 2381,
+        "yPx": 1123,
+        "note": "右前树桩切面（年轮）"
+      },
+      "objectTop": {
+        "xPct": 93.0,
+        "yPct": 70.0
+      },
+      "labelDot": {
+        "xPct": 93.781,
+        "yPct": 69.097,
+        "xPx": 2401,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2353.7,
+          901.1,
+          2447.9,
+          979.0
+        ]
+      },
+      "propNote": "右前树桩切面（年轮）"
+    },
+    {
+      "wordId": "w9_date",
+      "word": "date",
+      "ipa": "deɪt",
+      "zh": "日期",
+      "objectAnchor": {
+        "xPct": 77.0,
+        "yPct": 69.0,
+        "xPx": 1971,
+        "yPx": 994,
+        "note": "右前圆凳上的空白日期翻牌"
+      },
+      "objectTop": {
+        "xPct": 77.0,
+        "yPct": 62.0
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 61.097,
+        "xPx": 1971,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1924.1,
+          785.9,
+          2018.3,
+          863.8
+        ]
+      },
+      "propNote": "右前圆凳上的空白日期翻牌"
+    }
+  ]
+}

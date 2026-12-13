@@ -1,0 +1,421 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w62_monday",
+      "word": "Monday",
+      "ipa": "ˈmʌndeɪ",
+      "zh": "星期一",
+      "objectAnchor": {
+        "xPct": 16,
+        "yPct": 74,
+        "xPx": 410,
+        "yPx": 1066,
+        "note": "正在忙着搬小箱子的小人偶"
+      },
+      "labelDot": {
+        "xPct": 16.0,
+        "yPct": 63.1,
+        "xPx": 410,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          363.4,
+          829.0,
+          455.8,
+          892.6
+        ]
+      },
+      "propNote": "正在忙着搬小箱子的小人偶"
+    },
+    {
+      "wordId": "w62_tuesday",
+      "word": "Tuesday",
+      "ipa": "ˈtuːzdeɪ",
+      "zh": "星期二",
+      "objectAnchor": {
+        "xPct": 23,
+        "yPct": 56,
+        "xPx": 589,
+        "yPx": 806,
+        "note": "放在小木板上的吐司"
+      },
+      "labelDot": {
+        "xPct": 23.0,
+        "yPct": 49.1,
+        "xPx": 589,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          542.1,
+          627.4,
+          635.5,
+          691.0
+        ]
+      },
+      "propNote": "放在小木板上的吐司"
+    },
+    {
+      "wordId": "w62_wednesday",
+      "word": "Wednesday",
+      "ipa": "ˈwenzdeɪ",
+      "zh": "星期三",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 48,
+        "xPx": 691,
+        "yPx": 691,
+        "note": "冒着热气的温水杯"
+      },
+      "labelDot": {
+        "xPct": 27.0,
+        "yPct": 39.1,
+        "xPx": 691,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          630.1,
+          483.4,
+          752.3,
+          547.0
+        ]
+      },
+      "propNote": "冒着热气的温水杯"
+    },
+    {
+      "wordId": "w62_thursday",
+      "word": "Thursday",
+      "ipa": "ˈθɜrzdeɪ",
+      "zh": "星期四",
+      "objectAnchor": {
+        "xPct": 39,
+        "yPct": 32,
+        "xPx": 998,
+        "yPx": 461,
+        "note": "木墩上的小雷神锤"
+      },
+      "labelDot": {
+        "xPct": 39.0,
+        "yPct": 23.1,
+        "xPx": 998,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          946.9,
+          253.0,
+          1049.9,
+          316.6
+        ]
+      },
+      "propNote": "木墩上的小雷神锤"
+    },
+    {
+      "wordId": "w62_friday",
+      "word": "Friday",
+      "ipa": "ˈfraɪdeɪ",
+      "zh": "星期五",
+      "objectAnchor": {
+        "xPct": 50,
+        "yPct": 38,
+        "xPx": 1280,
+        "yPx": 547,
+        "note": "红色福袋（无字）"
+      },
+      "labelDot": {
+        "xPct": 50.0,
+        "yPct": 29.1,
+        "xPx": 1280,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1241.6,
+          339.4,
+          1318.4,
+          403.0
+        ]
+      },
+      "propNote": "红色福袋（无字）"
+    },
+    {
+      "wordId": "w62_saturday",
+      "word": "Saturday",
+      "ipa": "ˈsætərdeɪ",
+      "zh": "星期六",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 30,
+        "xPx": 1562,
+        "yPx": 432,
+        "note": "带环的土星模型"
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 21.1,
+        "xPx": 1562,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1511.4,
+          224.2,
+          1611.8,
+          287.8
+        ]
+      },
+      "propNote": "带环的土星模型"
+    },
+    {
+      "wordId": "w62_sunday",
+      "word": "Sunday",
+      "ipa": "ˈsʌndeɪ",
+      "zh": "星期日",
+      "objectAnchor": {
+        "xPct": 71,
+        "yPct": 26,
+        "xPx": 1818,
+        "yPx": 374,
+        "note": "太阳造型摆件"
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 17.1,
+        "xPx": 1818,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1774.5,
+          166.6,
+          1860.7,
+          230.2
+        ]
+      },
+      "propNote": "太阳造型摆件"
+    },
+    {
+      "wordId": "w62_january",
+      "word": "January",
+      "ipa": "ˈdʒænjuːeri",
+      "zh": "一月",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 30,
+        "xPx": 2150,
+        "yPx": 432,
+        "note": "双面小石像"
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 19.1,
+        "xPx": 2150,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2101.8,
+          195.4,
+          2199.0,
+          259.0
+        ]
+      },
+      "propNote": "双面小石像"
+    },
+    {
+      "wordId": "w62_february",
+      "word": "February",
+      "ipa": "ˈfebruːeri",
+      "zh": "二月",
+      "objectAnchor": {
+        "xPct": 77,
+        "yPct": 48,
+        "xPx": 1971,
+        "yPx": 691,
+        "note": "展翅的小鸟摆件"
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 39.1,
+        "xPx": 1971,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1920.9,
+          483.4,
+          2021.5,
+          547.0
+        ]
+      },
+      "propNote": "展翅的小鸟摆件"
+    },
+    {
+      "wordId": "w62_march",
+      "word": "March",
+      "ipa": "mɑrtʃ",
+      "zh": "三月",
+      "objectAnchor": {
+        "xPct": 86.5,
+        "yPct": 68,
+        "xPx": 2214,
+        "yPx": 979,
+        "note": "低头吃草的小马"
+      },
+      "labelDot": {
+        "xPct": 86.5,
+        "yPct": 57.1,
+        "xPx": 2214,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2175.8,
+          742.6,
+          2253.0,
+          806.2
+        ]
+      },
+      "propNote": "低头吃草的小马"
+    },
+    {
+      "wordId": "w62_april",
+      "word": "April",
+      "ipa": "ˈeɪprəl",
+      "zh": "四月",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 86,
+        "xPx": 2150,
+        "yPx": 1238,
+        "note": "一盆开着的春花"
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 75.1,
+        "xPx": 2150,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2112.4,
+          1001.8,
+          2188.4,
+          1065.4
+        ]
+      },
+      "propNote": "一盆开着的春花"
+    },
+    {
+      "wordId": "w62_may",
+      "word": "May",
+      "ipa": "meɪ",
+      "zh": "五月",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 84,
+        "xPx": 1229,
+        "yPx": 1210,
+        "note": "开屏的孔雀"
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 73.1,
+        "xPx": 1229,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1190.8,
+          973.0,
+          1266.8,
+          1036.6
+        ]
+      },
+      "propNote": "开屏的孔雀"
+    },
+    {
+      "wordId": "w62_june",
+      "word": "June",
+      "ipa": "dʒuːn",
+      "zh": "六月",
+      "objectAnchor": {
+        "xPct": 29,
+        "yPct": 93,
+        "xPx": 742,
+        "yPx": 1339,
+        "note": "小碟上的一串珠子"
+      },
+      "labelDot": {
+        "xPct": 29.0,
+        "yPct": 85.1,
+        "xPx": 742,
+        "yPx": 1225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          704.4,
+          1145.8,
+          780.4,
+          1209.4
+        ]
+      },
+      "propNote": "小碟上的一串珠子"
+    }
+  ]
+}

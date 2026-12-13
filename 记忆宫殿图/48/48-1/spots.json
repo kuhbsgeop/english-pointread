@@ -1,0 +1,470 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "48",
+  "part": "48-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_illness",
+      "word": "illness",
+      "ipa": "ˈɪlnəs",
+      "zh": "疾病",
+      "objectAnchor": {
+        "xPct": 8.2,
+        "yPct": 50.6
+      },
+      "labelDot": {
+        "xPct": 8.2,
+        "yPct": 49.697,
+        "xPx": 209.9,
+        "yPx": 715.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          171.1,
+          636.0,
+          248.7,
+          699.6
+        ]
+      },
+      "propNote": "一张铺好的病床，床头有温度计"
+    },
+    {
+      "wordId": "i45w_disease",
+      "word": "disease",
+      "ipa": "dɪˈziz",
+      "zh": "疾病",
+      "objectAnchor": {
+        "xPct": 8.2,
+        "yPct": 25.5
+      },
+      "labelDot": {
+        "xPct": 8.2,
+        "yPct": 24.597,
+        "xPx": 209.9,
+        "yPx": 354.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          166.2,
+          274.6,
+          253.6,
+          338.2
+        ]
+      },
+      "propNote": "一个肺部教学模型"
+    },
+    {
+      "wordId": "i45w_symptom",
+      "word": "symptom",
+      "ipa": "ˈsɪmptəm",
+      "zh": "症状",
+      "objectAnchor": {
+        "xPct": 19.6,
+        "yPct": 11.8
+      },
+      "labelDot": {
+        "xPct": 19.6,
+        "yPct": 10.897,
+        "xPx": 501.8,
+        "yPx": 156.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          449.6,
+          77.3,
+          553.9,
+          140.9
+        ]
+      },
+      "propNote": "一块症状记录板，旁边放体温计和纸巾"
+    },
+    {
+      "wordId": "i45w_flu",
+      "word": "flu",
+      "ipa": "flu",
+      "zh": "流感",
+      "objectAnchor": {
+        "xPct": 22.6,
+        "yPct": 37.6
+      },
+      "labelDot": {
+        "xPct": 22.6,
+        "yPct": 36.697,
+        "xPx": 578.6,
+        "yPx": 528.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          540.6,
+          448.8,
+          616.6,
+          512.4
+        ]
+      },
+      "propNote": "一盒纸巾、一只口罩和一杯热水"
+    },
+    {
+      "wordId": "i45w_injury",
+      "word": "injury",
+      "ipa": "ˈɪndʒəri",
+      "zh": "受伤",
+      "objectAnchor": {
+        "xPct": 29.6,
+        "yPct": 28.6
+      },
+      "labelDot": {
+        "xPct": 29.6,
+        "yPct": 27.697,
+        "xPx": 757.8,
+        "yPx": 398.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          719.1,
+          319.2,
+          796.4,
+          382.8
+        ]
+      },
+      "propNote": "一卷绷带和一只冰敷袋"
+    },
+    {
+      "wordId": "i45w_accident",
+      "word": "accident",
+      "ipa": "ˈæksədənt",
+      "zh": "事故",
+      "objectAnchor": {
+        "xPct": 37.0,
+        "yPct": 32.5
+      },
+      "labelDot": {
+        "xPct": 37.0,
+        "yPct": 31.597,
+        "xPx": 947.2,
+        "yPx": 455.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          898.9,
+          375.4,
+          995.5,
+          439.0
+        ]
+      },
+      "propNote": "一只急救箱和一块三角警示牌"
+    },
+    {
+      "wordId": "i45w_emergency",
+      "word": "emergency",
+      "ipa": "ˈimərdʒənsi",
+      "zh": "紧急情况",
+      "objectAnchor": {
+        "xPct": 51.5,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 51.5,
+        "yPct": 31.097,
+        "xPx": 1318.4,
+        "yPx": 447.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1258.7,
+          368.2,
+          1378.1,
+          431.8
+        ]
+      },
+      "propNote": "一盏红色急救灯和一副担架"
+    },
+    {
+      "wordId": "i45w_nurse",
+      "word": "nurse",
+      "ipa": "nərs",
+      "zh": "护士",
+      "objectAnchor": {
+        "xPct": 65.6,
+        "yPct": 38.4
+      },
+      "labelDot": {
+        "xPct": 65.6,
+        "yPct": 37.497,
+        "xPx": 1679.4,
+        "yPx": 540.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1641.4,
+          460.4,
+          1717.4,
+          524.0
+        ]
+      },
+      "propNote": "一顶护士帽和一只听诊器"
+    },
+    {
+      "wordId": "i45w_dentist",
+      "word": "dentist",
+      "ipa": "ˈdɛntɪst",
+      "zh": "牙医",
+      "objectAnchor": {
+        "xPct": 70.2,
+        "yPct": 37.6
+      },
+      "labelDot": {
+        "xPct": 70.2,
+        "yPct": 36.697,
+        "xPx": 1797.1,
+        "yPx": 528.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1754.9,
+          448.8,
+          1839.3,
+          512.4
+        ]
+      },
+      "propNote": "一颗牙齿模型和一面牙镜"
+    },
+    {
+      "wordId": "i45w_pharmacy",
+      "word": "pharmacy",
+      "ipa": "ˈfɑrməsi",
+      "zh": "药店",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 11.5
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 10.597,
+        "xPx": 1996.8,
+        "yPx": 152.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1942.2,
+          73.0,
+          2051.4,
+          136.6
+        ]
+      },
+      "propNote": "一座带十字标记的小药柜"
+    },
+    {
+      "wordId": "i45w_chemist",
+      "word": "chemist",
+      "ipa": "ˈkɛmɪst",
+      "zh": "药剂师",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 11.0
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 10.097,
+        "xPx": 2265.6,
+        "yPx": 145.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2219.7,
+          65.8,
+          2311.5,
+          129.4
+        ]
+      },
+      "propNote": "一套研钵和一件白大褂"
+    },
+    {
+      "wordId": "i45w_tablet",
+      "word": "tablet",
+      "ipa": "ˈtæblət",
+      "zh": "药片",
+      "objectAnchor": {
+        "xPct": 67.6,
+        "yPct": 57.4
+      },
+      "labelDot": {
+        "xPct": 67.6,
+        "yPct": 56.497,
+        "xPx": 1730.6,
+        "yPx": 813.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1692.6,
+          734.0,
+          1768.6,
+          797.6
+        ]
+      },
+      "propNote": "一板药片"
+    },
+    {
+      "wordId": "i45w_prescription",
+      "word": "prescription",
+      "ipa": "prəˈskrɪpʃən",
+      "zh": "处方",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 57.5
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 56.597,
+        "xPx": 1958.4,
+        "yPx": 815.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1894.5,
+          735.4,
+          2022.3,
+          799.0
+        ]
+      },
+      "propNote": "一张空白处方笺和一支笔"
+    },
+    {
+      "wordId": "i45w_clinic",
+      "word": "clinic",
+      "ipa": "ˈklɪnɪk",
+      "zh": "诊所",
+      "objectAnchor": {
+        "xPct": 85.0,
+        "yPct": 49.0
+      },
+      "labelDot": {
+        "xPct": 85.0,
+        "yPct": 48.097,
+        "xPx": 2176.0,
+        "yPx": 692.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2138.0,
+          613.0,
+          2214.0,
+          676.6
+        ]
+      },
+      "propNote": "一栋小诊所模型"
+    },
+    {
+      "wordId": "i45w_checkup",
+      "word": "checkup",
+      "ipa": "ˈtʃɛˌkəp",
+      "zh": "体检",
+      "objectAnchor": {
+        "xPct": 94.5,
+        "yPct": 22.0
+      },
+      "labelDot": {
+        "xPct": 94.5,
+        "yPct": 21.097,
+        "xPx": 2419.2,
+        "yPx": 303.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2371.5,
+          224.2,
+          2466.9,
+          287.8
+        ]
+      },
+      "propNote": "一台身高体重秤和一张空白体检表"
+    },
+    {
+      "wordId": "i45w_fitness",
+      "word": "fitness",
+      "ipa": "ˈfɪtnəs",
+      "zh": "健康；体能",
+      "objectAnchor": {
+        "xPct": 73.6,
+        "yPct": 75.6
+      },
+      "labelDot": {
+        "xPct": 73.6,
+        "yPct": 74.697,
+        "xPx": 1884.2,
+        "yPx": 1075.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1843.4,
+          996.0,
+          1924.9,
+          1059.6
+        ]
+      },
+      "propNote": "一对哑铃和一根跳绳"
+    },
+    {
+      "wordId": "i45w_nutrition",
+      "word": "nutrition",
+      "ipa": "nuˈtrɪʃən",
+      "zh": "营养",
+      "objectAnchor": {
+        "xPct": 59.6,
+        "yPct": 74.6
+      },
+      "labelDot": {
+        "xPct": 59.6,
+        "yPct": 73.697,
+        "xPx": 1525.8,
+        "yPx": 1061.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1475.3,
+          981.6,
+          1576.2,
+          1045.2
+        ]
+      },
+      "propNote": "一盘蔬菜、水果和鸡蛋"
+    }
+  ]
+}

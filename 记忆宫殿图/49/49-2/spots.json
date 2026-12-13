@@ -1,0 +1,576 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "49-2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_population",
+      "word": "population",
+      "ipa": "ˌpɑpjəˈleɪʃən",
+      "zh": "人口",
+      "objectAnchor": {
+        "xPct": 13.5,
+        "yPct": 68.5,
+        "xPx": 346,
+        "yPx": 986,
+        "note": "一组站在一起的小人偶"
+      },
+      "labelDot": {
+        "xPct": 13.5,
+        "yPct": 67.6,
+        "xPx": 346,
+        "yPx": 973,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          287.1,
+          893.8,
+          404.1,
+          957.4
+        ]
+      },
+      "propNote": "一组站在一起的小人偶"
+    },
+    {
+      "wordId": "i45w_increase",
+      "word": "increase",
+      "ipa": "ɪnˈkris",
+      "zh": "增加",
+      "objectAnchor": {
+        "xPct": 9.8,
+        "yPct": 53.5,
+        "xPx": 251,
+        "yPx": 770,
+        "note": "一个向上的箭头，旁边的篮子由少变多"
+      },
+      "labelDot": {
+        "xPct": 9.8,
+        "yPct": 52.6,
+        "xPx": 251,
+        "yPx": 757,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          203.1,
+          677.8,
+          298.6,
+          741.4
+        ]
+      },
+      "propNote": "一个向上的箭头，旁边的篮子由少变多"
+    },
+    {
+      "wordId": "i45w_decrease",
+      "word": "decrease",
+      "ipa": "dɪˈkris",
+      "zh": "减少",
+      "objectAnchor": {
+        "xPct": 24.61,
+        "yPct": 46.18,
+        "xPx": 630,
+        "yPx": 665,
+        "note": "一个向下的箭头，旁边的篮子由多变少"
+      },
+      "labelDot": {
+        "xPct": 24.61,
+        "yPct": 45.28,
+        "xPx": 630,
+        "yPx": 652,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          579.9,
+          572.4,
+          680.1,
+          636.0
+        ]
+      },
+      "propNote": "一个向下的箭头，旁边的篮子由多变少"
+    },
+    {
+      "wordId": "i45w_rise",
+      "word": "rise",
+      "ipa": "raɪz",
+      "zh": "上升",
+      "objectAnchor": {
+        "xPct": 20.9,
+        "yPct": 15.62,
+        "xPx": 535,
+        "yPx": 225,
+        "note": "一只正在上升的热气球"
+      },
+      "labelDot": {
+        "xPct": 20.9,
+        "yPct": 14.72,
+        "xPx": 535,
+        "yPx": 212,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          497.0,
+          132.4,
+          573.0,
+          196.0
+        ]
+      },
+      "propNote": "一只正在上升的热气球"
+    },
+    {
+      "wordId": "i45w_fall",
+      "word": "fall",
+      "ipa": "fɔl",
+      "zh": "下降",
+      "objectAnchor": {
+        "xPct": 28.8,
+        "yPct": 20.8,
+        "xPx": 737,
+        "yPx": 300,
+        "note": "一片正在往下落的叶子"
+      },
+      "labelDot": {
+        "xPct": 28.8,
+        "yPct": 19.9,
+        "xPx": 737,
+        "yPx": 287,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          699.3,
+          206.9,
+          775.3,
+          270.5
+        ]
+      },
+      "propNote": "一片正在往下落的叶子"
+    },
+    {
+      "wordId": "i45w_responsibility",
+      "word": "responsibility",
+      "ipa": "rɪˌspɑnsəˈbɪləti",
+      "zh": "责任",
+      "objectAnchor": {
+        "xPct": 36.13,
+        "yPct": 27.57,
+        "xPx": 925,
+        "yPx": 397,
+        "note": "一块写着责任的肩章牌，放在一个小人偶肩上"
+      },
+      "labelDot": {
+        "xPct": 36.13,
+        "yPct": 26.67,
+        "xPx": 925,
+        "yPx": 384,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          858.7,
+          306.8,
+          991.3,
+          368.0
+        ]
+      },
+      "propNote": "一块写着责任的肩章牌，放在一个小人偶肩上"
+    },
+    {
+      "wordId": "i45w_emission",
+      "word": "emission",
+      "ipa": "ɪˈmɪʃən",
+      "zh": "排放",
+      "objectAnchor": {
+        "xPct": 42.81,
+        "yPct": 25.07,
+        "xPx": 1096,
+        "yPx": 361,
+        "note": "一根正在冒烟的小烟囱"
+      },
+      "labelDot": {
+        "xPct": 42.81,
+        "yPct": 24.17,
+        "xPx": 1096,
+        "yPx": 348,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1046.0,
+          268.4,
+          1145.9,
+          332.0
+        ]
+      },
+      "propNote": "一根正在冒烟的小烟囱"
+    },
+    {
+      "wordId": "i45w_carbon",
+      "word": "carbon",
+      "ipa": "ˈkɑrbən",
+      "zh": "碳",
+      "objectAnchor": {
+        "xPct": 50.86,
+        "yPct": 33.68,
+        "xPx": 1302,
+        "yPx": 485,
+        "note": "几块木炭"
+      },
+      "labelDot": {
+        "xPct": 50.86,
+        "yPct": 32.78,
+        "xPx": 1302,
+        "yPx": 472,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1260.6,
+          392.4,
+          1343.4,
+          456.0
+        ]
+      },
+      "propNote": "几块木炭"
+    },
+    {
+      "wordId": "i45w_fuel",
+      "word": "fuel",
+      "ipa": "ˈfjuəl",
+      "zh": "燃料",
+      "objectAnchor": {
+        "xPct": 58.91,
+        "yPct": 27.99,
+        "xPx": 1508,
+        "yPx": 403,
+        "note": "一只燃料桶"
+      },
+      "labelDot": {
+        "xPct": 58.91,
+        "yPct": 27.08,
+        "xPx": 1508,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1470.0,
+          310.4,
+          1546.0,
+          374.0
+        ]
+      },
+      "propNote": "一只燃料桶"
+    },
+    {
+      "wordId": "i45w_renewable",
+      "word": "renewable",
+      "ipa": "rɪˈnuəbəl",
+      "zh": "可再生的",
+      "objectAnchor": {
+        "xPct": 65.16,
+        "yPct": 22.85,
+        "xPx": 1668,
+        "yPx": 329,
+        "note": "一架小风车"
+      },
+      "labelDot": {
+        "xPct": 65.16,
+        "yPct": 21.94,
+        "xPx": 1668,
+        "yPx": 316,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1614.2,
+          238.8,
+          1721.8,
+          300.0
+        ]
+      },
+      "propNote": "一架小风车"
+    },
+    {
+      "wordId": "i45w_solar",
+      "word": "solar",
+      "ipa": "ˈsoʊlər",
+      "zh": "太阳的",
+      "objectAnchor": {
+        "xPct": 79.8,
+        "yPct": 27.5,
+        "xPx": 2043,
+        "yPx": 396,
+        "note": "一块太阳能板"
+      },
+      "labelDot": {
+        "xPct": 79.8,
+        "yPct": 26.6,
+        "xPx": 2043,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2004.9,
+          303.4,
+          2080.9,
+          367.0
+        ]
+      },
+      "propNote": "一块太阳能板"
+    },
+    {
+      "wordId": "i45w_species",
+      "word": "species",
+      "ipa": "ˈspiʃiz",
+      "zh": "物种",
+      "objectAnchor": {
+        "xPct": 89.65,
+        "yPct": 39.24,
+        "xPx": 2295,
+        "yPx": 565,
+        "note": "几只不同种类的小动物标本"
+      },
+      "labelDot": {
+        "xPct": 89.65,
+        "yPct": 38.33,
+        "xPx": 2295,
+        "yPx": 552,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2252.0,
+          472.4,
+          2338.0,
+          536.0
+        ]
+      },
+      "propNote": "几只不同种类的小动物标本"
+    },
+    {
+      "wordId": "i45w_habitat",
+      "word": "habitat",
+      "ipa": "ˈhæbəˌtæt",
+      "zh": "栖息地",
+      "objectAnchor": {
+        "xPct": 81.56,
+        "yPct": 46.39,
+        "xPx": 2088,
+        "yPx": 668,
+        "note": "一个鸟巢"
+      },
+      "labelDot": {
+        "xPct": 81.56,
+        "yPct": 45.49,
+        "xPx": 2088,
+        "yPx": 655,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2042.4,
+          575.4,
+          2133.6,
+          639.0
+        ]
+      },
+      "propNote": "一个鸟巢"
+    },
+    {
+      "wordId": "i45w_conservation",
+      "word": "conservation",
+      "ipa": "ˌkɑnsərˈveɪʃən",
+      "zh": "保护",
+      "objectAnchor": {
+        "xPct": 92.27,
+        "yPct": 48.96,
+        "xPx": 2362,
+        "yPx": 705,
+        "note": "一个玻璃保护罩，罩着一株植物"
+      },
+      "labelDot": {
+        "xPct": 92.27,
+        "yPct": 48.06,
+        "xPx": 2362,
+        "yPx": 692,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2297.8,
+          614.8,
+          2426.2,
+          676.0
+        ]
+      },
+      "propNote": "一个玻璃保护罩，罩着一株植物"
+    },
+    {
+      "wordId": "i45w_extinct",
+      "word": "extinct",
+      "ipa": "ɪkˈstɪŋkt",
+      "zh": "灭绝的",
+      "objectAnchor": {
+        "xPct": 84.5,
+        "yPct": 76,
+        "xPx": 2163,
+        "yPx": 1094,
+        "note": "一具恐龙化石"
+      },
+      "labelDot": {
+        "xPct": 84.5,
+        "yPct": 75.1,
+        "xPx": 2163,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2121.3,
+          1001.8,
+          2205.1,
+          1065.4
+        ]
+      },
+      "propNote": "一具恐龙化石"
+    },
+    {
+      "wordId": "i45w_warming",
+      "word": "warming",
+      "ipa": "ˈwɔrmɪŋ",
+      "zh": "变暖",
+      "objectAnchor": {
+        "xPct": 73.56,
+        "yPct": 46.88,
+        "xPx": 1883,
+        "yPx": 675,
+        "note": "一支液柱升高的温度计"
+      },
+      "labelDot": {
+        "xPct": 73.56,
+        "yPct": 45.97,
+        "xPx": 1883,
+        "yPx": 662,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1832.9,
+          582.4,
+          1933.1,
+          646.0
+        ]
+      },
+      "propNote": "一支液柱升高的温度计"
+    },
+    {
+      "wordId": "i45w_deforestation",
+      "word": "deforestation",
+      "ipa": "diˌfɔrəˈsteɪʃən",
+      "zh": "森林砍伐",
+      "objectAnchor": {
+        "xPct": 62.03,
+        "yPct": 72.99,
+        "xPx": 1588,
+        "yPx": 1051,
+        "note": "一个树桩，旁边放一把斧头"
+      },
+      "labelDot": {
+        "xPct": 62.03,
+        "yPct": 72.08,
+        "xPx": 1588,
+        "yPx": 1038,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1521.5,
+          960.8,
+          1654.5,
+          1022.0
+        ]
+      },
+      "propNote": "一个树桩，旁边放一把斧头"
+    },
+    {
+      "wordId": "i45w_ecosystem",
+      "word": "ecosystem",
+      "ipa": "ˈikoʊˌsɪstəm",
+      "zh": "生态系统",
+      "objectAnchor": {
+        "xPct": 33.67,
+        "yPct": 66.74,
+        "xPx": 862,
+        "yPx": 961,
+        "note": "一个装着水、石头和小植物的生态缸"
+      },
+      "labelDot": {
+        "xPct": 33.67,
+        "yPct": 65.83,
+        "xPx": 862,
+        "yPx": 948,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          804.5,
+          868.4,
+          919.5,
+          932.0
+        ]
+      },
+      "propNote": "一个装着水、石头和小植物的生态缸"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w62_july",
+      "word": "July",
+      "ipa": "dʒuːˈlaɪ",
+      "zh": "七月",
+      "objectAnchor": {
+        "xPct": 15.5,
+        "yPct": 72,
+        "xPx": 397,
+        "yPx": 1037,
+        "note": "正在走来的小猪"
+      },
+      "labelDot": {
+        "xPct": 15.5,
+        "yPct": 59.1,
+        "xPx": 397,
+        "yPx": 851,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          358.8,
+          771.4,
+          434.8,
+          835.0
+        ]
+      },
+      "propNote": "正在走来的小猪"
+    },
+    {
+      "wordId": "w62_august",
+      "word": "August",
+      "ipa": "ˈɔɡəst",
+      "zh": "八月",
+      "objectAnchor": {
+        "xPct": 19.5,
+        "yPct": 60,
+        "xPx": 499,
+        "yPx": 864,
+        "note": "一个西瓜"
+      },
+      "labelDot": {
+        "xPct": 19.5,
+        "yPct": 49.1,
+        "xPx": 499,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          456.9,
+          627.4,
+          541.5,
+          691.0
+        ]
+      },
+      "propNote": "一个西瓜"
+    },
+    {
+      "wordId": "w62_september",
+      "word": "September",
+      "ipa": "sepˈtembər",
+      "zh": "九月",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 38.5,
+        "xPx": 538,
+        "yPx": 554,
+        "note": "一盆菊花"
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 27.6,
+        "xPx": 538,
+        "yPx": 397,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          479.0,
+          317.8,
+          596.2,
+          381.4
+        ]
+      },
+      "propNote": "一盆菊花"
+    },
+    {
+      "wordId": "w62_october",
+      "word": "October",
+      "ipa": "ɑkˈtoʊbər",
+      "zh": "十月",
+      "objectAnchor": {
+        "xPct": 40,
+        "yPct": 36,
+        "xPx": 1024,
+        "yPx": 518,
+        "note": "一个南瓜"
+      },
+      "labelDot": {
+        "xPct": 40.0,
+        "yPct": 25.1,
+        "xPx": 1024,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          977.7,
+          281.8,
+          1070.3,
+          345.4
+        ]
+      },
+      "propNote": "一个南瓜"
+    },
+    {
+      "wordId": "w62_november",
+      "word": "November",
+      "ipa": "noʊˈvembər",
+      "zh": "十一月",
+      "objectAnchor": {
+        "xPct": 48.5,
+        "yPct": 46,
+        "xPx": 1242,
+        "yPx": 662,
+        "note": "一小堆落叶"
+      },
+      "labelDot": {
+        "xPct": 48.5,
+        "yPct": 35.1,
+        "xPx": 1242,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1184.9,
+          425.8,
+          1298.3,
+          489.4
+        ]
+      },
+      "propNote": "一小堆落叶"
+    },
+    {
+      "wordId": "w62_december",
+      "word": "December",
+      "ipa": "dɪˈsembər",
+      "zh": "十二月",
+      "objectAnchor": {
+        "xPct": 65,
+        "yPct": 30,
+        "xPx": 1664,
+        "yPx": 432,
+        "note": "一棵无字小圣诞树"
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 17.1,
+        "xPx": 1664,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1608.6,
+          166.6,
+          1719.4,
+          230.2
+        ]
+      },
+      "propNote": "一棵无字小圣诞树"
+    },
+    {
+      "wordId": "w62_spring",
+      "word": "spring",
+      "ipa": "sprɪŋ",
+      "zh": "春天",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 36,
+        "xPx": 2048,
+        "yPx": 518,
+        "note": "一根弹簧"
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 23.1,
+        "xPx": 2048,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2009.2,
+          253.0,
+          2086.8,
+          316.6
+        ]
+      },
+      "propNote": "一根弹簧"
+    },
+    {
+      "wordId": "w62_summer",
+      "word": "summer",
+      "ipa": "ˈsʌmər",
+      "zh": "夏天",
+      "objectAnchor": {
+        "xPct": 86.5,
+        "yPct": 54,
+        "xPx": 2214,
+        "yPx": 778,
+        "note": "一支冰淇淋"
+      },
+      "labelDot": {
+        "xPct": 86.5,
+        "yPct": 41.1,
+        "xPx": 2214,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2167.2,
+          512.2,
+          2261.6,
+          575.8
+        ]
+      },
+      "propNote": "一支冰淇淋"
+    },
+    {
+      "wordId": "w62_autumn",
+      "word": "autumn",
+      "ipa": "ˈɔtəm",
+      "zh": "秋天",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 70,
+        "xPx": 2342,
+        "yPx": 1008,
+        "note": "一捆稻穗"
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 55.1,
+        "xPx": 2342,
+        "yPx": 793,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2296.7,
+          713.8,
+          2388.1,
+          777.4
+        ]
+      },
+      "propNote": "一捆稻穗"
+    },
+    {
+      "wordId": "w62_winter",
+      "word": "winter",
+      "ipa": "ˈwɪntər",
+      "zh": "冬天",
+      "objectAnchor": {
+        "xPct": 72,
+        "yPct": 86,
+        "xPx": 1843,
+        "yPx": 1238,
+        "note": "一个小雪人"
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 73.1,
+        "xPx": 1843,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1803.1,
+          973.0,
+          1883.3,
+          1036.6
+        ]
+      },
+      "propNote": "一个小雪人"
+    },
+    {
+      "wordId": "w62_yesterday",
+      "word": "yesterday",
+      "ipa": "ˈjestərdeɪ",
+      "zh": "昨天",
+      "objectAnchor": {
+        "xPct": 54,
+        "yPct": 92,
+        "xPx": 1382,
+        "yPx": 1325,
+        "note": "翻倒的沙漏"
+      },
+      "labelDot": {
+        "xPct": 54.0,
+        "yPct": 81.1,
+        "xPx": 1382,
+        "yPx": 1168,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1328.1,
+          1088.2,
+          1436.7,
+          1151.8
+        ]
+      },
+      "propNote": "翻倒的沙漏"
+    },
+    {
+      "wordId": "w62_tomorrow",
+      "word": "tomorrow",
+      "ipa": "təˈmɑroʊ",
+      "zh": "明天",
+      "objectAnchor": {
+        "xPct": 28,
+        "yPct": 93,
+        "xPx": 717,
+        "yPx": 1339,
+        "note": "一个小闹钟"
+      },
+      "labelDot": {
+        "xPct": 28.0,
+        "yPct": 83.1,
+        "xPx": 717,
+        "yPx": 1197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          662.1,
+          1117.0,
+          771.5,
+          1180.6
+        ]
+      },
+      "propNote": "一个小闹钟"
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "43",
+  "part": "43-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_meal",
+      "word": "meal",
+      "ipa": "miːl",
+      "zh": "一餐",
+      "objectAnchor": {
+        "xPct": 11.5,
+        "yPct": 78.8
+      },
+      "labelDot": {
+        "xPct": 11.5,
+        "yPct": 77.897,
+        "xPx": 294.4,
+        "yPx": 1121.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          256.4,
+          1042.1,
+          332.4,
+          1105.7
+        ]
+      },
+      "propNote": "木桌上摆好的一盘正餐"
+    },
+    {
+      "wordId": "i45w_snack",
+      "word": "snack",
+      "ipa": "snæk",
+      "zh": "小吃",
+      "objectAnchor": {
+        "xPct": 7.6,
+        "yPct": 67.8
+      },
+      "labelDot": {
+        "xPct": 7.6,
+        "yPct": 66.897,
+        "xPx": 194.6,
+        "yPx": 963.3
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          156.6,
+          883.7,
+          232.6,
+          947.3
+        ]
+      },
+      "propNote": "小碟坚果和饼干"
+    },
+    {
+      "wordId": "i45w_recipe",
+      "word": "recipe",
+      "ipa": "ˈresəpi",
+      "zh": "食谱",
+      "objectAnchor": {
+        "xPct": 6.2,
+        "yPct": 57.6
+      },
+      "labelDot": {
+        "xPct": 6.2,
+        "yPct": 56.697,
+        "xPx": 158.7,
+        "yPx": 816.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          120.6,
+          736.8,
+          196.8,
+          800.4
+        ]
+      },
+      "propNote": "打开的无字食谱本和木勺"
+    },
+    {
+      "wordId": "i45w_ingredient",
+      "word": "ingredient",
+      "ipa": "ɪnˈɡriːdiənt",
+      "zh": "食材",
+      "objectAnchor": {
+        "xPct": 10.5,
+        "yPct": 37.5
+      },
+      "labelDot": {
+        "xPct": 10.5,
+        "yPct": 36.597,
+        "xPx": 268.8,
+        "yPx": 527.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          212.2,
+          447.4,
+          325.4,
+          511.0
+        ]
+      },
+      "propNote": "一篮生鲜蔬菜和鸡蛋"
+    },
+    {
+      "wordId": "i45w_portion",
+      "word": "portion",
+      "ipa": "ˈpɔrʃən",
+      "zh": "一份",
+      "objectAnchor": {
+        "xPct": 18.0,
+        "yPct": 31.5
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 30.597,
+        "xPx": 460.8,
+        "yPx": 440.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          417.3,
+          361.0,
+          504.3,
+          424.6
+        ]
+      },
+      "propNote": "只盛一份的分格餐盒"
+    },
+    {
+      "wordId": "i45w_menu",
+      "word": "menu",
+      "ipa": "ˈmenjuː",
+      "zh": "菜单",
+      "objectAnchor": {
+        "xPct": 17.6,
+        "yPct": 13.5
+      },
+      "labelDot": {
+        "xPct": 17.6,
+        "yPct": 12.597,
+        "xPx": 450.6,
+        "yPx": 181.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          412.6,
+          101.8,
+          488.6,
+          165.4
+        ]
+      },
+      "propNote": "立着的无字菜单夹"
+    },
+    {
+      "wordId": "i45w_waiter",
+      "word": "waiter",
+      "ipa": "ˈweɪtər",
+      "zh": "服务员",
+      "objectAnchor": {
+        "xPct": 28.6,
+        "yPct": 10.0
+      },
+      "labelDot": {
+        "xPct": 28.6,
+        "yPct": 9.097,
+        "xPx": 732.2,
+        "yPx": 131.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          692.5,
+          51.4,
+          771.8,
+          115.0
+        ]
+      },
+      "propNote": "椅背上的服务员围裙和托盘"
+    },
+    {
+      "wordId": "i45w_restaurant",
+      "word": "restaurant",
+      "ipa": "ˈrestərˌɑnt",
+      "zh": "餐馆",
+      "objectAnchor": {
+        "xPct": 37.6,
+        "yPct": 15.5
+      },
+      "labelDot": {
+        "xPct": 37.6,
+        "yPct": 14.597,
+        "xPx": 962.6,
+        "yPx": 210.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          905.0,
+          130.6,
+          1020.1,
+          194.2
+        ]
+      },
+      "propNote": "铺格子桌布的餐馆餐桌"
+    },
+    {
+      "wordId": "i45w_cafe",
+      "word": "cafe",
+      "ipa": "kəˈfeɪ",
+      "zh": "咖啡馆",
+      "objectAnchor": {
+        "xPct": 46.8,
+        "yPct": 14.8
+      },
+      "labelDot": {
+        "xPct": 46.8,
+        "yPct": 13.897,
+        "xPx": 1198.1,
+        "yPx": 200.1
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1160.1,
+          120.5,
+          1236.1,
+          184.1
+        ]
+      },
+      "propNote": "小圆桌上的咖啡和糕点"
+    },
+    {
+      "wordId": "i45w_supermarket",
+      "word": "supermarket",
+      "ipa": "ˈsuːpərˌmɑrkɪt",
+      "zh": "超市",
+      "objectAnchor": {
+        "xPct": 56.2,
+        "yPct": 12.5
+      },
+      "labelDot": {
+        "xPct": 56.2,
+        "yPct": 11.597,
+        "xPx": 1438.7,
+        "yPx": 167.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1371.0,
+          87.4,
+          1506.4,
+          151.0
+        ]
+      },
+      "propNote": "一辆购物车"
+    },
+    {
+      "wordId": "i45w_cash",
+      "word": "cash",
+      "ipa": "kæʃ",
+      "zh": "现金",
+      "objectAnchor": {
+        "xPct": 66.0,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 66.0,
+        "yPct": 15.597,
+        "xPx": 1689.6,
+        "yPx": 224.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1651.6,
+          145.0,
+          1727.6,
+          208.6
+        ]
+      },
+      "propNote": "收银盘里的纸币和硬币"
+    },
+    {
+      "wordId": "i45w_card",
+      "word": "card",
+      "ipa": "kɑrd",
+      "zh": "卡片",
+      "objectAnchor": {
+        "xPct": 70.4,
+        "yPct": 27.6
+      },
+      "labelDot": {
+        "xPct": 70.4,
+        "yPct": 26.697,
+        "xPx": 1802.2,
+        "yPx": 384.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1764.2,
+          304.8,
+          1840.2,
+          368.4
+        ]
+      },
+      "propNote": "空白银行卡和刷卡机"
+    },
+    {
+      "wordId": "i45w_receipt",
+      "word": "receipt",
+      "ipa": "rɪˈsiːt",
+      "zh": "收据",
+      "objectAnchor": {
+        "xPct": 78.4,
+        "yPct": 24.8
+      },
+      "labelDot": {
+        "xPct": 78.4,
+        "yPct": 23.897,
+        "xPx": 2007.0,
+        "yPx": 344.1
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1965.2,
+          264.5,
+          2048.9,
+          328.1
+        ]
+      },
+      "propNote": "空白收据卷"
+    },
+    {
+      "wordId": "i45w_discount",
+      "word": "discount",
+      "ipa": "ˈdɪsˌkaʊnt",
+      "zh": "折扣",
+      "objectAnchor": {
+        "xPct": 78.8,
+        "yPct": 8.5
+      },
+      "labelDot": {
+        "xPct": 78.8,
+        "yPct": 7.597,
+        "xPx": 2017.3,
+        "yPx": 109.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1968.6,
+          29.8,
+          2066.0,
+          93.4
+        ]
+      },
+      "propNote": "红色折扣吊牌"
+    },
+    {
+      "wordId": "i45w_sale",
+      "word": "sale",
+      "ipa": "seɪl",
+      "zh": "促销；销售",
+      "objectAnchor": {
+        "xPct": 87.6,
+        "yPct": 13.2
+      },
+      "labelDot": {
+        "xPct": 87.6,
+        "yPct": 12.297,
+        "xPx": 2242.6,
+        "yPx": 177.1
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.36,
+        "boxPx": [
+          2215.0,
+          114.2,
+          2270.1,
+          161.1
+        ]
+      },
+      "propNote": "一串促销彩旗"
+    },
+    {
+      "wordId": "i45w_price",
+      "word": "price",
+      "ipa": "praɪs",
+      "zh": "价格",
+      "objectAnchor": {
+        "xPct": 85.6,
+        "yPct": 18.5
+      },
+      "labelDot": {
+        "xPct": 85.6,
+        "yPct": 17.597,
+        "xPx": 2191.4,
+        "yPx": 253.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2153.4,
+          173.8,
+          2229.4,
+          237.4
+        ]
+      },
+      "propNote": "空白价签立牌"
+    },
+    {
+      "wordId": "i45w_value",
+      "word": "value",
+      "ipa": "ˈvæljuː",
+      "zh": "价值",
+      "objectAnchor": {
+        "xPct": 79.6,
+        "yPct": 35.0
+      },
+      "labelDot": {
+        "xPct": 79.6,
+        "yPct": 34.097,
+        "xPx": 2037.8,
+        "yPx": 491.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1999.8,
+          411.4,
+          2075.8,
+          475.0
+        ]
+      },
+      "propNote": "天平一端放着砝码"
+    },
+    {
+      "wordId": "i45w_quality",
+      "word": "quality",
+      "ipa": "ˈkwɑləti",
+      "zh": "质量",
+      "objectAnchor": {
+        "xPct": 90.8,
+        "yPct": 35.5
+      },
+      "labelDot": {
+        "xPct": 90.8,
+        "yPct": 34.597,
+        "xPx": 2324.5,
+        "yPx": 498.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2282.7,
+          418.6,
+          2366.2,
+          482.2
+        ]
+      },
+      "propNote": "一筐品相最好的精选果蔬"
+    },
+    {
+      "wordId": "i45w_size",
+      "word": "size",
+      "ipa": "saɪz",
+      "zh": "尺寸",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 47.5
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 46.597,
+        "xPx": 2393.6,
+        "yPx": 671.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2355.6,
+          591.4,
+          2431.6,
+          655.0
+        ]
+      },
+      "propNote": "由小到大的三只碗和一把软尺"
+    },
+    {
+      "wordId": "i45w_weight",
+      "word": "weight",
+      "ipa": "weɪt",
+      "zh": "重量",
+      "objectAnchor": {
+        "xPct": 94.6,
+        "yPct": 66.8
+      },
+      "labelDot": {
+        "xPct": 94.6,
+        "yPct": 65.897,
+        "xPx": 2421.8,
+        "yPx": 948.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2380.2,
+          869.3,
+          2463.4,
+          932.9
+        ]
+      },
+      "propNote": "小台秤"
+    },
+    {
+      "wordId": "i45w_amount",
+      "word": "amount",
+      "ipa": "əˈmaʊnt",
+      "zh": "数量；金额",
+      "objectAnchor": {
+        "xPct": 86.8,
+        "yPct": 64.5
+      },
+      "labelDot": {
+        "xPct": 86.8,
+        "yPct": 63.597,
+        "xPx": 2222.1,
+        "yPx": 915.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2176.7,
+          836.2,
+          2267.5,
+          899.8
+        ]
+      },
+      "propNote": "量杯和一堆硬币"
+    },
+    {
+      "wordId": "i45w_total",
+      "word": "total",
+      "ipa": "ˈtoʊtəl",
+      "zh": "总计",
+      "objectAnchor": {
+        "xPct": 83.0,
+        "yPct": 78.0
+      },
+      "labelDot": {
+        "xPct": 83.0,
+        "yPct": 77.097,
+        "xPx": 2124.8,
+        "yPx": 1110.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2086.8,
+          1030.6,
+          2162.8,
+          1094.2
+        ]
+      },
+      "propNote": "大台秤"
+    },
+    {
+      "wordId": "i45w_frozen",
+      "word": "frozen",
+      "ipa": "ˈfroʊzən",
+      "zh": "冷冻的",
+      "objectAnchor": {
+        "xPct": 74.0,
+        "yPct": 56.3
+      },
+      "labelDot": {
+        "xPct": 74.0,
+        "yPct": 55.397,
+        "xPx": 1894.4,
+        "yPx": 797.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1854.6,
+          718.1,
+          1934.2,
+          781.7
+        ]
+      },
+      "propNote": "打开的结霜冷冻柜"
+    },
+    {
+      "wordId": "i45w_organic",
+      "word": "organic",
+      "ipa": "ɔrˈɡænɪk",
+      "zh": "有机的",
+      "objectAnchor": {
+        "xPct": 61.2,
+        "yPct": 72.5
+      },
+      "labelDot": {
+        "xPct": 61.2,
+        "yPct": 71.597,
+        "xPx": 1566.7,
+        "yPx": 1031.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1522.7,
+          951.4,
+          1610.7,
+          1015.0
+        ]
+      },
+      "propNote": "带泥的新鲜蔬菜筐"
+    },
+    {
+      "wordId": "i45w_vegetarian",
+      "word": "vegetarian",
+      "ipa": "ˌvedʒəˈteriən",
+      "zh": "素食者；素食的",
+      "objectAnchor": {
+        "xPct": 49.2,
+        "yPct": 79.5
+      },
+      "labelDot": {
+        "xPct": 49.2,
+        "yPct": 78.597,
+        "xPx": 1259.5,
+        "yPx": 1131.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1201.0,
+          1052.2,
+          1318.0,
+          1115.8
+        ]
+      },
+      "propNote": "一盘没有肉的蔬菜沙拉"
+    },
+    {
+      "wordId": "i45w_spicy",
+      "word": "spicy",
+      "ipa": "ˈspaɪsi",
+      "zh": "辣的",
+      "objectAnchor": {
+        "xPct": 26.0,
+        "yPct": 87.2
+      },
+      "labelDot": {
+        "xPct": 26.0,
+        "yPct": 86.297,
+        "xPx": 665.6,
+        "yPx": 1242.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          627.6,
+          1163.1,
+          703.6,
+          1226.7
+        ]
+      },
+      "propNote": "一串红辣椒"
+    }
+  ]
+}

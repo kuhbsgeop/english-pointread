@@ -24,3 +24,10 @@
 
 ## 发布边界
 只更新英说点读独立站点、Android APK/OTA 和独立微信小程序开发版；不改银享惠，不重启共享 IIS 服务。
+
+## 已发布与回滚
+- H5 正式页与独立对话预览页已上线，公网 SHA-256 均为 `8143fef01299b8ea624845a322713ead6c67ed0a2defa8e28214b3dccb53145c`。
+- Android APK `EnglishCommunicationIELTS-1.0.55.apk` 已上线；公网完整下载校验 SHA-256：`2e8fa86089d9908ed672f44cba3564d4ff5cc8d5df09637669f35fa6774e66e6`；OTA 清单已更新至 versionCode 56。
+- 微信开发版 1.0.47 上传成功（CI 返回 `FINAL_ENGLISH_UPLOAD_DONE=1.0.47`），尚未提审。
+- 发布前备份：`C:/PayPal/codex/english-pointread-release-backups/before-1.0.55-20261213`。
+- 功能代码已推送 GitHub 分支 `cursor/memory-palace-tab-8f26`，代码提交 `45292e9b`。

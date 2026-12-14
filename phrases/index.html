@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f5">
+<meta name="robots" content="noindex">
+<meta name="version" content="phrases-preview-20261215">
+<title>高频短语 · 英说点读</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="deck.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+</svg>
+<header>
+  <a href="../" aria-label="返回英说点读首页">‹ 英说点读</a>
+  <h1>高频短语</h1><span>网页预览</span>
+</header>
+<main>
+  <aside>
+    <div class="filters">
+      <select id="filter" aria-label="选择类别"><option value="">全部交叉练习</option></select>
+      <button id="browse" aria-expanded="false" aria-controls="list">目录</button>
+    </div>
+    <nav id="list" aria-label="短语目录"></nav>
+  </aside>
+  <section>
+    <div id="samples"><span>试听</span>
+      <button data-card="1">短句</button><button data-card="34">对话</button><button data-card="99">长句</button>
+    </div>
+    <article>
+      <div class="meta"><span id="position"></span><span id="category"></span><button id="translate" aria-pressed="true">隐藏中文</button></div>
+      <div class="track"><div id="progress"></div></div>
+      <div id="lesson">
+        <h2 id="phrase" lang="en"></h2>
+        <div class="zh" id="meaning"></div>
+        <div id="example"></div>
+        <div id="review"></div>
+      </div>
+      <footer>
+        <div id="controls">
+          <div class="steps" aria-label="五遍跟读">
+            <span>短语 ①</span><span>短语 ②</span><span>整段 ①</span><span>整段 ②</span><span>短语 ③</span>
+          </div>
+          <div class="timing"><span>间隔</span><div id="gaps">
+            <button>1.5 秒</button><button>2 秒</button><button>3 秒</button><button>4 秒</button>
+          </div></div>
+        </div>
+        <div id="message" role="status"></div>
+        <div class="actions"><button id="prev">‹ 上一条</button><button id="play">▶ 开始跟读</button><button id="next">下一条 ›</button></div>
+      </footer>
+    </article>
+  </section>
+</main>
+</body>
+</html>

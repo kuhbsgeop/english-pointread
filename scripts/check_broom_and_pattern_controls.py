@@ -24,7 +24,7 @@ def main():
             assert page.locator('#view-home').is_visible()
             assert page.locator('.word-recall,.word-recall-answer').count()==0
             assert page.evaluate("""() => TOPIC_RECORDS.every(t => t.cards.every(c => !c._recallChallenge && !c.querySelector('.word-recall')))""")
-            for btn in ['clear-word-visits','clear-topic-visits','clear-pattern-visits','clear-phonics-visits']:
+            for btn in ['clear-word-visits','clear-topic-visits','clear-phonics-visits']:
                 assert page.locator('#'+btn+' svg').count()==1
             # Record three words in two themes, clear only current theme first.
             page.evaluate("""() => {
@@ -96,14 +96,11 @@ def main():
             assert page.evaluate('Object.keys(patternVisited).length')>=3
             page.evaluate("markPatternStudied(PATTERN_TOPICS[0].group.patterns[0].id)")
             assert page.evaluate('Object.keys(patternReview).length')>=1
-            page.once('dialog',lambda d:d.accept())
-            page.locator('#clear-pattern-visits').click()
-            assert page.evaluate('Object.keys(patternVisited).length')==0
-            assert page.evaluate('Object.keys(patternReview).length')==0
-            assert page.locator('.pattern-topic-entry.has-visited').count()==0
+            assert page.locator('#clear-pattern-visits,.pattern-topic-entry').count()==0
+            assert page.is_visible('#phrase-cards')
             assert page.evaluate('Object.keys(favoriteIds).length')==fav_before
             assert not errors,errors
-            print("PASS no recall UI across 1,386 cards; broom confirmation and scoped clearing in words/topic/phonics/patterns; favorites retained")
+            print("PASS no recall UI; scoped clearing in words/topic/phonics; retired pattern directory absent; favorites retained")
             print("PASS patterns page 1 loops whole theme; pages 2+ play only this card once with 2s intervals and no paging; browser clean")
             ctx.close();browser.close()
     finally:

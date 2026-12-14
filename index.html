@@ -412,13 +412,6 @@
       .pattern-row .focus-term{color:var(--accent);font-weight:850;background:var(--accent-soft);border-radius:4px;padding:0 2px;}
       .pattern-review{font-size:12px;margin-top:6px;min-height:39px;}
       .pattern-progress{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:12px;}
-      #view-patterns .view-head{padding-top:8px;}
-      #pattern-directory-list{display:grid;gap:10px;}
-      .pattern-topic-entry{width:100%;text-align:left;padding:16px 15px;display:flex;align-items:center;justify-content:space-between;
-        background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;font:inherit;cursor:pointer;}
-      .pattern-topic-entry:active{transform:scale(.99)}
-      .pattern-topic-entry strong{font-size:16px;line-height:1.5;}
-      .pattern-topic-entry small{font-size:12px;color:var(--muted);white-space:nowrap;margin-left:12px;}
       .pager-slide .pattern-card{position:relative;width:100%;max-width:560px;margin:0 auto;flex:1 0 auto;padding:64px 14px 18px;}
       .pager-slide .pattern-card h3{font-size:19px;}
       .pager-slide .pattern-card .pattern-row{background:var(--surface-2);margin:12px 0;padding:14px;}
@@ -1131,7 +1124,7 @@
         stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
       .record-clear:active{transform:scale(.94);}
       .topic-directory-heading{display:flex;align-items:center;gap:8px;}
-      .ph-thumb.ph-visited,.pattern-topic-entry.has-visited{border-color:var(--accent);
+      .ph-thumb.ph-visited{border-color:var(--accent);
         background:var(--accent-soft);}
       .ph-thumb .ph-visited-mark{font-size:12px;color:var(--accent);font-weight:700;}
       .pager-head .theme-toggle{order:1;flex:none;}
@@ -1341,39 +1334,31 @@
         font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;
         border-radius:8px;min-height:40px;touch-action:manipulation;
       }
-      .pc-bar,.pc-tools{display:flex;align-items:center;gap:10px;min-height:52px;font-size:13px;color:var(--muted)}
-      .pc-bar strong{color:var(--ink);font-size:16px}
-      #pc-zh{margin-left:auto}
-      #pc-body{padding:10px 0 26px}
+      #pc-body{padding:30px 0 26px}
+      #phrase-cards[data-playback="paused"] .pc-clip.playing{box-shadow:none;outline:2px dashed var(--accent)!important}
       #phrase-cards .pc-clip{display:block;max-width:100%;line-height:1.35}
       #phrase-cards .pc-clip.playing{outline:none!important;background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
       #pc-body [lang=en]{display:block;font-size:clamp(20px,3.6vw,29px);font-weight:400;letter-spacing:-.018em}
       #pc-body .pc-head [lang=en]{font-size:clamp(30px,5.6vw,46px);font-weight:800;line-height:1.15;letter-spacing:-.035em}
-      #pc-body b,#pc-body u{display:inline-block;max-width:100%}
-      #pc-body b{color:var(--accent);font-weight:800}
-      #pc-body u{text-decoration:underline dotted var(--muted) 1.5px;text-underline-offset:.17em}
+      #pc-body b{display:inline-block;max-width:100%;color:var(--accent);font-weight:800}
       #pc-body small{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.6;margin-top:5px}
-      #pc-body.pc-hide small{display:none}
       .pc-turn{display:flex;gap:10px;align-items:flex-start;margin-top:22px}
       .pc-turn>span{font-size:14px;line-height:26px;font-weight:700;text-align:center;min-width:26px;
         margin-top:4px;background:var(--accent-soft);color:var(--accent);border-radius:7px}
       .pc-turn:last-child>span{color:#915417;background:#fceecf}
       .pc-turn .pc-clip+.pc-clip{margin-top:13px}
-      .pc-tools{border-top:1px solid var(--line);padding-top:12px;gap:6px}
+      .pc-tools{display:flex;align-items:center;border-top:1px solid var(--line);padding:12px 0;gap:6px;color:var(--muted);font-size:13px}
       .pc-tools label{display:flex;align-items:center;gap:5px;margin-left:auto}
       #phrase-cards .pc-tools button,#pc-gap{background:var(--surface-2);color:var(--ink);font-weight:600;text-align:center}
       #pc-gap{padding:0 5px;font-size:14px}
       #phrase-cards #pc-prev,#phrase-cards #pc-next{width:42px;font:26px/1 system-ui}
       #phrase-cards button:disabled{opacity:.34;cursor:default}
       #pc-count{font-variant-numeric:tabular-nums;min-width:36px;text-align:center}
-      #phrase-cards #pc-all{font-size:15px;width:100px;background:var(--accent);color:var(--accent-ink);margin-left:8px}
-      #phrase-cards>p{margin:9px 0 13px;text-align:center;color:var(--muted);font-size:12px}
       @media(max-width:480px){
         .pc-turn{margin-top:17px;gap:8px}
         .pc-turn>span{margin-top:1px;min-width:23px;line-height:23px;font-size:12px}
-        #pc-body{padding:5px 0 20px}
+        #pc-body{padding:20px 0}
         #phrase-cards #pc-prev,#phrase-cards #pc-next{width:35px}
-        #phrase-cards #pc-all{width:74px;margin-left:0;font-size:14px}
         .pc-tools{gap:4px}
       }
       @media(max-width:359px){.pc-tools label{font-size:0;gap:0}#phrase-cards{padding:0 12px}}
@@ -1388,7 +1373,7 @@
         <button class="tab-btn" id="tab-phonics" type="button">自然拼读</button>
         <button class="tab-btn" id="tab-words" type="button">高频词</button>
         <button class="tab-btn" id="tab-palace" type="button">记忆宫殿</button>
-        <button class="tab-btn" id="tab-patterns" type="button">高频句型</button>
+        <button class="tab-btn" id="tab-patterns" type="button">高频短语</button>
       </nav>
 
       <div class="view" id="view-palace" hidden>
@@ -1448,7 +1433,7 @@
 
       <div class="view" id="view-home">
         <div class="entries">
-          <button class="entry" id="entry-patterns" type="button"><span class="e-main"><h3>▶ 高频句型</h3><p>50 个常用句型 · 150 句替换练习 · 日常交流与雅思</p></span><span class="e-go">进入 ›</span></button>
+          <button class="entry" id="entry-patterns" type="button"><span class="e-main"><h3>▶ 高频短语</h3><p>日常对话 · 单句点读与整段跟读</p></span><span class="e-go">进入 ›</span></button>
           <button class="entry" id="entry-favorites" type="button"><span class="e-main"><h3>★ 收藏复习</h3><p>收藏的自然拼读、高频词和替换表达</p></span><span class="e-go">进入 ›</span></button>
         </div>
 
@@ -1493,12 +1478,7 @@
         <div id="favorites-list"></div>
       </div>
       <div class="view" id="view-patterns" hidden>
-        <section id="phrase-cards" aria-label="高频短语">
-          <div class="pc-bar">
-            <strong>高频短语</strong>
-            <span id="pc-scene"></span>
-            <button type="button" id="pc-zh" aria-pressed="true">隐藏中文</button>
-          </div>
+        <section id="phrase-cards" tabindex="0" aria-label="高频短语，按空格播放、暂停或继续">
           <div id="pc-body"></div>
           <div class="pc-tools">
             <button type="button" id="pc-prev" aria-label="上一张">‹</button>
@@ -1510,14 +1490,8 @@
                 <option value="3000">3 秒</option><option value="4000">4 秒</option>
               </select>
             </label>
-            <button type="button" id="pc-all">▶ 跟读</button>
           </div>
-          <p>点句子单读，点空白处从头跟读</p>
         </section>
-        <nav class="topic-directory" id="pattern-directory" aria-label="高频句型主题目录">
-          <div class="topic-directory-heading"><strong>高频句型</strong><button class="record-clear" id="clear-pattern-visits" type="button" aria-label="清除高频句型浏览记录" title="清除高频句型浏览记录"></button></div>
-          <div id="pattern-directory-list"></div>
-        </nav>
         <div id="pattern-bank" hidden aria-hidden="true"></div>
       </div>
       <div class="view" id="view-phonics" hidden>
@@ -1882,7 +1856,9 @@
         var els = document.querySelectorAll(".playing");
         for (var i = 0; i < els.length; i++) els[i].classList.remove("playing");
       }
+      var cancelPhraseAudio;
       function halt() {
+        if (cancelPhraseAudio) cancelPhraseAudio();
         if (curSource) {
           try {
             curSource.onended = null;
@@ -5707,7 +5683,6 @@
         if (pagerState.mode === "patterns" && currentCard && currentCard.dataset.patternId) {
           patternVisited[currentCard.dataset.patternId]=Date.now();
           try{localStorage.setItem(PATTERN_VISITED_KEY,JSON.stringify(patternVisited));}catch(e){}
-          updatePatternVisitMarkers();
         }
         pagerTrack.style.transform = "translateX(" + (-idx * 100) + "%)";
         if (pagerState.mode === "practice" && pagerState.topic && pagerState.topic.practice) {
@@ -5996,38 +5971,33 @@
         backBtns[bi].addEventListener("click", function () { showView("home"); });
       }
 
-      /* Sentence patterns share the existing word/phonics swipe pager:
-         directory first, one interactive card per pattern and three recorded
-         alternatives per card. No extra review buttons or counters on cards. */
-      // Each English sentence has its own clip. Bold marks today's phrase,
-      // a dotted underline marks the neighbouring card's expression.
+      // Each sentence is an independent tap target.
       (function () {
         var cards = [
-          {id:"pc1", scene:"连接打印机", phrase:"set up", zh:"设置，配置", lines:[
+          {id:"pc1", phrase:"set up", zh:"设置，配置", lines:[
             ["A","Can you help me set up the printer?","能帮我设置一下打印机吗？"],
-            ["B","Sure, let's plug it in first.","行，先把电源插上吧。","plug it in"]
+            ["B","Sure, let's plug it in first.","行，先把电源插上吧。"]
           ]},
-          {id:"pc2", scene:"找插座", phrase:"plug in", zh:"插上电源", lines:[
+          {id:"pc2", phrase:"plug in", zh:"插上电源", lines:[
             ["A","Where can I plug in my laptop?","我的笔记本电脑能在哪儿插电？"],
             ["B","Right here.","就在这儿。"],
-            ["B","I'll help you set up the Wi-Fi.","我来帮你设置无线网络。","set up"]
+            ["B","I'll help you set up the Wi-Fi.","我来帮你设置无线网络。"]
           ]},
-          {id:"pc3", scene:"聊康复经历", phrase:"make a full recovery", zh:"完全康复", lines:[
+          {id:"pc3", phrase:"make a full recovery", zh:"完全康复", lines:[
             ["A","How long did it take to make a full recovery?","你花了多久才完全康复？"],
             ["B","About six months.","大概半年。"],
-            ["B","I had to take it easy at first.","刚开始我得多休息。","take it easy"]
+            ["B","I had to take it easy at first.","刚开始我得多休息。"]
           ]},
-          {id:"pc4", scene:"关心近况", phrase:"take it easy", zh:"放轻松，别太累", lines:[
+          {id:"pc4", phrase:"take it easy", zh:"放轻松，别太累", lines:[
             ["A","Do you still need to take it easy?","你现在还得多休息吗？"],
             ["B","Not anymore.","现在不用了。"],
-            ["B","I've made a full recovery.","我已经完全康复了。","made a full recovery"]
+            ["B","I've made a full recovery.","我已经完全康复了。"]
           ]}
         ];
         var root = document.getElementById("phrase-cards");
         var body = document.getElementById("pc-body");
         var prev = document.getElementById("pc-prev"), next = document.getElementById("pc-next");
-        var all = document.getElementById("pc-all"), gap = document.getElementById("pc-gap");
-        var zh = document.getElementById("pc-zh");
+        var gap = document.getElementById("pc-gap");
         var index = 0;
         try {
           var saved = Number(localStorage.getItem("phrases.gap")) * 1000;
@@ -6036,31 +6006,30 @@
         gap.onchange = function () {
           try { localStorage.setItem("phrases.gap",String(Number(gap.value)/1000)); } catch (e) {}
         };
-        function clip(parent, n, english, chinese, linked) {
+        function clip(parent, n, english, chinese) {
           var b = document.createElement("button");
           b.className = n ? "pc-clip" : "pc-clip pc-head";
           b.type = "button";
           b.dataset.audio = "phrase_cards/" + cards[index].id + "_" + n;
           var en = document.createElement("span");
           en.lang = "en";
-          var phrase = linked || cards[index].phrase;
+          var phrase = cards[index].phrase;
           var at = english.toLowerCase().indexOf(phrase);
           if (n && at >= 0) {
-            var mark = document.createElement(linked ? "u" : "b");
+            var mark = document.createElement("b");
             mark.textContent = english.slice(at,at+phrase.length);
             en.append(english.slice(0,at),mark,english.slice(at+phrase.length));
           } else en.textContent = english;
           var translation = document.createElement("small");
           translation.textContent = chinese;
           b.append(en,translation);
-          b.onclick = function () { playClip(b.dataset.audio,b); };
+          b.onclick = function () { start(b); };
           parent.appendChild(b);
         }
         function render(i) {
           if (i < 0 || i >= cards.length) return;
           index = i;
           var card = cards[i];
-          document.getElementById("pc-scene").textContent = card.scene;
           document.getElementById("pc-count").textContent = (i+1)+" / "+cards.length;
           prev.disabled = i === 0;
           next.disabled = i === cards.length-1;
@@ -6078,37 +6047,126 @@
               row.append(who,turns);
               body.appendChild(row);
             }
-            clip(turns,n+1,line[1],line[2],line[3]);
+            clip(turns,n+1,line[1],line[2]);
           });
         }
-        function readAll() {
+        // A native media clock preserves pitch at 0.8x and keeps the exact
+        // position on pause. Delays have their own clock between utterances.
+        var run = null;
+        function cancel() {
+          if (!run) return;
+          var previous = run;
+          run = null;
+          clearTimeout(previous.timer);
+          previous.audio.onended = previous.audio.onerror = null;
+          previous.audio.pause();
+          previous.audio.removeAttribute("src");
+          previous.audio.load();
+          body.querySelectorAll(".playing").forEach(function (b) { b.classList.remove("playing"); });
+          delete root.dataset.playback;
+        }
+        cancelPhraseAudio = cancel;
+        window.addEventListener("pagehide",cancel);
+        function start(single) {
+          stopPlayback();
           var clips = Array.from(body.querySelectorAll(".pc-clip"));
           var head = clips.shift();
-          var order = [head,head].concat(clips,clips,head);
-          playChain(order.map(function (el) { return el.dataset.audio; }),order,0,{
-            gapAfter:function (i) {
-              if (i === order.length-1) return 0;
-              if (order[i] === head || order[i+1] === head || order[i+1] === clips[0]) return Number(gap.value);
-              return order[i].parentNode === order[i+1].parentNode ? 260 : 380;
+          var order = single ? [single] : [head,head].concat(clips,clips,head);
+          var audio = createPlayer();
+          var state = run = {audio:audio, single:!!single, pos:0, paused:false, timer:null};
+          function failed() {
+            if (run !== state) return;
+            cancel();
+            reportAudioFailure();
+          }
+          function play() {
+            var promise = audio.play();
+            if (promise) promise.catch(function (error) {
+              if (error.name !== "AbortError") failed();
+            });
+          }
+          function begin() {
+            if (run !== state || state.paused) return;
+            state.timer = null;
+            state.waiting = false;
+            var b = order[state.pos];
+            b.classList.add("playing");
+            root.dataset.playback = "playing";
+            audio.defaultPlaybackRate = b === head ? 1 : 0.8;
+            audio.src = audioUrl(b.dataset.audio);
+            audio.playbackRate = audio.defaultPlaybackRate;
+            audio.preservesPitch = true;
+            play();
+          }
+          function schedule() {
+            root.dataset.playback = "waiting";
+            state.until = performance.now() + state.remaining;
+            state.timer = setTimeout(begin,state.remaining);
+          }
+          audio.onerror = failed;
+          audio.onended = function () {
+            if (state !== run) return;
+            var before = order[state.pos++];
+            before.classList.remove("playing");
+            if (state.pos === order.length) { cancel(); return; }
+            var after = order[state.pos];
+            var newPass = before === head || after === head || after === clips[0];
+            state.remaining = newPass ? Number(gap.value) :
+              before.parentNode === after.parentNode ? 260 : 380;
+            state.waiting = true;
+            if (!state.paused) schedule();
+          };
+          state.toggle = function () {
+            state.paused = !state.paused;
+            if (state.paused) {
+              root.dataset.playback = "paused";
+              if (state.timer !== null) {
+                clearTimeout(state.timer);
+                state.remaining = Math.max(0,state.until-performance.now());
+                state.timer = null;
+              } else audio.pause();
+            } else if (state.waiting) schedule();
+            else {
+              root.dataset.playback = "playing";
+              play();
             }
-          });
+          };
+          begin();
         }
-        wireToggle(all,"▶ 跟读",readAll);
-        root.onclick = function (e) {
-          if (e.target.closest("button,select,label") || window.getSelection().toString()) return;
-          readAll();
-          armAuto(all);
+        function toggle() {
+          if (!run || run.single) start(null);
+          else run.toggle();
+        }
+        // On touch screens Chrome can redirect a tap on the padding to
+        // a nearby line. Use the actual contact point for card whitespace.
+        var blankTouch = false;
+        root.addEventListener("pointerdown",function (e) {
+          var hit = document.elementFromPoint(e.clientX,e.clientY);
+          blankTouch = e.pointerType === "touch" && hit && root.contains(hit) &&
+            !hit.closest("button,select,label");
+        });
+        root.addEventListener("click",function (e) {
+          var forceBlank = blankTouch && e.detail > 0;
+          blankTouch = false;
+          if (!forceBlank && e.target.closest("button,select,label")) return;
+          if (forceBlank) { e.preventDefault(); e.stopPropagation(); }
+          if (!window.getSelection().toString()) toggle();
+        },true);
+        document.addEventListener("click",function (e) {
+          if (viewPatterns.hidden || pagerState || !e.target.matches("body,html,.wrap,#view-patterns")) return;
+          if (!window.getSelection().toString()) toggle();
+        });
+        root.onkeydown = function (e) {
+          if (e.target !== root || (e.key !== " " && e.key !== "Enter")) return;
+          e.preventDefault();
+          if (!e.repeat) toggle();
         };
         prev.onclick = function () { stopPlayback(); render(index-1); };
         next.onclick = function () { stopPlayback(); render(index+1); };
-        zh.onclick = function () {
-          var hide = body.classList.toggle("pc-hide");
-          zh.textContent = hide ? "显示中文" : "隐藏中文";
-          zh.setAttribute("aria-pressed",String(!hide));
-        };
         render(0);
       })();
 
+      // Keep saved legacy cards available in Favorites without the retired directory.
       var PATTERN_GROUPS = window.SENTENCE_PATTERNS ? window.SENTENCE_PATTERNS.groups : [];
       var patternReviewKey = "english-pointread:pattern-review:v1";
       var patternReview = {};
@@ -6118,20 +6176,8 @@
       var patternVisited = {};
       try { patternVisited=JSON.parse(localStorage.getItem(PATTERN_VISITED_KEY)||"{}")||{}; } catch(e){}
       if (!patternVisited || typeof patternVisited !== "object") patternVisited={};
-      var patternDirectoryList = document.getElementById("pattern-directory-list");
       var patternBank = document.getElementById("pattern-bank");
       var PATTERN_TOPICS = [];
-      function updatePatternVisitMarkers() {
-        PATTERN_TOPICS.forEach(function(topic) {
-          var seen=topic.group.patterns.filter(function(p){return !!patternVisited[p.id];}).length;
-          if (topic.directoryButton) {
-            topic.directoryButton.classList.toggle("has-visited",seen>0);
-            topic.directoryButton.querySelector("small").textContent=seen ?
-              "已浏览 "+seen+"/"+topic.group.patterns.length+" ›":
-              topic.group.patterns.length+" 个句型 ›";
-          }
-        });
-      }
       function markPatternStudied(id) {
         var state = patternReview[id] || {stage:0,due:0};
         /* Hearing a sentence ten times today must not advance the schedule ten steps. */
@@ -6189,27 +6235,7 @@
           cards.push(card);
         });
         PATTERN_TOPICS.push(topic);
-        var entry=document.createElement("button");
-        entry.className="pattern-topic-entry";
-        entry.type="button";
-        topic.directoryButton=entry;
-        var name=document.createElement("strong"); name.textContent=group.name;
-        var count=document.createElement("small"); count.textContent=group.patterns.length+" 个句型  ›";
-        entry.appendChild(name);entry.appendChild(count);
-        entry.addEventListener("click",function(){
-          /* Never automatically open saved cards when the app starts.
-             Restore within the topic only after the learner taps that directory entry. */
-          var remembered=topic._pagerIndexes.patterns;
-          var dueIndex=group.patterns.findIndex(function(pattern){
-            var state=patternReview[pattern.id];
-            return state && state.stage>0 && state.due<=Date.now();
-          });
-          var start=dueIndex>=0?dueIndex:(Number.isInteger(remembered)?remembered:0);
-          openPager(group.name,cards,start,"patterns",topic);
-        });
-        patternDirectoryList.appendChild(entry);
       });
-      updatePatternVisitMarkers();
 
       /* Browse-history controls are scoped to their own study section;
          favorites and other sections are never cleared. */
@@ -6241,16 +6267,6 @@
         try{localStorage.removeItem(PHONICS_VISITED_KEY);}catch(e){}
         updatePhonicsVisitMarkers();
       });
-      document.getElementById("clear-pattern-visits").addEventListener("click",function() {
-        if (!window.confirm("清除高频句型全部已浏览记录？收藏不会删除。"))return;
-        patternVisited={};
-        patternReview={};
-        PATTERN_TOPICS.forEach(function(topic){topic._pagerIndexes.patterns=0;});
-        try{localStorage.removeItem(PATTERN_VISITED_KEY);
-            localStorage.removeItem(patternReviewKey);}catch(e){}
-        updatePatternVisitMarkers();
-      });
-
       /* 页面重开时恢复上次学到的具体卡片/句子，不未经用户操作自动发声。 */
       function resumeLearningPlace() {
         var place = lastPlace;

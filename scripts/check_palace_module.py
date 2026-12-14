@@ -174,7 +174,7 @@ def check_history_and_catalog(page, url):
             button.lastElementChild.textContent === record.group.words.length + ' 词 · ' + entry.scenes.length + ' 张';
         }) &&
         TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 70)) &&
-        [42, 43, 45, 46, 47, 54, 57, 59].every(no =>
+        [42, 43, 45, 46, 47, 54, 56, 57].every(no =>
           palaceDataFor(TOPIC_RECORDS[no - 1]).scenes.length === 2
         );
     }""")

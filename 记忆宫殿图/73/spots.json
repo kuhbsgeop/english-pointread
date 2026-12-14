@@ -1,0 +1,550 @@
+{
+  "version": "palace-73-overlay-v1",
+  "topic": "73",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "w73_vaccine",
+      "word": "vaccine",
+      "ipa": "vækˈsiːn",
+      "zh": "疫苗",
+      "objectAnchor": {
+        "xPct": 7.3047,
+        "yPct": 52.3611,
+        "xPx": 187,
+        "yPx": 754,
+        "note": "装有疫苗小瓶的蓝色冷藏箱"
+      },
+      "labelDot": {
+        "xPct": 7.3047,
+        "yPct": 52.3611,
+        "xPx": 187,
+        "yPx": 754
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          129.33,
+          652.94,
+          244.67,
+          738.0
+        ]
+      },
+      "propNote": "装有疫苗小瓶的蓝色冷藏箱"
+    },
+    {
+      "wordId": "w73_surgery",
+      "word": "surgery",
+      "ipa": "ˈsɝdʒəri",
+      "zh": "手术",
+      "objectAnchor": {
+        "xPct": 15.4297,
+        "yPct": 27.2222,
+        "xPx": 395,
+        "yPx": 392,
+        "note": "手术无影灯"
+      },
+      "labelDot": {
+        "xPct": 15.4297,
+        "yPct": 27.2222,
+        "xPx": 395,
+        "yPx": 392
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.53,
+        "boxPx": [
+          349.93,
+          308.82,
+          440.07,
+          376.0
+        ]
+      },
+      "propNote": "手术无影灯"
+    },
+    {
+      "wordId": "w73_allergy",
+      "word": "allergy",
+      "ipa": "ˈælərdʒi",
+      "zh": "过敏",
+      "objectAnchor": {
+        "xPct": 9.4531,
+        "yPct": 32.8472,
+        "xPx": 242,
+        "yPx": 473,
+        "note": "花粉和旁边的纸巾盒"
+      },
+      "labelDot": {
+        "xPct": 9.4531,
+        "yPct": 32.8472,
+        "xPx": 242,
+        "yPx": 473
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.54,
+        "boxPx": [
+          199.74,
+          388.63,
+          284.26,
+          457.0
+        ]
+      },
+      "propNote": "花粉和旁边的纸巾盒"
+    },
+    {
+      "wordId": "w73_infection",
+      "word": "infection",
+      "ipa": "ɪnˈfɛkʃən",
+      "zh": "感染",
+      "objectAnchor": {
+        "xPct": 8.4375,
+        "yPct": 13.0556,
+        "xPx": 216,
+        "yPx": 188,
+        "note": "手部局部红肿示意图"
+      },
+      "labelDot": {
+        "xPct": 8.4375,
+        "yPct": 13.0556,
+        "xPx": 216,
+        "yPx": 188
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.59,
+        "boxPx": [
+          161.79,
+          97.67,
+          270.21,
+          172.0
+        ]
+      },
+      "propNote": "手部局部红肿示意图"
+    },
+    {
+      "wordId": "w73_recovery",
+      "word": "recovery",
+      "ipa": "rɪˈkʌvəri",
+      "zh": "康复；恢复",
+      "objectAnchor": {
+        "xPct": 29.8438,
+        "yPct": 29.3056,
+        "xPx": 764,
+        "yPx": 422,
+        "note": "康复步道的平行扶手"
+      },
+      "labelDot": {
+        "xPct": 29.8438,
+        "yPct": 29.3056,
+        "xPx": 764,
+        "yPx": 422
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          700.58,
+          320.94,
+          827.42,
+          406.0
+        ]
+      },
+      "propNote": "康复步道的平行扶手"
+    },
+    {
+      "wordId": "w73_depression",
+      "word": "depression",
+      "ipa": "dɪˈprɛʃən",
+      "zh": "抑郁症；抑郁",
+      "objectAnchor": {
+        "xPct": 38.8672,
+        "yPct": 12.5694,
+        "xPx": 995,
+        "yPx": 181,
+        "note": "低垂的灰色雨云装置"
+      },
+      "labelDot": {
+        "xPct": 38.8672,
+        "yPct": 12.5694,
+        "xPx": 995,
+        "yPx": 181
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          918.33,
+          79.94,
+          1071.67,
+          165.0
+        ]
+      },
+      "propNote": "低垂的灰色雨云装置"
+    },
+    {
+      "wordId": "w73_anxiety",
+      "word": "anxiety",
+      "ipa": "æŋˈzaɪəti",
+      "zh": "焦虑",
+      "objectAnchor": {
+        "xPct": 46.25,
+        "yPct": 21.5972,
+        "xPx": 1184,
+        "yPx": 311,
+        "note": "紧缠的红色线团"
+      },
+      "labelDot": {
+        "xPct": 46.25,
+        "yPct": 21.5972,
+        "xPx": 1184,
+        "yPx": 311
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.61,
+        "boxPx": [
+          1134.91,
+          218.28,
+          1233.09,
+          295.0
+        ]
+      },
+      "propNote": "紧缠的红色线团"
+    },
+    {
+      "wordId": "w73_prevention",
+      "word": "prevention",
+      "ipa": "prɪˈvɛnʃən",
+      "zh": "预防",
+      "objectAnchor": {
+        "xPct": 53.4766,
+        "yPct": 25.2778,
+        "xPx": 1369,
+        "yPx": 364,
+        "note": "洗手池与洗手液"
+      },
+      "labelDot": {
+        "xPct": 53.4766,
+        "yPct": 25.2778,
+        "xPx": 1369,
+        "yPx": 364
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          1308.8,
+          278.43,
+          1429.2,
+          348.0
+        ]
+      },
+      "propNote": "洗手池与洗手液"
+    },
+    {
+      "wordId": "w73_immune",
+      "word": "immune",
+      "ipa": "ɪˈmjuːn",
+      "zh": "免疫的",
+      "objectAnchor": {
+        "xPct": 58.4766,
+        "yPct": 20.0694,
+        "xPx": 1497,
+        "yPx": 289,
+        "note": "挡住黄色小颗粒的蓝盾"
+      },
+      "labelDot": {
+        "xPct": 58.4766,
+        "yPct": 20.0694,
+        "xPx": 1497,
+        "yPx": 289
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1446.23,
+          199.86,
+          1547.77,
+          273.0
+        ]
+      },
+      "propNote": "挡住黄色小颗粒的蓝盾"
+    },
+    {
+      "wordId": "w73_virus",
+      "word": "virus",
+      "ipa": "ˈvaɪrəs",
+      "zh": "病毒",
+      "objectAnchor": {
+        "xPct": 70.9375,
+        "yPct": 19.4444,
+        "xPx": 1816,
+        "yPx": 280,
+        "note": "带突起的球形病毒模型"
+      },
+      "labelDot": {
+        "xPct": 70.9375,
+        "yPct": 19.4444,
+        "xPx": 1816,
+        "yPx": 280
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1770.4,
+          188.47,
+          1861.6,
+          264.0
+        ]
+      },
+      "propNote": "带突起的球形病毒模型"
+    },
+    {
+      "wordId": "w73_bacteria",
+      "word": "bacteria",
+      "ipa": "bækˈtɪriə",
+      "zh": "细菌",
+      "objectAnchor": {
+        "xPct": 77.3828,
+        "yPct": 25.6944,
+        "xPx": 1981,
+        "yPx": 370,
+        "note": "成簇的绿色杆状细菌模型"
+      },
+      "labelDot": {
+        "xPct": 77.3828,
+        "yPct": 25.6944,
+        "xPx": 1981,
+        "yPx": 370
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1930.23,
+          280.86,
+          2031.77,
+          354.0
+        ]
+      },
+      "propNote": "成簇的绿色杆状细菌模型"
+    },
+    {
+      "wordId": "w73_specialist",
+      "word": "specialist",
+      "ipa": "ˈspɛʃəlɪst",
+      "zh": "专科医生",
+      "objectAnchor": {
+        "xPct": 83.6719,
+        "yPct": 19.4444,
+        "xPx": 2142,
+        "yPx": 280,
+        "note": "穿白大褂的专科医生"
+      },
+      "labelDot": {
+        "xPct": 83.6719,
+        "yPct": 19.4444,
+        "xPx": 2142,
+        "yPx": 280
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2083.98,
+          190.86,
+          2200.02,
+          264.0
+        ]
+      },
+      "propNote": "穿白大褂的专科医生"
+    },
+    {
+      "wordId": "w73_diagnosis",
+      "word": "diagnosis",
+      "ipa": "ˌdaɪəɡˈnoʊsɪs",
+      "zh": "诊断",
+      "objectAnchor": {
+        "xPct": 94.9609,
+        "yPct": 14.0278,
+        "xPx": 2431,
+        "yPx": 202,
+        "note": "胸片阅片灯箱"
+      },
+      "labelDot": {
+        "xPct": 94.9609,
+        "yPct": 14.0278,
+        "xPx": 2431,
+        "yPx": 202
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2369.85,
+          110.47,
+          2492.15,
+          186.0
+        ]
+      },
+      "propNote": "胸片阅片灯箱"
+    },
+    {
+      "wordId": "w73_chronic",
+      "word": "chronic",
+      "ipa": "ˈkrɑnɪk",
+      "zh": "慢性的",
+      "objectAnchor": {
+        "xPct": 87.0312,
+        "yPct": 71.1806,
+        "xPx": 2228,
+        "yPx": 1025,
+        "note": "圈出复诊日的随访台历"
+      },
+      "labelDot": {
+        "xPct": 87.0312,
+        "yPct": 71.1806,
+        "xPx": 2228,
+        "yPx": 1025
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          2171.33,
+          923.94,
+          2284.67,
+          1009.0
+        ]
+      },
+      "propNote": "圈出复诊日的随访台历"
+    },
+    {
+      "wordId": "w73_therapy",
+      "word": "therapy",
+      "ipa": "ˈθɛrəpi",
+      "zh": "治疗；疗法",
+      "objectAnchor": {
+        "xPct": 64.4141,
+        "yPct": 78.5417,
+        "xPx": 1649,
+        "yPx": 1131,
+        "note": "理疗用彩色弹力带"
+      },
+      "labelDot": {
+        "xPct": 64.4141,
+        "yPct": 78.5417,
+        "xPx": 1649,
+        "yPx": 1131
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1592.33,
+          1029.94,
+          1705.67,
+          1115.0
+        ]
+      },
+      "propNote": "理疗用彩色弹力带"
+    },
+    {
+      "wordId": "w73_diabetes",
+      "word": "diabetes",
+      "ipa": "ˌdaɪəˈbiːtiːz",
+      "zh": "糖尿病",
+      "objectAnchor": {
+        "xPct": 46.0938,
+        "yPct": 78.6111,
+        "xPx": 1180,
+        "yPx": 1132,
+        "note": "配有试纸的血糖仪"
+      },
+      "labelDot": {
+        "xPct": 46.0938,
+        "yPct": 78.6111,
+        "xPx": 1180,
+        "yPx": 1132
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1118.08,
+          1030.94,
+          1241.92,
+          1116.0
+        ]
+      },
+      "propNote": "配有试纸的血糖仪"
+    },
+    {
+      "wordId": "w73_antibiotic",
+      "word": "antibiotic",
+      "ipa": "ˌæntibaɪˈɑtɪk",
+      "zh": "抗生素",
+      "objectAnchor": {
+        "xPct": 29.4141,
+        "yPct": 81.9444,
+        "xPx": 753,
+        "yPx": 1180,
+        "note": "泡罩包装的抗生素胶囊"
+      },
+      "labelDot": {
+        "xPct": 29.4141,
+        "yPct": 81.9444,
+        "xPx": 753,
+        "yPx": 1180
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          686.83,
+          1078.94,
+          819.17,
+          1164.0
+        ]
+      },
+      "propNote": "泡罩包装的抗生素胶囊"
+    },
+    {
+      "wordId": "w73_dose",
+      "word": "dose",
+      "ipa": "doʊs",
+      "zh": "剂量",
+      "objectAnchor": {
+        "xPct": 13.2812,
+        "yPct": 80.4167,
+        "xPx": 340,
+        "yPx": 1158,
+        "note": "带刻度的量药杯"
+      },
+      "labelDot": {
+        "xPct": 13.2812,
+        "yPct": 80.4167,
+        "xPx": 340,
+        "yPx": 1158
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          288.32,
+          1056.94,
+          391.68,
+          1142.0
+        ]
+      },
+      "propNote": "带刻度的量药杯"
+    }
+  ]
+}

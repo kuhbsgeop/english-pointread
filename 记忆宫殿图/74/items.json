@@ -1,0 +1,380 @@
+[
+  {
+    "i": 1,
+    "wordId": "w74_afford",
+    "word": "afford",
+    "ipa": "əˈfɔrd",
+    "zh": "负担得起",
+    "note": "装着零钱的信封",
+    "cxPct": 12.73438,
+    "topPct": 62.36111,
+    "ayPct": 62.36111,
+    "extraRaisePx": -13,
+    "cardScale": 0.56,
+    "box": [
+      283.44,
+      811.24,
+      368.56,
+      882.0
+    ],
+    "lx": 326,
+    "ly": 898
+  },
+  {
+    "i": 2,
+    "wordId": "w74_credit",
+    "word": "credit",
+    "ipa": "ˈkrɛdɪt",
+    "zh": "信贷；信用",
+    "note": "带芯片的信用卡",
+    "cxPct": 8.24219,
+    "topPct": 47.08333,
+    "ayPct": 47.08333,
+    "extraRaisePx": -13,
+    "cardScale": 0.57,
+    "box": [
+      166.92,
+      590.05,
+      255.08,
+      662.0
+    ],
+    "lx": 211,
+    "ly": 678
+  },
+  {
+    "i": 3,
+    "wordId": "w74_loan",
+    "word": "loan",
+    "ipa": "loʊn",
+    "zh": "贷款",
+    "note": "递出借款的手",
+    "cxPct": 12.92969,
+    "topPct": 34.44444,
+    "ayPct": 34.44444,
+    "extraRaisePx": -13,
+    "cardScale": 0.53,
+    "box": [
+      290.72,
+      412.82,
+      371.28,
+      480.0
+    ],
+    "lx": 331,
+    "ly": 496
+  },
+  {
+    "i": 4,
+    "wordId": "w74_mortgage",
+    "word": "mortgage",
+    "ipa": "ˈmɔrɡɪdʒ",
+    "zh": "房贷；按揭",
+    "note": "契约上的房钥匙",
+    "cxPct": 10.58594,
+    "topPct": 20.625,
+    "ayPct": 20.625,
+    "extraRaisePx": -13,
+    "cardScale": 0.61,
+    "box": [
+      210.66,
+      204.28,
+      331.34,
+      281.0
+    ],
+    "lx": 271,
+    "ly": 297
+  },
+  {
+    "i": 5,
+    "wordId": "w74_insurance",
+    "word": "insurance",
+    "ipa": "ɪnˈʃʊrəns",
+    "zh": "保险",
+    "note": "小红伞保护着的房屋模型",
+    "cxPct": 25.42969,
+    "topPct": 26.04167,
+    "ayPct": 26.04167,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      581.33,
+      273.94,
+      720.67,
+      359.0
+    ],
+    "lx": 651,
+    "ly": 375
+  },
+  {
+    "i": 6,
+    "wordId": "w74_pension",
+    "word": "pension",
+    "ipa": "ˈpɛnʃən",
+    "zh": "养老金",
+    "note": "搭着针织毯的退休摇椅",
+    "cxPct": 34.88281,
+    "topPct": 25.06944,
+    "ayPct": 25.06944,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      833.83,
+      259.94,
+      952.17,
+      345.0
+    ],
+    "lx": 893,
+    "ly": 361
+  },
+  {
+    "i": 7,
+    "wordId": "w74_bonus",
+    "word": "bonus",
+    "ipa": "ˈboʊnəs",
+    "zh": "奖金",
+    "note": "金丝带奖金红包",
+    "cxPct": 46.52344,
+    "topPct": 26.80556,
+    "ayPct": 26.80556,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1139.32,
+      284.94,
+      1242.68,
+      370.0
+    ],
+    "lx": 1191,
+    "ly": 386
+  },
+  {
+    "i": 8,
+    "wordId": "w74_currency",
+    "word": "currency",
+    "ipa": "ˈkɝənsi",
+    "zh": "货币",
+    "note": "扇形展开的多国纸币",
+    "cxPct": 56.83594,
+    "topPct": 27.84722,
+    "ayPct": 27.84722,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1391.08,
+      299.94,
+      1518.92,
+      385.0
+    ],
+    "lx": 1455,
+    "ly": 401
+  },
+  {
+    "i": 9,
+    "wordId": "w74_exchange",
+    "word": "exchange",
+    "ipa": "ɪksˈtʃeɪndʒ",
+    "zh": "兑换；交换",
+    "note": "有两枚不同货币的兑换柜",
+    "cxPct": 70.9375,
+    "topPct": 22.43056,
+    "ayPct": 22.43056,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1747.58,
+      221.94,
+      1884.42,
+      307.0
+    ],
+    "lx": 1816,
+    "ly": 323
+  },
+  {
+    "i": 10,
+    "wordId": "w74_debt",
+    "word": "debt",
+    "ipa": "dɛt",
+    "zh": "债务",
+    "note": "锁链捆住的账本",
+    "cxPct": 93.90625,
+    "topPct": 17.5,
+    "ayPct": 17.5,
+    "extraRaisePx": -13,
+    "cardScale": 0.57,
+    "box": [
+      2360.68,
+      164.05,
+      2447.32,
+      236.0
+    ],
+    "lx": 2404,
+    "ly": 252
+  },
+  {
+    "i": 11,
+    "wordId": "w74_property",
+    "word": "property",
+    "ipa": "ˈprɑpərti",
+    "zh": "房产；财产",
+    "note": "住宅楼模型",
+    "cxPct": 92.10938,
+    "topPct": 32.08333,
+    "ayPct": 32.08333,
+    "extraRaisePx": -13,
+    "cardScale": 0.52,
+    "box": [
+      2310.87,
+      380.01,
+      2405.13,
+      446.0
+    ],
+    "lx": 2358,
+    "ly": 462
+  },
+  {
+    "i": 12,
+    "wordId": "w74_taxpayer",
+    "word": "taxpayer",
+    "ipa": "ˈtæksˌpeɪər",
+    "zh": "纳税人",
+    "note": "装满报税文件的绿色档案夹",
+    "cxPct": 93.24219,
+    "topPct": 48.68056,
+    "ayPct": 48.68056,
+    "extraRaisePx": -13,
+    "cardScale": 0.52,
+    "box": [
+      2339.62,
+      619.01,
+      2434.38,
+      685.0
+    ],
+    "lx": 2387,
+    "ly": 701
+  },
+  {
+    "i": 13,
+    "wordId": "w74_savings",
+    "word": "savings",
+    "ipa": "ˈseɪvɪŋz",
+    "zh": "积蓄",
+    "note": "粉色小猪储蓄罐",
+    "cxPct": 89.33594,
+    "topPct": 61.11111,
+    "ayPct": 61.11111,
+    "extraRaisePx": -13,
+    "cardScale": 0.56,
+    "box": [
+      2239.11,
+      793.24,
+      2334.89,
+      864.0
+    ],
+    "lx": 2287,
+    "ly": 880
+  },
+  {
+    "i": 14,
+    "wordId": "w74_repay",
+    "word": "repay",
+    "ipa": "rɪˈpeɪ",
+    "zh": "偿还",
+    "note": "盖有绿色对勾的还款回执",
+    "cxPct": 79.375,
+    "topPct": 79.16667,
+    "ayPct": 79.16667,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1980.32,
+      1038.94,
+      2083.68,
+      1124.0
+    ],
+    "lx": 2032,
+    "ly": 1140
+  },
+  {
+    "i": 15,
+    "wordId": "w74_inflation",
+    "word": "inflation",
+    "ipa": "ɪnˈfleɪʃən",
+    "zh": "通货膨胀",
+    "note": "挂有价签的膨胀气球",
+    "cxPct": 65.85938,
+    "topPct": 57.70833,
+    "ayPct": 57.70833,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1626.33,
+      729.94,
+      1745.67,
+      815.0
+    ],
+    "lx": 1686,
+    "ly": 831
+  },
+  {
+    "i": 16,
+    "wordId": "w74_financial",
+    "word": "financial",
+    "ipa": "faɪˈnænʃəl",
+    "zh": "财务的；金融的",
+    "note": "财务计算器",
+    "cxPct": 52.73438,
+    "topPct": 78.81944,
+    "ayPct": 78.81944,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1282.58,
+      1033.94,
+      1417.42,
+      1119.0
+    ],
+    "lx": 1350,
+    "ly": 1135
+  },
+  {
+    "i": 17,
+    "wordId": "w74_asset",
+    "word": "asset",
+    "ipa": "ˈæsɛt",
+    "zh": "资产",
+    "note": "叠放的金条",
+    "cxPct": 38.16406,
+    "topPct": 79.72222,
+    "ayPct": 79.72222,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      925.32,
+      1046.94,
+      1028.68,
+      1132.0
+    ],
+    "lx": 977,
+    "ly": 1148
+  },
+  {
+    "i": 18,
+    "wordId": "w74_overdue",
+    "word": "overdue",
+    "ipa": "ˌoʊvərˈduː",
+    "zh": "逾期的",
+    "note": "带红色提醒印记的逾期账单",
+    "cxPct": 20.625,
+    "topPct": 79.30556,
+    "ayPct": 79.30556,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      468.08,
+      1040.94,
+      587.92,
+      1126.0
+    ],
+    "lx": 528,
+    "ly": 1142
+  }
+]

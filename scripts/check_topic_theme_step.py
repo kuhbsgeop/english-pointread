@@ -129,17 +129,14 @@ def main():
                 assert page.locator("#topic-detail-title").inner_text() != first_title
                 page.locator("#topic-palace-prev").click()
                 assert page.locator("#topic-detail-title").inner_text() == first_title
-            # Check the transition from the last illustrated theme to a theme without a picture.
-            last_illustrated = page.evaluate("""() => {
-                const i = TOPIC_RECORDS.findLastIndex(t => palaceDataFor(t)?.scenes.length);
-                openTopicCollection(TOPIC_RECORDS[i]);
-                return i;
-            }""")
+            # All themes have pictures. The final palace must stop at the end of the catalog.
+            page.evaluate("() => openTopicCollection(TOPIC_RECORDS.at(-2))")
             page.locator("#topic-palace-next").click()
-            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == last_illustrated + 1
-            assert page.locator("#topic-palace").is_hidden()
-            page.locator("#topic-detail-prev").click()
+            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == count - 1
             assert page.locator("#topic-palace").is_visible()
+            assert page.locator("#topic-palace-next").is_disabled()
+            page.locator("#topic-palace-prev").click()
+            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == count - 2
             page.evaluate("() => openTopicCollection(TOPIC_RECORDS[0])")
             page.set_viewport_size({"width": 390, "height": 844})
 

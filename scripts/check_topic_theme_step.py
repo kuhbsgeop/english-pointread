@@ -129,9 +129,14 @@ def main():
                 assert page.locator("#topic-detail-title").inner_text() != first_title
                 page.locator("#topic-palace-prev").click()
                 assert page.locator("#topic-detail-title").inner_text() == first_title
-            page.evaluate("() => openTopicCollection(TOPIC_RECORDS[41])")
+            # Check the transition from the last illustrated theme to a theme without a picture.
+            last_illustrated = page.evaluate("""() => {
+                const i = TOPIC_RECORDS.findLastIndex(t => palaceDataFor(t)?.scenes.length);
+                openTopicCollection(TOPIC_RECORDS[i]);
+                return i;
+            }""")
             page.locator("#topic-palace-next").click()
-            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == 42
+            assert page.evaluate("TOPIC_RECORDS.indexOf(activeCollectionTopic)") == last_illustrated + 1
             assert page.locator("#topic-palace").is_hidden()
             page.locator("#topic-detail-prev").click()
             assert page.locator("#topic-palace").is_visible()

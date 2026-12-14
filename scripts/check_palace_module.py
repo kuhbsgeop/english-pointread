@@ -174,7 +174,7 @@ def check_history_and_catalog(page, url):
             button.lastElementChild.textContent === record.group.words.length + ' 词 · ' + entry.scenes.length + ' 张';
         }) &&
         TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 68)) &&
-        [42, 43, 45, 46, 47, 54, 57, 62].every(no =>
+        [42, 43, 45, 46, 47, 54, 57, 59].every(no =>
           palaceDataFor(TOPIC_RECORDS[no - 1]).scenes.length === 2
         );
     }""")
@@ -278,10 +278,10 @@ def main():
         expect(desktop.locator("#palace-module-count")).to_contain_text("16-2")
         desktop.locator("#palace-back").click()
         desktop.locator("#palace-directory-list button").filter(has_text="62 - ").click()
-        expect(desktop.locator("#palace-module-count")).to_contain_text("62-1")
+        expect(desktop.locator("#palace-module-count")).to_contain_text("62 · 1 / 1")
         check_point_read(desktop, inline)
         desktop.locator("#palace-next").click()
-        expect(desktop.locator("#palace-module-count")).to_contain_text("62-2")
+        expect(desktop.locator("#palace-module-count")).to_contain_text("63 · 1 / 1")
         check_point_read(desktop, inline)
         desktop.close()
 

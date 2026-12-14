@@ -166,6 +166,31 @@ def main():
             expect(inline.get_by_role("region", name=f"{word} 对话", exact=True)).to_be_visible()
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
+        directory = desktop.locator("#palace-directory-list button")
+        for number, count in ((58, 30), (62, 25)):
+            topic = directory.filter(has_text=f"{number} - ")
+            expect(topic.locator("small")).to_have_text(f"{count} 词 · 1 张")
+            topic.click()
+            expect(desktop.locator("#palace-module-count")).to_have_text(f"{number} · 1 / 1")
+            bg = inline.locator(".palace-bg")
+            expect(bg).to_have_attribute("data-review", f"assets/scenes/palace_{number}_review.webp")
+            bg.evaluate("image => image.decode()")
+            for width in (320, 390, 768, 1440):
+                desktop.set_viewport_size({"width": width, "height": 920})
+                desktop.wait_for_function("() => document.querySelector('#palace-board').clientWidth <= innerWidth")
+                inline.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                assert inline.evaluate("""(board, number) => {
+                  const ids = TOPIC_RECORDS[number - 1].group.words.map(word => word[3]);
+                  const spots = Array.from(board.querySelectorAll('.palace-spot'));
+                  return spots.length === ids.length && spots.every((spot, i) => {
+                    const r = spot.querySelector('.palace-dot').getBoundingClientRect();
+                    const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+                    return spot.dataset.a === ids[i] && spot.querySelector('.palace-card') && spot.contains(hit);
+                  });
+                }""", number), (number, width)
+            desktop.locator("#palace-next").click()
+            expect(desktop.locator("#palace-module-count")).to_contain_text(str(number + 1))
+            desktop.locator("#palace-back").click()
         desktop.locator("#palace-directory-list button").first.click()
         expect(inline.locator(".palace-dialogue-trigger")).to_have_count(14)
         coverage = desktop.evaluate("""() => {
@@ -187,7 +212,7 @@ def main():
           if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
           return {images: counts.length, buttons};
         }""")
-        assert coverage == {"images": 89, "buttons": 1567}, coverage
+        assert coverage == {"images": 87, "buttons": 1567}, coverage
         desktop.locator("#tab-words").click()
         assert desktop.evaluate("""() => {
           const ids = new Set();
@@ -230,7 +255,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS 89 scenes / 1567 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
+    print("PASS 87 scenes / 1567 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

@@ -142,14 +142,14 @@ def check_zoom_and_space(page, url):
     expect(board).to_have_attribute("data-scene", "palace_16b")
 
     page.locator("#tab-words").click()
-    page.locator("#topic-directory-list .topic-link").nth(61).click()
+    page.locator("#topic-directory-list .topic-link").nth(58).click()
     page.evaluate("""() => {
       __heard.length = 0;
       openPalaceViewer(1);
-      const topic = TOPIC_RECORDS[61];
+      const topic = TOPIC_RECORDS[58];
       notePalaceWord(topic, topic.group.words[15][3], 1);
     }""")
-    other_topic = page.evaluate("TOPIC_RECORDS[61].group.words.map(word => word[3])")
+    other_topic = page.evaluate("TOPIC_RECORDS[58].group.words.map(word => word[3])")
     page.keyboard.press("Space")
     page.wait_for_function("n => __heard.length === n", arg=len(other_topic))
     assert page.evaluate("__heard.map(item => item[0])") == other_topic

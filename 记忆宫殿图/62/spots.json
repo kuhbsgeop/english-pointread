@@ -1,0 +1,760 @@
+{
+  "version": "palace-62-orchard-overlay-v1",
+  "topic": "62",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "w62_monday",
+      "word": "Monday",
+      "ipa": "ˈmʌndeɪ",
+      "zh": "星期一",
+      "objectAnchor": {
+        "xPct": 5.0781,
+        "yPct": 52.3611,
+        "xPx": 130,
+        "yPx": 754,
+        "note": "搬纸箱的木人偶"
+      },
+      "labelDot": {
+        "xPct": 5.0781,
+        "yPct": 52.3611,
+        "xPx": 130,
+        "yPx": 754
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          86.25,
+          674.39,
+          173.75,
+          738.0
+        ]
+      },
+      "propNote": "搬纸箱的木人偶"
+    },
+    {
+      "wordId": "w62_tuesday",
+      "word": "Tuesday",
+      "ipa": "ˈtuːzdeɪ",
+      "zh": "星期二",
+      "objectAnchor": {
+        "xPct": 8.3203,
+        "yPct": 41.875,
+        "xPx": 213,
+        "yPx": 603,
+        "note": "烤吐司和木板"
+      },
+      "labelDot": {
+        "xPct": 8.3203,
+        "yPct": 41.875,
+        "xPx": 213,
+        "yPx": 603
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.56,
+        "boxPx": [
+          162.12,
+          516.24,
+          263.88,
+          587.0
+        ]
+      },
+      "propNote": "烤吐司和木板"
+    },
+    {
+      "wordId": "w62_wednesday",
+      "word": "Wednesday",
+      "ipa": "ˈwenzdeɪ",
+      "zh": "星期三",
+      "objectAnchor": {
+        "xPct": 11.2891,
+        "yPct": 29.0278,
+        "xPx": 289,
+        "yPx": 418,
+        "note": "冒热气的温水杯"
+      },
+      "labelDot": {
+        "xPct": 11.2891,
+        "yPct": 29.0278,
+        "xPx": 289,
+        "yPx": 418
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.57,
+        "boxPx": [
+          221.42,
+          330.05,
+          356.58,
+          402.0
+        ]
+      },
+      "propNote": "冒热气的温水杯"
+    },
+    {
+      "wordId": "w62_thursday",
+      "word": "Thursday",
+      "ipa": "ˈθɜrzdeɪ",
+      "zh": "星期四",
+      "objectAnchor": {
+        "xPct": 16.875,
+        "yPct": 17.5,
+        "xPx": 432,
+        "yPx": 252,
+        "note": "木墩上的锤子"
+      },
+      "labelDot": {
+        "xPct": 16.875,
+        "yPct": 17.5,
+        "xPx": 432,
+        "yPx": 252
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.59,
+        "boxPx": [
+          374.29,
+          161.67,
+          489.71,
+          236.0
+        ]
+      },
+      "propNote": "木墩上的锤子"
+    },
+    {
+      "wordId": "w62_friday",
+      "word": "Friday",
+      "ipa": "ˈfraɪdeɪ",
+      "zh": "星期五",
+      "objectAnchor": {
+        "xPct": 23.5547,
+        "yPct": 16.5972,
+        "xPx": 603,
+        "yPx": 239,
+        "note": "红色福袋"
+      },
+      "labelDot": {
+        "xPct": 23.5547,
+        "yPct": 16.5972,
+        "xPx": 603,
+        "yPx": 239
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          555.88,
+          145.09,
+          650.12,
+          223.0
+        ]
+      },
+      "propNote": "红色福袋"
+    },
+    {
+      "wordId": "w62_saturday",
+      "word": "Saturday",
+      "ipa": "ˈsætərdeɪ",
+      "zh": "星期六",
+      "objectAnchor": {
+        "xPct": 29.9609,
+        "yPct": 16.1806,
+        "xPx": 767,
+        "yPx": 233,
+        "note": "带环的土星模型"
+      },
+      "labelDot": {
+        "xPct": 29.9609,
+        "yPct": 16.1806,
+        "xPx": 767,
+        "yPx": 233
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          709.6,
+          141.47,
+          824.4,
+          217.0
+        ]
+      },
+      "propNote": "带环的土星模型"
+    },
+    {
+      "wordId": "w62_sunday",
+      "word": "Sunday",
+      "ipa": "ˈsʌndeɪ",
+      "zh": "星期日",
+      "objectAnchor": {
+        "xPct": 36.7188,
+        "yPct": 12.6389,
+        "xPx": 940,
+        "yPx": 182,
+        "note": "金色太阳摆件"
+      },
+      "labelDot": {
+        "xPct": 36.7188,
+        "yPct": 12.6389,
+        "xPx": 940,
+        "yPx": 182
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          886.15,
+          84.51,
+          993.85,
+          166.0
+        ]
+      },
+      "propNote": "金色太阳摆件"
+    },
+    {
+      "wordId": "w62_january",
+      "word": "January",
+      "ipa": "ˈdʒænjuːeri",
+      "zh": "一月",
+      "objectAnchor": {
+        "xPct": 43.3203,
+        "yPct": 13.4722,
+        "xPx": 1109,
+        "yPx": 194,
+        "note": "双面石像"
+      },
+      "labelDot": {
+        "xPct": 43.3203,
+        "yPct": 13.4722,
+        "xPx": 1109,
+        "yPx": 194
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1052.9,
+          96.51,
+          1165.1,
+          178.0
+        ]
+      },
+      "propNote": "双面石像"
+    },
+    {
+      "wordId": "w62_february",
+      "word": "February",
+      "ipa": "ˈfebruːeri",
+      "zh": "二月",
+      "objectAnchor": {
+        "xPct": 51.0156,
+        "yPct": 16.875,
+        "xPx": 1306,
+        "yPx": 243,
+        "note": "展翅的白鸟"
+      },
+      "labelDot": {
+        "xPct": 51.0156,
+        "yPct": 16.875,
+        "xPx": 1306,
+        "yPx": 243
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.61,
+        "boxPx": [
+          1248.41,
+          150.28,
+          1363.59,
+          227.0
+        ]
+      },
+      "propNote": "展翅的白鸟"
+    },
+    {
+      "wordId": "w62_march",
+      "word": "March",
+      "ipa": "mɑrtʃ",
+      "zh": "三月",
+      "objectAnchor": {
+        "xPct": 59.1016,
+        "yPct": 15.8333,
+        "xPx": 1513,
+        "yPx": 228,
+        "note": "低头吃草的小马"
+      },
+      "labelDot": {
+        "xPct": 59.1016,
+        "yPct": 15.8333,
+        "xPx": 1513,
+        "yPx": 228
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1463.6,
+          130.51,
+          1562.4,
+          212.0
+        ]
+      },
+      "propNote": "低头吃草的小马"
+    },
+    {
+      "wordId": "w62_april",
+      "word": "April",
+      "ipa": "ˈeɪprəl",
+      "zh": "四月",
+      "objectAnchor": {
+        "xPct": 67.4609,
+        "yPct": 14.0278,
+        "xPx": 1727,
+        "yPx": 202,
+        "note": "粉色郁金香盆花"
+      },
+      "labelDot": {
+        "xPct": 67.4609,
+        "yPct": 14.0278,
+        "xPx": 1727,
+        "yPx": 202
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1677.6,
+          104.51,
+          1776.4,
+          186.0
+        ]
+      },
+      "propNote": "粉色郁金香盆花"
+    },
+    {
+      "wordId": "w62_may",
+      "word": "May",
+      "ipa": "meɪ",
+      "zh": "五月",
+      "objectAnchor": {
+        "xPct": 75.0781,
+        "yPct": 13.0556,
+        "xPx": 1922,
+        "yPx": 188,
+        "note": "开屏孔雀"
+      },
+      "labelDot": {
+        "xPct": 75.0781,
+        "yPct": 13.0556,
+        "xPx": 1922,
+        "yPx": 188
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1872.6,
+          90.51,
+          1971.4,
+          172.0
+        ]
+      },
+      "propNote": "开屏孔雀"
+    },
+    {
+      "wordId": "w62_june",
+      "word": "June",
+      "ipa": "dʒuːn",
+      "zh": "六月",
+      "objectAnchor": {
+        "xPct": 82.8906,
+        "yPct": 19.2361,
+        "xPx": 2122,
+        "yPx": 277,
+        "note": "小碟中的彩色珠串"
+      },
+      "labelDot": {
+        "xPct": 82.8906,
+        "yPct": 19.2361,
+        "xPx": 2122,
+        "yPx": 277
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2072.6,
+          179.51,
+          2171.4,
+          261.0
+        ]
+      },
+      "propNote": "小碟中的彩色珠串"
+    },
+    {
+      "wordId": "w62_july",
+      "word": "July",
+      "ipa": "dʒuːˈlaɪ",
+      "zh": "七月",
+      "objectAnchor": {
+        "xPct": 89.1797,
+        "yPct": 27.8472,
+        "xPx": 2283,
+        "yPx": 401,
+        "note": "粉色小猪"
+      },
+      "labelDot": {
+        "xPct": 89.1797,
+        "yPct": 27.8472,
+        "xPx": 2283,
+        "yPx": 401
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          2241.2,
+          315.43,
+          2324.8,
+          385.0
+        ]
+      },
+      "propNote": "粉色小猪"
+    },
+    {
+      "wordId": "w62_august",
+      "word": "August",
+      "ipa": "ˈɔɡəst",
+      "zh": "八月",
+      "objectAnchor": {
+        "xPct": 92.5391,
+        "yPct": 39.6528,
+        "xPx": 2369,
+        "yPx": 571,
+        "note": "条纹西瓜和瓜片"
+      },
+      "labelDot": {
+        "xPct": 92.5391,
+        "yPct": 39.6528,
+        "xPx": 2369,
+        "yPx": 571
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2327.37,
+          489.01,
+          2410.63,
+          555.0
+        ]
+      },
+      "propNote": "条纹西瓜和瓜片"
+    },
+    {
+      "wordId": "w62_september",
+      "word": "September",
+      "ipa": "sepˈtembər",
+      "zh": "九月",
+      "objectAnchor": {
+        "xPct": 95.1562,
+        "yPct": 55.0694,
+        "xPx": 2436,
+        "yPx": 793,
+        "note": "一盆金黄菊花"
+      },
+      "labelDot": {
+        "xPct": 95.1562,
+        "yPct": 55.0694,
+        "xPx": 2436,
+        "yPx": 793
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.51,
+        "boxPx": [
+          2379.56,
+          712.2,
+          2492.44,
+          777.0
+        ]
+      },
+      "propNote": "一盆金黄菊花"
+    },
+    {
+      "wordId": "w62_october",
+      "word": "October",
+      "ipa": "ɑkˈtoʊbər",
+      "zh": "十月",
+      "objectAnchor": {
+        "xPct": 89.0625,
+        "yPct": 73.125,
+        "xPx": 2280,
+        "yPx": 1053,
+        "note": "南瓜"
+      },
+      "labelDot": {
+        "xPct": 89.0625,
+        "yPct": 73.125,
+        "xPx": 2280,
+        "yPx": 1053
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          2223.65,
+          955.51,
+          2336.35,
+          1037.0
+        ]
+      },
+      "propNote": "南瓜"
+    },
+    {
+      "wordId": "w62_november",
+      "word": "November",
+      "ipa": "noʊˈvembər",
+      "zh": "十一月",
+      "objectAnchor": {
+        "xPct": 78.7109,
+        "yPct": 77.3611,
+        "xPx": 2015,
+        "yPx": 1114,
+        "note": "一堆红黄落叶"
+      },
+      "labelDot": {
+        "xPct": 78.7109,
+        "yPct": 77.3611,
+        "xPx": 2015,
+        "yPx": 1114
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1947.15,
+          1016.51,
+          2082.85,
+          1098.0
+        ]
+      },
+      "propNote": "一堆红黄落叶"
+    },
+    {
+      "wordId": "w62_december",
+      "word": "December",
+      "ipa": "dɪˈsembər",
+      "zh": "十二月",
+      "objectAnchor": {
+        "xPct": 67.6953,
+        "yPct": 67.7083,
+        "xPx": 1733,
+        "yPx": 975,
+        "note": "带星星的小圣诞树"
+      },
+      "labelDot": {
+        "xPct": 67.6953,
+        "yPct": 67.7083,
+        "xPx": 1733,
+        "yPx": 975
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1665.9,
+          877.51,
+          1800.1,
+          959.0
+        ]
+      },
+      "propNote": "带星星的小圣诞树"
+    },
+    {
+      "wordId": "w62_spring",
+      "word": "spring",
+      "ipa": "sprɪŋ",
+      "zh": "春天",
+      "objectAnchor": {
+        "xPct": 58.3594,
+        "yPct": 72.9167,
+        "xPx": 1494,
+        "yPx": 1050,
+        "note": "金属弹簧"
+      },
+      "labelDot": {
+        "xPct": 58.3594,
+        "yPct": 72.9167,
+        "xPx": 1494,
+        "yPx": 1050
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1444.6,
+          952.51,
+          1543.4,
+          1034.0
+        ]
+      },
+      "propNote": "金属弹簧"
+    },
+    {
+      "wordId": "w62_summer",
+      "word": "summer",
+      "ipa": "ˈsʌmər",
+      "zh": "夏天",
+      "objectAnchor": {
+        "xPct": 49.4531,
+        "yPct": 70.3472,
+        "xPx": 1266,
+        "yPx": 1013,
+        "note": "粉色冰淇淋蛋筒"
+      },
+      "labelDot": {
+        "xPct": 49.4531,
+        "yPct": 70.3472,
+        "xPx": 1266,
+        "yPx": 1013
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1209.15,
+          915.51,
+          1322.85,
+          997.0
+        ]
+      },
+      "propNote": "粉色冰淇淋蛋筒"
+    },
+    {
+      "wordId": "w62_autumn",
+      "word": "autumn",
+      "ipa": "ˈɔtəm",
+      "zh": "秋天",
+      "objectAnchor": {
+        "xPct": 38.9453,
+        "yPct": 70.5556,
+        "xPx": 997,
+        "yPx": 1016,
+        "note": "金色稻穗捆"
+      },
+      "labelDot": {
+        "xPct": 38.9453,
+        "yPct": 70.5556,
+        "xPx": 997,
+        "yPx": 1016
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          942.9,
+          918.51,
+          1051.1,
+          1000.0
+        ]
+      },
+      "propNote": "金色稻穗捆"
+    },
+    {
+      "wordId": "w62_winter",
+      "word": "winter",
+      "ipa": "ˈwɪntər",
+      "zh": "冬天",
+      "objectAnchor": {
+        "xPct": 28.3594,
+        "yPct": 71.7361,
+        "xPx": 726,
+        "yPx": 1033,
+        "note": "戴蓝帽的小雪人"
+      },
+      "labelDot": {
+        "xPct": 28.3594,
+        "yPct": 71.7361,
+        "xPx": 726,
+        "yPx": 1033
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          676.6,
+          935.51,
+          775.4,
+          1017.0
+        ]
+      },
+      "propNote": "戴蓝帽的小雪人"
+    },
+    {
+      "wordId": "w62_yesterday",
+      "word": "yesterday",
+      "ipa": "ˈjestərdeɪ",
+      "zh": "昨天",
+      "objectAnchor": {
+        "xPct": 19.0234,
+        "yPct": 79.5833,
+        "xPx": 487,
+        "yPx": 1146,
+        "note": "横倒的沙漏"
+      },
+      "labelDot": {
+        "xPct": 19.0234,
+        "yPct": 79.5833,
+        "xPx": 487,
+        "yPx": 1146
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          421.9,
+          1048.51,
+          552.1,
+          1130.0
+        ]
+      },
+      "propNote": "横倒的沙漏"
+    },
+    {
+      "wordId": "w62_tomorrow",
+      "word": "tomorrow",
+      "ipa": "təˈmɑroʊ",
+      "zh": "明天",
+      "objectAnchor": {
+        "xPct": 9.9219,
+        "yPct": 70.5556,
+        "xPx": 254,
+        "yPx": 1016,
+        "note": "红色双铃闹钟"
+      },
+      "labelDot": {
+        "xPct": 9.9219,
+        "yPct": 70.5556,
+        "xPx": 254,
+        "yPx": 1016
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.56,
+        "boxPx": [
+          197.36,
+          929.24,
+          310.64,
+          1000.0
+        ]
+      },
+      "propNote": "红色双铃闹钟"
+    }
+  ]
+}

@@ -1250,6 +1250,13 @@
         background:transparent;color:#244738;font-family:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;}
       .palace-dialogue-trigger span{display:grid;place-items:center;width:17px;height:15px;
         border:1px solid rgba(32,68,52,.3);border-radius:5px;background:rgba(250,252,248,.88);}
+      /* These two single-ring pictures have closely spaced cards and an empty centre. */
+      .palace:is([data-scene="58"],[data-scene="62"]) .palace-dot{
+        width:min(44px,5%);height:min(44px,9%);margin:0;transform:translate(-50%,-50%);}
+      .palace:is([data-scene="58"],[data-scene="62"]) .palace-dialogue-trigger{
+        width:min(26px,4%);height:min(26px,7%);font-size:min(12px,calc(var(--pw) * .025));}
+      .palace:is([data-scene="58"],[data-scene="62"]) .palace-dialogue-trigger span{
+        width:min(17px,90%);height:min(15px,85%);box-sizing:border-box;line-height:1;}
       .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
       .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue,
       .hide-cards .palace-dialogue-tray,.hide-cards .palace-dialogue-bulk{display:none;}
@@ -1583,7 +1590,7 @@
     <script src="assets/topic_learning.js?v=20261115-palace-136"></script>
     <script src="assets/sentence_patterns.js?v=20261025-patterns-2"></script>
     <script src="assets/palace_scenes.js?v=20261214-palace-directory-157"></script>
-    <script src="assets/palace_gallery.js?v=20261214-palace-directory-157"></script>
+    <script src="assets/palace_gallery.js?v=20261214-palace-58-62"></script>
     <script>
       "use strict";
       /* 只在本机浏览器保存学习位置，不保存任何账户或个人资料。 */
@@ -3855,6 +3862,12 @@
           if (!w || !h) return;
           var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
           var top = bar ? Math.max(0, bar.offsetTop + bar.offsetHeight - board.offsetTop) : 0;
+          // In the two dense rings the top left cards sit under the tools on narrow boards.
+          if (scene.id === "58" || scene.id === "62") {
+            var inset = w < 900 || (bar && w < 1350);
+            bulk.style.left = inset ? Math.round((w - bulk.offsetWidth) / 2) + "px" : "";
+            if (inset) top = Math.max(top, Math.round(h * .32));
+          }
           board.style.setProperty("--dialogue-tools-top", top + 6 + "px");
           var scrollTop = tray.scrollTop;
           var reopen = batch ? entries.filter(function (entry) {

@@ -167,7 +167,7 @@ def main():
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
         directory = desktop.locator("#palace-directory-list button")
-        for number, count in ((58, 30), (62, 25)):
+        for number, count in ((58, 30), (62, 25), (69, 18), (70, 18)):
             topic = directory.filter(has_text=f"{number} - ")
             expect(topic.locator("small")).to_have_text(f"{count} 词 · 1 张")
             topic.click()
@@ -188,8 +188,11 @@ def main():
                     return spot.dataset.a === ids[i] && spot.querySelector('.palace-card') && spot.contains(hit);
                   });
                 }""", number), (number, width)
-            desktop.locator("#palace-next").click()
-            expect(desktop.locator("#palace-module-count")).to_contain_text(str(number + 1))
+            if desktop.locator("#palace-next").is_enabled():
+                desktop.locator("#palace-next").click()
+                expect(desktop.locator("#palace-module-count")).to_contain_text(str(number + 1))
+            else:
+                assert number == directory.count()
             desktop.locator("#palace-back").click()
         desktop.locator("#palace-directory-list button").first.click()
         expect(inline.locator(".palace-dialogue-trigger")).to_have_count(14)
@@ -212,7 +215,7 @@ def main():
           if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
           return {images: counts.length, buttons};
         }""")
-        assert coverage == {"images": 87, "buttons": 1567}, coverage
+        assert coverage == {"images": 89, "buttons": 1603}, coverage
         desktop.locator("#tab-words").click()
         assert desktop.evaluate("""() => {
           const ids = new Set();
@@ -255,7 +258,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS 87 scenes / 1567 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
+    print("PASS 89 scenes / 1603 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

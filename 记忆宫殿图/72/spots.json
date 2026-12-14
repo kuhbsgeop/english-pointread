@@ -1,0 +1,550 @@
+{
+  "version": "palace-72-overlay-v1",
+  "topic": "72",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "w72_biodiversity",
+      "word": "biodiversity",
+      "ipa": "ˌbaɪoʊdaɪˈvɝsəti",
+      "zh": "生物多样性",
+      "objectAnchor": {
+        "xPct": 8.5547,
+        "yPct": 63.6806,
+        "xPx": 219,
+        "yPx": 917,
+        "note": "蛙与蝴蝶共栖的荷塘"
+      },
+      "labelDot": {
+        "xPct": 8.5547,
+        "yPct": 63.6806,
+        "xPx": 219,
+        "yPx": 917
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          146.22,
+          823.09,
+          291.78,
+          901.0
+        ]
+      },
+      "propNote": "蛙与蝴蝶共栖的荷塘"
+    },
+    {
+      "wordId": "w72_sustainability",
+      "word": "sustainability",
+      "ipa": "səˌsteɪnəˈbɪləti",
+      "zh": "可持续性",
+      "objectAnchor": {
+        "xPct": 7.8906,
+        "yPct": 30.0694,
+        "xPx": 202,
+        "yPx": 433,
+        "note": "水流推动的木水车"
+      },
+      "labelDot": {
+        "xPct": 7.8906,
+        "yPct": 30.0694,
+        "xPx": 202,
+        "yPx": 433
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.57,
+        "boxPx": [
+          126.17,
+          345.05,
+          277.83,
+          417.0
+        ]
+      },
+      "propNote": "水流推动的木水车"
+    },
+    {
+      "wordId": "w72_greenhouse",
+      "word": "greenhouse",
+      "ipa": "ˈɡriːnhaʊs",
+      "zh": "温室；温室效应的",
+      "objectAnchor": {
+        "xPct": 16.0156,
+        "yPct": 19.4444,
+        "xPx": 410,
+        "yPx": 280,
+        "note": "玻璃温室"
+      },
+      "labelDot": {
+        "xPct": 16.0156,
+        "yPct": 19.4444,
+        "xPx": 410,
+        "yPx": 280
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          336.72,
+          186.09,
+          483.28,
+          264.0
+        ]
+      },
+      "propNote": "玻璃温室"
+    },
+    {
+      "wordId": "w72_endangered",
+      "word": "endangered",
+      "ipa": "ɪnˈdeɪndʒərd",
+      "zh": "濒危的",
+      "objectAnchor": {
+        "xPct": 5.2734,
+        "yPct": 14.0278,
+        "xPx": 135,
+        "yPx": 202,
+        "note": "竹林中的大熊猫"
+      },
+      "labelDot": {
+        "xPct": 5.2734,
+        "yPct": 14.0278,
+        "xPx": 135,
+        "yPx": 202
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          69.3,
+          116.43,
+          200.7,
+          186.0
+        ]
+      },
+      "propNote": "竹林中的大熊猫"
+    },
+    {
+      "wordId": "w72_fossil",
+      "word": "fossil",
+      "ipa": "ˈfɑsəl",
+      "zh": "化石；（化石）燃料",
+      "objectAnchor": {
+        "xPct": 24.6875,
+        "yPct": 11.875,
+        "xPx": 632,
+        "yPx": 171,
+        "note": "岩石里的菊石化石"
+      },
+      "labelDot": {
+        "xPct": 24.6875,
+        "yPct": 11.875,
+        "xPx": 632,
+        "yPx": 171
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          549.58,
+          69.94,
+          714.42,
+          155.0
+        ]
+      },
+      "propNote": "岩石里的菊石化石"
+    },
+    {
+      "wordId": "w72_landfill",
+      "word": "landfill",
+      "ipa": "ˈlændfɪl",
+      "zh": "垃圾填埋场",
+      "objectAnchor": {
+        "xPct": 38.1641,
+        "yPct": 11.8056,
+        "xPx": 977,
+        "yPx": 170,
+        "note": "推土机和垃圾填埋区"
+      },
+      "labelDot": {
+        "xPct": 38.1641,
+        "yPct": 11.8056,
+        "xPx": 977,
+        "yPx": 170
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          924.58,
+          68.94,
+          1029.42,
+          154.0
+        ]
+      },
+      "propNote": "推土机和垃圾填埋区"
+    },
+    {
+      "wordId": "w72_ozone",
+      "word": "ozone",
+      "ipa": "ˈoʊzoʊn",
+      "zh": "臭氧",
+      "objectAnchor": {
+        "xPct": 50.4297,
+        "yPct": 11.8056,
+        "xPx": 1291,
+        "yPx": 170,
+        "note": "蓝色保护层包围的地球模型"
+      },
+      "labelDot": {
+        "xPct": 50.4297,
+        "yPct": 11.8056,
+        "xPx": 1291,
+        "yPx": 170
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1239.32,
+          68.94,
+          1342.68,
+          154.0
+        ]
+      },
+      "propNote": "蓝色保护层包围的地球模型"
+    },
+    {
+      "wordId": "w72_extinction",
+      "word": "extinction",
+      "ipa": "ɪkˈstɪŋkʃən",
+      "zh": "灭绝",
+      "objectAnchor": {
+        "xPct": 62.3828,
+        "yPct": 12.4306,
+        "xPx": 1597,
+        "yPx": 179,
+        "note": "恐龙骨架"
+      },
+      "labelDot": {
+        "xPct": 62.3828,
+        "yPct": 12.4306,
+        "xPx": 1597,
+        "yPx": 179
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1527.58,
+          77.94,
+          1666.42,
+          163.0
+        ]
+      },
+      "propNote": "恐龙骨架"
+    },
+    {
+      "wordId": "w72_compost",
+      "word": "compost",
+      "ipa": "ˈkɑmpoʊst",
+      "zh": "堆肥",
+      "objectAnchor": {
+        "xPct": 75.4297,
+        "yPct": 15.8333,
+        "xPx": 1931,
+        "yPx": 228,
+        "note": "装满果蔬残余的堆肥箱"
+      },
+      "labelDot": {
+        "xPct": 75.4297,
+        "yPct": 15.8333,
+        "xPx": 1931,
+        "yPx": 228
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1868.08,
+          126.94,
+          1993.92,
+          212.0
+        ]
+      },
+      "propNote": "装满果蔬残余的堆肥箱"
+    },
+    {
+      "wordId": "w72_smog",
+      "word": "smog",
+      "ipa": "smɑɡ",
+      "zh": "雾霾",
+      "objectAnchor": {
+        "xPct": 94.1406,
+        "yPct": 12.0833,
+        "xPx": 2410,
+        "yPx": 174,
+        "note": "雾霾中的城市楼群"
+      },
+      "labelDot": {
+        "xPct": 94.1406,
+        "yPct": 12.0833,
+        "xPx": 2410,
+        "yPx": 174
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.63,
+        "boxPx": [
+          2362.12,
+          78.9,
+          2457.88,
+          158.0
+        ]
+      },
+      "propNote": "雾霾中的城市楼群"
+    },
+    {
+      "wordId": "w72_toxic",
+      "word": "toxic",
+      "ipa": "ˈtɑksɪk",
+      "zh": "有毒的",
+      "objectAnchor": {
+        "xPct": 88.1641,
+        "yPct": 27.6389,
+        "xPx": 2257,
+        "yPx": 398,
+        "note": "带骷髅警示的黄色桶"
+      },
+      "labelDot": {
+        "xPct": 88.1641,
+        "yPct": 27.6389,
+        "xPx": 2257,
+        "yPx": 398
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.59,
+        "boxPx": [
+          2212.16,
+          307.67,
+          2301.84,
+          382.0
+        ]
+      },
+      "propNote": "带骷髅警示的黄色桶"
+    },
+    {
+      "wordId": "w72_biodegradable",
+      "word": "biodegradable",
+      "ipa": "ˌbaɪoʊdɪˈɡreɪdəbəl",
+      "zh": "可生物降解的",
+      "objectAnchor": {
+        "xPct": 89.9609,
+        "yPct": 38.4722,
+        "xPx": 2303,
+        "yPx": 554,
+        "note": "正在分解的纸餐盒"
+      },
+      "labelDot": {
+        "xPct": 89.9609,
+        "yPct": 38.4722,
+        "xPx": 2303,
+        "yPx": 554
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2232.12,
+          472.01,
+          2373.88,
+          538.0
+        ]
+      },
+      "propNote": "正在分解的纸餐盒"
+    },
+    {
+      "wordId": "w72_footprint",
+      "word": "footprint",
+      "ipa": "ˈfʊtprɪnt",
+      "zh": "足迹；（碳）足迹",
+      "objectAnchor": {
+        "xPct": 94.0234,
+        "yPct": 51.1111,
+        "xPx": 2407,
+        "yPx": 736,
+        "note": "泥地上的鞋印"
+      },
+      "labelDot": {
+        "xPct": 94.0234,
+        "yPct": 51.1111,
+        "xPx": 2407,
+        "yPx": 736
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2341.98,
+          646.86,
+          2472.02,
+          720.0
+        ]
+      },
+      "propNote": "泥地上的鞋印"
+    },
+    {
+      "wordId": "w72_fertiliser",
+      "word": "fertiliser",
+      "ipa": "ˈfɝtəlaɪzər",
+      "zh": "肥料",
+      "objectAnchor": {
+        "xPct": 91.5625,
+        "yPct": 72.9167,
+        "xPx": 2344,
+        "yPx": 1050,
+        "note": "幼苗旁的颗粒肥料袋"
+      },
+      "labelDot": {
+        "xPct": 91.5625,
+        "yPct": 72.9167,
+        "xPx": 2344,
+        "yPx": 1050
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          2283.33,
+          948.94,
+          2404.67,
+          1034.0
+        ]
+      },
+      "propNote": "幼苗旁的颗粒肥料袋"
+    },
+    {
+      "wordId": "w72_pesticide",
+      "word": "pesticide",
+      "ipa": "ˈpɛstəsaɪd",
+      "zh": "农药",
+      "objectAnchor": {
+        "xPct": 71.7578,
+        "yPct": 69.1667,
+        "xPx": 1837,
+        "yPx": 996,
+        "note": "田边的背负式农用喷雾器"
+      },
+      "labelDot": {
+        "xPct": 71.7578,
+        "yPct": 69.1667,
+        "xPx": 1837,
+        "yPx": 996
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1771.83,
+          894.94,
+          1902.17,
+          980.0
+        ]
+      },
+      "propNote": "田边的背负式农用喷雾器"
+    },
+    {
+      "wordId": "w72_pollutant",
+      "word": "pollutant",
+      "ipa": "pəˈluːtənt",
+      "zh": "污染物",
+      "objectAnchor": {
+        "xPct": 47.9688,
+        "yPct": 76.3194,
+        "xPx": 1228,
+        "yPx": 1099,
+        "note": "漂浮的废塑料瓶"
+      },
+      "labelDot": {
+        "xPct": 47.9688,
+        "yPct": 76.3194,
+        "xPx": 1228,
+        "yPx": 1099
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1164.58,
+          997.94,
+          1291.42,
+          1083.0
+        ]
+      },
+      "propNote": "漂浮的废塑料瓶"
+    },
+    {
+      "wordId": "w72_contaminate",
+      "word": "contaminate",
+      "ipa": "kənˈtæməneɪt",
+      "zh": "污染；使受污染",
+      "objectAnchor": {
+        "xPct": 31.4062,
+        "yPct": 72.3611,
+        "xPx": 804,
+        "yPx": 1042,
+        "note": "污水流入河口"
+      },
+      "labelDot": {
+        "xPct": 31.4062,
+        "yPct": 72.3611,
+        "xPx": 804,
+        "yPx": 1042
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          721.08,
+          940.94,
+          886.92,
+          1026.0
+        ]
+      },
+      "propNote": "污水流入河口"
+    },
+    {
+      "wordId": "w72_marine",
+      "word": "marine",
+      "ipa": "məˈriːn",
+      "zh": "海洋的",
+      "objectAnchor": {
+        "xPct": 12.4219,
+        "yPct": 82.0139,
+        "xPx": 318,
+        "yPx": 1181,
+        "note": "浅海里的海龟"
+      },
+      "labelDot": {
+        "xPct": 12.4219,
+        "yPct": 82.0139,
+        "xPx": 318,
+        "yPx": 1181
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          265.08,
+          1079.94,
+          370.92,
+          1165.0
+        ]
+      },
+      "propNote": "浅海里的海龟"
+    }
+  ]
+}

@@ -167,7 +167,7 @@ def main():
         desktop.goto(url.rsplit("/", 1)[0] + "/", wait_until="domcontentloaded")
         desktop.locator("#tab-palace").click()
         directory = desktop.locator("#palace-directory-list button")
-        for number, count in ((58, 30), (59, 22), (62, 25), (69, 18), (70, 18)):
+        for number, count in [(58, 30), (59, 22), (62, 25)] + [(i, 18) for i in range(69, 73)]:
             topic = directory.filter(has_text=f"{number} - ")
             expect(topic.locator("small")).to_have_text(f"{count} 词 · 1 张")
             topic.click()
@@ -215,7 +215,7 @@ def main():
           if (!document.getElementById('palace-next').disabled) throw new Error('Unexpected final image');
           return {images: counts.length, buttons};
         }""")
-        assert coverage == {"images": 88, "buttons": 1603}, coverage
+        assert coverage == {"images": 90, "buttons": 1639}, coverage
         desktop.locator("#tab-words").click()
         assert desktop.evaluate("""() => {
           const ids = new Set();
@@ -258,7 +258,7 @@ def main():
         phone.locator("#pv-close").click()
         expect(inline.locator(".palace-dialogue:visible")).to_have_count(0)
     assert not errors, errors
-    print("PASS 88 scenes / 1603 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
+    print("PASS 90 scenes / 1639 hotspots, both entries, lazy frosted panels, batch/touch scroll, four recorded clips without navigation")
 
 
 if __name__ == "__main__":

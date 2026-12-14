@@ -166,14 +166,14 @@ def check_history_and_catalog(page, url):
     page.locator("#tab-palace").click()
     assert page.locator("#palace-directory-list button").evaluate_all("""buttons => {
       const topics = TOPIC_RECORDS.filter(topic => palaceDataFor(topic));
-      return buttons.length === 70 && buttons.length === topics.length &&
+      return buttons.length === 72 && buttons.length === topics.length &&
         buttons.every((button, index) => {
           const record = topics[index], entry = palaceDataFor(record);
           return button.firstElementChild.textContent ===
             String(entry.topicNo).padStart(2, '0') + ' - ' + record._shortTitle.replace(/^[0-9]+ +/, '') &&
             button.lastElementChild.textContent === record.group.words.length + ' 词 · ' + entry.scenes.length + ' 张';
         }) &&
-        TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 70)) &&
+        TOPIC_RECORDS.every((topic, index) => Boolean(palaceDataFor(topic)) === (index < 72)) &&
         [42, 43, 45, 46, 47, 54, 56, 57].every(no =>
           palaceDataFor(TOPIC_RECORDS[no - 1]).scenes.length === 2
         );

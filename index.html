@@ -1080,7 +1080,8 @@
       .pv-bar-toggle{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;border:0;border-radius:10px;
         font:inherit;font-size:18px;font-weight:700;line-height:1;color:#fff;background:rgba(255,255,255,.14);
         display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;}
-      .pv-bar-tools{display:flex;gap:6px;align-items:center;}
+      .pv-bar-tools{display:flex;flex-wrap:wrap;min-width:0;gap:6px;align-items:center;}
+      .pv-bar{max-width:calc(100% - max(8px,var(--pv-safe-left)) - max(8px,var(--pv-safe-right)) - 46px);}
       .pv-bar.collapsed{gap:0;}
       .pv-bar.collapsed .pv-bar-tools{display:none;}
       .pv-btn,.pv-hide,.pv-scenes button{min-height:34px;padding:0 11px;border:0;border-radius:10px;font:inherit;font-size:13px;
@@ -1203,6 +1204,11 @@
       .palace-top-titles span{display:block;font-size:11px;opacity:.75;font-variant-numeric:tabular-nums;}
       .palace-stage{position:absolute;inset:52px 0 48px;overflow:hidden;touch-action:none;
         cursor:zoom-in;display:flex;align-items:center;justify-content:center;}
+      .palace-inline-zoom{flex:none;}
+      .palace-zoom-tools{display:flex;gap:4px;}
+      .palace-zoom-tools button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;
+        border-radius:9px;background:#283c35;color:#fff;cursor:pointer;}
+      .palace-zoom-tools button:disabled{opacity:.5;cursor:default;}
       .palace-module .palace{min-width:0;flex:none;border-radius:0;box-shadow:none;}
       .palace-module .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
       #palace-directory .palace-top{position:relative;}
@@ -1283,6 +1289,21 @@
         font:inherit;font-weight:750;cursor:pointer;}
       .palace-dialogue-controls button:first-child{font-size:.84em;}
       .palace-dialogue-row{padding:2px 0;transition:background .15s;}
+      .palace-dialogue-row:focus-visible{outline:2px solid #285544;}
+      .palace-dialogue-row span{width:fit-content;max-width:100%;cursor:pointer;}
+      .palace-dialogue.is-resized{z-index:9;max-width:none;font-size:clamp(13px,calc(var(--dialogue-width) * .06),26px);}
+      .palace-dialogue.is-resized .palace-dialogue-body{height:100%;overflow:auto;}
+      .palace-dialogue.is-resizing{z-index:12;}
+      .palace-dialogue-resize{position:absolute;z-index:2;width:16px;height:16px;touch-action:none;}
+      .palace-dialogue-resize::after{content:"";position:absolute;inset:3px;border:solid #628174;border-width:0;border-radius:2px;}
+      .palace-dialogue-resize[data-corner="nw"]{top:0;left:0;cursor:nwse-resize;}
+      .palace-dialogue-resize[data-corner="nw"]::after{border-width:2px 0 0 2px;}
+      .palace-dialogue-resize[data-corner="ne"]{top:0;right:0;cursor:nesw-resize;}
+      .palace-dialogue-resize[data-corner="ne"]::after{border-width:2px 2px 0 0;}
+      .palace-dialogue-resize[data-corner="sw"]{bottom:0;left:0;cursor:nesw-resize;}
+      .palace-dialogue-resize[data-corner="sw"]::after{border-width:0 0 2px 2px;}
+      .palace-dialogue-resize[data-corner="se"]{bottom:0;right:0;cursor:nwse-resize;}
+      .palace-dialogue-resize[data-corner="se"]::after{border-width:0 2px 2px 0;}
       .palace-dialogue-row.section-start{border-top:1px solid rgba(21,36,30,.14);}
       .palace-dialogue-row.playing{background:rgba(37,144,93,.22);}
       .palace-dialogue-en{display:block;font-weight:750;}
@@ -1338,6 +1359,18 @@
           <div id="palace-images" hidden>
             <div class="palace-top">
               <button type="button" id="palace-back" class="palace-back">返回</button>
+              <div class="palace-zoom-tools palace-inline-zoom" role="group" aria-label="宫殿图片缩放">
+                <button type="button" id="palace-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="9" cy="9" r="6"/><path d="m14 14 6 6M6 9h6"/><path d="M9 6v6"/>
+                  </svg>
+                </button>
+                <button type="button" id="palace-zoom-out" aria-label="缩小图片" title="缩小图片" data-palace-zoom="-0.2">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="9" cy="9" r="6"/><path d="m14 14 6 6M6 9h6"/>
+                  </svg>
+                </button>
+              </div>
               <button type="button" id="palace-prev" aria-label="上一张">‹</button>
               <div class="palace-top-titles">
                 <strong id="palace-module-title">记忆宫殿</strong>
@@ -1495,6 +1528,18 @@
         <div class="pv-bar" id="pv-bar">
           <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="true" aria-controls="pv-bar-tools" aria-label="收起控件">«</button>
           <div class="pv-bar-tools" id="pv-bar-tools">
+            <div class="palace-zoom-tools" role="group" aria-label="宫殿图片缩放">
+              <button type="button" id="pv-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"/><path d="m14 14 6 6M6 9h6"/><path d="M9 6v6"/>
+                </svg>
+              </button>
+              <button type="button" id="pv-zoom-out" aria-label="缩小图片" title="缩小图片" data-palace-zoom="-0.2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="9" cy="9" r="6"/><path d="m14 14 6 6M6 9h6"/>
+                </svg>
+              </button>
+            </div>
             <button id="pv-once" class="pv-btn" type="button">▶ 顺序连读</button>
             <button id="pv-loop" class="pv-btn" type="button">↻ 循环</button>
             <label class="pv-hide"><input type="checkbox" id="pv-hide"> 隐藏词卡</label>
@@ -3361,13 +3406,18 @@
         var positions = palaceDialogueLayout.boards[palaceDialogueBoardKey(topic, scene)];
         var saved = positions && positions[spotId];
         if (!saved || !isFinite(Number(saved.x)) || !isFinite(Number(saved.y))) return null;
-        return {x:Math.max(0, Math.min(1, Number(saved.x))), y:Math.max(0, Math.min(1, Number(saved.y)))};
+        var pos = {x:Math.max(0, Math.min(1, Number(saved.x))), y:Math.max(0, Math.min(1, Number(saved.y)))};
+        if (saved.width > 0 && saved.width <= 1 && saved.height > 0 && saved.height <= 1) {
+          pos.width = Number(saved.width);
+          pos.height = Number(saved.height);
+        }
+        return pos;
       }
-      function savePalaceDialoguePosition(topic, scene, spotId, x, y) {
+      function savePalaceDialoguePosition(topic, scene, spotId, position) {
         var key = palaceDialogueBoardKey(topic, scene);
         if (!palaceDialogueLayout.boards[key] || typeof palaceDialogueLayout.boards[key] !== "object" || Array.isArray(palaceDialogueLayout.boards[key]))
           palaceDialogueLayout.boards[key] = {};
-        palaceDialogueLayout.boards[key][spotId] = {x:Math.max(0, Math.min(1, x)), y:Math.max(0, Math.min(1, y))};
+        palaceDialogueLayout.boards[key][spotId] = position;
         savePalaceDialogueLayout();
       }
       function syncPalaceDialogueLockUI() {
@@ -3789,6 +3839,12 @@
             return false;
           });
         }
+        function applyPanelSize(panel, width, height) {
+          panel.classList.toggle("is-resized", width > 0);
+          panel.style.setProperty("--dialogue-width", width ? width + "px" : "");
+          panel.style.width = width ? width + "px" : "";
+          panel.style.height = height ? height + "px" : "";
+        }
         function layout() {
           var visible = entries.filter(function (entry) { return !entry.panel.hidden; });
           openAll.disabled = visible.length === entries.length;
@@ -3810,6 +3866,9 @@
           manualVisible.forEach(function (entry) {
             if (entry.panel.parentNode !== board) board.appendChild(entry.panel);
             var saved = palaceDialoguePosition(topic, scene, entry.spot.id);
+            if (saved.width) applyPanelSize(entry.panel,
+              Math.min(w - 8, Math.max(136, saved.width * w)),
+              Math.min(h - 8, Math.max(65, saved.height * h)));
             var maxX = Math.max(0, w - entry.panel.offsetWidth - 8);
             var maxY = Math.max(0, h - entry.panel.offsetHeight - 8);
             entry.panel.style.left = (4 + saved.x * maxX) + "px";
@@ -3881,46 +3940,97 @@
           reopen.setAttribute("aria-label", "展开 " + spot.word + " 对话");
           reopen.hidden = true;
           var entry = {spot:spot, trigger:trigger, panel:panel, reopen:reopen, below:index % 2 === 1};
-          var dialogueDrag = null;
+          var dialogueDrag = null, suppressPanelClick = false;
           panel.addEventListener("pointerdown", function (e) {
-            if (palaceDialogueLayout.locked !== false || panel.parentNode !== board || e.isPrimary === false ||
-                (e.pointerType !== "touch" && e.button !== 0)) return;
-            if (e.target && e.target.closest && e.target.closest("button,a,input,select,textarea")) return;
-            dialogueDrag = {pointerId:e.pointerId, x:e.clientX, y:e.clientY, left:panel.offsetLeft, top:panel.offsetTop, moved:false};
-            panel.classList.add("is-dragging");
-            try { panel.setPointerCapture(e.pointerId); } catch (ignore) {}
-            if (e.cancelable) e.preventDefault();
+            if (e.isPrimary === false || (e.pointerType !== "touch" && e.button !== 0)) return;
+            suppressPanelClick = false;
+            var corner = e.target.dataset.corner || "";
+            var inTray = panel.parentNode === tray;
+            if (!corner && (palaceDialogueLayout.locked !== false || inTray ||
+                e.target.closest("button,a,input,select,textarea"))) return;
+            var width = panel.offsetWidth, height = panel.offsetHeight;
+            var left = panel.offsetLeft + (inTray ? tray.offsetLeft - tray.scrollLeft : 0);
+            var top = panel.offsetTop + (inTray ? tray.offsetTop - tray.scrollTop : 0);
+            dialogueDrag = {
+              pointerId:e.pointerId, x:e.clientX, y:e.clientY, moved:false, corner:corner,
+              width:width, height:height,
+              left:Math.max(4, Math.min(board.clientWidth - width - 4, left)),
+              top:Math.max(4, Math.min(board.clientHeight - height - 4, top))
+            };
+            if (!corner) return;
+            e.preventDefault();
+            e.stopPropagation();
+            // Keep the original hit target until a real movement. Promoting a
+            // tray panel to the picture before capture would lose the pointer.
+            panel.setPointerCapture(e.pointerId);
           });
           panel.addEventListener("pointermove", function (e) {
-            if (!dialogueDrag || e.pointerId !== dialogueDrag.pointerId || palaceDialogueLayout.locked !== false) return;
-            var delta = pvLocalDelta(e.clientX - dialogueDrag.x, e.clientY - dialogueDrag.y);
-            var dx = delta.x, dy = delta.y;
-            if (!dialogueDrag.moved && dx * dx + dy * dy < 16) return;
-            dialogueDrag.moved = true;
+            var drag = dialogueDrag;
+            if (!drag || e.pointerId !== drag.pointerId || (!drag.corner && palaceDialogueLayout.locked !== false)) return;
+            var delta = pvLocalDelta(e.clientX - drag.x, e.clientY - drag.y);
+            var scale = board.style.transform ? pvScale : 1;
+            var dx = delta.x / scale, dy = delta.y / scale;
+            if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+            if (!drag.moved) {
+              drag.moved = true;
+              suppressPanelClick = true;
+              if (panel.parentNode !== board) board.appendChild(panel);
+              panel.setPointerCapture(e.pointerId);
+              panel.classList.add(drag.corner ? "is-resizing" : "is-dragging");
+              panel.dataset.placement = "manual-draft";
+            }
             if (e.cancelable) e.preventDefault();
-            var maxLeft = Math.max(4, board.clientWidth - panel.offsetWidth - 4);
-            var maxTop = Math.max(4, board.clientHeight - panel.offsetHeight - 4);
-            panel.style.left = Math.max(4, Math.min(maxLeft, dialogueDrag.left + dx)) + "px";
-            panel.style.top = Math.max(4, Math.min(maxTop, dialogueDrag.top + dy)) + "px";
-            panel.dataset.placement = "manual-draft";
+            var left = drag.left, top = drag.top;
+            if (drag.corner) {
+              var right = left + drag.width, bottom = top + drag.height;
+              var minWidth = Math.min(136, drag.width), minHeight = Math.min(65, drag.height);
+              if (drag.corner[1] === "w") left = Math.max(4, Math.min(right - minWidth, left + dx));
+              else right = Math.min(board.clientWidth - 4, Math.max(left + minWidth, right + dx));
+              if (drag.corner[0] === "n") top = Math.max(4, Math.min(bottom - minHeight, top + dy));
+              else bottom = Math.min(board.clientHeight - 4, Math.max(top + minHeight, bottom + dy));
+              applyPanelSize(panel, right - left, bottom - top);
+            } else {
+              left = Math.max(4, Math.min(board.clientWidth - drag.width - 4, left + dx));
+              top = Math.max(4, Math.min(board.clientHeight - drag.height - 4, top + dy));
+            }
+            panel.style.left = left + "px";
+            panel.style.top = top + "px";
           });
           function finishDialogueDrag(e) {
             if (!dialogueDrag || e.pointerId !== dialogueDrag.pointerId) return;
             var finished = dialogueDrag;
             dialogueDrag = null;
-            panel.classList.remove("is-dragging");
+            panel.classList.remove("is-dragging", "is-resizing");
             if (!finished.moved) return;
+            var old = palaceDialoguePosition(topic, scene, spot.id);
+            if (e.type === "pointercancel") {
+              if (finished.corner && (!old || !old.width)) applyPanelSize(panel, 0, 0);
+              layout();
+              return;
+            }
             var maxX = Math.max(0, board.clientWidth - panel.offsetWidth - 8);
             var maxY = Math.max(0, board.clientHeight - panel.offsetHeight - 8);
-            var x = maxX ? (panel.offsetLeft - 4) / maxX : 0;
-            var y = maxY ? (panel.offsetTop - 4) / maxY : 0;
-            savePalaceDialoguePosition(topic, scene, entry.spot.id, x, y);
+            var position = {
+              x:maxX ? (panel.offsetLeft - 4) / maxX : 0,
+              y:maxY ? (panel.offsetTop - 4) / maxY : 0
+            };
+            if (finished.corner || (old && old.width)) {
+              position.width = panel.offsetWidth / board.clientWidth;
+              position.height = panel.offsetHeight / board.clientHeight;
+            }
+            savePalaceDialoguePosition(topic, scene, spot.id, position);
             panel.dataset.placement = "manual";
             entry.wasInTray = false;
             refreshPalaceDialogueBoards(dialogueLayoutKey, board);
           }
           panel.addEventListener("pointerup", finishDialogueDrag);
           panel.addEventListener("pointercancel", finishDialogueDrag);
+          panel.addEventListener("click", function (e) {
+            if (!suppressPanelClick || !e.detail) return;
+            suppressPanelClick = false;
+            e.preventDefault();
+            e.stopPropagation();
+          }, true);
           entries.push(entry);
           reopen.addEventListener("click", function () {
             setOpen(entry, true);
@@ -3966,6 +4076,21 @@
             var rows = lines.map(function (line, i) {
               var row = document.createElement("div");
               row.className = "palace-dialogue-row";
+              row.tabIndex = 0;
+              row.setAttribute("role", "button");
+              function readLine(e) {
+                e.stopPropagation();
+                notePalaceWord(topic, spot.id, sceneIndex);
+                playClip(line[2], row);
+              }
+              row.addEventListener("click", function (e) {
+                if (e.target !== row) readLine(e);
+              });
+              row.addEventListener("keydown", function (e) {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                e.preventDefault();
+                readLine(e);
+              });
               if (i === 2) row.classList.add("section-start");
               var en = document.createElement("span");
               en.className = "palace-dialogue-en";
@@ -3986,7 +4111,17 @@
               return row;
             });
             text.append.apply(text, rows);
-            panel.append(controls, title, text);
+            var body = document.createElement("div");
+            body.className = "palace-dialogue-body";
+            body.append(controls, title, text);
+            panel.appendChild(body);
+            ["nw", "ne", "sw", "se"].forEach(function (corner) {
+              var grip = document.createElement("span");
+              grip.className = "palace-dialogue-resize";
+              grip.dataset.corner = corner;
+              grip.setAttribute("aria-hidden", "true");
+              panel.appendChild(grip);
+            });
             close.addEventListener("click", collapse);
             panel.addEventListener("keydown", function (e) {
               if (e.key === "Escape") {
@@ -3994,7 +4129,7 @@
                 collapse();
               }
             });
-            play.addEventListener("click", function () {
+            function readDialogue() {
               if (playingEntry === entry && playbackToken === playToken) { stopPlayback(); return; }
               notePalaceWord(topic, spot.id, sceneIndex);
               playChain(lines.map(function (line) { return line[2]; }), rows, 650, {
@@ -4002,6 +4137,11 @@
               });
               playingEntry = entry;
               playbackToken = playToken;
+            }
+            play.addEventListener("click", readDialogue);
+            panel.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (!e.target.closest("button,.palace-dialogue-resize")) readDialogue();
             });
           };
           board.append(panel, trigger);
@@ -4022,6 +4162,7 @@
         img.alt = (scene.location || "记忆宫殿") + "，词卡绘在图上";
         img.width = 2560; img.height = 1440;
         img.decoding = "async";
+        img.draggable = false;
         var review = scene.reviewImage || scene.bgImage;
         var background = scene.bgImage;
         img.setAttribute("data-review", review);
@@ -4145,10 +4286,10 @@
       /* 连读 follows word-directory / flashcard order (sortPalaceRoute).
          Continues from the saved word when the last route was left unfinished,
          and saves progress at every step. */
-      function readPalaceRoute(route, loop, topic, fromGallery) {
+      function readPalaceRoute(route, loop, topic, fromGallery, fromStart) {
         if (!route.length || !topic) return;
         var st = fromGallery ? palaceGallery.progress(topic) : palaceState(topic), start = 0;
-        if (st.resume && st.last) {
+        if (!fromStart && st.resume && st.last) {
           for (var i = 0; i < route.length; i++) if (route[i].id === st.last) { start = i; break; }
           if (start >= route.length - 1) start = 0; // stopped on the final word: start a new round
         }
@@ -4181,7 +4322,7 @@
          WeChat mini program: pageOrientation auto + resizable (iPad) and a
          best-effort setPageOrientation lock. Fullscreen API is not used
          inside WeChat or the Android shell.
-         Only × closes. Pinch zooms from the fit size; scale cannot go below 1. */
+         Only × closes. Zoom stays between the fitted size and 140%. */
       var palaceViewer = document.getElementById("palace-viewer");
       var pvStage = document.getElementById("pv-stage");
       var pvWrap = document.getElementById("pv-board-wrap");
@@ -4197,6 +4338,13 @@
         var route = pvGallery ? pvRoute.filter(function (spot) { return spot.scene === pvSceneIndex; }) : pvRoute;
         readPalaceRoute(route, loop, pvTopic(), !!pvGallery);
       }
+      document.addEventListener("keydown", function (e) {
+        if (palaceViewer.hidden || (e.key !== " " && e.key !== "Spacebar" && e.code !== "Space") ||
+            e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) readPalaceRoute(pvRoute, false, pvTopic(), !!pvGallery, true);
+      }, true);
       function addPalaceSequenceHit(board, play) {
         var seqHit = document.createElement("button");
         seqHit.type = "button";
@@ -4214,7 +4362,7 @@
         sizePalaceBoard(board, bw);
         if (board._positionDialogue) board._positionDialogue();
       }
-      var PV_MAX_SCALE = 4;
+      var PV_MAX_SCALE = 1.4;
       var pvScale = 1, pvPanX = 0, pvPanY = 0, pvLayoutKey = "";
       var pvTouches = {}, pvGesture = null, pvSuppressClick = false;
       var pvTrapOn = false, pvSwallowPop = false;
@@ -4284,7 +4432,18 @@
         /* Any portrait frame, including iPad. Landscape stays upright. */
         return vh > vw * 1.05;
       }
+      var palaceZoomButtons = document.querySelectorAll("[data-palace-zoom]");
+      palaceZoomButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          pvScale = Math.round((pvScale + Number(button.dataset.palaceZoom)) * 100) / 100;
+          pvClampZoom();
+          pvApplyZoom();
+        });
+      });
       function pvApplyZoom() {
+        palaceZoomButtons.forEach(function (button) {
+          button.disabled = Number(button.dataset.palaceZoom) > 0 ? pvScale >= PV_MAX_SCALE : pvScale <= 1;
+        });
         var boards = pvImageHost().querySelectorAll(".palace");
         var on = pvScale > 1.001 || pvPanX || pvPanY;
         var transform = on ? "translate(" + pvPanX + "px," + pvPanY + "px) scale(" + pvScale + ")" : "";
@@ -4428,8 +4587,18 @@
         host.addEventListener("pointerdown", function (e) {
           if (!onImage(e) || e.pointerType !== "mouse" || e.button !== 0) return;
           pvSuppressClick = false;
-          mouseStart = {x: e.clientX, y: e.clientY};
+          mouseStart = {x: e.clientX, y: e.clientY, panX: pvPanX, panY: pvPanY};
           e.target.setPointerCapture(e.pointerId);
+        });
+        host.addEventListener("pointermove", function (e) {
+          if (!mouseStart || pvScale <= 1 || e.pointerType !== "mouse") return;
+          var d = pvLocalDelta(e.clientX - mouseStart.x, e.clientY - mouseStart.y);
+          if (!pvSuppressClick && Math.hypot(d.x, d.y) <= 6) return;
+          pvSuppressClick = true;
+          pvPanX = mouseStart.panX + d.x;
+          pvPanY = mouseStart.panY + d.y;
+          pvClampZoom();
+          pvApplyZoom();
         });
         host.addEventListener("pointercancel", function () { mouseStart = null; });
         host.addEventListener("pointerup", function (e) {
@@ -4512,6 +4681,11 @@
           var show = boards[i] === board;
           boards[i].hidden = !show;
           if (show) pvSceneIndex = i;
+        }
+        if (pvGallery) {
+          palaceGallery.syncViewerScene(pvSceneIndex);
+          pvPrev.disabled = !palaceGallery.canStep(-1);
+          pvNext.disabled = !palaceGallery.canStep(1);
         }
         var buttons = pvScenes.querySelectorAll("button");
         for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle("on", j === pvSceneIndex);
@@ -6279,7 +6453,7 @@
         });
         window.addEventListener("resize", layout);
         palaceGallery = {step: step, canStep: canStep, setSheet: setSheet, layout: layout,
-          noteWord: noteWord, progress: progress, finishRoute: finishRoute,
+          noteWord: noteWord, progress: progress, finishRoute: finishRoute, syncViewerScene: selectScene,
           openPreview: function () { openTopic(0, 0); }};
         setSheet(false);
       })();

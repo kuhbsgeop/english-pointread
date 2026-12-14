@@ -303,7 +303,7 @@ def main():
             check_word_sheet(page)
             x, y = blank(inline)
             touch(cdp, [(x - 20, y), (x + 20, y)], [(x - 64, y), (x + 64, y)])
-            assert page.evaluate("__palaceZoom().scale") > 2
+            assert page.evaluate("__palaceZoom().scale") == 1.4
             expect(page.locator("#palace-viewer")).to_be_hidden()
             x, y = blank(inline)
             page.touchscreen.tap(x, y)

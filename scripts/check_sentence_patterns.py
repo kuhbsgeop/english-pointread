@@ -66,9 +66,9 @@ def main():
             assert first.locator("#pager-topic-loop").is_visible()
             assert page.locator(".pattern-review").count() == 0
             assert page.locator("#pattern-progress").count() == 0
-            with page.expect_request(lambda request: request.url.endswith("/sp00_0.m4a"), timeout=10000):
+            with page.expect_request(lambda request: request.url.split("?", 1)[0].endswith("/sp00_0.m4a"), timeout=10000):
                 first.locator(".pattern-row").first.click()
-            assert page.evaluate("audioUrl('sp00_0')").endswith("/sentence_patterns_v2/sp00_0.m4a")
+            assert page.evaluate("audioUrl('sp00_0')").split("?", 1)[0].endswith("/sentence_patterns_v2/sp00_0.m4a")
             first.locator(".favorite-star").click()
             assert page.evaluate("JSON.parse(localStorage.getItem('english-pointread:favorites:v1'))['pattern:sp00']") is True
 

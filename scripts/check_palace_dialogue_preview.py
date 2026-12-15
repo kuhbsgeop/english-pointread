@@ -31,7 +31,8 @@ def check_frame(page, board, full=False, cdp=None):
     expect(triggers).to_have_count(14)
     expect(visible).to_have_count(0)
     bulk = board.locator(".palace-dialogue-bulk")
-    assert bulk.evaluate("""el => el.offsetLeft <= 12 && el.offsetTop <= 64 &&
+    assert bulk.evaluate("""el => el.offsetLeft >= 0 && el.offsetLeft + el.offsetWidth <= el.parentNode.clientWidth &&
+      el.offsetTop <= 64 &&
       el.querySelectorAll('button').length === 3""")
     expect(bulk.get_by_role("button", name="全部收起")).to_be_disabled()
     expect(bulk.locator(".palace-dialogue-lock")).to_have_attribute("aria-label", "解锁对话卡片位置")
@@ -50,12 +51,14 @@ def check_frame(page, board, full=False, cdp=None):
             expect(panel.locator(".palace-dialogue-en").first.locator(".palace-dialogue-focus")).to_have_text("we")
         assert panel.evaluate("""panel => {
           const board = panel.closest('.palace');
+          // Measure the gap to the enlarged word card, not to its far corner.
           const trigger = board.querySelector('[aria-controls="' + panel.id + '"]');
-          const dx = Math.max(0, panel.offsetLeft - trigger.offsetLeft,
-                              trigger.offsetLeft - panel.offsetLeft - panel.offsetWidth);
-          const dy = Math.max(0, panel.offsetTop - trigger.offsetTop,
-                              trigger.offsetTop - panel.offsetTop - panel.offsetHeight);
-          return Math.hypot(dx, dy) < 63 && panel.parentElement === board &&
+          const index = [...board.querySelectorAll('.palace-dialogue-trigger')].indexOf(trigger);
+          const card = board.querySelectorAll('.palace-card')[index].getBoundingClientRect();
+          const r = panel.getBoundingClientRect();
+          const dx = Math.max(0, r.left - card.right, card.left - r.right);
+          const dy = Math.max(0, r.top - card.bottom, card.top - r.bottom);
+          return Math.hypot(dx, dy) < 12 && panel.parentElement === board &&
             +getComputedStyle(panel.querySelector('.palace-dialogue-zh')).opacity < .7 &&
             getComputedStyle(panel).backdropFilter.includes('blur');
         }"""), word

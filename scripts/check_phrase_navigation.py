@@ -50,8 +50,13 @@ def main(url):
                     assert el.evaluate('''el => {
                         const style = getComputedStyle(el);
                         return parseFloat(style.wordSpacing) >= .13 * parseFloat(style.fontSize)
-                            && ['normal','0px'].includes(style.letterSpacing);
+                            && parseFloat(style.letterSpacing) >= .03 * parseFloat(style.fontSize);
                     }''')
+                assert page.locator(".pc-turn [lang=en]").first.evaluate("""el => {
+                    const style = getComputedStyle(el);
+                    return parseFloat(style.fontSize) === 26 &&
+                      parseFloat(style.letterSpacing) > 0 && parseFloat(style.wordSpacing) >= 3.8;
+                }""")
             for j in [0,1,2]:
                 page.locator('.pc-clip').nth(j).tap()
                 page.wait_for_function('name=>window.currentClip?.src.includes(name) && currentClip.currentTime>.08',

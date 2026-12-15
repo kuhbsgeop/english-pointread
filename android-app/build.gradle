@@ -14,7 +14,7 @@ tasks.register('syncDownloadedLearningAssets', Sync) {
     /* 1.0.34: memory-palace data + clean background photos ship inside the APK (offline). */
     from(rootProject.file('assets/palace_scenes.js')) { into 'assets' }
     from(rootProject.file('assets/palace_gallery.js')) { into 'assets' }
-    from(rootProject.file('assets/scenes')) { include '*.webp'; into 'assets/scenes' }
+    from(rootProject.file('assets/scenes')) { include '*_bg.webp'; into 'assets/scenes' }
     into downloadAssetDir
 }
 android.sourceSets.main.assets.setSrcDirs([downloadAssetDir.get().asFile])
@@ -32,8 +32,8 @@ android {
         applicationId 'com.liangziheikeji.englishpointread'
         minSdk 24
         targetSdk 34
-        versionCode 62
-        versionName '1.0.61'
+        versionCode 63
+        versionName '1.0.62'
     }
     signingConfigs {
         release {

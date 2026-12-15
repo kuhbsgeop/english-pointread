@@ -1013,15 +1013,14 @@
       .palace-spot{display:contents;}
       .palace-object{position:absolute;z-index:2;margin:0;padding:0;border:0;border-radius:50%;
         background:transparent;transform:translate(-50%,-50%);cursor:pointer;}
-      .palace-dot{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;
-        padding:0;border:0;background:transparent;cursor:pointer;}
-      .palace-dot::before{content:"";position:absolute;left:50%;top:50%;opacity:0;
-        width:max(10px,calc(var(--pw) * .00586));height:max(10px,calc(var(--pw) * .00586));
+      .palace-dot{position:absolute;width:min(36px,3.4%);height:min(36px,6.044%);
+        margin:0;padding:0;border:0;background:transparent;cursor:pointer;
+        margin-top:max(-18px,-1.7%);margin-left:max(-18px,-1.7%);}
+      .palace-dot::before{content:"";position:absolute;left:50%;top:50%;z-index:9;
+        box-sizing:border-box;width:clamp(5px,calc(var(--pw) * .008),20px);
+        height:clamp(5px,calc(var(--pw) * .008),20px);
         transform:translate(-50%,-50%);border-radius:50%;background:#E53935;
-        border:max(2px,calc(var(--pw) * .00098)) solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.36);}
-      .palace-module.hide-cards .palace[data-bg] .palace-dot::before,
-      .topic-palace.hide-cards .palace-dot::before,
-      .palace-viewer.hide-cards .palace-dot::before{opacity:1;}
+        border:clamp(1px,calc(var(--pw) * .001),3px) solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.32);}
       /* Playing: fixed-size red/green blink on the spot — no expanding rings. */
       .palace-spot.playing,.palace-spot.playing .palace-card,.palace-spot.playing .palace-dot{
         outline:none!important;box-shadow:none!important;}
@@ -1030,8 +1029,22 @@
         animation:palace-dot-blink .55s steps(1,end) infinite;}
       .palace-spot.playing .palace-dot::after{content:none;display:none;}
       @keyframes palace-dot-blink{0%,49%{background:#E53935;}50%,100%{background:#2E7D32;}}
-      .palace-card{position:absolute;z-index:4;margin:0;padding:0;border:0;border-radius:10px;
-        background:transparent;cursor:pointer;box-sizing:border-box;}
+      .palace-card{position:absolute;z-index:6;margin:0;padding:0;border:0;border-radius:13% / 16%;
+        background:rgba(255,255,251,.97);cursor:pointer;box-sizing:border-box;
+        box-shadow:0 1px 3px #1c281f55,inset 0 0 0 .5px #28403240;}
+      .palace-card svg{display:block;width:100%;height:100%;font-family:Arial,sans-serif;pointer-events:none;}
+      .palace-card-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#fff9ed;stroke-width:.19;}
+      .hide-cards .palace-card-links{display:none;}
+      .word-cards-free .palace-card{touch-action:none;cursor:grab;outline:1px solid #27a680;}
+      .word-cards-free .palace-card.moving{cursor:grabbing;z-index:14;outline:2px solid #12ac7a;}
+      .palace-card-lock,.palace-top .palace-card-lock{flex:none;border:0;background:#283c35;
+        color:#fff;font:600 13px/1 system-ui;white-space:nowrap;border-radius:9px;height:34px;width:auto;padding:0 8px;cursor:pointer;}
+      .word-cards-free .palace-card-lock{background:#087452;}
+      @media(max-width:440px){
+        #palace-images .palace-top{gap:3px;padding-inline:4px;}
+        #palace-images .palace-top button{width:29px;padding:0;}
+        #palace-images .palace-top .palace-card-lock,#palace-images .palace-top .palace-back{width:auto;padding:0 4px;font-size:12px;}
+      }
       .palace-module.hide-cards .palace[data-bg] .palace-card,
       .topic-palace.hide-cards .palace-card,.palace-viewer.hide-cards .palace-card{opacity:0;pointer-events:none;}
       .topic-palace-resume{margin:-4px 14px 10px;padding:7px 10px;border-radius:10px;font-size:12px;line-height:1.45;
@@ -1063,7 +1076,7 @@
       .palace-viewer .palace-bg{width:100%;height:100%;object-fit:contain;border-radius:0;}
       /* Fullscreen bottom-center hit area: large tap target for 顺序连读,
          visually transparent so it does not distract from the picture. */
-      .palace-seq-hit{position:absolute;left:30%;top:84%;width:34%;height:15%;z-index:5;
+      .palace-seq-hit{position:absolute;left:30%;top:84%;width:34%;height:15%;z-index:2;
         margin:0;padding:0;border:0;border-radius:50% / 42%;background:transparent;cursor:pointer;color:transparent;
         -webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;}
       .palace-seq-hit:focus-visible{outline:2px solid rgba(229,57,53,.45);outline-offset:2px;}
@@ -1244,11 +1257,9 @@
       .palace-dialogue-trigger span{display:grid;place-items:center;width:17px;height:15px;
         border:1px solid rgba(32,68,52,.3);border-radius:5px;background:rgba(250,252,248,.88);}
       /* Keep nearby cards and dots individually tappable when the picture is small. */
-      .palace.compact-hits .palace-dot{
-        width:min(44px,5%);height:min(44px,9%);margin:0;transform:translate(-50%,-50%);}
-      .palace.compact-hits .palace-dialogue-trigger{
-        width:min(26px,4%);height:min(26px,7%);font-size:min(12px,calc(var(--pw) * .025));}
-      .palace.compact-hits .palace-dialogue-trigger span{
+      .palace .palace-dialogue-trigger{
+        width:min(24px,var(--target-w));height:min(22px,var(--target-h));font-size:min(12px,calc(var(--pw) * .022));}
+      .palace .palace-dialogue-trigger span{
         width:min(17px,90%);height:min(15px,85%);box-sizing:border-box;line-height:1;}
       .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
       .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue,
@@ -1338,9 +1349,9 @@
       #phrase-cards[data-playback="paused"] .pc-clip.playing{box-shadow:none;outline:2px dashed var(--accent)!important}
       #phrase-cards .pc-clip{display:block;max-width:100%;line-height:1.35}
       #phrase-cards .pc-clip.playing{outline:none!important;background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
-      #pc-body [lang=en]{display:block;font-size:clamp(20px,3.6vw,29px);font-weight:400;letter-spacing:0;word-spacing:.04em}
+      #pc-body [lang=en]{display:block;font-size:clamp(26px,4.68vw,37.7px);font-weight:400;letter-spacing:.025em;word-spacing:.15em;overflow-wrap:anywhere}
       #pc-body .pc-head [lang=en]{font-size:clamp(30px,5.6vw,46px);font-weight:800;line-height:1.15}
-      #pc-body .pc-head [lang=en],#pc-body b{word-spacing:.14em}
+      #pc-body .pc-head [lang=en],#pc-body b{letter-spacing:.035em;word-spacing:.18em}
       #pc-body b{display:inline-block;max-width:100%;color:var(--accent);font-weight:800}
       #pc-body small{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.6;margin-top:5px}
       .pc-turn{display:flex;gap:10px;align-items:flex-start;margin-top:22px}
@@ -1406,6 +1417,7 @@
           <div id="palace-images" hidden>
             <div class="palace-top">
               <button type="button" id="palace-back" class="palace-back">返回</button>
+              <button type="button" class="palace-card-lock">卡片 🔒</button>
               <div class="palace-zoom-tools palace-inline-zoom" role="group" aria-label="宫殿图片缩放">
                 <button type="button" id="palace-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1548,6 +1560,7 @@
           <div id="topic-detail-words" class="topic-words-grid" aria-label="本主题全部单词"></div>
           <section id="topic-palace" class="topic-palace" hidden aria-label="记忆宫殿看图点读">
             <div class="topic-palace-head">
+              <button type="button" class="palace-card-lock">卡片 🔒</button>
               <h3>记忆宫殿 · 看图点读</h3>
               <div class="topic-detail-tools topic-palace-tools">
                 <div class="topic-detail-nav" role="group" aria-label="从记忆宫殿切换主题">
@@ -1592,7 +1605,8 @@
         <div class="pv-bar" id="pv-bar">
           <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="true" aria-controls="pv-bar-tools" aria-label="收起控件">«</button>
           <div class="pv-bar-tools" id="pv-bar-tools">
-            <div class="palace-zoom-tools" role="group" aria-label="宫殿图片缩放">
+            <button type="button" class="palace-card-lock">卡片 🔒</button>
+              <div class="palace-zoom-tools" role="group" aria-label="宫殿图片缩放">
               <button type="button" id="pv-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                   <circle cx="9" cy="9" r="6"/><path d="m14 14 6 6M6 9h6"/><path d="M9 6v6"/>
@@ -3421,7 +3435,7 @@
           (confirms.get(topicNo) || []).sort(function (a, b) { return a.part - b.part; }).forEach(function (item) {
             var scene = canonical.find(function (candidate) { return candidate.reviewImage === item.image; });
             if (!scene) {
-              scene = {id: item.id, reviewImage: item.image, hotspots: []};
+              scene = {id: item.id, reviewImage: item.image, bgImage: item.image.replace("_review.webp", "_bg.webp"), hotspots: []};
               (item.hits || []).forEach(function (hit) {
                 var word = words.get(hit.id);
                 if (!word) return;
@@ -3545,10 +3559,6 @@
         if (palaceGallery) palaceGallery.noteWord(topic, id);
         if (WORD_CARD_BY_ID[id]) markWordVisited(WORD_CARD_BY_ID[id]);
       }
-      function palaceShownSrc(review, background) {
-        var hide = topicPalace.classList.contains("hide-cards") || palaceViewer.classList.contains("hide-cards");
-        return ((hide && background) ? background : (review || background)) + "?v=" + PALACE_ASSET_REVISION;
-      }
       function applyPalaceHide(on) {
         topicPalace.classList.toggle("hide-cards", on);
         document.getElementById("palace-module").classList.toggle("hide-cards", on);
@@ -3559,13 +3569,6 @@
           document.querySelectorAll(".palace").forEach(function (board) {
             if (board._collapseDialogue) board._collapseDialogue();
           });
-        }
-        var imgs = document.querySelectorAll(".palace-bg");
-        for (var i = 0; i < imgs.length; i++) {
-          var review = imgs[i].getAttribute("data-review");
-          var background = imgs[i].getAttribute("data-bg");
-          if (!review || !background) continue;
-          imgs[i].src = palaceShownSrc(review, background);
         }
       }
       function sizePalaceBoard(board, w) {
@@ -3590,80 +3593,198 @@
         }
         return false;
       }
-      /* Card placement around its red dot, first free spot wins: above (default),
-         below ("flip"), right, left. Above/below may be nudged inward at the
-         picture's side edges; every card stays fully inside the picture. */
-      /* [class, horizontal offset as a fraction of half the card width]: centred
-         above/below first, then beside the dot, then shifted diagonally. */
-      var PALACE_SIDES = [["", 0], ["flip", 0], ["side-r", 0], ["side-l", 0],
-        ["", 1], ["", -1], ["flip", 1], ["flip", -1],
-        ["", .5], ["", -.5], ["flip", .5], ["flip", -.5]];
-      function layoutPalaceCards(board) {
-        var margin = 4;
-        var box = board.getBoundingClientRect();
-        if (!box.width || !box.height) return;
-        board.classList.add("measuring");
-        var placed = [];
-        var spots = board.querySelectorAll(".palace-spot");
-        function place(spot, card, side, lean) {
-          spot.classList.remove("flip", "side-r", "side-l");
-          if (side) spot.classList.add(side);
-          card.style.setProperty("--nx", "0px");
-          var r = card.getBoundingClientRect();
-          if (lean) {
-            card.style.setProperty("--nx", Math.round(lean * (r.width / 2 - 10)) + "px");
-            r = card.getBoundingClientRect();
+      // Word positions use the image's own coordinates, shared by inline and rotated views.
+      var WORD_LAYOUT_KEY = "english_palace_word_layout_v1";
+      var wordLayout = {locked:true, boards:{}};
+      try {
+        var savedWords = JSON.parse(localStorage.getItem(WORD_LAYOUT_KEY));
+        if (savedWords && savedWords.boards && typeof savedWords.boards === "object") {
+          wordLayout.boards = savedWords.boards;
+          wordLayout.locked = savedWords.locked !== false;
+        }
+      } catch (e) {}
+      function saveWordLayout() {
+        try { localStorage.setItem(WORD_LAYOUT_KEY, JSON.stringify(wordLayout)); } catch (e) {}
+      }
+      function updateWordLock() {
+        document.documentElement.classList.toggle("word-cards-free", !wordLayout.locked);
+        document.querySelectorAll(".palace-card-lock").forEach(function (button) {
+          button.textContent = wordLayout.locked ? "卡片 🔒" : "卡片 🔓";
+          button.title = wordLayout.locked ? "解锁后可拖动词卡" : "锁定词卡位置";
+          button.setAttribute("aria-label", wordLayout.locked ? "解锁词卡位置" : "锁定词卡位置");
+          button.setAttribute("aria-pressed", String(!wordLayout.locked));
+        });
+      }
+      document.querySelectorAll(".palace-card-lock").forEach(function (button) {
+        button.onclick = function () {
+          wordLayout.locked = !wordLayout.locked;
+          updateWordLock();
+          saveWordLayout();
+        };
+      });
+      updateWordLock();
+
+      // Preserve the original artwork's proportions at all viewport sizes, including
+      // WebViews with minimum text sizes. Fit each long line independently.
+      var cardMeasure = document.createElement("canvas").getContext("2d");
+      function renderWordLabel(button, spot) {
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        var width = spot.card.w * 1600 / (spot.card.h * 9);
+        svg.setAttribute("viewBox", "0 0 " + width + " 100");
+        svg.setAttribute("aria-hidden", "true");
+        function line(text, lang, baseline, size, weight, color, spacing) {
+          if (!text) return;
+          var el = document.createElementNS(svg.namespaceURI, "text");
+          var available = width * .84;
+          cardMeasure.font = weight + " 100px Arial, sans-serif";
+          var units = cardMeasure.measureText(text).width / 100 + text.length * spacing;
+          el.setAttribute("font-size", Math.min(size, available / units));
+          el.setAttribute("font-weight", weight);
+          el.setAttribute("letter-spacing", spacing + "em");
+          el.setAttribute("x", width * .08);
+          el.setAttribute("y", baseline);
+          el.setAttribute("fill", color);
+          el.setAttribute("lang", lang);
+          el.textContent = text;
+          svg.appendChild(el);
+        }
+        line(spot.word, "en", 36, 28, 700, "#16221e", .045);
+        line(spot.ipa && "/" + spot.ipa + "/", "en-fonipa", 61, 16, 600, "#10684f", .015);
+        line(spot.zh, "zh", 86, 17 * 1.1 / 1.3, 500, "#35443d", .015);
+        button.appendChild(svg);
+      }
+
+      function installWordCards(board, scene, topic) {
+        var key = palaceDialogueBoardKey(topic, scene);
+        var positions = wordLayout.boards[key] || {};
+        var cards = board.querySelectorAll(".palace-card");
+        var wordTriggers = board._wordTriggers;
+        var spots = scene.hotspots;
+        var taken = spots.map(function (spot) {
+          return {x:spot.x - .48, y:spot.y - .85, w:.96, h:1.7};
+        });
+        function clamp(n, limit) { return Math.max(.15, Math.min(n, limit - .15)); }
+        function move(i, x, y) {
+          var card = cards[i], rect = card._rect;
+          rect.x = clamp(x, 100 - rect.w);
+          rect.y = clamp(y, 100 - rect.h);
+          card.style.left = rect.x + "%";
+          card.style.top = rect.y + "%";
+          var trigger = wordTriggers[i];
+          if (trigger) {
+            trigger.style.left = (rect.x + rect.w - .2) + "%";
+            trigger.style.top = (rect.y + .38) + "%";
           }
-          if (side === "" || side === "flip") {
-            var shift = 0;
-            if (r.left - box.left < margin) shift = margin - (r.left - box.left);
-            else if (box.right - r.right < margin) shift = (box.right - r.right) - margin;
-            if (shift) {
-              var base = parseFloat(card.style.getPropertyValue("--nx")) || 0;
-              card.style.setProperty("--nx", Math.round(base + shift) + "px");
-              r = card.getBoundingClientRect();
+          var spot = spots[i], line = card._line;
+          line.setAttribute("x2", rect.x + rect.w / 2);
+          line.setAttribute("y2", rect.y + rect.h / 2);
+        }
+        // Try the original side first. A displaced card keeps a line to its fixed dot.
+        function place(i) {
+          var card = cards[i], spot = spots[i], r = card._rect;
+          var x = spot.x - r.w / 2, above = spot.y - 1.1 - r.h, below = spot.y + 1.1;
+          var preferred = spot.card.y > spot.y ? below : above;
+          var other = preferred === above ? below : above;
+          function free(left, top) {
+            if (top < 0 || top + r.h > 100) return false;
+            left = clamp(left, 100 - r.w);
+            top = clamp(top, 100 - r.h);
+            if (taken.some(function (o) {
+              return left < o.x + o.w + .17 && left + r.w + .17 > o.x &&
+                top < o.y + o.h + .2 && top + r.h + .2 > o.y;
+            })) return false;
+            move(i, left, top);
+            return true;
+          }
+          var placed = [preferred, other].some(function (top) {
+            return [0, .22, -.22, .45, -.45].some(function (lean) {
+              return free(x + lean * r.w, top);
+            });
+          });
+          for (var radius = 1; !placed && radius < 100; radius++) {
+            for (var k = 0; !placed && k < 24; k++) {
+              var angle = k * Math.PI / 12;
+              placed = free(x + radius * Math.cos(angle), spot.y - r.h / 2 + 1.78 * radius * Math.sin(angle));
             }
           }
-          var inside = r.left - box.left >= margin - 1 && box.right - r.right >= margin - 1 &&
-                       r.top - box.top >= margin - 1 && box.bottom - r.bottom >= margin - 1;
-          var cover = 0;
-          for (var q = 0; q < placed.length; q++) {
-            var o = placed[q];
-            var ox = Math.min(r.right, o.right) - Math.max(r.left, o.left);
-            var oy = Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top);
-            if (ox > 2 && oy > 2) cover += ox * oy;
-          }
-          return {side: side, lean: lean, rect: r, inside: inside, free: !palaceOverlaps(r, placed), cover: cover};
+          if (!placed) move(i, x, preferred);
+          taken.push(r);
         }
-        for (var i = 0; i < spots.length; i++) {
-          var spot = spots[i], card = spot.querySelector(".palace-card");
-          var best = null, fallback = null;
-          /* 1.0.35: a hotspot may pin its card (cardPos "above"/"below"): that side
-             is tried first with horizontal leans to dodge neighbours, and kept
-             (least covered) whenever it fits inside the picture; only a card that
-             cannot fit on its pinned side falls back to the other sides. */
-          var pin = spot.getAttribute("data-card-pos");
-          var want = pin === "above" ? "" : pin === "below" ? "flip" : null;
-          if (want !== null) {
-            for (var m = 0; m < PALACE_SIDES.length && !best; m++) {
-              if (PALACE_SIDES[m][0] !== want) continue;
-              var pr = place(spot, card, PALACE_SIDES[m][0], PALACE_SIDES[m][1]);
-              if (pr.inside && pr.free) best = pr;
-              else if (pr.inside && (!fallback || pr.cover < fallback.cover)) fallback = pr;
+        var links = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        links.setAttribute("viewBox", "0 0 100 100");
+        links.setAttribute("preserveAspectRatio", "none");
+        links.setAttribute("class", "palace-card-links");
+        links.setAttribute("aria-hidden", "true");
+        board.appendChild(links);
+        cards.forEach(function (card, i) {
+          var spot = spots[i], rect = card._rect = {w:spot.card.w * 1.3, h:spot.card.h * 1.3};
+          card.style.width = rect.w + "%";
+          card.style.height = rect.h + "%";
+          if (wordTriggers[i]) {
+            wordTriggers[i].style.setProperty("--target-w", rect.w * .55 + "%");
+            wordTriggers[i].style.setProperty("--target-h", rect.h * .48 + "%");
+          }
+          renderWordLabel(card, spot);
+          var line = card._line = document.createElementNS(links.namespaceURI, "line");
+          line.setAttribute("x1", spot.x);
+          line.setAttribute("y1", spot.y);
+          links.appendChild(line);
+          var start, suppress = false;
+          card.addEventListener("pointerdown", function (e) {
+            suppress = false;
+            if (wordLayout.locked || !e.isPrimary || e.button !== 0) return;
+            e.stopPropagation();
+            start = {id:e.pointerId, x:e.clientX, y:e.clientY, left:rect.x, top:rect.y};
+            card.setPointerCapture(e.pointerId);
+          });
+          card.addEventListener("pointermove", function (e) {
+            if (!start || start.id !== e.pointerId || wordLayout.locked) return;
+            var delta = pvLocalDelta(e.clientX - start.x, e.clientY - start.y);
+            if (!suppress && Math.hypot(delta.x, delta.y) < 4) return;
+            suppress = true;
+            card.classList.add("moving");
+            var scale = board.style.transform ? pvScale : 1;
+            move(i, start.left + delta.x * 100 / (board.clientWidth * scale),
+              start.top + delta.y * 100 / (board.clientHeight * scale));
+          });
+          function finish(e) {
+            if (!start || start.id !== e.pointerId) return;
+            var before = start;
+            start = null;
+            card.classList.remove("moving");
+            if (!suppress) return;
+            if (e.type !== "pointerup" || wordLayout.locked) {
+              move(i, before.left, before.top);
+              return;
             }
-            if (!best && fallback) best = fallback;
+            positions = wordLayout.boards[key] || {};
+            positions[spot.id] = {x:rect.x, y:rect.y};
+            wordLayout.boards[key] = positions;
+            saveWordLayout();
+            document.querySelectorAll(".palace").forEach(function (other) {
+              if (other.dataset.dialogueLayoutKey !== key || !other._moveWord) return;
+              other._moveWord(i, rect.x, rect.y);
+              if (other._positionDialogue) other._positionDialogue();
+            });
           }
-          for (var k = 0; k < PALACE_SIDES.length && !best; k++) {
-            var res = place(spot, card, PALACE_SIDES[k][0], PALACE_SIDES[k][1]);
-            if (res.inside && res.free) best = res;
-            else if (res.inside && (!fallback || res.cover < fallback.cover)) fallback = res; // least covered
+          ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (type) {
+            card.addEventListener(type, finish);
+          });
+          card.addEventListener("click", function (e) {
+            if (suppress && e.detail) { e.stopImmediatePropagation(); e.preventDefault(); }
+            suppress = false;
+          }, true);
+        });
+        board._moveWord = move;
+        cards.forEach(function (card, i) {
+          place(i);
+          var saved = positions[spots[i].id];
+          if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+            // Keep the other cards in their default positions after a reload.
+            taken[taken.length - 1] = Object.assign({}, card._rect);
+            move(i, saved.x, saved.y);
           }
-          best = best || fallback || {side: "", lean: 0};
-          var final = place(spot, card, best.side, best.lean);
-          placed.push(final.rect);
-        }
-        void board.offsetWidth;
-        board.classList.remove("measuring");
+        });
       }
       /* One picture with its red dots + cards; used inline and in the viewer.
          route collects {id, el, scene}. 连读 order is the topic word-directory
@@ -3754,7 +3875,7 @@
               occupied.push(elementBox(entry.panel));
           });
           var wordBoxes = entries.map(function (entry) {
-            var c = entry.spot.card;
+            var c = entry.wordButton._rect || entry.spot.card;
             return box(c.x * w / 100, c.y * h / 100, c.w * w / 100, c.h * h / 100);
           });
           var props = entries.filter(function (entry) { return entry.spot.object; }).map(function (entry) {
@@ -3921,13 +4042,30 @@
           if (!w || !h) return;
           var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
           var top = bar ? Math.max(0, bar.offsetTop + bar.offsetHeight - board.offsetTop) : 0;
-          // In these scenes the top left cards sit under the tools on narrow boards.
-          if (board.classList.contains("compact-hits")) {
-            var inset = w < 900 || (bar && w < 1350);
-            bulk.style.left = inset ? Math.round((w - bulk.offsetWidth) / 2) + "px" : "";
-            if (inset) top = Math.max(top, Math.round(h * .32));
+          // Keep the dialogue toolbar clear of word labels and their dots.
+          var bw = bulk.offsetWidth, bh = bulk.offsetHeight;
+          var tools = box(6, top + 6, bw, bh);
+          var bestArea = Infinity;
+          if (board.id === "palace-board" && board.offsetTop >= bh + 8 && pvScale <= 1) {
+            tools.top = -bh - 4;
+          } else {
+            var avoid = [];
+            entries.forEach(function (entry) {
+              var c = entry.wordButton._rect || entry.spot.card;
+              avoid.push(box(c.x*w/100-3, c.y*h/100-5, c.w*w/100+7, c.h*h/100+8));
+              avoid.push(box(entry.spot.x*w/100-4, entry.spot.y*h/100-4, 8, 8));
+            });
+            for (var ty = top + 6; ty + bh <= h && bestArea; ty += 8) {
+              for (var tx = 6; tx + bw <= w && bestArea; tx += 10) {
+                var candidate = box(tx, ty, bw, bh);
+                var area = avoid.reduce(function (sum, item) { return sum + overlapArea(item, candidate); }, 0);
+                if (area < bestArea) { tools = candidate; bestArea = area; }
+              }
+            }
           }
-          board.style.setProperty("--dialogue-tools-top", top + 6 + "px");
+          bulk.style.left = tools.left + "px";
+          bulk.style.top = tools.top + "px";
+          board.style.setProperty("--dialogue-tools-top", Math.max(-30, tools.top) + "px");
           var scrollTop = tray.scrollTop;
           var reopen = batch ? entries.filter(function (entry) {
             return entry.panel.hidden && entry.wasInTray;
@@ -3985,6 +4123,8 @@
         board._positionDialogue = layout;
         board._collapseDialogue = function () { setAll(false); };
 
+        var wordButtons = board.querySelectorAll(".palace-card");
+        board._wordTriggers = [];
         scene.hotspots.forEach(function (spot, index) {
           var card = WORD_CARD_BY_ID[spot.id];
           if (!spot.card || !card || !card._dialogLines || card._dialogLines.length < 2) return;
@@ -4003,15 +4143,14 @@
           trigger.setAttribute("aria-label", spot.word + " 的对话");
           trigger.setAttribute("aria-controls", panel.id);
           trigger.setAttribute("aria-expanded", "false");
-          trigger.style.left = (spot.card.x + spot.card.w) + "%";
-          trigger.style.top = spot.card.y + "%";
+          board._wordTriggers[index] = trigger;
           var reopen = document.createElement("button");
           reopen.type = "button";
           reopen.className = "palace-dialogue-reopen";
           reopen.textContent = spot.word + " ＋";
           reopen.setAttribute("aria-label", "展开 " + spot.word + " 对话");
           reopen.hidden = true;
-          var entry = {spot:spot, trigger:trigger, panel:panel, reopen:reopen, below:index % 2 === 1};
+          var entry = {spot:spot, wordButton:wordButtons[index], trigger:trigger, panel:panel, reopen:reopen, below:index % 2 === 1};
           var dialogueDrag = null, suppressPanelClick = false;
           panel.addEventListener("pointerdown", function (e) {
             if (e.isPrimary === false || (e.pointerType !== "touch" && e.button !== 0)) return;
@@ -4229,10 +4368,9 @@
         var board = document.createElement("div");
         board.className = "palace";
         board.setAttribute("data-scene", scene.id);
-        if (["58", "59", "62", "69", "70", "71", "72", "73", "74"].includes(scene.id)) board.classList.add("compact-hits");
         var img = document.createElement("img");
         img.className = "palace-bg";
-        img.alt = (scene.location || "记忆宫殿") + "，词卡绘在图上";
+        img.alt = (scene.location || "记忆宫殿") + "，可点读词卡";
         img.width = 2560; img.height = 1440;
         img.decoding = "async";
         img.draggable = false;
@@ -4243,7 +4381,7 @@
           board.setAttribute("data-bg", "");
           img.setAttribute("data-bg", background);
         }
-        img.src = palaceShownSrc(review, background);
+        img.src = background + "?v=" + PALACE_ASSET_REVISION;
         img.addEventListener("load", function () { sizePalaces(); pvLayout(); });
         board.appendChild(img);
         /* A still finger opens the viewer (or stops playback inside it).
@@ -4290,12 +4428,6 @@
           var card = document.createElement("button");
           card.type = "button";
           card.className = "palace-card";
-          if (h.card) {
-            card.style.left = h.card.x + "%";
-            card.style.top = h.card.y + "%";
-            card.style.width = h.card.w + "%";
-            card.style.height = h.card.h + "%";
-          }
           card.setAttribute("aria-label", "词卡 " + label);
           if (h.propNote) card.title = h.propNote;
           card.addEventListener("click", play);
@@ -4313,6 +4445,7 @@
           route.push({id: h.id, el: spot, scene: sceneIndex});
         });
         addPalaceDialogueControls(board, scene, sceneIndex, topic, "palace-dialogue-" + surface + "-" + sceneIndex);
+        installWordCards(board, scene, topic);
         return board;
       }
       function renderTopicPalace(topic) {
@@ -4630,7 +4763,7 @@
         var mouseStart = null, wheelTime = 0, wheelDistance = 0, wheelTurned = false;
         function onImage(e) {
           return (host !== palaceViewer || e.target === host || pvWrap.contains(e.target)) &&
-            !(e.target.closest && e.target.closest(".palace-dialogue,.palace-dialogue-tray,.palace-dialogue-bulk"));
+            !(e.target.closest && e.target.closest(".palace-dialogue,.palace-dialogue-tray,.palace-dialogue-bulk,.word-cards-free .palace-card"));
         }
         host.addEventListener("touchstart", function (e) {
           if (!onImage(e)) return;
@@ -6429,7 +6562,7 @@
             clip(turns,n+1,line[1],line[2]);
           });
         }
-        // A native media clock preserves pitch at 0.8x and keeps the exact
+        // The native media clock keeps the exact
         // position on pause. Delays have their own clock between utterances.
         var run = null;
         function cancel() {

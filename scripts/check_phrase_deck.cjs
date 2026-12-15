@@ -60,7 +60,7 @@ cards.forEach((card,i)=>{
   independentCounts.push([...extras].filter(w=>!partner.includes(w)).length);
   for (const w of extras) frequency[w]=(frequency[w]||0)+1;
   for(let j=0;j<=card.lines.length;j++){
-    const path=join(root,'assets/audio/phrase_cards',id+'_'+j+'.mp3');
+    const path=join(root,'assets/audio/phrase_cards/aria25',id+'_'+j+'.mp3');
     assert(statSync(path).size>1800,path);
     files++;
   }
@@ -73,7 +73,7 @@ cards.forEach((card,i)=>{
 const topics=groups.filter(g=>g.words.some(w=>found.has(w[0].toLowerCase()))).length;
 assert.equal(topics,74);
 assert.equal(Object.keys(counts).length,10);
-assert.equal(files,15+readdirSync(join(root,'assets/audio/phrase_cards/extended')).length);
+assert.equal(files,15+readdirSync(join(root,'assets/audio/phrase_cards/aria25/extended')).length);
 function distribution(ns){
   return {mean:+(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(2),
     median:ns.slice().sort((a,b)=>a-b)[Math.floor(ns.length/2)],

@@ -1338,8 +1338,9 @@
       #phrase-cards[data-playback="paused"] .pc-clip.playing{box-shadow:none;outline:2px dashed var(--accent)!important}
       #phrase-cards .pc-clip{display:block;max-width:100%;line-height:1.35}
       #phrase-cards .pc-clip.playing{outline:none!important;background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft)}
-      #pc-body [lang=en]{display:block;font-size:clamp(20px,3.6vw,29px);font-weight:400;letter-spacing:-.018em}
-      #pc-body .pc-head [lang=en]{font-size:clamp(30px,5.6vw,46px);font-weight:800;line-height:1.15;letter-spacing:-.035em}
+      #pc-body [lang=en]{display:block;font-size:clamp(20px,3.6vw,29px);font-weight:400;letter-spacing:0;word-spacing:.04em}
+      #pc-body .pc-head [lang=en]{font-size:clamp(30px,5.6vw,46px);font-weight:800;line-height:1.15}
+      #pc-body .pc-head [lang=en],#pc-body b{word-spacing:.14em}
       #pc-body b{display:inline-block;max-width:100%;color:var(--accent);font-weight:800}
       #pc-body small{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.6;margin-top:5px}
       .pc-turn{display:flex;gap:10px;align-items:flex-start;margin-top:22px}
@@ -6386,7 +6387,7 @@
           var b = document.createElement("button");
           b.className = n ? "pc-clip" : "pc-clip pc-head";
           b.type = "button";
-          b.dataset.audio = "phrase_cards/" + cards[index].id + "_" + n;
+          b.dataset.audio = "phrase_cards/aria25/" + cards[index].id + "_" + n;
           var en = document.createElement("span");
           en.lang = "en";
           var phrase = cards[index].phrase;
@@ -6470,7 +6471,8 @@
             var b = order[state.pos];
             b.classList.add("playing");
             root.dataset.playback = "playing";
-            audio.defaultPlaybackRate = b === head ? 1 : 0.8;
+            // Aria is already synthesized at -25% for every phrase and turn.
+            audio.defaultPlaybackRate = 1;
             audio.src = audioUrl(b.dataset.audio);
             audio.playbackRate = audio.defaultPlaybackRate;
             audio.preservesPitch = true;

@@ -12,7 +12,7 @@ def main(url):
         page.on('pageerror',lambda exc: errors.append(str(exc)))
         page.add_init_script("""const playMedia=HTMLMediaElement.prototype.play;
             HTMLMediaElement.prototype.play=function(...args) {
-              if(this.src.includes('/phrase_cards/'))window.currentClip=this;
+              if(this.src.includes('/phrase_cards/aria25/'))window.currentClip=this;
               return playMedia.apply(this,args);
             };""")
         page.goto(url+'#phrases/5',wait_until='domcontentloaded',timeout=60000)
@@ -37,20 +37,30 @@ def main(url):
         page.goto(url+'#phrases',wait_until='domcontentloaded')
         page.reload(wait_until='domcontentloaded',timeout=60000)
         assert page.inner_text('#pc-count')=='360 / 360'
-        for i in [360,5,90,173,240,319,357]:
+        for i in [360,5,6,7,90,173,240,319,357]:
             page.tap('#pc-count')
             page.fill('#pc-number',str(i))
             page.click('#pc-jump button[type=submit]')
             assert page.inner_text('#pc-count')==f'{i} / 360'
+            if i in (6,7):
+                expected = 'after lunch' if i==6 else 'take a break'
+                for selector in ['.pc-head [lang=en]', '#pc-body b']:
+                    el = page.locator(selector)
+                    assert el.text_content().lower()==expected
+                    assert el.evaluate('''el => {
+                        const style = getComputedStyle(el);
+                        return parseFloat(style.wordSpacing) >= .13 * parseFloat(style.fontSize)
+                            && ['normal','0px'].includes(style.letterSpacing);
+                    }''')
             for j in [0,1,2]:
                 page.locator('.pc-clip').nth(j).tap()
                 page.wait_for_function('name=>window.currentClip?.src.includes(name) && currentClip.currentTime>.08',
                                        arg=f'/extended/pc{i}_{j}.mp3',timeout=16000)
-                assert page.evaluate('currentClip.playbackRate')==(1 if j==0 else .8)
+                assert page.evaluate('currentClip.playbackRate')==1
         page.tap('#tab-flashcards')
         assert page.evaluate('currentClip.paused')
         assert not errors, errors
-        print('PASS 360 renders at 320px, jump limits, restore, and 21 clips across seven new cards')
+        print('PASS 360 renders at 320px, jump limits, restore, and 27 clips across nine cards')
         browser.close()
 
 if __name__=='__main__':

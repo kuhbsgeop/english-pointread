@@ -7,7 +7,7 @@ TRACE = """
 window.spoken = [];
 const mediaPlay = HTMLMediaElement.prototype.play;
 HTMLMediaElement.prototype.play = function(...args) {
-  if (this.src.includes('/phrase_cards/')) {
+  if (this.src.includes('/phrase_cards/aria25/')) {
     window.clip = this;
     const row = {file:this.src.split('/').pop().split('?')[0], start:performance.now(),
                  rate:this.playbackRate, position:this.currentTime};
@@ -47,7 +47,7 @@ def main(url):
                 root.locator('.pc-clip').nth(j).locator('[lang=en]').tap()
                 page.wait_for_function('spoken.length===1 && spoken[0].activeRate',timeout=12000)
                 row=page.evaluate('spoken[0]')
-                assert row['file']==f'pc{i}_{j}.mp3' and row['activeRate']==(0.8 if j else 1),row
+                assert row['file']==f'pc{i}_{j}.mp3' and row['activeRate']==1,row
             if i!=4:
                 page.tap('#pc-next')
                 assert not page.is_visible('#pc-body .playing')
@@ -91,7 +91,7 @@ def main(url):
         trace=page.evaluate('spoken.slice(1)')
         order=[0,0,1,2,3,1,2,3,0]
         assert [r['file'] for r in trace]==[f'pc3_{n}.mp3' for n in order]
-        assert [r['activeRate'] for r in trace]==[0.8 if n else 1 for n in order]
+        assert [r['activeRate'] for r in trace]==[1]*len(order)
         gaps=[round(b['start']-a['end']) for a,b in zip(trace,trace[1:])]
         for actual,target in zip(gaps[1:],[1500,380,260,1500,380,260,1500]):
             assert target-55<=actual<=target+300,gaps

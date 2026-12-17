@@ -989,6 +989,7 @@
       .topic-palace[hidden]{display:none!important;}
       .topic-palace-head{display:flex;align-items:center;justify-content:space-between;
         gap:8px;flex-wrap:wrap;padding:0 14px;}
+      .topic-palace-head{flex-wrap:wrap;}
       .topic-palace-head h3{margin:0;font-size:16px;letter-spacing:-.02em;}
       .topic-palace-tools{column-gap:10px;flex-wrap:wrap;max-width:100%;justify-content:flex-end;}
       .topic-palace-hide{display:inline-flex;align-items:center;gap:6px;font-size:13px;
@@ -1037,13 +1038,14 @@
       .hide-cards .palace-card-links{display:none;}
       .word-cards-free .palace-card{touch-action:none;cursor:grab;outline:1px solid #27a680;}
       .word-cards-free .palace-card.moving{cursor:grabbing;z-index:14;outline:2px solid #12ac7a;}
-      .palace-card-lock,.palace-top .palace-card-lock{flex:none;border:0;background:#283c35;
+      .palace-card-lock,.palace-dialogue-lock,.palace-top .palace-card-lock,.palace-top .palace-dialogue-lock{flex:none;border:0;background:#283c35;
         color:#fff;font:600 13px/1 system-ui;white-space:nowrap;border-radius:9px;height:34px;width:auto;padding:0 8px;cursor:pointer;}
       .word-cards-free .palace-card-lock{background:#087452;}
+      .palace-dialogue-lock[aria-pressed="true"]{background:#087452;}
       @media(max-width:440px){
         #palace-images .palace-top{gap:3px;padding-inline:4px;}
         #palace-images .palace-top button{width:29px;padding:0;}
-        #palace-images .palace-top .palace-card-lock,#palace-images .palace-top .palace-back{width:auto;padding:0 4px;font-size:12px;}
+        #palace-images .palace-top .palace-card-lock,#palace-images .palace-top .palace-dialogue-lock,#palace-images .palace-top .palace-back{width:auto;padding:0 4px;font-size:12px;}
       }
       .palace-module.hide-cards .palace[data-bg] .palace-card,
       .topic-palace.hide-cards .palace-card,.palace-viewer.hide-cards .palace-card{opacity:0;pointer-events:none;}
@@ -1094,7 +1096,7 @@
         font-weight:700;color:#fff;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
       .pv-btn.on,.pv-scenes button.on{background:#E53935;}
       .pv-hide input{width:16px;height:16px;margin:0;accent-color:#E53935;}
-      .pv-scenes{display:inline-flex;gap:4px;}
+      .pv-scenes{display:none;}
       .pv-scenes:empty{display:none;}
       .pv-close{position:absolute;right:max(8px,var(--pv-safe-right));top:max(8px,var(--pv-safe-top));z-index:21;width:38px;height:38px;border-radius:50%;border:0;padding:0;
         font-size:26px;line-height:38px;color:#fff;background:rgba(20,22,21,.62);cursor:pointer;}
@@ -1263,14 +1265,18 @@
         width:min(17px,90%);height:min(15px,85%);box-sizing:border-box;line-height:1;}
       .palace-dialogue-trigger[aria-expanded="true"] span{background:#285544;color:#fff;}
       .hide-cards .palace-dialogue-trigger,.hide-cards .palace-dialogue,
-      .hide-cards .palace-dialogue-tray,.hide-cards .palace-dialogue-bulk{display:none;}
-      .palace-dialogue-bulk{position:absolute;z-index:11;top:var(--dialogue-tools-top,6px);left:6px;display:flex;gap:4px;}
-      .palace-dialogue-bulk button{border:0;border-radius:7px;min-height:30px;padding:4px 8px;
-        background:rgba(26,42,34,.86);color:#fff;font:inherit;font-size:11px;cursor:pointer;}
-      .palace-dialogue-bulk button:disabled{opacity:.6;cursor:default;}
-      .palace-dialogue-bulk .palace-dialogue-lock{display:grid;place-items:center;box-sizing:border-box;min-width:30px;width:30px;padding:4px 6px;font-size:14px;line-height:1;}
-      .palace-dialogue-bulk .palace-dialogue-lock[aria-pressed="true"]{background:rgba(64,111,81,.96);}
-      .palace-dialogues-unlocked .palace-dialogue:not([hidden]):not([data-placement="tray"]){cursor:grab;touch-action:none;}
+      .hide-cards .palace-dialogue-tray{display:none;}
+      .palace-dialogues-unlocked .palace-dialogue:not([hidden]){cursor:grab;touch-action:none;}
+      .palace:not(.palace-dialogues-unlocked) .palace-dialogue-resize{display:none;}
+      .topic-palace .palace{min-width:0!important;}
+      .topic-palace .palace-scroll{overflow:hidden;touch-action:pan-y;}
+      .topic-palace .palace-figure[hidden],.topic-palace .palace[hidden]{display:none;}
+      @media(max-width:600px){
+        #palace-images .palace-top{flex-wrap:wrap;justify-content:center;}
+        #palace-images .palace-top-titles{order:-1;flex:0 0 100%;}
+        #palace-images .palace-stage{top:78px;}
+        #palace-images .palace-top-titles strong{white-space:normal;line-height:1.15;}
+      }
       .palace-dialogues-unlocked .palace-dialogue.is-dragging{cursor:grabbing;z-index:12;transition:none;}
       .palace-dialogues-unlocked .palace-dialogue button{cursor:pointer;}
       .palace-dialogue-tray{position:absolute;z-index:10;top:calc(var(--dialogue-tools-top,6px) + 34px);left:6px;
@@ -1418,6 +1424,7 @@
             <div class="palace-top">
               <button type="button" id="palace-back" class="palace-back">返回</button>
               <button type="button" class="palace-card-lock">卡片 🔒</button>
+              <button type="button" class="palace-dialogue-lock">对话 🔒</button>
               <div class="palace-zoom-tools palace-inline-zoom" role="group" aria-label="宫殿图片缩放">
                 <button type="button" id="palace-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1433,7 +1440,7 @@
               <button type="button" id="palace-prev" aria-label="上一张">‹</button>
               <div class="palace-top-titles">
                 <strong id="palace-module-title">记忆宫殿</strong>
-                <span id="palace-module-count"></span>
+
               </div>
               <button type="button" id="palace-next" aria-label="下一张">›</button>
             </div>
@@ -1561,13 +1568,18 @@
           <section id="topic-palace" class="topic-palace" hidden aria-label="记忆宫殿看图点读">
             <div class="topic-palace-head">
               <button type="button" class="palace-card-lock">卡片 🔒</button>
+              <button type="button" class="palace-dialogue-lock">对话 🔒</button>
+              <div class="palace-zoom-tools" role="group" aria-label="宫殿图片缩放">
+                <button type="button" data-palace-zoom="0.2" aria-label="放大图片">＋</button>
+                <button type="button" data-palace-zoom="-0.2" aria-label="缩小图片">－</button>
+              </div>
               <h3>记忆宫殿 · 看图点读</h3>
               <div class="topic-detail-tools topic-palace-tools">
                 <div class="topic-detail-nav" role="group" aria-label="从记忆宫殿切换主题">
-                  <button id="topic-palace-prev" data-topic-step="-1" class="topic-step" type="button" aria-label="上一主题" title="上一主题" disabled>
+                  <button id="topic-palace-prev" class="topic-step" type="button" aria-label="上一张" title="上一张" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg>
                   </button>
-                  <button id="topic-palace-next" data-topic-step="1" class="topic-step" type="button" aria-label="下一主题" title="下一主题" disabled>
+                  <button id="topic-palace-next" class="topic-step" type="button" aria-label="下一张" title="下一张" disabled>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 5.5 6-5.5 6"/></svg>
                   </button>
                 </div>
@@ -1600,12 +1612,12 @@
     <div class="palace-viewer" id="palace-viewer" hidden role="dialog" aria-modal="true" aria-label="记忆宫殿全屏横屏">
       <div class="pv-stage" id="pv-stage">
         <div class="pv-board-wrap" id="pv-board-wrap"></div>
-        <button id="pv-gallery-prev" class="pv-gallery-nav prev" type="button" aria-label="上一张" hidden>‹</button>
-        <button id="pv-gallery-next" class="pv-gallery-nav next" type="button" aria-label="下一张" hidden>›</button>
-        <div class="pv-bar" id="pv-bar">
-          <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="true" aria-controls="pv-bar-tools" aria-label="收起控件">«</button>
+
+        <div class="pv-bar collapsed" id="pv-bar">
+          <button id="pv-bar-toggle" class="pv-bar-toggle" type="button" aria-expanded="false" aria-controls="pv-bar-tools" aria-label="展开控件">☰</button>
           <div class="pv-bar-tools" id="pv-bar-tools">
             <button type="button" class="palace-card-lock">卡片 🔒</button>
+            <button type="button" class="palace-dialogue-lock">对话 🔒</button>
               <div class="palace-zoom-tools" role="group" aria-label="宫殿图片缩放">
               <button type="button" id="pv-zoom-in" aria-label="放大图片" title="放大图片" data-palace-zoom="0.2">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -3407,6 +3419,7 @@
       var topicPalaceResume = document.getElementById("topic-palace-resume");
       var palaceSpots = [];   // clockwise route across all scenes of the topic
       var palaceTopic = null; // topic whose palace is on screen
+      var topicPalaceScene = 0;
       var palaceCatalog = new Map();
       function palaceDataFor(topic) {
         return topic ? palaceCatalog.get(topic.key) || null : null;
@@ -3503,14 +3516,23 @@
       function syncPalaceDialogueLockUI() {
         var locked = palaceDialogueLayout.locked !== false;
         document.querySelectorAll(".palace-dialogue-lock").forEach(function (button) {
-          button.textContent = locked ? "🔒" : "🔓";
+          button.textContent = locked ? "对话 🔒" : "对话 🔓";
           button.setAttribute("aria-label", locked ? "解锁对话卡片位置" : "锁定对话卡片位置");
           button.setAttribute("aria-pressed", String(!locked));
-          button.title = locked ? "解锁后可拖动小对话卡片" : "锁定后固定小对话卡片位置";
-          var board = button.closest(".palace");
-          if (board) board.classList.toggle("palace-dialogues-unlocked", !locked);
+          button.title = locked ? "展开全部对话并解锁位置" : "收起全部对话并锁定位置";
         });
       }
+      document.querySelectorAll(".palace-dialogue-lock").forEach(function (button) {
+        button.onclick = function () {
+          palaceDialogueLayout.locked = palaceDialogueLayout.locked === false;
+          savePalaceDialogueLayout();
+          syncPalaceDialogueLockUI();
+          document.querySelectorAll(".palace[data-dialogue-layout-key]").forEach(function (board) {
+            if (board._setDialogueLock) board._setDialogueLock();
+          });
+        };
+      });
+      syncPalaceDialogueLockUI();
       function refreshPalaceDialogueBoards(key, except) {
         document.querySelectorAll(".palace[data-dialogue-layout-key]").forEach(function (board) {
           if (board !== except && board.getAttribute("data-dialogue-layout-key") === key && board._positionDialogue)
@@ -3665,9 +3687,21 @@
         });
         function clamp(n, limit) { return Math.max(.15, Math.min(n, limit - .15)); }
         function move(i, x, y) {
-          var card = cards[i], rect = card._rect;
+          var card = cards[i], rect = card._rect, spot = spots[i], line = card._line;
+          var origin = card._origin;
+          var dx = origin ? spot.x - origin.x : 0, dy = origin ? spot.y - origin.y : 0;
           rect.x = clamp(x, 100 - rect.w);
           rect.y = clamp(y, 100 - rect.h);
+          if (origin) {
+            rect.x = Math.max(.15 - dx, Math.min(rect.x, 99.85 - dx));
+            rect.y = Math.max(.15 - dy, Math.min(rect.y, 99.85 - dy));
+            var dot = card.parentNode.querySelector(".palace-dot");
+            card._dotPosition = {x:rect.x + dx, y:rect.y + dy};
+            dot.style.left = card._dotPosition.x + "%";
+            dot.style.top = card._dotPosition.y + "%";
+            line.setAttribute("x1", card._dotPosition.x);
+            line.setAttribute("y1", card._dotPosition.y);
+          }
           card.style.left = rect.x + "%";
           card.style.top = rect.y + "%";
           var trigger = wordTriggers[i];
@@ -3675,11 +3709,10 @@
             trigger.style.left = (rect.x + rect.w - .2) + "%";
             trigger.style.top = (rect.y + .38) + "%";
           }
-          var spot = spots[i], line = card._line;
           line.setAttribute("x2", rect.x + rect.w / 2);
           line.setAttribute("y2", rect.y + rect.h / 2);
         }
-        // Try the original side first. A displaced card keeps a line to its fixed dot.
+        // Place defaults next to their dots; manual moves translate both together.
         function place(i) {
           var card = cards[i], spot = spots[i], r = card._rect;
           var x = spot.x - r.w / 2, above = spot.y - 1.1 - r.h, below = spot.y + 1.1;
@@ -3778,6 +3811,7 @@
         board._moveWord = move;
         cards.forEach(function (card, i) {
           place(i);
+          card._origin = {x:card._rect.x, y:card._rect.y};
           var saved = positions[spots[i].id];
           if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
             // Keep the other cards in their default positions after a reload.
@@ -3831,31 +3865,11 @@
           if (e.cancelable) e.preventDefault();
           tray.scrollTop = rotatedScroll.top + e.touches[0].clientX - rotatedScroll.x;
         }, {passive:false});
-        var bulk = document.createElement("div");
-        bulk.className = "palace-dialogue-bulk";
-        var openAll = document.createElement("button");
-        var closeAll = document.createElement("button");
-        var lockToggle = document.createElement("button");
-        openAll.type = closeAll.type = lockToggle.type = "button";
-        openAll.textContent = "全部展开";
-        closeAll.textContent = "全部收起";
-        lockToggle.className = "palace-dialogue-lock";
-        bulk.append(openAll, closeAll, lockToggle);
         function syncBoardLock() {
-          var locked = palaceDialogueLayout.locked !== false;
-          board.classList.toggle("palace-dialogues-unlocked", !locked);
-          lockToggle.textContent = locked ? "🔒" : "🔓";
-          lockToggle.setAttribute("aria-label", locked ? "解锁对话卡片位置" : "锁定对话卡片位置");
-          lockToggle.setAttribute("aria-pressed", String(!locked));
-          lockToggle.title = locked ? "解锁后可拖动小对话卡片" : "锁定后固定小对话卡片位置";
+          board.classList.toggle("palace-dialogues-unlocked", palaceDialogueLayout.locked === false);
         }
         syncBoardLock();
-        lockToggle.addEventListener("click", function () {
-          palaceDialogueLayout.locked = palaceDialogueLayout.locked === false;
-          savePalaceDialogueLayout();
-          syncPalaceDialogueLockUI();
-        });
-        board.append(tray, bulk);
+        board.appendChild(tray);
 
         function box(left, top, width, height) {
           return {left:left, top:top, right:left + width, bottom:top + height};
@@ -3868,7 +3882,10 @@
             Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
         }
         function place(visible, w, h, reserveTray) {
-          var occupied = [elementBox(bulk)];
+          var occupied = [];
+          var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
+          if (bar && bar.offsetTop + bar.offsetHeight > board.offsetTop)
+            occupied.push(box(Math.max(0, bar.offsetLeft - board.offsetLeft), 0, bar.offsetWidth, bar.offsetTop + bar.offsetHeight - board.offsetTop));
           if (reserveTray) occupied.push(elementBox(tray));
           entries.forEach(function (entry) {
             if (!entry.panel.hidden && entry.panel.parentNode === board && palaceDialoguePosition(topic, scene, entry.spot.id))
@@ -4034,38 +4051,14 @@
         }
         function layout() {
           var visible = entries.filter(function (entry) { return !entry.panel.hidden; });
-          openAll.disabled = visible.length === entries.length;
-          closeAll.disabled = !visible.length;
+
           board.classList.toggle("palace-dialogues-batch", batch);
           syncBoardLock();
           var w = board.clientWidth, h = board.clientHeight;
           if (!w || !h) return;
           var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
           var top = bar ? Math.max(0, bar.offsetTop + bar.offsetHeight - board.offsetTop) : 0;
-          // Keep the dialogue toolbar clear of word labels and their dots.
-          var bw = bulk.offsetWidth, bh = bulk.offsetHeight;
-          var tools = box(6, top + 6, bw, bh);
-          var bestArea = Infinity;
-          if (board.id === "palace-board" && board.offsetTop >= bh + 8 && pvScale <= 1) {
-            tools.top = -bh - 4;
-          } else {
-            var avoid = [];
-            entries.forEach(function (entry) {
-              var c = entry.wordButton._rect || entry.spot.card;
-              avoid.push(box(c.x*w/100-3, c.y*h/100-5, c.w*w/100+7, c.h*h/100+8));
-              avoid.push(box(entry.spot.x*w/100-4, entry.spot.y*h/100-4, 8, 8));
-            });
-            for (var ty = top + 6; ty + bh <= h && bestArea; ty += 8) {
-              for (var tx = 6; tx + bw <= w && bestArea; tx += 10) {
-                var candidate = box(tx, ty, bw, bh);
-                var area = avoid.reduce(function (sum, item) { return sum + overlapArea(item, candidate); }, 0);
-                if (area < bestArea) { tools = candidate; bestArea = area; }
-              }
-            }
-          }
-          bulk.style.left = tools.left + "px";
-          bulk.style.top = tools.top + "px";
-          board.style.setProperty("--dialogue-tools-top", Math.max(-30, tools.top) + "px");
+          board.style.setProperty("--dialogue-tools-top", Math.max(-28, top - 28) + "px");
           var scrollTop = tray.scrollTop;
           var reopen = batch ? entries.filter(function (entry) {
             return entry.panel.hidden && entry.wasInTray;
@@ -4118,10 +4111,12 @@
           layout();
           if (open) tray.scrollTop = 0;
         }
-        openAll.addEventListener("click", function () { setAll(true); });
-        closeAll.addEventListener("click", function () { setAll(false); });
         board._positionDialogue = layout;
         board._collapseDialogue = function () { setAll(false); };
+        board._setDialogueLock = function () {
+          syncBoardLock();
+          setAll(palaceDialogueLayout.locked === false);
+        };
 
         var wordButtons = board.querySelectorAll(".palace-card");
         board._wordTriggers = [];
@@ -4157,8 +4152,8 @@
             suppressPanelClick = false;
             var corner = e.target.dataset.corner || "";
             var inTray = panel.parentNode === tray;
-            if (!corner && (palaceDialogueLayout.locked !== false || inTray ||
-                e.target.closest("button,a,input,select,textarea"))) return;
+            if (palaceDialogueLayout.locked !== false ||
+                (!corner && e.target.closest("button,a,input,select,textarea"))) return;
             var width = panel.offsetWidth, height = panel.offsetHeight;
             var left = panel.offsetLeft + (inTray ? tray.offsetLeft - tray.scrollLeft : 0);
             var top = panel.offsetTop + (inTray ? tray.offsetTop - tray.scrollTop : 0);
@@ -4177,7 +4172,7 @@
           });
           panel.addEventListener("pointermove", function (e) {
             var drag = dialogueDrag;
-            if (!drag || e.pointerId !== drag.pointerId || (!drag.corner && palaceDialogueLayout.locked !== false)) return;
+            if (!drag || e.pointerId !== drag.pointerId || palaceDialogueLayout.locked !== false) return;
             var delta = pvLocalDelta(e.clientX - drag.x, e.clientY - drag.y);
             var scale = board.style.transform ? pvScale : 1;
             var dx = delta.x / scale, dy = delta.y / scale;
@@ -4214,7 +4209,7 @@
             panel.classList.remove("is-dragging", "is-resizing");
             if (!finished.moved) return;
             var old = palaceDialoguePosition(topic, scene, spot.id);
-            if (e.type === "pointercancel") {
+            if (e.type === "pointercancel" || palaceDialogueLayout.locked !== false) {
               if (finished.corner && (!old || !old.width)) applyPanelSize(panel, 0, 0);
               layout();
               return;
@@ -4359,10 +4354,9 @@
         });
         if (!entries.length) {
           tray.remove();
-          bulk.remove();
           return;
         }
-        layout();
+        syncBoardLock();
       }
       function buildPalaceBoard(scene, sceneIndex, onBlank, route, topic, surface) {
         var board = document.createElement("div");
@@ -4446,7 +4440,45 @@
         });
         addPalaceDialogueControls(board, scene, sceneIndex, topic, "palace-dialogue-" + surface + "-" + sceneIndex);
         installWordCards(board, scene, topic);
+        if (board._setDialogueLock) board._setDialogueLock();
         return board;
+      }
+      // Both entry points turn the same catalog pages in the same order.
+      function showTopicPalaceScene(index) {
+        var figures = topicPalaceScenes.querySelectorAll(".palace-figure");
+        if (!figures[index]) return;
+        topicPalaceScene = index;
+        figures.forEach(function (figure, i) {
+          figure.hidden = i !== index;
+          figure.querySelector(".palace").hidden = i !== index;
+        });
+        sizePalaces();
+        var topics = Array.from(palaceCatalog.values()), data = palaceDataFor(palaceTopic);
+        var pos = topics.indexOf(data);
+        document.getElementById("topic-palace-prev").disabled = index === 0 && pos === 0;
+        document.getElementById("topic-palace-next").disabled = index === data.scenes.length - 1 && pos === topics.length - 1;
+      }
+      function stepTopicPalace(delta) {
+        var data = palaceDataFor(palaceTopic);
+        if (!data) return false;
+        var full = !palaceViewer.hidden;
+        var index = (full ? pvSceneIndex : topicPalaceScene) + delta;
+        if (index < 0 || index >= data.scenes.length) {
+          var topics = Array.from(palaceCatalog.values());
+          var target = topics[topics.indexOf(data) + delta];
+          if (!target) return false;
+          openTopicCollection(target.topic);
+          index = delta < 0 ? target.scenes.length - 1 : 0;
+          if (!full) topicPalace.scrollIntoView({block:"start"});
+        }
+        stopPlayback();
+        pvResetZoom();
+        showTopicPalaceScene(index);
+        if (full) {
+          pvSceneIndex = index;
+          pvRender();
+        }
+        return true;
       }
       function renderTopicPalace(topic) {
         topicPalaceScenes.textContent = "";
@@ -4456,39 +4488,28 @@
         topicPalace.hidden = !data;
         topicPalaceResume.hidden = true;
         if (!data) { updateKeepAwake(); return; }
-        var scenes = data.scenes;
-        scenes.forEach(function (scene, sceneIndex) {
+        data.scenes.forEach(function (scene, sceneIndex) {
           var figure = document.createElement("figure");
           figure.className = "palace-figure";
-          var caption = document.createElement("figcaption");
-          caption.className = "palace-caption";
-          var no = document.createElement("b");
-          no.textContent = scenes.length > 1 ? "图 " + (sceneIndex + 1) + "/" + scenes.length : "场景";
-          var where = document.createElement("span");
-          where.textContent = scene.location || "";
-          caption.appendChild(no); caption.appendChild(where);
           var scroller = document.createElement("div");
           scroller.className = "palace-scroll";
           var board = buildPalaceBoard(scene, sceneIndex, function () {
-            if (board._collapseDialogue) board._collapseDialogue();
             openPalaceViewer(sceneIndex);
           }, palaceSpots, topic, "topic");
           scroller.appendChild(board);
-          figure.appendChild(caption);
           figure.appendChild(scroller);
-          var hint = document.createElement("div");
-          hint.className = "palace-swipe-hint";
-          hint.textContent = "← 左右滑动查看整张图 · 点空白处全屏横屏 →";
-          figure.appendChild(hint);
           topicPalaceScenes.appendChild(figure);
         });
         sortPalaceRoute(palaceSpots, topic);
         topicPalaceHide.disabled = !data.hasBackgrounds;
         applyPalaceHide(data.hasBackgrounds && !!palaceState(topic).hide);
-        sizePalaces();
+        pvResetZoom();
+        showTopicPalaceScene(0);
         showPalaceResume(topic);
         updateKeepAwake();
       }
+      document.getElementById("topic-palace-prev").onclick = function () { stepTopicPalace(-1); };
+      document.getElementById("topic-palace-next").onclick = function () { stepTopicPalace(1); };
       /* 连读 follows word-directory / flashcard order (sortPalaceRoute).
          Continues from the saved word when the last route was left unfinished,
          and saves progress at every step. */
@@ -4507,6 +4528,7 @@
           var el = els[i];
           if (palaceViewer.contains(el)) { revealPalaceScene(el); return; }
           if (fromGallery) return;
+          if (topicPalaceScenes.contains(el) && topicPalaceScene !== route[i].scene) showTopicPalaceScene(route[i].scene);
           var card = el.querySelector && el.querySelector(".palace-card");
           try { (card || el).scrollIntoView({block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth"}); } catch (e) {}
         }, onDone: function () {
@@ -4536,10 +4558,13 @@
       var pvScenes = document.getElementById("pv-scenes");
       var pvRoute = [], pvSceneIndex = 0, pvGallery = null;
       var inlinePalace = document.getElementById("palace-stage");
-      var pvPrev = document.getElementById("pv-gallery-prev");
-      var pvNext = document.getElementById("pv-gallery-next");
+
       function pvTopic() { return pvGallery ? pvGallery.topic : palaceTopic; }
-      function pvImageHost() { return palaceViewer.hidden ? inlinePalace : pvWrap; }
+      function pvImageHost() {
+        if (!palaceViewer.hidden) return pvWrap;
+        if (!topicPalace.hidden && topicPalace.offsetParent !== null) return topicPalaceScenes;
+        return inlinePalace;
+      }
       function pvPlayRoute(loop) {
         var route = pvGallery ? pvRoute.filter(function (spot) { return spot.scene === pvSceneIndex; }) : pvRoute;
         readPalaceRoute(route, loop, pvTopic(), !!pvGallery);
@@ -4595,10 +4620,6 @@
           board.hidden = i !== pvSceneIndex;
           pvWrap.appendChild(board);
         });
-        if (pvGallery) {
-          pvPrev.disabled = !palaceGallery.canStep(-1);
-          pvNext.disabled = !palaceGallery.canStep(1);
-        }
         sortPalaceRoute(pvRoute, pvTopic());
         if (!pvGallery && scenes.length > 1) {
           scenes.forEach(function (scene, i) {
@@ -4626,8 +4647,9 @@
         // briefly reports the previous orientation during rotation.
         var x = vv ? Math.max(0, vv.offsetLeft) : 0;
         var y = vv ? Math.max(0, vv.offsetTop) : 0;
-        var width = Math.min(window.innerWidth, root.clientWidth || window.innerWidth);
-        var height = Math.min(window.innerHeight, root.clientHeight || window.innerHeight);
+        // Use the live WebView/visual viewport rather than a potentially stale root layout after rotation.
+        var width = window.innerWidth || root.clientWidth;
+        var height = window.innerHeight || root.clientHeight;
         return {
           w: Math.floor(Math.min(width - x, vv && vv.width ? vv.width : width)),
           h: Math.floor(Math.min(height - y, vv && vv.height ? vv.height : height)),
@@ -4744,13 +4766,10 @@
         for (var i = 0; i < list.length; i++) delete pvTouches[list[i].identifier];
       }
       function handlePalaceSwipe(dx, dy) {
-        var gallery = palaceViewer.hidden ? palaceGallery : pvGallery;
+        var gallery = !palaceViewer.hidden ? pvGallery : pvImageHost() === inlinePalace ? palaceGallery : null;
         if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           if (gallery) gallery.step(dx < 0 ? 1 : -1);
-          else {
-            var button = pvScenes.children[pvSceneIndex + (dx < 0 ? 1 : -1)];
-            if (button) button.click();
-          }
+          else stepTopicPalace(dx < 0 ? 1 : -1);
           return true;
         }
         if (gallery && dy < -36 && -dy > Math.abs(dx) * 1.2) {
@@ -4763,7 +4782,7 @@
         var mouseStart = null, wheelTime = 0, wheelDistance = 0, wheelTurned = false;
         function onImage(e) {
           return (host !== palaceViewer || e.target === host || pvWrap.contains(e.target)) &&
-            !(e.target.closest && e.target.closest(".palace-dialogue,.palace-dialogue-tray,.palace-dialogue-bulk,.word-cards-free .palace-card"));
+            !(e.target.closest && e.target.closest(".palace-dialogue,.palace-dialogue-tray,.word-cards-free .palace-card"));
         }
         host.addEventListener("touchstart", function (e) {
           if (!onImage(e)) return;
@@ -4774,8 +4793,13 @@
         }, {passive: true});
         host.addEventListener("touchmove", function (e) {
           if (!onImage(e)) return;
-          if (e.cancelable) e.preventDefault();
           pvNoteTouches(e.changedTouches);
+          // On the word page vertical scrolling remains native at fitted size.
+          if (host === topicPalaceScenes && pvScale === 1 && pvGesture && pvGesture.type === "swipe" && e.touches.length === 1) {
+            var p = pvTouchPos(e.touches[0].identifier);
+            if (p && Math.abs(p.y - pvGesture.y) > Math.abs(p.x - pvGesture.x)) return;
+          }
+          if (e.cancelable) e.preventDefault();
           pvMoveGesture(e.touches);
         }, {passive: false});
         function endTouches(e) {
@@ -4828,8 +4852,7 @@
             pvApplyZoom();
             return;
           }
-          var gallery = palaceViewer.hidden ? palaceGallery : pvGallery;
-          if (!gallery || pvScale > 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
+          if (pvScale > 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.2) return;
           e.preventDefault();
           if (e.timeStamp - wheelTime > 180) {
             wheelDistance = 0;
@@ -4840,7 +4863,7 @@
           wheelDistance += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientWidth : 1);
           if (!wheelTurned && Math.abs(wheelDistance) > 36) {
             wheelTurned = true;
-            gallery.step(wheelDistance > 0 ? 1 : -1);
+            handlePalaceSwipe(-wheelDistance, 0);
           }
         }, {passive: false});
         ["gesturestart", "gesturechange", "contextmenu"].forEach(function (name) {
@@ -4850,6 +4873,7 @@
       var palaceGallery = null;
       bindPalaceGestures(palaceViewer);
       bindPalaceGestures(inlinePalace);
+      bindPalaceGestures(topicPalaceScenes);
       function pvLayout() {
         if (palaceViewer.hidden) return;
         var box = pvViewportBox();
@@ -4890,8 +4914,8 @@
         }
         if (pvGallery) {
           palaceGallery.syncViewerScene(pvSceneIndex);
-          pvPrev.disabled = !palaceGallery.canStep(-1);
-          pvNext.disabled = !palaceGallery.canStep(1);
+        } else {
+          showTopicPalaceScene(pvSceneIndex);
         }
         var buttons = pvScenes.querySelectorAll("button");
         for (var j = 0; j < buttons.length; j++) buttons[j].classList.toggle("on", j === pvSceneIndex);
@@ -4926,11 +4950,12 @@
         setTimeout(pvLayout, 80);
         setTimeout(pvLayout, 280);
         setTimeout(pvLayout, 700);
+        setTimeout(pvLayout, 1200);
       }
       function enterLandscape() {
         var native = androidBridge("setPalaceViewer", true);
         if (!native) wechatSetOrientation("landscape");
-        if (!native && !inWeChat) {
+        if (!native) {
           var el = palaceViewer;
           var req = el.requestFullscreen || el.webkitRequestFullscreen;
           if (req) {
@@ -4991,10 +5016,10 @@
         stopPlayback();
         pvSceneIndex = sceneIndex || 0;
         pvLayoutKey = "";
-        setPvBarCollapsed(false);
+        setPvBarCollapsed(true);
         palaceViewer.hidden = false;
         palaceViewer.classList.toggle("pv-gallery", !!gallery);
-        pvPrev.hidden = pvNext.hidden = !gallery;
+
         pvHide.disabled = !(gallery || palaceDataFor(palaceTopic)).hasBackgrounds;
         if (gallery) gallery.moveSheet(pvStage);
         document.documentElement.classList.add("pv-open");
@@ -5028,8 +5053,7 @@
         return true;
       }
       window.closePalaceViewer = closePalaceViewer;
-      pvPrev.addEventListener("click", function () { if (pvGallery) pvGallery.step(-1); });
-      pvNext.addEventListener("click", function () { if (pvGallery) pvGallery.step(1); });
+
       window.__palaceZoom = function () { return { scale: pvScale, panX: pvPanX, panY: pvPanY }; };
       document.getElementById("pv-close").addEventListener("click", function (e) {
         e.stopPropagation();
@@ -6940,7 +6964,7 @@
         var directoryList = document.getElementById("palace-directory-list");
         var images = document.getElementById("palace-images");
         var title = document.getElementById("palace-module-title");
-        var count = document.getElementById("palace-module-count");
+
         var prev = document.getElementById("palace-prev");
         var next = document.getElementById("palace-next");
         var sheet = document.getElementById("palace-sheet");
@@ -7074,12 +7098,11 @@
           imageIndex = index;
           rememberScene();
           if (palaceViewer.hidden) pvResetZoom();
-          count.textContent = active.numbers[index] + " · " + (index + 1) + " / " + active.scenes.length;
+
           prev.disabled = !canStep(-1);
           next.disabled = !canStep(1);
           inlineRoute = [];
           var board = buildPalaceBoard(active.scenes[index], index, function () {
-            if (board._collapseDialogue) board._collapseDialogue();
             openPalaceViewer(imageIndex, active);
           }, inlineRoute, active.topic, "gallery");
           board.id = "palace-board";
@@ -7095,7 +7118,7 @@
         function selectTopic(index) {
           topicIndex = index;
           active = topics[index];
-          title.textContent = active.topic._shortTitle || active.topic.group.name;
+          title.textContent = active.topic._directoryTitle;
           setSheet(false);
           sheetBody.scrollTop = 0;
           if (pvGallery) {

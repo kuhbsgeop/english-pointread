@@ -1007,7 +1007,7 @@
         padding:0 14px 4px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;}
       /* Hits sit on the picture itself. The spot wrapper does not make a box,
          so each hit's percentages resolve against .palace (the image frame). */
-      .palace{position:relative;width:100%;min-width:0;border-radius:14px;
+      .palace{position:relative;isolation:isolate;width:100%;min-width:0;border-radius:14px;
         background:#ece6d6;box-shadow:0 6px 18px rgba(29,36,33,.14);user-select:none;
         -webkit-user-select:none;-webkit-tap-highlight-color:transparent;--pw:1000px;--ph:562px;}
       .palace-bg{display:block;width:100%;height:auto;pointer-events:none;border-radius:14px;}
@@ -1277,9 +1277,9 @@
         #palace-images .palace-stage{top:78px;}
         #palace-images .palace-top-titles strong{white-space:normal;line-height:1.15;}
       }
-      .palace-dialogues-unlocked .palace-dialogue.is-dragging{cursor:grabbing;z-index:12;transition:none;}
+      .palace-dialogues-unlocked .palace-dialogue.is-dragging{cursor:grabbing;z-index:24;transition:none;}
       .palace-dialogues-unlocked .palace-dialogue button{cursor:pointer;}
-      .palace-dialogue-tray{position:absolute;z-index:10;top:calc(var(--dialogue-tools-top,6px) + 34px);left:6px;
+      .palace-dialogue-tray{position:absolute;z-index:20;top:calc(var(--dialogue-tools-top,6px) + 34px);left:6px;
         width:min(340px,68%);height:min(46%,260px,max(0px,calc(100% - var(--dialogue-tools-top,6px) - 38px)));
         display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,153px),1fr));
         align-items:start;gap:6px;padding:5px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
@@ -1291,15 +1291,12 @@
       .palace-dialogue-tray .palace-dialogue-word{display:block;color:#245c43;margin-bottom:2px;}
       .palace-dialogue-reopen{min-height:34px;padding:3px 7px;text-align:left;border:0;border-radius:8px;
         background:rgba(249,250,246,.88);color:#245c43;font:inherit;font-weight:700;cursor:pointer;}
-      .palace-dialogue{position:absolute;z-index:7;box-sizing:border-box;width:clamp(174px,23%,238px);
+      /* Open dialogue panels always obscure every picture hotspot, even while dragging. */
+      .palace-dialogue{position:absolute;z-index:21;box-sizing:border-box;width:clamp(174px,23%,238px);
         max-width:calc(100% - 12px);padding:5px 7px;border:1px solid rgba(255,255,255,.66);
-        border-radius:10px;background:rgba(249,250,246,.96);color:#15241e;
+        border-radius:10px;background:#f9faf6;color:#15241e;
         box-shadow:0 3px 14px rgba(10,20,17,.25);font-size:clamp(10px,calc(var(--pw) * .013),14px);
         line-height:1.13;user-select:none;}
-      @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
-        .palace-dialogue{background:rgba(249,250,246,.76);
-          -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);}
-      }
       .palace-dialogue-controls{float:right;display:flex;gap:3px;margin:0 0 2px 4px;}
       .palace-dialogue-controls button{display:grid;place-items:center;width:21px;height:21px;
         padding:0;border:0;border-radius:6px;background:rgba(24,80,59,.1);color:#164b36;
@@ -1308,9 +1305,10 @@
       .palace-dialogue-row{padding:2px 0;transition:background .15s;}
       .palace-dialogue-row:focus-visible{outline:2px solid #285544;}
       .palace-dialogue-row span{width:fit-content;max-width:100%;cursor:pointer;}
-      .palace-dialogue.is-resized{z-index:9;max-width:none;font-size:clamp(13px,calc(var(--dialogue-width) * .06),26px);}
+      .palace-dialogue.is-resized{max-width:none;font-size:var(--dialogue-resized-font-size,13px);}
       .palace-dialogue.is-resized .palace-dialogue-body{height:100%;overflow:auto;}
-      .palace-dialogue.is-resizing{z-index:12;}
+      .palace-dialogue.is-frontmost{z-index:23;}
+      .palace-dialogue.is-resizing{z-index:24;}
       .palace-dialogue-resize{position:absolute;z-index:2;width:16px;height:16px;touch-action:none;}
       .palace-dialogue-resize::after{content:"";position:absolute;inset:3px;border:solid #628174;border-width:0;border-radius:2px;}
       .palace-dialogue-resize[data-corner="nw"]{top:0;left:0;cursor:nwse-resize;}
@@ -1323,11 +1321,11 @@
       .palace-dialogue-resize[data-corner="se"]::after{border-width:0 2px 2px 0;}
       .palace-dialogue-row.section-start{border-top:1px solid rgba(21,36,30,.14);}
       .palace-dialogue-row.playing{background:rgba(37,144,93,.22);}
-      .palace-dialogue-en{display:block;font-weight:750;}
+      .palace-dialogue-en{display:block;font-weight:750;font-size:1.3em;overflow-wrap:anywhere;}
       .palace-dialogue-focus{color:#073b28;font-weight:900;background:rgba(37,119,78,.15);border-radius:3px;}
-      .palace-dialogue-zh{display:block;color:#28382f;opacity:.57;font-size:.87em;}
+      .palace-dialogue-zh{display:block;color:#17251d;opacity:1;font-weight:650;font-size:.87em;overflow-wrap:anywhere;}
       .palace-dialogue[hidden]{display:none;}
-      .palace-dialogues-batch > .palace-dialogue{width:clamp(146px,17%,210px);font-size:clamp(10px,calc(var(--pw) * .0108),12px);}
+      .palace-dialogues-batch > .palace-dialogue:not(.is-resized){width:clamp(146px,17%,210px);font-size:clamp(10px,calc(var(--pw) * .0108),12px);}
       .palace-dialogues-batch > .palace-dialogue .palace-dialogue-word{
         display:block;color:#245c43;margin-bottom:2px;}
       .palace-sheet-handle{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -3484,7 +3482,7 @@
       try {
         var savedDialogueLayout = JSON.parse(localStorage.getItem(PALACE_DIALOGUE_LAYOUT_KEY) || "null");
         if (savedDialogueLayout && typeof savedDialogueLayout === "object") {
-          palaceDialogueLayout.locked = savedDialogueLayout.locked !== false;
+          // Each new page starts locked; retain only the device-local custom layouts.
           if (savedDialogueLayout.boards && typeof savedDialogueLayout.boards === "object" && !Array.isArray(savedDialogueLayout.boards))
             palaceDialogueLayout.boards = savedDialogueLayout.boards;
         }
@@ -3503,6 +3501,8 @@
         if (saved.width > 0 && saved.width <= 1 && saved.height > 0 && saved.height <= 1) {
           pos.width = Number(saved.width);
           pos.height = Number(saved.height);
+          var fontRatio = Number(saved.fontRatio);
+          if (isFinite(fontRatio) && fontRatio > 0 && fontRatio <= 1) pos.fontRatio = fontRatio;
         }
         return pos;
       }
@@ -4043,9 +4043,14 @@
             return false;
           });
         }
-        function applyPanelSize(panel, width, height) {
+        function dialogueBoardScale() {
+          return Math.sqrt(board.clientWidth * board.clientHeight);
+        }
+        function applyPanelSize(panel, width, height, fontSize) {
           panel.classList.toggle("is-resized", width > 0);
-          panel.style.setProperty("--dialogue-width", width ? width + "px" : "");
+          // Old saved dimensions have no font ratio: keep their former width-based size.
+          var size = fontSize > 0 ? fontSize : Math.max(13, Math.min(width * .06, 26));
+          panel.style.setProperty("--dialogue-resized-font-size", width ? Math.max(8, Math.min(size, 64)) + "px" : "");
           panel.style.width = width ? width + "px" : "";
           panel.style.height = height ? height + "px" : "";
         }
@@ -4071,7 +4076,8 @@
             var saved = palaceDialoguePosition(topic, scene, entry.spot.id);
             if (saved.width) applyPanelSize(entry.panel,
               Math.min(w - 8, Math.max(136, saved.width * w)),
-              Math.min(h - 8, Math.max(65, saved.height * h)));
+              Math.min(h - 8, Math.max(65, saved.height * h)),
+              saved.fontRatio ? saved.fontRatio * dialogueBoardScale() : 0);
             var maxX = Math.max(0, w - entry.panel.offsetWidth - 8);
             var maxY = Math.max(0, h - entry.panel.offsetHeight - 8);
             entry.panel.style.left = (4 + saved.x * maxX) + "px";
@@ -4096,8 +4102,14 @@
           tray.hidden = !spill.length && !reopen.length;
           if (!tray.hidden) tray.scrollTop = scrollTop;
         }
+        function bringDialogueToFront(entry) {
+          entries.forEach(function (other) {
+            other.panel.classList.toggle("is-frontmost", other === entry);
+          });
+        }
         function setOpen(entry, open) {
           if (open) entry.prepare();
+          else entry.panel.classList.remove("is-frontmost");
           entry.panel.hidden = !open;
           entry.trigger.setAttribute("aria-expanded", String(open));
           if (!open && playingEntry === entry && playbackToken === playToken) stopPlayback();
@@ -4150,6 +4162,7 @@
           panel.addEventListener("pointerdown", function (e) {
             if (e.isPrimary === false || (e.pointerType !== "touch" && e.button !== 0)) return;
             suppressPanelClick = false;
+            bringDialogueToFront(entry);
             var corner = e.target.dataset.corner || "";
             var inTray = panel.parentNode === tray;
             if (palaceDialogueLayout.locked !== false ||
@@ -4159,7 +4172,7 @@
             var top = panel.offsetTop + (inTray ? tray.offsetTop - tray.scrollTop : 0);
             dialogueDrag = {
               pointerId:e.pointerId, x:e.clientX, y:e.clientY, moved:false, corner:corner,
-              width:width, height:height,
+              width:width, height:height, fontSize:parseFloat(getComputedStyle(panel).fontSize) || 12,
               left:Math.max(4, Math.min(board.clientWidth - width - 4, left)),
               top:Math.max(4, Math.min(board.clientHeight - height - 4, top))
             };
@@ -4194,7 +4207,10 @@
               else right = Math.min(board.clientWidth - 4, Math.max(left + minWidth, right + dx));
               if (drag.corner[0] === "n") top = Math.max(4, Math.min(bottom - minHeight, top + dy));
               else bottom = Math.min(board.clientHeight - 4, Math.max(top + minHeight, bottom + dy));
-              applyPanelSize(panel, right - left, bottom - top);
+              var newWidth = right - left, newHeight = bottom - top;
+              // Area-based scaling also increases text when only the panel height grows.
+              var scaleRatio = Math.sqrt(newWidth * newHeight / (drag.width * drag.height));
+              applyPanelSize(panel, newWidth, newHeight, drag.fontSize * scaleRatio);
             } else {
               left = Math.max(4, Math.min(board.clientWidth - drag.width - 4, left + dx));
               top = Math.max(4, Math.min(board.clientHeight - drag.height - 4, top + dy));
@@ -4223,6 +4239,7 @@
             if (finished.corner || (old && old.width)) {
               position.width = panel.offsetWidth / board.clientWidth;
               position.height = panel.offsetHeight / board.clientHeight;
+              position.fontRatio = parseFloat(getComputedStyle(panel).fontSize) / dialogueBoardScale();
             }
             savePalaceDialoguePosition(topic, scene, spot.id, position);
             panel.dataset.placement = "manual";
@@ -4231,6 +4248,7 @@
           }
           panel.addEventListener("pointerup", finishDialogueDrag);
           panel.addEventListener("pointercancel", finishDialogueDrag);
+          panel.addEventListener("focusin", function () { bringDialogueToFront(entry); });
           panel.addEventListener("click", function (e) {
             if (!suppressPanelClick || !e.detail) return;
             suppressPanelClick = false;
@@ -4240,12 +4258,14 @@
           entries.push(entry);
           reopen.addEventListener("click", function () {
             setOpen(entry, true);
+            bringDialogueToFront(entry);
             layout();
             panel.querySelector("button").focus({preventScroll:true});
           });
           trigger.addEventListener("click", function (e) {
             e.stopPropagation();
             setOpen(entry, panel.hidden);
+            if (!panel.hidden) bringDialogueToFront(entry);
             if (entries.every(function (item) { return item.panel.hidden; })) batch = false;
             layout();
             if (!panel.hidden && panel.parentNode === tray) tray.scrollTop = panel.offsetTop - 4;

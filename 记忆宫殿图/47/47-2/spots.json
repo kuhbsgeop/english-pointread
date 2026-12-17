@@ -1,0 +1,615 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "47",
+  "part": "47-2",
+  "revision": "classroom-repin-v3",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "i45w_evidence",
+      "word": "evidence",
+      "ipa": "ˈevədəns",
+      "zh": "证据",
+      "objectAnchor": {
+        "xPct": 6.2,
+        "yPct": 84.9,
+        "xPx": 159,
+        "yPx": 1223,
+        "note": "左前凳上的物证袋与托盘"
+      },
+      "objectTop": {
+        "xPct": 6.2,
+        "yPct": 76.9
+      },
+      "labelDot": {
+        "xPct": 6.2,
+        "yPct": 75.997,
+        "xPx": 159,
+        "yPx": 1094,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          107.3,
+          1012.4,
+          210.2,
+          1078.4
+        ]
+      },
+      "propNote": "左前凳上的物证袋与托盘"
+    },
+    {
+      "wordId": "i45w_data",
+      "word": "data",
+      "ipa": "ˈdeɪtə",
+      "zh": "数据",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 48.0,
+        "xPx": 205,
+        "yPx": 691,
+        "note": "U盘簇与空白图表"
+      },
+      "objectTop": {
+        "xPct": 8.0,
+        "yPct": 42.0
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 41.097,
+        "xPx": 205,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          165.3,
+          509.8,
+          244.3,
+          575.8
+        ]
+      },
+      "propNote": "U盘簇与空白图表"
+    },
+    {
+      "wordId": "i45w_analysis",
+      "word": "analysis",
+      "ipa": "əˈnæləsɪs",
+      "zh": "分析",
+      "objectAnchor": {
+        "xPct": 12.0,
+        "yPct": 62.0,
+        "xPx": 307,
+        "yPx": 893,
+        "note": "放大镜与无字解剖图"
+      },
+      "objectTop": {
+        "xPct": 12.0,
+        "yPct": 58.0
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 57.097,
+        "xPx": 307,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          259.4,
+          740.2,
+          355.0,
+          806.2
+        ]
+      },
+      "propNote": "放大镜与无字解剖图"
+    },
+    {
+      "wordId": "i45w_summary",
+      "word": "summary",
+      "ipa": "ˈsʌməri",
+      "zh": "摘要",
+      "objectAnchor": {
+        "xPct": 22.5,
+        "yPct": 77.4,
+        "xPx": 576,
+        "yPx": 1115,
+        "note": "色块段落摘要页"
+      },
+      "objectTop": {
+        "xPct": 22.5,
+        "yPct": 71.4
+      },
+      "labelDot": {
+        "xPct": 22.5,
+        "yPct": 70.497,
+        "xPx": 576,
+        "yPx": 1015,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          522.2,
+          933.2,
+          629.8,
+          999.2
+        ]
+      },
+      "propNote": "色块段落摘要页"
+    },
+    {
+      "wordId": "i45w_argument",
+      "word": "argument",
+      "ipa": "ˈɑrɡjəmənt",
+      "zh": "论点",
+      "objectAnchor": {
+        "xPct": 19.6,
+        "yPct": 41.9,
+        "xPx": 502,
+        "yPx": 603,
+        "note": "天平与两叠论点卡片"
+      },
+      "objectTop": {
+        "xPct": 19.6,
+        "yPct": 35.9
+      },
+      "labelDot": {
+        "xPct": 19.6,
+        "yPct": 34.997,
+        "xPx": 502,
+        "yPx": 504,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          445.7,
+          422.0,
+          557.8,
+          488.0
+        ]
+      },
+      "propNote": "天平与两叠论点卡片"
+    },
+    {
+      "wordId": "i45w_viewpoint",
+      "word": "viewpoint",
+      "ipa": "ˈvjuːˌpɔɪnt",
+      "zh": "观点",
+      "objectAnchor": {
+        "xPct": 31.0,
+        "yPct": 42.1,
+        "xPx": 794,
+        "yPx": 606,
+        "note": "窗台上两个不同角度的取景框"
+      },
+      "objectTop": {
+        "xPct": 31.0,
+        "yPct": 38.1
+      },
+      "labelDot": {
+        "xPct": 31.0,
+        "yPct": 37.197,
+        "xPx": 794,
+        "yPx": 536,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          737.5,
+          453.7,
+          849.7,
+          519.6
+        ]
+      },
+      "propNote": "窗台上两个不同角度的取景框"
+    },
+    {
+      "wordId": "i45w_discussion",
+      "word": "discussion",
+      "ipa": "dɪˈskʌʃən",
+      "zh": "讨论",
+      "objectAnchor": {
+        "xPct": 38.6,
+        "yPct": 47.3,
+        "xPx": 988,
+        "yPx": 681,
+        "note": "圆桌上的讨论发言球"
+      },
+      "objectTop": {
+        "xPct": 38.6,
+        "yPct": 44.3
+      },
+      "labelDot": {
+        "xPct": 38.6,
+        "yPct": 43.397,
+        "xPx": 988,
+        "yPx": 625,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          930.2,
+          542.9,
+          1046.1,
+          608.9
+        ]
+      },
+      "propNote": "圆桌上的讨论发言球"
+    },
+    {
+      "wordId": "i45w_presentation",
+      "word": "presentation",
+      "ipa": "ˌprezənˈteɪʃən",
+      "zh": "展示；演讲",
+      "objectAnchor": {
+        "xPct": 47.2,
+        "yPct": 37.7,
+        "xPx": 1208,
+        "yPx": 543,
+        "note": "空白演示板与翻页器"
+      },
+      "objectTop": {
+        "xPct": 47.2,
+        "yPct": 27.7
+      },
+      "labelDot": {
+        "xPct": 47.2,
+        "yPct": 26.797,
+        "xPx": 1208,
+        "yPx": 386,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          1139.1,
+          303.9,
+          1277.6,
+          369.9
+        ]
+      },
+      "propNote": "空白演示板与翻页器"
+    },
+    {
+      "wordId": "i45w_fail",
+      "word": "fail",
+      "ipa": "feɪl",
+      "zh": "失败；不及格",
+      "objectAnchor": {
+        "xPct": 56.2,
+        "yPct": 41.1,
+        "xPx": 1439,
+        "yPx": 592,
+        "note": "窗边蔫花与撕破的试卷"
+      },
+      "objectTop": {
+        "xPct": 56.2,
+        "yPct": 36.1
+      },
+      "labelDot": {
+        "xPct": 56.2,
+        "yPct": 35.197,
+        "xPx": 1439,
+        "yPx": 507,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          1395.3,
+          424.9,
+          1482.1,
+          490.8
+        ]
+      },
+      "propNote": "窗边蔫花与撕破的试卷"
+    },
+    {
+      "wordId": "i45w_tuition",
+      "word": "tuition",
+      "ipa": "tuˈɪʃən",
+      "zh": "学费；教学",
+      "objectAnchor": {
+        "xPct": 66.4,
+        "yPct": 45.1,
+        "xPx": 1700,
+        "yPx": 649,
+        "note": "学费现金与空白账单"
+      },
+      "objectTop": {
+        "xPct": 66.4,
+        "yPct": 41.1
+      },
+      "labelDot": {
+        "xPct": 66.4,
+        "yPct": 40.197,
+        "xPx": 1700,
+        "yPx": 579,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          1657.7,
+          496.9,
+          1742.0,
+          562.8
+        ]
+      },
+      "propNote": "学费现金与空白账单"
+    },
+    {
+      "wordId": "i45w_scholarship",
+      "word": "scholarship",
+      "ipa": "ˈskɑlərˌʃɪp",
+      "zh": "奖学金",
+      "objectAnchor": {
+        "xPct": 70.6,
+        "yPct": 41.3,
+        "xPx": 1807,
+        "yPx": 595,
+        "note": "奖学金奖杯与空白奖状"
+      },
+      "objectTop": {
+        "xPct": 70.6,
+        "yPct": 37.3
+      },
+      "labelDot": {
+        "xPct": 70.6,
+        "yPct": 36.397,
+        "xPx": 1807,
+        "yPx": 524,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          1744.6,
+          442.1,
+          1870.1,
+          508.1
+        ]
+      },
+      "propNote": "奖学金奖杯与空白奖状"
+    },
+    {
+      "wordId": "i45w_curriculum",
+      "word": "curriculum",
+      "ipa": "kərˈɪkjələm",
+      "zh": "课程体系",
+      "objectAnchor": {
+        "xPct": 82.0,
+        "yPct": 30.0,
+        "xPx": 2099,
+        "yPx": 432,
+        "note": "色块课程模块板"
+      },
+      "objectTop": {
+        "xPct": 82.0,
+        "yPct": 22.0
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 21.097,
+        "xPx": 2099,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2038.7,
+          221.8,
+          2159.7,
+          287.8
+        ]
+      },
+      "propNote": "色块课程模块板"
+    },
+    {
+      "wordId": "i45w_graduate",
+      "word": "graduate",
+      "ipa": "ˈɡrædʒuət",
+      "zh": "毕业；毕业生",
+      "objectAnchor": {
+        "xPct": 84.6,
+        "yPct": 50.5,
+        "xPx": 2166,
+        "yPx": 727,
+        "note": "学位帽与文凭卷轴"
+      },
+      "objectTop": {
+        "xPct": 84.6,
+        "yPct": 46.5
+      },
+      "labelDot": {
+        "xPct": 84.6,
+        "yPct": 45.597,
+        "xPx": 2166,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2113.3,
+          574.6,
+          2218.3,
+          640.6
+        ]
+      },
+      "propNote": "学位帽与文凭卷轴"
+    },
+    {
+      "wordId": "i45w_undergraduate",
+      "word": "undergraduate",
+      "ipa": "ˌʌndərˈɡrædʒuət",
+      "zh": "本科生",
+      "objectAnchor": {
+        "xPct": 84.0,
+        "yPct": 60.7,
+        "xPx": 2150,
+        "yPx": 874,
+        "note": "本科生书包"
+      },
+      "objectTop": {
+        "xPct": 84.0,
+        "yPct": 55.7
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 54.797,
+        "xPx": 2150,
+        "yPx": 789,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2071.6,
+          707.1,
+          2229.2,
+          773.1
+        ]
+      },
+      "propNote": "本科生书包"
+    },
+    {
+      "wordId": "i45w_postgraduate",
+      "word": "postgraduate",
+      "ipa": "ˌpoʊstˈɡrædʒuət",
+      "zh": "研究生",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 69.4,
+        "xPx": 2010,
+        "yPx": 999,
+        "note": "厚研究生论文与实验本"
+      },
+      "objectTop": {
+        "xPct": 78.5,
+        "yPct": 65.4
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 64.497,
+        "xPx": 2010,
+        "yPx": 929,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          1937.7,
+          846.8,
+          2081.5,
+          912.8
+        ]
+      },
+      "propNote": "厚研究生论文与实验本"
+    },
+    {
+      "wordId": "i45w_academic",
+      "word": "academic",
+      "ipa": "ˌækəˈdemɪk",
+      "zh": "学术的",
+      "objectAnchor": {
+        "xPct": 94.2,
+        "yPct": 50.9,
+        "xPx": 2412,
+        "yPx": 733,
+        "note": "学术长袍与学位披肩"
+      },
+      "objectTop": {
+        "xPct": 94.2,
+        "yPct": 34.9
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 33.997,
+        "xPx": 2412,
+        "yPx": 490,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2357.5,
+          407.6,
+          2465.5,
+          473.6
+        ]
+      },
+      "propNote": "学术长袍与学位披肩"
+    },
+    {
+      "wordId": "i45w_literacy",
+      "word": "literacy",
+      "ipa": "ˈlɪtərəsi",
+      "zh": "读写能力",
+      "objectAnchor": {
+        "xPct": 83.5,
+        "yPct": 85.9,
+        "xPx": 2138,
+        "yPx": 1237,
+        "note": "近处打开的无字识字图画书与铅笔"
+      },
+      "objectTop": {
+        "xPct": 83.5,
+        "yPct": 80.9
+      },
+      "labelDot": {
+        "xPct": 83.5,
+        "yPct": 79.997,
+        "xPx": 2138,
+        "yPx": 1152,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2092.2,
+          1070.0,
+          2183.0,
+          1136.0
+        ]
+      },
+      "propNote": "近处打开的无字识字图画书与铅笔"
+    }
+  ],
+  "note": "教室图卡片定位修正确认稿。未部署。"
+}

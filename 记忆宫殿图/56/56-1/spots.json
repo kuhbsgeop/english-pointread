@@ -1,0 +1,731 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_questionnaire",
+      "word": "questionnaire",
+      "ipa": "kwestʃəˈner",
+      "zh": "调查问卷",
+      "objectAnchor": {
+        "xPct": 14,
+        "yPct": 78,
+        "xPx": 358,
+        "yPx": 1123,
+        "note": "一份摊开、印着勾选框的调查问卷"
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 67.1,
+        "xPx": 358,
+        "yPx": 966,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          298.8,
+          896.1,
+          418.0,
+          950.2
+        ]
+      },
+      "propNote": "一份摊开、印着勾选框的调查问卷"
+    },
+    {
+      "wordId": "i45w_multiple",
+      "word": "multiple",
+      "ipa": "ˈmʌltəpəl",
+      "zh": "多个的",
+      "objectAnchor": {
+        "xPct": 10.2,
+        "yPct": 61,
+        "xPx": 261,
+        "yPx": 878,
+        "note": "四个并排的相同小盒子"
+      },
+      "labelDot": {
+        "xPct": 10.2,
+        "yPct": 52.1,
+        "xPx": 261,
+        "yPx": 750,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          215.9,
+          673.0,
+          306.4,
+          734.2
+        ]
+      },
+      "propNote": "四个并排的相同小盒子"
+    },
+    {
+      "wordId": "i45w_choice",
+      "word": "choice",
+      "ipa": "tʃɔɪs",
+      "zh": "选择",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 48,
+        "xPx": 205,
+        "yPx": 691,
+        "note": "一个小人偶站在分叉路口，伸手指向其中一条路"
+      },
+      "labelDot": {
+        "xPct": 8.31,
+        "yPct": 34.1,
+        "xPx": 213,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          173.6,
+          411.4,
+          252.0,
+          475.0
+        ]
+      },
+      "propNote": "一个小人偶站在分叉路口，伸手指向其中一条路"
+    },
+    {
+      "wordId": "i45w_option",
+      "word": "option",
+      "ipa": "ˈɑpʃən",
+      "zh": "选项",
+      "objectAnchor": {
+        "xPct": 18.5,
+        "yPct": 51,
+        "xPx": 474,
+        "yPx": 734,
+        "note": "一块答题板上单独框出的一个选项格"
+      },
+      "labelDot": {
+        "xPct": 18.5,
+        "yPct": 38.1,
+        "xPx": 474,
+        "yPx": 549,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          433.9,
+          469.0,
+          513.3,
+          532.6
+        ]
+      },
+      "propNote": "一块答题板上单独框出的一个选项格"
+    },
+    {
+      "wordId": "i45w_incorrect",
+      "word": "incorrect",
+      "ipa": "ɪnkərˈekt",
+      "zh": "不正确的",
+      "objectAnchor": {
+        "xPct": 26.2,
+        "yPct": 49,
+        "xPx": 671,
+        "yPx": 706,
+        "note": "一块打着大红叉的答案牌"
+      },
+      "labelDot": {
+        "xPct": 26.2,
+        "yPct": 36.6,
+        "xPx": 671,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          627.0,
+          454.5,
+          714.4,
+          511.0
+        ]
+      },
+      "propNote": "一块打着大红叉的答案牌"
+    },
+    {
+      "wordId": "i45w_true",
+      "word": "true",
+      "ipa": "truː",
+      "zh": "真的；正确的",
+      "objectAnchor": {
+        "xPct": 33.5,
+        "yPct": 47,
+        "xPx": 858,
+        "yPx": 677,
+        "note": "一块打着绿勾的正确牌"
+      },
+      "labelDot": {
+        "xPct": 33.5,
+        "yPct": 34.6,
+        "xPx": 858,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          814.6,
+          418.6,
+          900.6,
+          482.2
+        ]
+      },
+      "propNote": "一块打着绿勾的正确牌"
+    },
+    {
+      "wordId": "i45w_false",
+      "word": "false",
+      "ipa": "fɔls",
+      "zh": "错误的；假的",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 26,
+        "xPx": 563,
+        "yPx": 374,
+        "note": "一朵明显是仿真的假花"
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 15.6,
+        "xPx": 563,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          520.2,
+          145.0,
+          606.2,
+          208.6
+        ]
+      },
+      "propNote": "一朵明显是仿真的假花"
+    },
+    {
+      "wordId": "i45w_statement",
+      "word": "statement",
+      "ipa": "ˈsteɪtmənt",
+      "zh": "陈述",
+      "objectAnchor": {
+        "xPct": 30,
+        "yPct": 27,
+        "xPx": 768,
+        "yPx": 389,
+        "note": "一张立着的陈述卡片，上面只有一条横线"
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 14.1,
+        "xPx": 768,
+        "yPx": 203,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          719.1,
+          130.5,
+          816.9,
+          187.0
+        ]
+      },
+      "propNote": "一张立着的陈述卡片，上面只有一条横线"
+    },
+    {
+      "wordId": "i45w_heading",
+      "word": "heading",
+      "ipa": "ˈhedɪŋ",
+      "zh": "标题",
+      "objectAnchor": {
+        "xPct": 40.5,
+        "yPct": 32,
+        "xPx": 1037,
+        "yPx": 461,
+        "note": "一块放在打开书页最上方的大标题牌"
+      },
+      "labelDot": {
+        "xPct": 40.5,
+        "yPct": 21.6,
+        "xPx": 1037,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          992.7,
+          233.8,
+          1080.9,
+          295.0
+        ]
+      },
+      "propNote": "一块放在打开书页最上方的大标题牌"
+    },
+    {
+      "wordId": "i45w_section",
+      "word": "section",
+      "ipa": "ˈsekʃən",
+      "zh": "部分",
+      "objectAnchor": {
+        "xPct": 50.5,
+        "yPct": 41,
+        "xPx": 1293,
+        "yPx": 590,
+        "note": "一个被隔板分成几格的托盘，其中一格单独突出"
+      },
+      "labelDot": {
+        "xPct": 50.5,
+        "yPct": 32.6,
+        "xPx": 1293,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1252.2,
+          392.2,
+          1333.4,
+          453.4
+        ]
+      },
+      "propNote": "一个被隔板分成几格的托盘，其中一格单独突出"
+    },
+    {
+      "wordId": "i45w_passage",
+      "word": "passage",
+      "ipa": "ˈpæsədʒ",
+      "zh": "文章段落",
+      "objectAnchor": {
+        "xPct": 59.5,
+        "yPct": 40,
+        "xPx": 1523,
+        "yPx": 576,
+        "note": "一本打开的书，其中一段被框起来"
+      },
+      "labelDot": {
+        "xPct": 59.5,
+        "yPct": 29.1,
+        "xPx": 1523,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1479.1,
+          341.8,
+          1567.3,
+          403.0
+        ]
+      },
+      "propNote": "一本打开的书，其中一段被框起来"
+    },
+    {
+      "wordId": "i45w_main",
+      "word": "main",
+      "ipa": "meɪn",
+      "zh": "主要的",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 31,
+        "xPx": 1446,
+        "yPx": 446,
+        "note": "一组小物件里最大、摆在正中的那一个"
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 22.6,
+        "xPx": 1446,
+        "yPx": 325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1408.4,
+          245.8,
+          1484.4,
+          309.4
+        ]
+      },
+      "propNote": "一组小物件里最大、摆在正中的那一个"
+    },
+    {
+      "wordId": "i45w_keyword",
+      "word": "keyword",
+      "ipa": "ˈkiːwərd",
+      "zh": "关键词",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 52,
+        "xPx": 1830,
+        "yPx": 749,
+        "note": "一把钥匙，钥匙柄上挂着一张小词牌"
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 41.6,
+        "xPx": 1830,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1784.1,
+          521.8,
+          1876.7,
+          583.0
+        ]
+      },
+      "propNote": "一把钥匙，钥匙柄上挂着一张小词牌"
+    },
+    {
+      "wordId": "i45w_synonym",
+      "word": "synonym",
+      "ipa": "ˈsɪnənɪm",
+      "zh": "同义词",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 40,
+        "xPx": 2010,
+        "yPx": 576,
+        "note": "两张并排、画着同一个物件的配对卡片"
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 30.1,
+        "xPx": 2010,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1961.5,
+          356.2,
+          2057.7,
+          417.4
+        ]
+      },
+      "propNote": "两张并排、画着同一个物件的配对卡片"
+    },
+    {
+      "wordId": "i45w_opposite",
+      "word": "opposite",
+      "ipa": "ˈɑpəzət",
+      "zh": "反义词",
+      "objectAnchor": {
+        "xPct": 79.5,
+        "yPct": 52,
+        "xPx": 2035,
+        "yPx": 749,
+        "note": "两个箭头相背、指向相反方向的木牌"
+      },
+      "labelDot": {
+        "xPct": 79.5,
+        "yPct": 42.1,
+        "xPx": 2035,
+        "yPx": 606,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1990.3,
+          531.4,
+          2080.1,
+          590.2
+        ]
+      },
+      "propNote": "两个箭头相背、指向相反方向的木牌"
+    },
+    {
+      "wordId": "i45w_definition",
+      "word": "definition",
+      "ipa": "defəˈnɪʃən",
+      "zh": "定义",
+      "objectAnchor": {
+        "xPct": 77,
+        "yPct": 62,
+        "xPx": 1971,
+        "yPx": 893,
+        "note": "一本打开的词典"
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 50.1,
+        "xPx": 1971,
+        "yPx": 721,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          1926.4,
+          651.3,
+          2016.0,
+          705.4
+        ]
+      },
+      "propNote": "一本打开的词典"
+    },
+    {
+      "wordId": "i45w_explanation",
+      "word": "explanation",
+      "ipa": "ekspləˈneɪʃən",
+      "zh": "解释",
+      "objectAnchor": {
+        "xPct": 90.5,
+        "yPct": 62,
+        "xPx": 2317,
+        "yPx": 893,
+        "note": "一块讲解板，旁边靠着一根指示棒"
+      },
+      "labelDot": {
+        "xPct": 90.11,
+        "yPct": 48.1,
+        "xPx": 2307,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.4,
+        "boxPx": [
+          2256.3,
+          624.9,
+          2357.3,
+          676.6
+        ]
+      },
+      "propNote": "一块讲解板，旁边靠着一根指示棒"
+    },
+    {
+      "wordId": "i45w_note",
+      "word": "note",
+      "ipa": "noʊt",
+      "zh": "笔记",
+      "objectAnchor": {
+        "xPct": 61.5,
+        "yPct": 76,
+        "xPx": 1574,
+        "yPx": 1094,
+        "note": "一张便利贴"
+      },
+      "labelDot": {
+        "xPct": 61.5,
+        "yPct": 67.1,
+        "xPx": 1574,
+        "yPx": 966,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1536.4,
+          886.6,
+          1612.4,
+          950.2
+        ]
+      },
+      "propNote": "一张便利贴"
+    },
+    {
+      "wordId": "i45w_notes",
+      "word": "notes",
+      "ipa": "noʊts",
+      "zh": "笔记",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 74,
+        "xPx": 1805,
+        "yPx": 1066,
+        "note": "一本摊开的笔记本"
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 63.1,
+        "xPx": 1805,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1766.8,
+          829.0,
+          1842.8,
+          892.6
+        ]
+      },
+      "propNote": "一本摊开的笔记本"
+    },
+    {
+      "wordId": "i45w_blank",
+      "word": "blank",
+      "ipa": "blæŋk",
+      "zh": "空格",
+      "objectAnchor": {
+        "xPct": 54,
+        "yPct": 88,
+        "xPx": 1382,
+        "yPx": 1267,
+        "note": "一张中间留着空白横线的答题纸"
+      },
+      "labelDot": {
+        "xPct": 54.0,
+        "yPct": 78.1,
+        "xPx": 1382,
+        "yPx": 1125,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1344.4,
+          1045.0,
+          1420.4,
+          1108.6
+        ]
+      },
+      "propNote": "一张中间留着空白横线的答题纸"
+    },
+    {
+      "wordId": "i45w_gap",
+      "word": "gap",
+      "ipa": "ɡæp",
+      "zh": "空缺",
+      "objectAnchor": {
+        "xPct": 67.5,
+        "yPct": 90,
+        "xPx": 1728,
+        "yPx": 1296,
+        "note": "一排积木中间缺掉一块留下的空位"
+      },
+      "labelDot": {
+        "xPct": 67.5,
+        "yPct": 80.1,
+        "xPx": 1728,
+        "yPx": 1153,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1690.0,
+          1073.8,
+          1766.0,
+          1137.4
+        ]
+      },
+      "propNote": "一排积木中间缺掉一块留下的空位"
+    },
+    {
+      "wordId": "i45w_complete",
+      "word": "complete",
+      "ipa": "kəmˈpliːt",
+      "zh": "完成；完整的",
+      "objectAnchor": {
+        "xPct": 86.5,
+        "yPct": 82,
+        "xPx": 2214,
+        "yPx": 1181,
+        "note": "一幅已经全部拼好的拼图"
+      },
+      "labelDot": {
+        "xPct": 86.5,
+        "yPct": 69.1,
+        "xPx": 2214,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2169.6,
+          922.5,
+          2259.2,
+          979.0
+        ]
+      },
+      "propNote": "一幅已经全部拼好的拼图"
+    },
+    {
+      "wordId": "i45w_match",
+      "word": "match",
+      "ipa": "mætʃ",
+      "zh": "匹配",
+      "objectAnchor": {
+        "xPct": 36,
+        "yPct": 90,
+        "xPx": 922,
+        "yPx": 1296,
+        "note": "两块正好咬合在一起的拼图"
+      },
+      "labelDot": {
+        "xPct": 36.0,
+        "yPct": 77.1,
+        "xPx": 922,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          882.7,
+          1030.6,
+          960.5,
+          1094.2
+        ]
+      },
+      "propNote": "两块正好咬合在一起的拼图"
+    }
+  ]
+}

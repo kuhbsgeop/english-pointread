@@ -1,0 +1,700 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_matching",
+      "word": "matching",
+      "ipa": "ˈmætʃɪŋ",
+      "zh": "匹配",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 71,
+        "xPx": 205,
+        "yPx": 1022,
+        "note": "两只配成一对的相同袜子"
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 58.1,
+        "xPx": 205,
+        "yPx": 837,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          155.0,
+          759.4,
+          254.6,
+          820.6
+        ]
+      },
+      "propNote": "两只配成一对的相同袜子"
+    },
+    {
+      "wordId": "i45w_label",
+      "word": "label",
+      "ipa": "ˈleɪbəl",
+      "zh": "标签",
+      "objectAnchor": {
+        "xPct": 16.5,
+        "yPct": 61,
+        "xPx": 422,
+        "yPx": 878,
+        "note": "一块系在物件上的空白标签牌"
+      },
+      "labelDot": {
+        "xPct": 16.5,
+        "yPct": 52.1,
+        "xPx": 422,
+        "yPx": 750,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          384.4,
+          670.6,
+          460.4,
+          734.2
+        ]
+      },
+      "propNote": "一块系在物件上的空白标签牌"
+    },
+    {
+      "wordId": "i45w_diagram",
+      "word": "diagram",
+      "ipa": "ˈdaɪəɡræm",
+      "zh": "示意图",
+      "objectAnchor": {
+        "xPct": 9.5,
+        "yPct": 42,
+        "xPx": 243,
+        "yPx": 605,
+        "note": "一块画着简单部件关系的示意图板，不要可读文字"
+      },
+      "labelDot": {
+        "xPct": 9.5,
+        "yPct": 27.1,
+        "xPx": 243,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          199.5,
+          315.4,
+          286.9,
+          374.2
+        ]
+      },
+      "propNote": "一块画着简单部件关系的示意图板，不要可读文字"
+    },
+    {
+      "wordId": "i45w_chart",
+      "word": "chart",
+      "ipa": "tʃɑrt",
+      "zh": "图表",
+      "objectAnchor": {
+        "xPct": 23,
+        "yPct": 52,
+        "xPx": 589,
+        "yPx": 749,
+        "note": "一组立体柱状图模型"
+      },
+      "labelDot": {
+        "xPct": 23.0,
+        "yPct": 40.1,
+        "xPx": 589,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          550.8,
+          497.8,
+          626.8,
+          561.4
+        ]
+      },
+      "propNote": "一组立体柱状图模型"
+    },
+    {
+      "wordId": "i45w_graph",
+      "word": "graph",
+      "ipa": "ɡræf",
+      "zh": "图形",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 36,
+        "xPx": 691,
+        "yPx": 518,
+        "note": "一块带折线的曲线图板"
+      },
+      "labelDot": {
+        "xPct": 27.0,
+        "yPct": 21.1,
+        "xPx": 691,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          653.2,
+          224.2,
+          729.2,
+          287.8
+        ]
+      },
+      "propNote": "一块带折线的曲线图板"
+    },
+    {
+      "wordId": "i45w_process",
+      "word": "process",
+      "ipa": "ˈprɑses",
+      "zh": "过程",
+      "objectAnchor": {
+        "xPct": 34,
+        "yPct": 44,
+        "xPx": 870,
+        "yPx": 634,
+        "note": "一排用箭头连起来的步骤木块"
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 34.1,
+        "xPx": 870,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          828.4,
+          413.8,
+          912.4,
+          475.0
+        ]
+      },
+      "propNote": "一排用箭头连起来的步骤木块"
+    },
+    {
+      "wordId": "i45w_stage",
+      "word": "stage",
+      "ipa": "steɪdʒ",
+      "zh": "阶段",
+      "objectAnchor": {
+        "xPct": 41.5,
+        "yPct": 42,
+        "xPx": 1062,
+        "yPx": 605,
+        "note": "一列台阶里单独标出的一级"
+      },
+      "labelDot": {
+        "xPct": 41.5,
+        "yPct": 30.1,
+        "xPx": 1062,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1024.4,
+          353.8,
+          1100.4,
+          417.4
+        ]
+      },
+      "propNote": "一列台阶里单独标出的一级"
+    },
+    {
+      "wordId": "i45w_trend",
+      "word": "trend",
+      "ipa": "trend",
+      "zh": "趋势",
+      "objectAnchor": {
+        "xPct": 49.5,
+        "yPct": 41,
+        "xPx": 1267,
+        "yPx": 590,
+        "note": "一条整体向上倾斜的坡道模型"
+      },
+      "labelDot": {
+        "xPct": 49.5,
+        "yPct": 30.1,
+        "xPx": 1267,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1229.2,
+          353.8,
+          1305.2,
+          417.4
+        ]
+      },
+      "propNote": "一条整体向上倾斜的坡道模型"
+    },
+    {
+      "wordId": "i45w_drop",
+      "word": "drop",
+      "ipa": "drɑp",
+      "zh": "下降",
+      "objectAnchor": {
+        "xPct": 57.5,
+        "yPct": 42,
+        "xPx": 1472,
+        "yPx": 605,
+        "note": "一个正沿着斜坡往下滚的小球"
+      },
+      "labelDot": {
+        "xPct": 57.5,
+        "yPct": 32.1,
+        "xPx": 1472,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1434.0,
+          382.6,
+          1510.0,
+          446.2
+        ]
+      },
+      "propNote": "一个正沿着斜坡往下滚的小球"
+    },
+    {
+      "wordId": "i45w_peak",
+      "word": "peak",
+      "ipa": "piːk",
+      "zh": "高峰",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 40,
+        "xPx": 1702,
+        "yPx": 576,
+        "note": "一座尖顶小山模型"
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 27.1,
+        "xPx": 1702,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1664.4,
+          310.6,
+          1740.4,
+          374.2
+        ]
+      },
+      "propNote": "一座尖顶小山模型"
+    },
+    {
+      "wordId": "i45w_stable",
+      "word": "stable",
+      "ipa": "ˈsteɪbəl",
+      "zh": "稳定的",
+      "objectAnchor": {
+        "xPct": 75.5,
+        "yPct": 42,
+        "xPx": 1933,
+        "yPx": 605,
+        "note": "一块放在宽平底座上、不会倾倒的方块"
+      },
+      "labelDot": {
+        "xPct": 75.5,
+        "yPct": 30.1,
+        "xPx": 1933,
+        "yPx": 433,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1896.3,
+          356.2,
+          1969.3,
+          417.4
+        ]
+      },
+      "propNote": "一块放在宽平底座上、不会倾倒的方块"
+    },
+    {
+      "wordId": "i45w_contrast",
+      "word": "contrast",
+      "ipa": "ˈkɑntræst",
+      "zh": "对比",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 38,
+        "xPx": 2253,
+        "yPx": 547,
+        "note": "一块左右一半黑、一半白的对照板"
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 22.1,
+        "xPx": 2253,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2209.0,
+          243.4,
+          2296.6,
+          302.2
+        ]
+      },
+      "propNote": "一块左右一半黑、一半白的对照板"
+    },
+    {
+      "wordId": "i45w_identify",
+      "word": "identify",
+      "ipa": "aɪˈdentəfaɪ",
+      "zh": "识别",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 50,
+        "xPx": 2048,
+        "yPx": 720,
+        "note": "一个放大镜，罩住一排物件里的某一个"
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 39.1,
+        "xPx": 2048,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          2007.5,
+          492.9,
+          2088.5,
+          547.0
+        ]
+      },
+      "propNote": "一个放大镜，罩住一排物件里的某一个"
+    },
+    {
+      "wordId": "i45w_select",
+      "word": "select",
+      "ipa": "səˈlekt",
+      "zh": "选择",
+      "objectAnchor": {
+        "xPct": 95.5,
+        "yPct": 51,
+        "xPx": 2445,
+        "yPx": 734,
+        "note": "一只手从几个物件里拿起其中一个"
+      },
+      "labelDot": {
+        "xPct": 95.5,
+        "yPct": 38.1,
+        "xPx": 2445,
+        "yPx": 549,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2406.8,
+          469.0,
+          2482.8,
+          532.6
+        ]
+      },
+      "propNote": "一只手从几个物件里拿起其中一个"
+    },
+    {
+      "wordId": "i45w_justify",
+      "word": "justify",
+      "ipa": "ˈdʒʌstəfaɪ",
+      "zh": "说明理由",
+      "objectAnchor": {
+        "xPct": 86,
+        "yPct": 62,
+        "xPx": 2202,
+        "yPx": 893,
+        "note": "一个小人偶举起一块理由牌，指向旁边的物件"
+      },
+      "labelDot": {
+        "xPct": 86.0,
+        "yPct": 49.1,
+        "xPx": 2202,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          2164.2,
+          636.9,
+          2239.0,
+          691.0
+        ]
+      },
+      "propNote": "一个小人偶举起一块理由牌，指向旁边的物件"
+    },
+    {
+      "wordId": "i45w_advantage",
+      "word": "advantage",
+      "ipa": "ædˈvæntɪdʒ",
+      "zh": "优点",
+      "objectAnchor": {
+        "xPct": 92.5,
+        "yPct": 69,
+        "xPx": 2368,
+        "yPx": 994,
+        "note": "一块带着向上箭头的优点牌"
+      },
+      "labelDot": {
+        "xPct": 92.5,
+        "yPct": 56.1,
+        "xPx": 2368,
+        "yPx": 808,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.4,
+        "boxPx": [
+          2321.9,
+          740.1,
+          2414.1,
+          791.8
+        ]
+      },
+      "propNote": "一块带着向上箭头的优点牌"
+    },
+    {
+      "wordId": "i45w_disadvantage",
+      "word": "disadvantage",
+      "ipa": "dɪsədˈvæntɪdʒ",
+      "zh": "缺点",
+      "objectAnchor": {
+        "xPct": 87.5,
+        "yPct": 81,
+        "xPx": 2240,
+        "yPx": 1166,
+        "note": "一块带着向下箭头的缺点牌"
+      },
+      "labelDot": {
+        "xPct": 87.5,
+        "yPct": 68.1,
+        "xPx": 2240,
+        "yPx": 981,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.36,
+        "boxPx": [
+          2190.0,
+          917.7,
+          2290.0,
+          964.6
+        ]
+      },
+      "propNote": "一块带着向下箭头的缺点牌"
+    },
+    {
+      "wordId": "i45w_benefit",
+      "word": "benefit",
+      "ipa": "ˈbenəfɪt",
+      "zh": "益处",
+      "objectAnchor": {
+        "xPct": 73.5,
+        "yPct": 83,
+        "xPx": 1882,
+        "yPx": 1195,
+        "note": "一个打开的小礼物盒"
+      },
+      "labelDot": {
+        "xPct": 73.5,
+        "yPct": 70.1,
+        "xPx": 1882,
+        "yPx": 1009,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1841.2,
+          932.2,
+          1922.0,
+          993.4
+        ]
+      },
+      "propNote": "一个打开的小礼物盒"
+    },
+    {
+      "wordId": "i45w_drawback",
+      "word": "drawback",
+      "ipa": "ˈdrɔbæk",
+      "zh": "缺点",
+      "objectAnchor": {
+        "xPct": 60.5,
+        "yPct": 86,
+        "xPx": 1549,
+        "yPx": 1238,
+        "note": "一个往后拖的小钩子，钩住一块木块"
+      },
+      "labelDot": {
+        "xPct": 60.5,
+        "yPct": 75.1,
+        "xPx": 1549,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1499.5,
+          1006.6,
+          1598.1,
+          1065.4
+        ]
+      },
+      "propNote": "一个往后拖的小钩子，钩住一块木块"
+    },
+    {
+      "wordId": "i45w_factor",
+      "word": "factor",
+      "ipa": "ˈfæktər",
+      "zh": "因素",
+      "objectAnchor": {
+        "xPct": 46.5,
+        "yPct": 83,
+        "xPx": 1190,
+        "yPx": 1195,
+        "note": "几块共同托起同一件物品的小木块，突出其中一块"
+      },
+      "labelDot": {
+        "xPct": 46.5,
+        "yPct": 70.1,
+        "xPx": 1190,
+        "yPx": 1009,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1152.4,
+          929.8,
+          1228.4,
+          993.4
+        ]
+      },
+      "propNote": "几块共同托起同一件物品的小木块，突出其中一块"
+    },
+    {
+      "wordId": "i45w_issue",
+      "word": "issue",
+      "ipa": "ˈɪʃuː",
+      "zh": "问题；议题",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 78,
+        "xPx": 550,
+        "yPx": 1123,
+        "note": "一块立着的议题牌，上面是一个问号形状"
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 65.1,
+        "xPx": 550,
+        "yPx": 937,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          512.4,
+          857.8,
+          588.4,
+          921.4
+        ]
+      },
+      "propNote": "一块立着的议题牌，上面是一个问号形状"
+    },
+    {
+      "wordId": "i45w_impact",
+      "word": "impact",
+      "ipa": "ɪmˈpækt",
+      "zh": "影响",
+      "objectAnchor": {
+        "xPct": 33,
+        "yPct": 88,
+        "xPx": 845,
+        "yPx": 1267,
+        "note": "一块被重物砸出凹痕的软垫"
+      },
+      "labelDot": {
+        "xPct": 33.0,
+        "yPct": 75.1,
+        "xPx": 845,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          803.4,
+          1001.8,
+          886.2,
+          1065.4
+        ]
+      },
+      "propNote": "一块被重物砸出凹痕的软垫"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "40",
+  "part": "40",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w10_sentence",
+      "word": "sentence",
+      "ipa": "ˈsentəns",
+      "zh": "句子",
+      "objectAnchor": {
+        "xPct": 14.0,
+        "yPct": 77.6,
+        "xPx": 358,
+        "yPx": 1117,
+        "note": "左前桌上夹成一排的空白词卡"
+      },
+      "objectTop": {
+        "xPct": 14.0,
+        "yPct": 72.6
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 71.697,
+        "xPx": 358,
+        "yPx": 1032,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          296.1,
+          938.5,
+          420.7,
+          1016.4
+        ]
+      },
+      "propNote": "左前桌上夹成一排的空白词卡"
+    },
+    {
+      "wordId": "w10_paragraph",
+      "word": "paragraph",
+      "ipa": "ˈpærəˌɡræf",
+      "zh": "段落",
+      "objectAnchor": {
+        "xPct": 8.6,
+        "yPct": 64.0,
+        "xPx": 220,
+        "yPx": 922,
+        "note": "左椅上的一叠缩进段落空白页"
+      },
+      "objectTop": {
+        "xPct": 8.6,
+        "yPct": 56.0
+      },
+      "labelDot": {
+        "xPct": 8.6,
+        "yPct": 55.097,
+        "xPx": 220,
+        "yPx": 793,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          151.0,
+          699.5,
+          289.3,
+          777.4
+        ]
+      },
+      "propNote": "左椅上的一叠缩进段落空白页"
+    },
+    {
+      "wordId": "w10_essay",
+      "word": "essay",
+      "ipa": "ˈeseɪ",
+      "zh": "短文；作文",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 48.0,
+        "xPx": 205,
+        "yPx": 691,
+        "note": "左中桌上的空白作文册"
+      },
+      "objectTop": {
+        "xPct": 8.0,
+        "yPct": 44.0
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 43.097,
+        "xPx": 205,
+        "yPx": 621,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          157.7,
+          526.7,
+          251.9,
+          604.6
+        ]
+      },
+      "propNote": "左中桌上的空白作文册"
+    },
+    {
+      "wordId": "w10_draft",
+      "word": "draft",
+      "ipa": "dræft",
+      "zh": "草稿",
+      "objectAnchor": {
+        "xPct": 20.6,
+        "yPct": 46.0,
+        "xPx": 527,
+        "yPx": 662,
+        "note": "邻桌上揉成一团的草稿纸"
+      },
+      "objectTop": {
+        "xPct": 20.6,
+        "yPct": 42.0
+      },
+      "labelDot": {
+        "xPct": 20.6,
+        "yPct": 41.097,
+        "xPx": 527,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          480.2,
+          497.9,
+          574.5,
+          575.8
+        ]
+      },
+      "propNote": "邻桌上揉成一团的草稿纸"
+    },
+    {
+      "wordId": "w10_title",
+      "word": "title",
+      "ipa": "ˈtaɪtəl",
+      "zh": "标题；题目",
+      "objectAnchor": {
+        "xPct": 32.0,
+        "yPct": 33.6,
+        "xPx": 819,
+        "yPx": 484,
+        "note": "窗边支架上的空白铜标题牌"
+      },
+      "objectTop": {
+        "xPct": 32.0,
+        "yPct": 29.6
+      },
+      "labelDot": {
+        "xPct": 32.0,
+        "yPct": 28.697,
+        "xPx": 819,
+        "yPx": 413,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          772.1,
+          319.3,
+          866.3,
+          397.2
+        ]
+      },
+      "propNote": "窗边支架上的空白铜标题牌"
+    },
+    {
+      "wordId": "w10_spelling",
+      "word": "spelling",
+      "ipa": "ˈspelɪŋ",
+      "zh": "拼写",
+      "objectAnchor": {
+        "xPct": 28.0,
+        "yPct": 42.0,
+        "xPx": 717,
+        "yPx": 605,
+        "note": "窗边桌上带红笔的空白拼写练习册"
+      },
+      "objectTop": {
+        "xPct": 28.0,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 28.0,
+        "yPct": 37.097,
+        "xPx": 717,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          661.3,
+          440.3,
+          772.3,
+          518.2
+        ]
+      },
+      "propNote": "窗边桌上带红笔的空白拼写练习册"
+    },
+    {
+      "wordId": "w10_grammar",
+      "word": "grammar",
+      "ipa": "ˈɡræmər",
+      "zh": "语法",
+      "objectAnchor": {
+        "xPct": 42.0,
+        "yPct": 40.0,
+        "xPx": 1075,
+        "yPx": 576,
+        "note": "后桌上的彩色语法积木"
+      },
+      "objectTop": {
+        "xPct": 42.0,
+        "yPct": 36.0
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 35.097,
+        "xPx": 1075,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1011.8,
+          411.5,
+          1138.6,
+          489.4
+        ]
+      },
+      "propNote": "后桌上的彩色语法积木"
+    },
+    {
+      "wordId": "w10_vocabulary",
+      "word": "vocabulary",
+      "ipa": "voʊˈkæbjəˌleri",
+      "zh": "词汇",
+      "objectAnchor": {
+        "xPct": 47.5,
+        "yPct": 47.0,
+        "xPx": 1216,
+        "yPx": 677,
+        "note": "中后分格柜（词汇分类格）"
+      },
+      "objectTop": {
+        "xPct": 47.5,
+        "yPct": 40.0
+      },
+      "labelDot": {
+        "xPct": 47.5,
+        "yPct": 39.097,
+        "xPx": 1216,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1143.2,
+          469.1,
+          1288.8,
+          547.0
+        ]
+      },
+      "propNote": "中后分格柜（词汇分类格）"
+    },
+    {
+      "wordId": "w10_dictionary",
+      "word": "dictionary",
+      "ipa": "ˈdɪkʃəˌneri",
+      "zh": "词典",
+      "objectAnchor": {
+        "xPct": 55.0,
+        "yPct": 31.0,
+        "xPx": 1408,
+        "yPx": 446,
+        "note": "分格柜顶上的厚词典"
+      },
+      "objectTop": {
+        "xPct": 55.0,
+        "yPct": 27.0
+      },
+      "labelDot": {
+        "xPct": 56.172,
+        "yPct": 26.097,
+        "xPx": 1438,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1369.9,
+          281.9,
+          1506.1,
+          359.8
+        ]
+      },
+      "propNote": "分格柜顶上的厚词典"
+    },
+    {
+      "wordId": "w10_phrase",
+      "word": "phrase",
+      "ipa": "freɪz",
+      "zh": "短语；词组",
+      "objectAnchor": {
+        "xPct": 62.0,
+        "yPct": 40.0,
+        "xPx": 1587,
+        "yPx": 576,
+        "note": "右后托盘里夹在一起的两张空白卡"
+      },
+      "objectTop": {
+        "xPct": 62.0,
+        "yPct": 35.0
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 34.097,
+        "xPx": 1587,
+        "yPx": 491,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1537.1,
+          397.1,
+          1637.3,
+          475.0
+        ]
+      },
+      "propNote": "右后托盘里夹在一起的两张空白卡"
+    },
+    {
+      "wordId": "w10_dear",
+      "word": "dear",
+      "ipa": "dɪr",
+      "zh": "亲爱的（信件开头）",
+      "objectAnchor": {
+        "xPct": 72.0,
+        "yPct": 42.0,
+        "xPx": 1843,
+        "yPx": 605,
+        "note": "蜡封台上心形蜡封信封"
+      },
+      "objectTop": {
+        "xPct": 72.0,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 37.097,
+        "xPx": 1843,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1770.9,
+          440.3,
+          1915.5,
+          518.2
+        ]
+      },
+      "propNote": "蜡封台上心形蜡封信封"
+    },
+    {
+      "wordId": "w10_polite",
+      "word": "polite",
+      "ipa": "pəˈlaɪt",
+      "zh": "礼貌的",
+      "objectAnchor": {
+        "xPct": 82.0,
+        "yPct": 54.0,
+        "xPx": 2099,
+        "yPx": 778,
+        "note": "右凳上的一双白色礼节手套"
+      },
+      "objectTop": {
+        "xPct": 82.0,
+        "yPct": 50.0
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 49.097,
+        "xPx": 2099,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2052.1,
+          613.1,
+          2146.3,
+          691.0
+        ]
+      },
+      "propNote": "右凳上的一双白色礼节手套"
+    },
+    {
+      "wordId": "w10_attach",
+      "word": "attach",
+      "ipa": "əˈtætʃ",
+      "zh": "附上；附加",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 66.0,
+        "xPx": 2253,
+        "yPx": 950,
+        "note": "右前斜面上夹着回形针的信"
+      },
+      "objectTop": {
+        "xPct": 88.0,
+        "yPct": 62.0
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 61.097,
+        "xPx": 2253,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2204.4,
+          785.9,
+          2301.2,
+          863.8
+        ]
+      },
+      "propNote": "右前斜面上夹着回形针的信"
+    },
+    {
+      "wordId": "w10_attachment",
+      "word": "attachment",
+      "ipa": "əˈtætʃmənt",
+      "zh": "附件",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 79.0,
+        "xPx": 2266,
+        "yPx": 1138,
+        "note": "右前签名簿页面上的回形针附件"
+      },
+      "objectTop": {
+        "xPct": 88.5,
+        "yPct": 76.0
+      },
+      "labelDot": {
+        "xPct": 88.891,
+        "yPct": 75.097,
+        "xPx": 2276,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2198.9,
+          987.5,
+          2352.3,
+          1065.4
+        ]
+      },
+      "propNote": "右前签名簿页面上的回形针附件"
+    },
+    {
+      "wordId": "w10_sign",
+      "word": "sign",
+      "ipa": "saɪn",
+      "zh": "签名；签署",
+      "objectAnchor": {
+        "xPct": 82.0,
+        "yPct": 80.0,
+        "xPx": 2099,
+        "yPx": 1152,
+        "note": "右前桌上打开的空白签名簿与笔"
+      },
+      "objectTop": {
+        "xPct": 82.0,
+        "yPct": 72.0
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 71.097,
+        "xPx": 2099,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2052.1,
+          929.9,
+          2146.3,
+          1007.8
+        ]
+      },
+      "propNote": "右前桌上打开的空白签名簿与笔"
+    }
+  ]
+}

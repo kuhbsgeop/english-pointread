@@ -1,0 +1,380 @@
+[
+  {
+    "i": 1,
+    "wordId": "w71_literature",
+    "word": "literature",
+    "ipa": "ˈlɪtərətʃər",
+    "zh": "文学",
+    "note": "典藏文学书柜",
+    "cxPct": 4.41406,
+    "topPct": 49.51389,
+    "ayPct": 49.51389,
+    "extraRaisePx": -13,
+    "cardScale": 0.54,
+    "box": [
+      61.24,
+      628.63,
+      164.76,
+      697.0
+    ],
+    "lx": 113,
+    "ly": 713
+  },
+  {
+    "i": 2,
+    "wordId": "w71_poetry",
+    "word": "poetry",
+    "ipa": "ˈpoʊətri",
+    "zh": "诗歌",
+    "note": "缎带捆扎的诗笺",
+    "cxPct": 8.75,
+    "topPct": 41.31944,
+    "ayPct": 41.31944,
+    "extraRaisePx": -13,
+    "cardScale": 0.57,
+    "box": [
+      180.68,
+      507.05,
+      267.32,
+      579.0
+    ],
+    "lx": 224,
+    "ly": 595
+  },
+  {
+    "i": 3,
+    "wordId": "w71_sculpture",
+    "word": "sculpture",
+    "ipa": "ˈskʌlptʃər",
+    "zh": "雕塑",
+    "note": "古典大理石雕塑",
+    "cxPct": 13.71094,
+    "topPct": 15.97222,
+    "ayPct": 15.97222,
+    "extraRaisePx": -13,
+    "cardScale": 0.59,
+    "box": [
+      293.29,
+      139.67,
+      408.71,
+      214.0
+    ],
+    "lx": 351,
+    "ly": 230
+  },
+  {
+    "i": 4,
+    "wordId": "w71_instrument",
+    "word": "instrument",
+    "ipa": "ˈɪnstrəmənt",
+    "zh": "乐器",
+    "note": "木椅旁的大提琴",
+    "cxPct": 20.27344,
+    "topPct": 14.375,
+    "ayPct": 14.375,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      452.6,
+      115.47,
+      585.4,
+      191.0
+    ],
+    "lx": 519,
+    "ly": 207
+  },
+  {
+    "i": 5,
+    "wordId": "w71_heritage",
+    "word": "heritage",
+    "ipa": "ˈhɛrɪtɪdʒ",
+    "zh": "遗产；传统遗产",
+    "note": "金线刺绣古戏服",
+    "cxPct": 29.84375,
+    "topPct": 11.18056,
+    "ayPct": 11.18056,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      696.58,
+      59.94,
+      831.42,
+      145.0
+    ],
+    "lx": 764,
+    "ly": 161
+  },
+  {
+    "i": 6,
+    "wordId": "w71_poet",
+    "word": "poet",
+    "ipa": "ˈpoʊət",
+    "zh": "诗人",
+    "note": "月下吟诗人的剪影",
+    "cxPct": 37.69531,
+    "topPct": 11.80556,
+    "ayPct": 11.80556,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      913.32,
+      68.94,
+      1016.68,
+      154.0
+    ],
+    "lx": 965,
+    "ly": 170
+  },
+  {
+    "i": 7,
+    "wordId": "w71_author",
+    "word": "author",
+    "ipa": "ˈɔθər",
+    "zh": "作者；作家",
+    "note": "一叠作家手稿",
+    "cxPct": 49.0625,
+    "topPct": 16.80556,
+    "ayPct": 16.80556,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1203.58,
+      140.94,
+      1308.42,
+      226.0
+    ],
+    "lx": 1256,
+    "ly": 242
+  },
+  {
+    "i": 8,
+    "wordId": "w71_painter",
+    "word": "painter",
+    "ipa": "ˈpeɪntər",
+    "zh": "画家",
+    "note": "调色板和调色刀",
+    "cxPct": 59.76562,
+    "topPct": 15.27778,
+    "ayPct": 15.27778,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1476.58,
+      118.94,
+      1583.42,
+      204.0
+    ],
+    "lx": 1530,
+    "ly": 220
+  },
+  {
+    "i": 9,
+    "wordId": "w71_drama",
+    "word": "drama",
+    "ipa": "ˈdrɑmə",
+    "zh": "戏剧",
+    "note": "木偶戏台",
+    "cxPct": 68.16406,
+    "topPct": 8.81944,
+    "ayPct": 8.81944,
+    "extraRaisePx": -13,
+    "cardScale": 0.59,
+    "box": [
+      1700.16,
+      36.67,
+      1789.84,
+      111.0
+    ],
+    "lx": 1745,
+    "ly": 127
+  },
+  {
+    "i": 10,
+    "wordId": "w71_ballet",
+    "word": "ballet",
+    "ipa": "bæˈleɪ",
+    "zh": "芭蕾",
+    "note": "白裙芭蕾舞者",
+    "cxPct": 77.34375,
+    "topPct": 7.84722,
+    "ayPct": 7.84722,
+    "extraRaisePx": -13,
+    "cardScale": 0.54,
+    "box": [
+      1938.96,
+      28.63,
+      2021.04,
+      97.0
+    ],
+    "lx": 1980,
+    "ly": 113
+  },
+  {
+    "i": 11,
+    "wordId": "w71_opera",
+    "word": "opera",
+    "ipa": "ˈɑpərə",
+    "zh": "歌剧",
+    "note": "蓝裙歌剧女高音",
+    "cxPct": 86.67969,
+    "topPct": 17.08333,
+    "ayPct": 17.08333,
+    "extraRaisePx": -13,
+    "cardScale": 0.58,
+    "box": [
+      2174.92,
+      156.86,
+      2263.08,
+      230.0
+    ],
+    "lx": 2219,
+    "ly": 246
+  },
+  {
+    "i": 12,
+    "wordId": "w71_masterpiece",
+    "word": "masterpiece",
+    "ipa": "ˈmæstərpiːs",
+    "zh": "杰作",
+    "note": "金框风景名画",
+    "cxPct": 93.16406,
+    "topPct": 30.0,
+    "ayPct": 30.0,
+    "extraRaisePx": -13,
+    "cardScale": 0.55,
+    "box": [
+      2318.05,
+      346.43,
+      2451.95,
+      416.0
+    ],
+    "lx": 2385,
+    "ly": 432
+  },
+  {
+    "i": 13,
+    "wordId": "w71_classic",
+    "word": "classic",
+    "ipa": "ˈklæsɪk",
+    "zh": "经典；经典的",
+    "note": "留声机和黑胶唱片",
+    "cxPct": 92.77344,
+    "topPct": 46.94444,
+    "ayPct": 46.94444,
+    "extraRaisePx": -13,
+    "cardScale": 0.55,
+    "box": [
+      2326.55,
+      590.43,
+      2423.45,
+      660.0
+    ],
+    "lx": 2375,
+    "ly": 676
+  },
+  {
+    "i": 14,
+    "wordId": "w71_fiction",
+    "word": "fiction",
+    "ipa": "ˈfɪkʃən",
+    "zh": "小说；虚构作品",
+    "note": "飞龙跃出的幻想立体书",
+    "cxPct": 86.79688,
+    "topPct": 73.19444,
+    "ayPct": 73.19444,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      2154.58,
+      952.94,
+      2289.42,
+      1038.0
+    ],
+    "lx": 2222,
+    "ly": 1054
+  },
+  {
+    "i": 15,
+    "wordId": "w71_biography",
+    "word": "biography",
+    "ipa": "baɪˈɑɡrəfi",
+    "zh": "传记",
+    "note": "印有人物肖像的传记",
+    "cxPct": 67.57812,
+    "topPct": 73.88889,
+    "ayPct": 73.88889,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1659.33,
+      962.94,
+      1800.67,
+      1048.0
+    ],
+    "lx": 1730,
+    "ly": 1064
+  },
+  {
+    "i": 16,
+    "wordId": "w71_architecture",
+    "word": "architecture",
+    "ipa": "ˈɑrkətɛktʃər",
+    "zh": "建筑；建筑学",
+    "note": "歌剧院建筑模型",
+    "cxPct": 48.63281,
+    "topPct": 70.0,
+    "ayPct": 70.0,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1163.83,
+      906.94,
+      1326.17,
+      992.0
+    ],
+    "lx": 1245,
+    "ly": 1008
+  },
+  {
+    "i": 17,
+    "wordId": "w71_craft",
+    "word": "craft",
+    "ipa": "kræft",
+    "zh": "手工艺",
+    "note": "手工竹编提篮",
+    "cxPct": 29.02344,
+    "topPct": 74.58333,
+    "ayPct": 74.58333,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      691.32,
+      972.94,
+      794.68,
+      1058.0
+    ],
+    "lx": 743,
+    "ly": 1074
+  },
+  {
+    "i": 18,
+    "wordId": "w71_orchestra",
+    "word": "orchestra",
+    "ipa": "ˈɔrkəstrə",
+    "zh": "管弦乐队",
+    "note": "乐谱和指挥棒",
+    "cxPct": 12.38281,
+    "topPct": 73.75,
+    "ayPct": 73.75,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      249.33,
+      960.94,
+      384.67,
+      1046.0
+    ],
+    "lx": 317,
+    "ly": 1062
+  }
+]

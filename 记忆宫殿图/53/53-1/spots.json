@@ -1,0 +1,514 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_accept",
+      "word": "accept",
+      "ipa": "əkˈsɛpt",
+      "zh": "接受",
+      "objectAnchor": {
+        "xPct": 11.2,
+        "yPct": 72.5,
+        "xPx": 287,
+        "yPx": 1044,
+        "note": "一只接过礼物的手模型"
+      },
+      "labelDot": {
+        "xPct": 11.2,
+        "yPct": 71.6,
+        "xPx": 287,
+        "yPx": 1031,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          246.7,
+          951.4,
+          326.7,
+          1015.0
+        ]
+      },
+      "propNote": "一只接过礼物的手模型"
+    },
+    {
+      "wordId": "i45w_achieve",
+      "word": "achieve",
+      "ipa": "əˈtʃiv",
+      "zh": "实现",
+      "objectAnchor": {
+        "xPct": 8.8,
+        "yPct": 48.5,
+        "xPx": 225,
+        "yPx": 698,
+        "note": "一面插在小山顶上的旗子"
+      },
+      "labelDot": {
+        "xPct": 8.8,
+        "yPct": 47.6,
+        "xPx": 225,
+        "yPx": 685,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          180.7,
+          605.8,
+          269.8,
+          669.4
+        ]
+      },
+      "propNote": "一面插在小山顶上的旗子"
+    },
+    {
+      "wordId": "i45w_add",
+      "word": "add",
+      "ipa": "æd",
+      "zh": "添加",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 40,
+        "xPx": 550,
+        "yPx": 576,
+        "note": "一把正在往碗里加料的勺子"
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 39.1,
+        "xPx": 550,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          512.4,
+          483.4,
+          588.4,
+          547.0
+        ]
+      },
+      "propNote": "一把正在往碗里加料的勺子"
+    },
+    {
+      "wordId": "i45w_appear",
+      "word": "appear",
+      "ipa": "əˈpɪr",
+      "zh": "出现",
+      "objectAnchor": {
+        "xPct": 28.8,
+        "yPct": 19.5,
+        "xPx": 737,
+        "yPx": 281,
+        "note": "一只从魔术师帽子里探出来的兔子"
+      },
+      "labelDot": {
+        "xPct": 28.8,
+        "yPct": 18.6,
+        "xPx": 737,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          695.5,
+          188.2,
+          779.0,
+          251.8
+        ]
+      },
+      "propNote": "一只从魔术师帽子里探出来的兔子"
+    },
+    {
+      "wordId": "i45w_arrange",
+      "word": "arrange",
+      "ipa": "əˈreɪndʒ",
+      "zh": "安排",
+      "objectAnchor": {
+        "xPct": 40.2,
+        "yPct": 34.2,
+        "xPx": 1029,
+        "yPx": 492,
+        "note": "一只摆放整齐的托盘，上面物品排成一排"
+      },
+      "labelDot": {
+        "xPct": 40.2,
+        "yPct": 33.3,
+        "xPx": 1029,
+        "yPx": 479,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          985.9,
+          402.3,
+          1072.4,
+          463.5
+        ]
+      },
+      "propNote": "一只摆放整齐的托盘，上面物品排成一排"
+    },
+    {
+      "wordId": "i45w_believe",
+      "word": "believe",
+      "ipa": "bɪˈliv",
+      "zh": "相信",
+      "objectAnchor": {
+        "xPct": 50,
+        "yPct": 27.5,
+        "xPx": 1280,
+        "yPx": 396,
+        "note": "一双合十的手模型"
+      },
+      "labelDot": {
+        "xPct": 50.0,
+        "yPct": 26.6,
+        "xPx": 1280,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1237.5,
+          303.4,
+          1322.5,
+          367.0
+        ]
+      },
+      "propNote": "一双合十的手模型"
+    },
+    {
+      "wordId": "i45w_belong",
+      "word": "belong",
+      "ipa": "bɪˈlɔŋ",
+      "zh": "属于",
+      "objectAnchor": {
+        "xPct": 58.2,
+        "yPct": 21.5,
+        "xPx": 1490,
+        "yPx": 310,
+        "note": "一把挂在专属挂钩上的钥匙"
+      },
+      "labelDot": {
+        "xPct": 58.2,
+        "yPct": 20.6,
+        "xPx": 1490,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1448.8,
+          217.0,
+          1531.0,
+          280.6
+        ]
+      },
+      "propNote": "一把挂在专属挂钩上的钥匙"
+    },
+    {
+      "wordId": "i45w_build",
+      "word": "build",
+      "ipa": "bɪld",
+      "zh": "建造",
+      "objectAnchor": {
+        "xPct": 68.2,
+        "yPct": 29.5,
+        "xPx": 1746,
+        "yPx": 425,
+        "note": "一座用积木搭起来的小房子，旁边放砖和瓦刀"
+      },
+      "labelDot": {
+        "xPct": 68.2,
+        "yPct": 28.6,
+        "xPx": 1746,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1707.9,
+          332.2,
+          1783.9,
+          395.8
+        ]
+      },
+      "propNote": "一座用积木搭起来的小房子，旁边放砖和瓦刀"
+    },
+    {
+      "wordId": "i45w_check",
+      "word": "check",
+      "ipa": "tʃɛk",
+      "zh": "检查",
+      "objectAnchor": {
+        "xPct": 79.2,
+        "yPct": 22.5,
+        "xPx": 2028,
+        "yPx": 324,
+        "note": "一块画着对勾的夹板"
+      },
+      "labelDot": {
+        "xPct": 79.2,
+        "yPct": 21.6,
+        "xPx": 2028,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1989.5,
+          231.4,
+          2065.5,
+          295.0
+        ]
+      },
+      "propNote": "一块画着对勾的夹板"
+    },
+    {
+      "wordId": "i45w_collect",
+      "word": "collect",
+      "ipa": "kəˈlɛkt",
+      "zh": "收集",
+      "objectAnchor": {
+        "xPct": 84.2,
+        "yPct": 37.5,
+        "xPx": 2156,
+        "yPx": 540,
+        "note": "一个装满贝壳的收集盒"
+      },
+      "labelDot": {
+        "xPct": 84.2,
+        "yPct": 36.6,
+        "xPx": 2156,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2115.5,
+          447.4,
+          2195.5,
+          511.0
+        ]
+      },
+      "propNote": "一个装满贝壳的收集盒"
+    },
+    {
+      "wordId": "i45w_consider",
+      "word": "consider",
+      "ipa": "kənˈsɪdər",
+      "zh": "考虑",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 45.5,
+        "xPx": 2304,
+        "yPx": 655,
+        "note": "一个托着下巴、看着两个选项的小人偶"
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 44.6,
+        "xPx": 2304,
+        "yPx": 642,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2259.6,
+          567.4,
+          2348.4,
+          626.2
+        ]
+      },
+      "propNote": "一个托着下巴、看着两个选项的小人偶"
+    },
+    {
+      "wordId": "i45w_continue",
+      "word": "continue",
+      "ipa": "kənˈtɪnju",
+      "zh": "继续",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 69.5,
+        "xPx": 2342,
+        "yPx": 1001,
+        "note": "一条向前延伸的小路模型"
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 68.6,
+        "xPx": 2342,
+        "yPx": 988,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2295.3,
+          910.6,
+          2389.5,
+          971.8
+        ]
+      },
+      "propNote": "一条向前延伸的小路模型"
+    },
+    {
+      "wordId": "i45w_control",
+      "word": "control",
+      "ipa": "kənˈtroʊl",
+      "zh": "控制",
+      "objectAnchor": {
+        "xPct": 77.5,
+        "yPct": 67,
+        "xPx": 1984,
+        "yPx": 965,
+        "note": "一个方向盘"
+      },
+      "labelDot": {
+        "xPct": 77.5,
+        "yPct": 66.1,
+        "xPx": 1984,
+        "yPx": 952,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1941.6,
+          872.2,
+          2026.4,
+          935.8
+        ]
+      },
+      "propNote": "一个方向盘"
+    },
+    {
+      "wordId": "i45w_create",
+      "word": "create",
+      "ipa": "kriˈeɪt",
+      "zh": "创造",
+      "objectAnchor": {
+        "xPct": 67.2,
+        "yPct": 79.2,
+        "xPx": 1720,
+        "yPx": 1140,
+        "note": "一团陶土，旁边一双手正在塑形"
+      },
+      "labelDot": {
+        "xPct": 67.2,
+        "yPct": 78.3,
+        "xPx": 1720,
+        "yPx": 1127,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1681.3,
+          1047.9,
+          1759.3,
+          1111.5
+        ]
+      },
+      "propNote": "一团陶土，旁边一双手正在塑形"
+    },
+    {
+      "wordId": "i45w_describe",
+      "word": "describe",
+      "ipa": "dɪˈskraɪb",
+      "zh": "描述",
+      "objectAnchor": {
+        "xPct": 49,
+        "yPct": 77,
+        "xPx": 1254,
+        "yPx": 1109,
+        "note": "一块画着图画的画板，旁边放一支笔"
+      },
+      "labelDot": {
+        "xPct": 49.0,
+        "yPct": 76.1,
+        "xPx": 1254,
+        "yPx": 1096,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1208.9,
+          1018.6,
+          1299.9,
+          1079.8
+        ]
+      },
+      "propNote": "一块画着图画的画板，旁边放一支笔"
+    },
+    {
+      "wordId": "i45w_develop",
+      "word": "develop",
+      "ipa": "dɪˈvɛləp",
+      "zh": "发展",
+      "objectAnchor": {
+        "xPct": 33.8,
+        "yPct": 78.2,
+        "xPx": 865,
+        "yPx": 1126,
+        "note": "一排从种子长到小苗的盆栽"
+      },
+      "labelDot": {
+        "xPct": 33.8,
+        "yPct": 77.3,
+        "xPx": 865,
+        "yPx": 1113,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          819.8,
+          1033.5,
+          910.7,
+          1097.1
+        ]
+      },
+      "propNote": "一排从种子长到小苗的盆栽"
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+[
+  {
+    "i": 28,
+    "word": "finally",
+    "wordId": "i45w_finally",
+    "cxPct": 12,
+    "topPct": 57,
+    "ayPct": 62.5,
+    "cardScale": 0.5,
+    "box": [
+      268.6,
+      728.2,
+      345.8,
+      791.8
+    ]
+  },
+  {
+    "i": 29,
+    "word": "firstly",
+    "wordId": "i45w_firstly",
+    "cxPct": 14.5,
+    "topPct": 72.5,
+    "ayPct": 77.5,
+    "cardScale": 0.46,
+    "box": [
+      314.2,
+      956.2,
+      384.2,
+      1015.0
+    ]
+  },
+  {
+    "i": 30,
+    "word": "secondly",
+    "wordId": "i45w_secondly",
+    "cxPct": 18.5,
+    "topPct": 72.5,
+    "ayPct": 77.5,
+    "cardScale": 0.46,
+    "box": [
+      446.2,
+      956.2,
+      537.0,
+      1015.0
+    ]
+  },
+  {
+    "i": 31,
+    "word": "moreover",
+    "wordId": "i45w_moreover",
+    "cxPct": 17,
+    "topPct": 46,
+    "ayPct": 51.5,
+    "cardScale": 0.48,
+    "box": [
+      384.7,
+      572.2,
+      485.7,
+      633.4
+    ]
+  },
+  {
+    "i": 32,
+    "word": "furthermore",
+    "wordId": "i45w_furthermore",
+    "cxPct": 25.5,
+    "topPct": 42.5,
+    "ayPct": 47.5,
+    "cardScale": 0.42,
+    "box": [
+      598.4,
+      528.9,
+      707.2,
+      583.0
+    ]
+  },
+  {
+    "i": 33,
+    "word": "forwards",
+    "wordId": "i45w_forwards",
+    "cxPct": 28,
+    "topPct": 30,
+    "ayPct": 36.5,
+    "cardScale": 0.42,
+    "box": [
+      646.9,
+      348.9,
+      730.7,
+      403.0
+    ]
+  },
+  {
+    "i": 34,
+    "word": "backwards",
+    "wordId": "i45w_backwards",
+    "cxPct": 28.6,
+    "topPct": 35.5,
+    "ayPct": 41.5,
+    "cardScale": 0.42,
+    "box": [
+      713.8,
+      428.1,
+      810.5,
+      482.2
+    ]
+  },
+  {
+    "i": 35,
+    "word": "almost",
+    "wordId": "i45w_almost",
+    "cxPct": 35.8,
+    "topPct": 29.8,
+    "ayPct": 34,
+    "cardScale": 0.5,
+    "box": [
+      875.3,
+      336.5,
+      957.6,
+      400.1
+    ]
+  },
+  {
+    "i": 36,
+    "word": "enough",
+    "wordId": "i45w_enough",
+    "cxPct": 41.2,
+    "topPct": 29.5,
+    "ayPct": 34,
+    "cardScale": 0.5,
+    "box": [
+      1006.5,
+      332.2,
+      1103.0,
+      395.8
+    ]
+  },
+  {
+    "i": 37,
+    "word": "quite",
+    "wordId": "i45w_quite",
+    "cxPct": 47.5,
+    "topPct": 31.8,
+    "ayPct": 36,
+    "cardScale": 0.5,
+    "box": [
+      1178.0,
+      365.3,
+      1254.0,
+      428.9
+    ]
+  },
+  {
+    "i": 38,
+    "word": "rather",
+    "wordId": "i45w_rather",
+    "cxPct": 54.5,
+    "topPct": 27.5,
+    "ayPct": 34,
+    "cardScale": 0.5,
+    "box": [
+      1356.4,
+      303.4,
+      1434.0,
+      367.0
+    ]
+  },
+  {
+    "i": 39,
+    "word": "slightly",
+    "wordId": "i45w_slightly",
+    "cxPct": 61.5,
+    "topPct": 29.5,
+    "ayPct": 34,
+    "cardScale": 0.48,
+    "box": [
+      1533.1,
+      334.6,
+      1615.7,
+      395.8
+    ]
+  },
+  {
+    "i": 40,
+    "word": "roughly",
+    "wordId": "i45w_roughly",
+    "cxPct": 68,
+    "topPct": 24,
+    "ayPct": 31.5,
+    "cardScale": 0.5,
+    "box": [
+      1696.0,
+      253.0,
+      1785.6,
+      316.6
+    ]
+  },
+  {
+    "i": 41,
+    "word": "approximately",
+    "wordId": "i45w_approximately",
+    "cxPct": 74.5,
+    "topPct": 34,
+    "ayPct": 38,
+    "cardScale": 0.4,
+    "box": [
+      1847.7,
+      408.9,
+      1966.7,
+      460.6
+    ]
+  },
+  {
+    "i": 42,
+    "word": "exactly",
+    "wordId": "i45w_exactly",
+    "cxPct": 81,
+    "topPct": 26.5,
+    "ayPct": 33,
+    "cardScale": 0.48,
+    "box": [
+      2033.1,
+      291.4,
+      2114.1,
+      352.6
+    ]
+  },
+  {
+    "i": 43,
+    "word": "clearly",
+    "wordId": "i45w_clearly",
+    "cxPct": 82.5,
+    "topPct": 41,
+    "ayPct": 47,
+    "cardScale": 0.5,
+    "box": [
+      2071.5,
+      497.8,
+      2152.5,
+      561.4
+    ]
+  },
+  {
+    "i": 44,
+    "word": "simply",
+    "wordId": "i45w_simply",
+    "cxPct": 86,
+    "topPct": 48.5,
+    "ayPct": 54.5,
+    "cardScale": 0.48,
+    "box": [
+      2151.8,
+      608.2,
+      2227.4,
+      669.4
+    ]
+  },
+  {
+    "i": 45,
+    "word": "recently",
+    "wordId": "i45w_recently",
+    "cxPct": 91,
+    "topPct": 45,
+    "ayPct": 53,
+    "cardScale": 0.48,
+    "box": [
+      2285.0,
+      557.8,
+      2374.2,
+      619.0
+    ]
+  },
+  {
+    "i": 46,
+    "word": "currently",
+    "wordId": "i45w_currently",
+    "cxPct": 89.2,
+    "topPct": 52.5,
+    "ayPct": 58.5,
+    "cardScale": 0.44,
+    "box": [
+      2255.2,
+      670.5,
+      2343.9,
+      727.0
+    ]
+  },
+  {
+    "i": 47,
+    "word": "previously",
+    "wordId": "i45w_previously",
+    "cxPct": 91.8,
+    "topPct": 66.5,
+    "ayPct": 73,
+    "cardScale": 0.44,
+    "box": [
+      2301.6,
+      872.1,
+      2398.6,
+      928.6
+    ]
+  },
+  {
+    "i": 48,
+    "word": "definitely",
+    "wordId": "i45w_definitely",
+    "cxPct": 78.5,
+    "topPct": 77,
+    "ayPct": 82.5,
+    "cardScale": 0.44,
+    "box": [
+      1963.9,
+      1023.3,
+      2055.3,
+      1079.8
+    ]
+  },
+  {
+    "i": 49,
+    "word": "absolutely",
+    "wordId": "i45w_absolutely",
+    "cxPct": 85.8,
+    "topPct": 79.5,
+    "ayPct": 85.5,
+    "cardScale": 0.42,
+    "box": [
+      2149.4,
+      1061.7,
+      2243.6,
+      1115.8
+    ]
+  },
+  {
+    "i": 50,
+    "word": "honestly",
+    "wordId": "i45w_honestly",
+    "cxPct": 72,
+    "topPct": 71,
+    "ayPct": 79,
+    "cardScale": 0.46,
+    "box": [
+      1798.3,
+      934.6,
+      1888.1,
+      993.4
+    ]
+  },
+  {
+    "i": 51,
+    "word": "basically",
+    "wordId": "i45w_basically",
+    "cxPct": 60,
+    "topPct": 76.5,
+    "ayPct": 83,
+    "cardScale": 0.46,
+    "box": [
+      1491.1,
+      1013.8,
+      1580.9,
+      1072.6
+    ]
+  },
+  {
+    "i": 52,
+    "word": "nowadays",
+    "wordId": "i45w_nowadays",
+    "cxPct": 52,
+    "topPct": 72.5,
+    "ayPct": 79,
+    "cardScale": 0.48,
+    "box": [
+      1279.2,
+      953.8,
+      1383.2,
+      1015.0
+    ]
+  },
+  {
+    "i": 53,
+    "word": "personally",
+    "wordId": "i45w_personally",
+    "cxPct": 28,
+    "topPct": 67.5,
+    "ayPct": 76,
+    "cardScale": 0.42,
+    "box": [
+      669.6,
+      888.9,
+      764.0,
+      943.0
+    ]
+  },
+  {
+    "i": 54,
+    "word": "obviously",
+    "wordId": "i45w_obviously",
+    "cxPct": 42.5,
+    "topPct": 72,
+    "ayPct": 80.5,
+    "cardScale": 0.46,
+    "box": [
+      1039.7,
+      949.0,
+      1136.3,
+      1007.8
+    ]
+  }
+]

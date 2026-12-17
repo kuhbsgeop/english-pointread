@@ -47,12 +47,10 @@ def main():
                 "(el) => getComputedStyle(el,'::before').webkitMaskImage"
             )
             assert icon not in ("none", "", None), "bottom nav must show chat-line icon, not solid square"
-            assert page.locator("#pattern-directory-list .pattern-topic-entry").count() == 5
-            assert page.locator(".pattern-topic-entry").nth(3).inner_text().startswith("个人经历")
-            assert page.locator(".pattern-topic-entry").nth(4).inner_text().startswith("观点表达")
-            assert page.locator(".pattern-card:visible").count() == 0
-            assert page.locator("#pager").is_hidden()
-            page.locator(".pattern-topic-entry").first.click()
+            assert page.locator("#pattern-directory,.pattern-topic-entry").count()==0
+            assert page.is_visible("#phrase-cards") and not page.is_visible("#pager")
+            # Legacy cards remain usable via existing favorites, not a new directory.
+            page.evaluate("() => {const t=PATTERN_TOPICS[0];openPager(t.group.name,t.cards,0,'patterns',t)}")
             assert page.locator("#pager").is_visible()
             assert page.locator(".pager-slide").count() == 10
             assert page.locator(".pager-slide .pattern-row").count() == 30
@@ -66,9 +64,9 @@ def main():
             assert first.locator("#pager-topic-loop").is_visible()
             assert page.locator(".pattern-review").count() == 0
             assert page.locator("#pattern-progress").count() == 0
-            with page.expect_request(lambda request: request.url.endswith("/sp00_0.m4a"), timeout=10000):
+            with page.expect_request(lambda request: request.url.split("?", 1)[0].endswith("/sp00_0.m4a"), timeout=10000):
                 first.locator(".pattern-row").first.click()
-            assert page.evaluate("audioUrl('sp00_0')").endswith("/sentence_patterns_v2/sp00_0.m4a")
+            assert page.evaluate("audioUrl('sp00_0')").split("?", 1)[0].endswith("/sentence_patterns_v2/sp00_0.m4a")
             first.locator(".favorite-star").click()
             assert page.evaluate("JSON.parse(localStorage.getItem('english-pointread:favorites:v1'))['pattern:sp00']") is True
 
@@ -100,8 +98,14 @@ def main():
             page.reload(wait_until="domcontentloaded")
             assert page.locator("#view-home").is_visible()
             page.locator("#tab-patterns").click()
-            assert page.locator("#pattern-directory-list .pattern-topic-entry").count() == 5
-            page.locator(".pattern-topic-entry").nth(4).click()
+            assert page.inner_text("#tab-patterns")=="高频短语"
+            page.click("#tab-flashcards")
+            page.click("#entry-favorites")
+            page.locator("#favorites-list button").first.click()
+            assert page.locator(".pager-slide").count()==1
+            assert "my visa application" in page.locator(".pager-slide .pattern-row").first.inner_text()
+            page.click("#pager-close")
+            page.evaluate("() => {const t=PATTERN_TOPICS[4];openPager(t.group.name,t.cards,0,'patterns',t)}")
             assert page.locator(".pager-slide").count()==10
             assert "I'd like to talk about" in page.locator(".pager-slide .pattern-card .pattern-row").first.inner_text()
             result=page.evaluate("""() => {
@@ -115,7 +119,7 @@ def main():
             assert len(set(result["friendExamples"])) == 4,result
             assert all('friend' not in x.lower() for x in result["friendExamples"]),result
             assert not errors,errors
-            print("PASS directory-first; 50 x 3 swipe cards; star; whole-topic loop; 2s intervals; memory spacing; no nearby friend")
+            print("PASS phrase tab and legacy favorites; 50 x 3 swipe cards; star; whole-topic loop; 2s intervals; memory spacing; no nearby friend")
             context.close();browser.close()
     finally:
         server.shutdown();server.server_close()

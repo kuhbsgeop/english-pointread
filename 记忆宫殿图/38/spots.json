@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "38",
+  "part": "38",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w10_team",
+      "word": "team",
+      "ipa": "tiːm",
+      "zh": "团队；队",
+      "objectAnchor": {
+        "xPct": 12.0,
+        "yPct": 76.0,
+        "xPx": 307,
+        "yPx": 1094,
+        "note": "左前矮凳上叠好的队服"
+      },
+      "objectTop": {
+        "xPct": 12.0,
+        "yPct": 70.0
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 69.097,
+        "xPx": 307,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          260.1,
+          901.1,
+          354.3,
+          979.0
+        ]
+      },
+      "propNote": "左前矮凳上叠好的队服"
+    },
+    {
+      "wordId": "w10_partner",
+      "word": "partner",
+      "ipa": "ˈpɑrtnər",
+      "zh": "搭档；伙伴",
+      "objectAnchor": {
+        "xPct": 18.0,
+        "yPct": 56.6,
+        "xPx": 461,
+        "yPx": 815,
+        "note": "并排两把椅子上搭着的一对手套"
+      },
+      "objectTop": {
+        "xPct": 18.0,
+        "yPct": 50.6
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 49.697,
+        "xPx": 461,
+        "yPx": 716,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          406.4,
+          621.7,
+          515.2,
+          699.6
+        ]
+      },
+      "propNote": "并排两把椅子上搭着的一对手套"
+    },
+    {
+      "wordId": "w10_member",
+      "word": "member",
+      "ipa": "ˈmembər",
+      "zh": "成员",
+      "objectAnchor": {
+        "xPct": 10.6,
+        "yPct": 34.0,
+        "xPx": 271,
+        "yPx": 490,
+        "note": "左边柜上的空白会员徽章盘"
+      },
+      "objectTop": {
+        "xPct": 10.6,
+        "yPct": 30.0
+      },
+      "labelDot": {
+        "xPct": 10.6,
+        "yPct": 29.097,
+        "xPx": 271,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          212.6,
+          325.1,
+          330.1,
+          403.0
+        ]
+      },
+      "propNote": "左边柜上的空白会员徽章盘"
+    },
+    {
+      "wordId": "w10_leader",
+      "word": "leader",
+      "ipa": "ˈliːdər",
+      "zh": "组长；领导者",
+      "objectAnchor": {
+        "xPct": 22.0,
+        "yPct": 33.0,
+        "xPx": 563,
+        "yPx": 475,
+        "note": "后排椅背上的队长帽与袖章"
+      },
+      "objectTop": {
+        "xPct": 22.0,
+        "yPct": 28.0
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 27.097,
+        "xPx": 563,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          510.4,
+          296.3,
+          616.0,
+          374.2
+        ]
+      },
+      "propNote": "后排椅背上的队长帽与袖章"
+    },
+    {
+      "wordId": "w10_role",
+      "word": "role",
+      "ipa": "roʊl",
+      "zh": "角色；职责",
+      "objectAnchor": {
+        "xPct": 14.0,
+        "yPct": 22.5,
+        "xPx": 358,
+        "yPx": 324,
+        "note": "左窗旁墙上的喜剧悲剧面具"
+      },
+      "objectTop": {
+        "xPct": 14.0,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 15.597,
+        "xPx": 358,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          311.3,
+          130.7,
+          405.5,
+          208.6
+        ]
+      },
+      "propNote": "左窗旁墙上的喜剧悲剧面具"
+    },
+    {
+      "wordId": "w10_turn",
+      "word": "turn",
+      "ipa": "tɜrn",
+      "zh": "轮流；轮次",
+      "objectAnchor": {
+        "xPct": 36.6,
+        "yPct": 26.6,
+        "xPx": 937,
+        "yPx": 383,
+        "note": "桌游桌上的轮次彩子转盘"
+      },
+      "objectTop": {
+        "xPct": 36.6,
+        "yPct": 22.6
+      },
+      "labelDot": {
+        "xPct": 36.6,
+        "yPct": 21.697,
+        "xPx": 937,
+        "yPx": 312,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          889.8,
+          218.5,
+          984.1,
+          296.4
+        ]
+      },
+      "propNote": "桌游桌上的轮次彩子转盘"
+    },
+    {
+      "wordId": "w10_opinion",
+      "word": "opinion",
+      "ipa": "əˈpɪnjən",
+      "zh": "观点；看法",
+      "objectAnchor": {
+        "xPct": 52.0,
+        "yPct": 20.2,
+        "xPx": 1331,
+        "yPx": 291,
+        "note": "后长凳上的木制投票箱"
+      },
+      "objectTop": {
+        "xPct": 52.0,
+        "yPct": 16.2
+      },
+      "labelDot": {
+        "xPct": 52.0,
+        "yPct": 15.297,
+        "xPx": 1331,
+        "yPx": 220,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1277.1,
+          126.4,
+          1385.3,
+          204.3
+        ]
+      },
+      "propNote": "后长凳上的木制投票箱"
+    },
+    {
+      "wordId": "w10_comment",
+      "word": "comment",
+      "ipa": "ˈkɑment",
+      "zh": "评论；留言",
+      "objectAnchor": {
+        "xPct": 58.0,
+        "yPct": 20.5,
+        "xPx": 1485,
+        "yPx": 295,
+        "note": "后墙上的便利贴评论板"
+      },
+      "objectTop": {
+        "xPct": 58.0,
+        "yPct": 16.5
+      },
+      "labelDot": {
+        "xPct": 57.219,
+        "yPct": 15.597,
+        "xPx": 1465,
+        "yPx": 225,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1400.2,
+          130.7,
+          1529.4,
+          208.6
+        ]
+      },
+      "propNote": "后墙上的便利贴评论板"
+    },
+    {
+      "wordId": "w10_suggestion",
+      "word": "suggestion",
+      "ipa": "səˈdʒestʃən",
+      "zh": "建议",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 17.2,
+        "xPx": 1792,
+        "yPx": 248,
+        "note": "后墙的木制建议投递盒"
+      },
+      "objectTop": {
+        "xPct": 70.0,
+        "yPct": 12.2
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 11.297,
+        "xPx": 1792,
+        "yPx": 163,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1719.4,
+          68.8,
+          1864.6,
+          146.7
+        ]
+      },
+      "propNote": "后墙的木制建议投递盒"
+    },
+    {
+      "wordId": "w10_list",
+      "word": "list",
+      "ipa": "lɪst",
+      "zh": "清单；列表",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 26.0,
+        "xPx": 1946,
+        "yPx": 374,
+        "note": "右后椅上只有横线的空白清单板"
+      },
+      "objectTop": {
+        "xPct": 76.0,
+        "yPct": 18.0
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 17.097,
+        "xPx": 1946,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1898.5,
+          152.3,
+          1992.7,
+          230.2
+        ]
+      },
+      "propNote": "右后椅上只有横线的空白清单板"
+    },
+    {
+      "wordId": "w10_order",
+      "word": "order",
+      "ipa": "ˈɔrdər",
+      "zh": "顺序",
+      "objectAnchor": {
+        "xPct": 62.0,
+        "yPct": 37.0,
+        "xPx": 1587,
+        "yPx": 533,
+        "note": "后长凳下由小到大的三个巢状盒"
+      },
+      "objectTop": {
+        "xPct": 62.0,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 31.097,
+        "xPx": 1587,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1540.1,
+          353.9,
+          1634.3,
+          431.8
+        ]
+      },
+      "propNote": "后长凳下由小到大的三个巢状盒"
+    },
+    {
+      "wordId": "w10_together",
+      "word": "together",
+      "ipa": "təˈɡeðər",
+      "zh": "一起",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 26.0,
+        "xPx": 2253,
+        "yPx": 374,
+        "note": "茶水推车上扎成一束的筷子/木棒"
+      },
+      "objectTop": {
+        "xPct": 88.0,
+        "yPct": 18.0
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 17.097,
+        "xPx": 2253,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2191.9,
+          152.3,
+          2313.7,
+          230.2
+        ]
+      },
+      "propNote": "茶水推车上扎成一束的筷子/木棒"
+    },
+    {
+      "wordId": "w10_everyone",
+      "word": "everyone",
+      "ipa": "ˈevriwʌn",
+      "zh": "每个人；大家",
+      "objectAnchor": {
+        "xPct": 80.0,
+        "yPct": 50.5,
+        "xPx": 2048,
+        "yPx": 727,
+        "note": "右侧长凳上的一排相同草帽"
+      },
+      "objectTop": {
+        "xPct": 80.0,
+        "yPct": 46.5
+      },
+      "labelDot": {
+        "xPct": 79.609,
+        "yPct": 45.597,
+        "xPx": 2038,
+        "yPx": 657,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1974.6,
+          562.7,
+          2101.4,
+          640.6
+        ]
+      },
+      "propNote": "右侧长凳上的一排相同草帽"
+    },
+    {
+      "wordId": "w10_someone",
+      "word": "someone",
+      "ipa": "ˈsʌmwʌn",
+      "zh": "某人；有人",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 52.2,
+        "xPx": 2253,
+        "yPx": 752,
+        "note": "长凳近端系红丝带的那一顶帽"
+      },
+      "objectTop": {
+        "xPct": 88.0,
+        "yPct": 48.2
+      },
+      "labelDot": {
+        "xPct": 88.625,
+        "yPct": 47.297,
+        "xPx": 2269,
+        "yPx": 681,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2206.4,
+          587.2,
+          2331.2,
+          665.1
+        ]
+      },
+      "propNote": "长凳近端系红丝带的那一顶帽"
+    },
+    {
+      "wordId": "w10_anyone",
+      "word": "anyone",
+      "ipa": "ˈeniwʌn",
+      "zh": "任何人",
+      "objectAnchor": {
+        "xPct": 78.2,
+        "yPct": 70.0,
+        "xPx": 2002,
+        "yPx": 1008,
+        "note": "右前坐垫上的抽签竹筒"
+      },
+      "objectTop": {
+        "xPct": 78.2,
+        "yPct": 62.0
+      },
+      "labelDot": {
+        "xPct": 78.981,
+        "yPct": 61.097,
+        "xPx": 2022,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1968.7,
+          785.9,
+          2075.1,
+          863.8
+        ]
+      },
+      "propNote": "右前坐垫上的抽签竹筒"
+    }
+  ]
+}

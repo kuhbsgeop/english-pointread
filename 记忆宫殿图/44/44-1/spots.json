@@ -1,0 +1,860 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "44",
+  "part": "44-1",
+  "revision": "v7-user-marks",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "i45w_village",
+      "word": "village",
+      "ipa": "ˈvɪlədʒ",
+      "zh": "村庄",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 78.0,
+        "xPx": 205,
+        "yPx": 1123,
+        "note": "左前村庄小屋模型"
+      },
+      "objectTop": {
+        "xPct": 8.0,
+        "yPct": 70.0
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 69.1,
+        "xPx": 205,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          166.7,
+          917.8,
+          242.9,
+          979.0
+        ]
+      },
+      "propNote": "左前村庄小屋模型"
+    },
+    {
+      "wordId": "i45w_suburb",
+      "word": "suburb",
+      "ipa": "ˈsʌbərb",
+      "zh": "郊区",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 61.0,
+        "xPx": 205,
+        "yPx": 878,
+        "note": "带花园的郊区住宅模型"
+      },
+      "objectTop": {
+        "xPct": 8.0,
+        "yPct": 55.0
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 54.1,
+        "xPx": 205,
+        "yPx": 779,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          165.2,
+          701.8,
+          244.4,
+          763.0
+        ]
+      },
+      "propNote": "带花园的郊区住宅模型"
+    },
+    {
+      "wordId": "i45w_district",
+      "word": "district",
+      "ipa": "ˈdɪstrɪkt",
+      "zh": "区域",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 48.0,
+        "xPx": 205,
+        "yPx": 691,
+        "note": "只有色块的街区模型"
+      },
+      "objectTop": {
+        "xPct": 7.5,
+        "yPct": 46.1
+      },
+      "labelDot": {
+        "xPct": 7.5,
+        "yPct": 45.2,
+        "xPx": 192,
+        "yPx": 651,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          151.7,
+          573.6,
+          232.3,
+          634.8
+        ]
+      },
+      "propNote": "只有色块的街区模型"
+    },
+    {
+      "wordId": "i45w_neighbourhood",
+      "word": "neighbourhood",
+      "ipa": "ˈneɪbərˌhʊd",
+      "zh": "街区",
+      "objectAnchor": {
+        "xPct": 20.0,
+        "yPct": 79.0,
+        "xPx": 512,
+        "yPx": 1138,
+        "note": "挤在一起的邻里房模型"
+      },
+      "objectTop": {
+        "xPct": 12.5,
+        "yPct": 71.4
+      },
+      "labelDot": {
+        "xPct": 12.5,
+        "yPct": 70.5,
+        "xPx": 320,
+        "yPx": 1015,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          246.4,
+          937.9,
+          393.6,
+          999.2
+        ]
+      },
+      "propNote": "挤在一起的邻里房模型"
+    },
+    {
+      "wordId": "i45w_centre",
+      "word": "centre",
+      "ipa": "ˈsentər",
+      "zh": "中心",
+      "objectAnchor": {
+        "xPct": 30.0,
+        "yPct": 49.0,
+        "xPx": 768,
+        "yPx": 706,
+        "note": "广场中央喷泉"
+      },
+      "objectTop": {
+        "xPct": 30.0,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 30.0,
+        "yPct": 37.1,
+        "xPx": 768,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          730.6,
+          457.0,
+          805.4,
+          518.2
+        ]
+      },
+      "propNote": "广场中央喷泉"
+    },
+    {
+      "wordId": "i45w_capital",
+      "word": "capital",
+      "ipa": "ˈkæpətəl",
+      "zh": "首都",
+      "objectAnchor": {
+        "xPct": 38.0,
+        "yPct": 39.0,
+        "xPx": 973,
+        "yPx": 562,
+        "note": "穹顶的首都公共建筑模型"
+      },
+      "objectTop": {
+        "xPct": 38.0,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 38.0,
+        "yPct": 31.1,
+        "xPx": 973,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          933.5,
+          370.6,
+          1012.1,
+          431.8
+        ]
+      },
+      "propNote": "穹顶的首都公共建筑模型"
+    },
+    {
+      "wordId": "i45w_road",
+      "word": "road",
+      "ipa": "roʊd",
+      "zh": "道路",
+      "objectAnchor": {
+        "xPct": 24.0,
+        "yPct": 61.75,
+        "xPx": 614,
+        "yPx": 889,
+        "note": "广场石路"
+      },
+      "objectTop": {
+        "xPct": 21.5,
+        "yPct": 64.9
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 64.0,
+        "xPx": 550,
+        "yPx": 922,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          513.9,
+          844.3,
+          586.9,
+          905.6
+        ]
+      },
+      "propNote": "广场石路"
+    },
+    {
+      "wordId": "i45w_lane",
+      "word": "lane",
+      "ipa": "leɪn",
+      "zh": "小巷；车道",
+      "objectAnchor": {
+        "xPct": 40.0,
+        "yPct": 65.0,
+        "xPx": 1024,
+        "yPx": 936,
+        "note": "电车轨道作为车道"
+      },
+      "objectTop": {
+        "xPct": 48.6,
+        "yPct": 49.9
+      },
+      "labelDot": {
+        "xPct": 48.6,
+        "yPct": 49.0,
+        "xPx": 1244,
+        "yPx": 706,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1207.7,
+          628.3,
+          1280.6,
+          689.6
+        ]
+      },
+      "propNote": "电车轨道作为车道"
+    },
+    {
+      "wordId": "i45w_corner",
+      "word": "corner",
+      "ipa": "ˈkɔrnər",
+      "zh": "拐角",
+      "objectAnchor": {
+        "xPct": 36.0,
+        "yPct": 52.0,
+        "xPx": 922,
+        "yPx": 749,
+        "note": "街角路缘"
+      },
+      "objectTop": {
+        "xPct": 38.4,
+        "yPct": 47.5
+      },
+      "labelDot": {
+        "xPct": 38.4,
+        "yPct": 46.6,
+        "xPx": 983,
+        "yPx": 671,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          945.2,
+          593.8,
+          1020.9,
+          655.0
+        ]
+      },
+      "propNote": "街角路缘"
+    },
+    {
+      "wordId": "i45w_crossing",
+      "word": "crossing",
+      "ipa": "ˈkrɔsɪŋ",
+      "zh": "十字路口",
+      "objectAnchor": {
+        "xPct": 50.0,
+        "yPct": 38.0,
+        "xPx": 1280,
+        "yPx": 547,
+        "note": "斑马线"
+      },
+      "objectTop": {
+        "xPct": 49.5,
+        "yPct": 40.5
+      },
+      "labelDot": {
+        "xPct": 49.5,
+        "yPct": 39.6,
+        "xPx": 1267,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1222.3,
+          493.0,
+          1312.1,
+          554.2
+        ]
+      },
+      "propNote": "斑马线"
+    },
+    {
+      "wordId": "i45w_traffic",
+      "word": "traffic",
+      "ipa": "ˈtræfɪk",
+      "zh": "交通",
+      "objectAnchor": {
+        "xPct": 50.0,
+        "yPct": 35.0,
+        "xPx": 1280,
+        "yPx": 504,
+        "note": "远处街道上的车流"
+      },
+      "objectTop": {
+        "xPct": 53.0,
+        "yPct": 35.5
+      },
+      "labelDot": {
+        "xPct": 53.0,
+        "yPct": 34.6,
+        "xPx": 1357,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1320.3,
+          421.0,
+          1393.3,
+          482.2
+        ]
+      },
+      "propNote": "远处街道上的车流"
+    },
+    {
+      "wordId": "i45w_vehicle",
+      "word": "vehicle",
+      "ipa": "ˈviːhɪkəl",
+      "zh": "交通工具",
+      "objectAnchor": {
+        "xPct": 55.0,
+        "yPct": 44.0,
+        "xPx": 1408,
+        "yPx": 634,
+        "note": "广场上的银色小汽车"
+      },
+      "objectTop": {
+        "xPct": 57.8,
+        "yPct": 42.2
+      },
+      "labelDot": {
+        "xPct": 57.8,
+        "yPct": 41.3,
+        "xPx": 1480,
+        "yPx": 595,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1439.7,
+          517.5,
+          1519.7,
+          578.7
+        ]
+      },
+      "propNote": "广场上的银色小汽车"
+    },
+    {
+      "wordId": "i45w_transport",
+      "word": "transport",
+      "ipa": "ˈtrænsˌpɔrt",
+      "zh": "交通运输",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 33.0,
+        "xPx": 1792,
+        "yPx": 475,
+        "note": "（交通运输：站台与车辆一组）"
+      },
+      "objectTop": {
+        "xPct": 70.5,
+        "yPct": 33.3
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 32.4,
+        "xPx": 1805,
+        "yPx": 467,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1755.0,
+          389.3,
+          1854.6,
+          450.5
+        ]
+      },
+      "propNote": "（交通运输：站台与车辆一组）"
+    },
+    {
+      "wordId": "i45w_public",
+      "word": "public",
+      "ipa": "ˈpʌblɪk",
+      "zh": "公共的",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 42.0,
+        "xPx": 1997,
+        "yPx": 605,
+        "note": "公共长椅与饮水点"
+      },
+      "objectTop": {
+        "xPct": 81.8,
+        "yPct": 42.5
+      },
+      "labelDot": {
+        "xPct": 81.8,
+        "yPct": 41.6,
+        "xPx": 2094,
+        "yPx": 599,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2057.6,
+          521.8,
+          2130.6,
+          583.0
+        ]
+      },
+      "propNote": "公共长椅与饮水点"
+    },
+    {
+      "wordId": "i45w_bus",
+      "word": "bus",
+      "ipa": "bʌs",
+      "zh": "公交车",
+      "objectAnchor": {
+        "xPct": 69.5,
+        "yPct": 32.25,
+        "xPx": 1779,
+        "yPx": 464,
+        "note": "蓝色公交车与站亭"
+      },
+      "objectTop": {
+        "xPct": 66.8,
+        "yPct": 31.1
+      },
+      "labelDot": {
+        "xPct": 66.8,
+        "yPct": 30.2,
+        "xPx": 1710,
+        "yPx": 435,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1673.6,
+          357.6,
+          1746.6,
+          418.8
+        ]
+      },
+      "propNote": "蓝色公交车与站亭"
+    },
+    {
+      "wordId": "i45w_tram",
+      "word": "tram",
+      "ipa": "træm",
+      "zh": "有轨电车",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 32.0,
+        "xPx": 2253,
+        "yPx": 461,
+        "note": "右侧白色有轨电车"
+      },
+      "objectTop": {
+        "xPct": 88.0,
+        "yPct": 28.0
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 27.1,
+        "xPx": 2253,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2216.3,
+          313.0,
+          2289.3,
+          374.2
+        ]
+      },
+      "propNote": "右侧白色有轨电车"
+    },
+    {
+      "wordId": "i45w_metro",
+      "word": "metro",
+      "ipa": "ˈmetroʊ",
+      "zh": "地铁",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 47.0,
+        "xPx": 2253,
+        "yPx": 677,
+        "note": "地铁楼梯入口"
+      },
+      "objectTop": {
+        "xPct": 90.2,
+        "yPct": 47.1
+      },
+      "labelDot": {
+        "xPct": 90.2,
+        "yPct": 46.2,
+        "xPx": 2309,
+        "yPx": 665,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2272.1,
+          588.0,
+          2346.2,
+          649.2
+        ]
+      },
+      "propNote": "地铁楼梯入口"
+    },
+    {
+      "wordId": "i45w_subway",
+      "word": "subway",
+      "ipa": "ˈsʌbˌweɪ",
+      "zh": "地铁",
+      "objectAnchor": {
+        "xPct": 85.0,
+        "yPct": 63.0,
+        "xPx": 2176,
+        "yPx": 907,
+        "note": "另一处地铁下沉入口"
+      },
+      "objectTop": {
+        "xPct": 85.0,
+        "yPct": 58.0
+      },
+      "labelDot": {
+        "xPct": 85.0,
+        "yPct": 57.1,
+        "xPx": 2176,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2134.0,
+          745.0,
+          2218.0,
+          806.2
+        ]
+      },
+      "propNote": "另一处地铁下沉入口"
+    },
+    {
+      "wordId": "i45w_underground",
+      "word": "underground",
+      "ipa": "ˈʌndərˌɡraʊnd",
+      "zh": "地铁；地下的",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 52.0,
+        "xPx": 1792,
+        "yPx": 749,
+        "note": "地面圆形隧道口"
+      },
+      "objectTop": {
+        "xPct": 70.0,
+        "yPct": 51.1
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 50.2,
+        "xPx": 1792,
+        "yPx": 723,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1727.5,
+          645.6,
+          1856.5,
+          706.8
+        ]
+      },
+      "propNote": "地面圆形隧道口"
+    },
+    {
+      "wordId": "i45w_railway",
+      "word": "railway",
+      "ipa": "ˈreɪlˌweɪ",
+      "zh": "铁路",
+      "objectAnchor": {
+        "xPct": 64.0,
+        "yPct": 67.0,
+        "xPx": 1638,
+        "yPx": 965,
+        "note": "一段铁轨与道砟"
+      },
+      "objectTop": {
+        "xPct": 66.4,
+        "yPct": 67.7
+      },
+      "labelDot": {
+        "xPct": 66.4,
+        "yPct": 66.8,
+        "xPx": 1700,
+        "yPx": 962,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1658.7,
+          884.7,
+          1740.9,
+          945.9
+        ]
+      },
+      "propNote": "一段铁轨与道砟"
+    },
+    {
+      "wordId": "i45w_platform",
+      "word": "platform",
+      "ipa": "ˈplætˌfɔrm",
+      "zh": "站台",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 72.0,
+        "xPx": 1792,
+        "yPx": 1037,
+        "note": "短站台边缘"
+      },
+      "objectTop": {
+        "xPct": 71.6,
+        "yPct": 69.3
+      },
+      "labelDot": {
+        "xPct": 71.6,
+        "yPct": 68.4,
+        "xPx": 1833,
+        "yPx": 985,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1786.1,
+          907.7,
+          1879.9,
+          968.9
+        ]
+      },
+      "propNote": "短站台边缘"
+    },
+    {
+      "wordId": "i45w_fare",
+      "word": "fare",
+      "ipa": "fer",
+      "zh": "车费",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 77.0,
+        "xPx": 1946,
+        "yPx": 1109,
+        "note": "灰色售票/验票机"
+      },
+      "objectTop": {
+        "xPct": 79.0,
+        "yPct": 71.5
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 70.6,
+        "xPx": 2022,
+        "yPx": 1017,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1985.9,
+          939.4,
+          2058.9,
+          1000.6
+        ]
+      },
+      "propNote": "灰色售票/验票机"
+    },
+    {
+      "wordId": "i45w_direction",
+      "word": "direction",
+      "ipa": "dɪˈrekʃən",
+      "zh": "方向",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 85.0,
+        "xPx": 1792,
+        "yPx": 1224,
+        "note": "指南针"
+      },
+      "objectTop": {
+        "xPct": 69.6,
+        "yPct": 86.5
+      },
+      "labelDot": {
+        "xPct": 69.6,
+        "yPct": 85.6,
+        "xPx": 1782,
+        "yPx": 1233,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1734.1,
+          1155.4,
+          1829.4,
+          1216.6
+        ]
+      },
+      "propNote": "指南针"
+    },
+    {
+      "wordId": "i45w_distance",
+      "word": "distance",
+      "ipa": "ˈdɪstəns",
+      "zh": "距离",
+      "objectAnchor": {
+        "xPct": 90.0,
+        "yPct": 84.0,
+        "xPx": 2304,
+        "yPx": 1210,
+        "note": "测距轮"
+      },
+      "objectTop": {
+        "xPct": 90.0,
+        "yPct": 78.0
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 77.1,
+        "xPx": 2304,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2258.4,
+          1033.0,
+          2349.6,
+          1094.2
+        ]
+      },
+      "propNote": "测距轮"
+    }
+  ],
+  "note": "用户确认的定位修改稿。只改了标注的 railway、platform、corner、lane，以及此前重钉的偏位卡片。未发布。"
+}

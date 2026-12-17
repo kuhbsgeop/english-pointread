@@ -1,0 +1,470 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "47",
+  "part": "47-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_class",
+      "word": "class",
+      "ipa": "klæs",
+      "zh": "课程；班级",
+      "objectAnchor": {
+        "xPct": 20.3,
+        "yPct": 67.5
+      },
+      "labelDot": {
+        "xPct": 20.3,
+        "yPct": 66.6,
+        "xPx": 519.7,
+        "yPx": 959.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          481.7,
+          879.4,
+          557.7,
+          943.0
+        ]
+      },
+      "propNote": "两张课桌和一只手铃"
+    },
+    {
+      "wordId": "i45w_teacher",
+      "word": "teacher",
+      "ipa": "ˈtiːtʃər",
+      "zh": "教师",
+      "objectAnchor": {
+        "xPct": 16.2,
+        "yPct": 49.6
+      },
+      "labelDot": {
+        "xPct": 16.2,
+        "yPct": 48.7,
+        "xPx": 414.7,
+        "yPx": 701.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          370.0,
+          621.6,
+          459.5,
+          685.2
+        ]
+      },
+      "propNote": "教鞭、眼镜和讲义"
+    },
+    {
+      "wordId": "i45w_pupil",
+      "word": "pupil",
+      "ipa": "ˈpjuːpəl",
+      "zh": "小学生",
+      "objectAnchor": {
+        "xPct": 4.8,
+        "yPct": 42.2
+      },
+      "labelDot": {
+        "xPct": 4.8,
+        "yPct": 41.3,
+        "xPx": 122.9,
+        "yPx": 594.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          84.9,
+          515.1,
+          160.9,
+          578.7
+        ]
+      },
+      "propNote": "儿童书包"
+    },
+    {
+      "wordId": "i45w_principal",
+      "word": "principal",
+      "ipa": "ˈprɪnsəpəl",
+      "zh": "校长；主要的",
+      "objectAnchor": {
+        "xPct": 14.0,
+        "yPct": 32.4
+      },
+      "labelDot": {
+        "xPct": 14.0,
+        "yPct": 31.5,
+        "xPx": 358.4,
+        "yPx": 453.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          309.0,
+          374.0,
+          407.8,
+          437.6
+        ]
+      },
+      "propNote": "校长椅和空白门牌"
+    },
+    {
+      "wordId": "i45w_faculty",
+      "word": "faculty",
+      "ipa": "ˈfækəlti",
+      "zh": "院系",
+      "objectAnchor": {
+        "xPct": 28.0,
+        "yPct": 23.2
+      },
+      "labelDot": {
+        "xPct": 28.0,
+        "yPct": 22.3,
+        "xPx": 716.8,
+        "yPx": 321.1
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          675.2,
+          241.5,
+          758.4,
+          305.1
+        ]
+      },
+      "propNote": "院系彩旗"
+    },
+    {
+      "wordId": "i45w_diploma",
+      "word": "diploma",
+      "ipa": "dɪˈploʊmə",
+      "zh": "文凭",
+      "objectAnchor": {
+        "xPct": 33.3,
+        "yPct": 44.2
+      },
+      "labelDot": {
+        "xPct": 33.3,
+        "yPct": 43.3,
+        "xPx": 852.5,
+        "yPx": 623.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          806.0,
+          543.9,
+          899.0,
+          607.5
+        ]
+      },
+      "propNote": "蜡封文凭卷轴"
+    },
+    {
+      "wordId": "i45w_certificate",
+      "word": "certificate",
+      "ipa": "sərˈtɪfɪkət",
+      "zh": "证书",
+      "objectAnchor": {
+        "xPct": 38.6,
+        "yPct": 35.4
+      },
+      "labelDot": {
+        "xPct": 38.6,
+        "yPct": 34.5,
+        "xPx": 988.2,
+        "yPx": 496.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          932.1,
+          417.2,
+          1044.3,
+          480.8
+        ]
+      },
+      "propNote": "空白镜框证书"
+    },
+    {
+      "wordId": "i45w_major",
+      "word": "major",
+      "ipa": "ˈmeɪdʒər",
+      "zh": "专业；主修",
+      "objectAnchor": {
+        "xPct": 46.2,
+        "yPct": 35.2
+      },
+      "labelDot": {
+        "xPct": 46.2,
+        "yPct": 34.3,
+        "xPx": 1182.7,
+        "yPx": 493.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1140.6,
+          414.3,
+          1224.8,
+          477.9
+        ]
+      },
+      "propNote": "显微镜"
+    },
+    {
+      "wordId": "i45w_semester",
+      "word": "semester",
+      "ipa": "səˈmestər",
+      "zh": "学期",
+      "objectAnchor": {
+        "xPct": 52.6,
+        "yPct": 31.8
+      },
+      "labelDot": {
+        "xPct": 52.6,
+        "yPct": 30.9,
+        "xPx": 1346.6,
+        "yPx": 444.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1294.9,
+          365.3,
+          1398.3,
+          428.9
+        ]
+      },
+      "propNote": "两色学期板"
+    },
+    {
+      "wordId": "i45w_timetable",
+      "word": "timetable",
+      "ipa": "ˈtaɪmˌteɪbəl",
+      "zh": "课程表",
+      "objectAnchor": {
+        "xPct": 62.0,
+        "yPct": 30.8
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 29.9,
+        "xPx": 1587.2,
+        "yPx": 430.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1533.5,
+          350.9,
+          1640.9,
+          414.5
+        ]
+      },
+      "propNote": "空白课程表格板"
+    },
+    {
+      "wordId": "i45w_tutorial",
+      "word": "tutorial",
+      "ipa": "tuːˈtɔriəl",
+      "zh": "辅导课",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 34.2
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 33.3,
+        "xPx": 1830.4,
+        "yPx": 479.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1786.0,
+          399.9,
+          1874.8,
+          463.5
+        ]
+      },
+      "propNote": "一对一辅导桌"
+    },
+    {
+      "wordId": "i45w_seminar",
+      "word": "seminar",
+      "ipa": "ˈseməˌnɑr",
+      "zh": "研讨课",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 44.4
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 43.5,
+        "xPx": 1996.8,
+        "yPx": 626.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1950.1,
+          546.8,
+          2043.5,
+          610.4
+        ]
+      },
+      "propNote": "研讨圆桌和空椅"
+    },
+    {
+      "wordId": "i45w_workshop",
+      "word": "workshop",
+      "ipa": "ˈwɜrkˌʃɑp",
+      "zh": "工作坊",
+      "objectAnchor": {
+        "xPct": 92.5,
+        "yPct": 48.6
+      },
+      "labelDot": {
+        "xPct": 92.5,
+        "yPct": 47.7,
+        "xPx": 2368.0,
+        "yPx": 686.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2313.7,
+          607.2,
+          2422.3,
+          670.8
+        ]
+      },
+      "propNote": "工作长凳和工具"
+    },
+    {
+      "wordId": "i45w_reference",
+      "word": "reference",
+      "ipa": "ˈrefərəns",
+      "zh": "参考；参考资料",
+      "objectAnchor": {
+        "xPct": 87.2,
+        "yPct": 61.3
+      },
+      "labelDot": {
+        "xPct": 87.2,
+        "yPct": 60.4,
+        "xPx": 2232.3,
+        "yPx": 869.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2179.3,
+          790.1,
+          2285.4,
+          853.7
+        ]
+      },
+      "propNote": "一叠参考书"
+    },
+    {
+      "wordId": "i45w_survey",
+      "word": "survey",
+      "ipa": "ˈsɜrveɪ",
+      "zh": "调查",
+      "objectAnchor": {
+        "xPct": 89.4,
+        "yPct": 80.8
+      },
+      "labelDot": {
+        "xPct": 89.4,
+        "yPct": 79.9,
+        "xPx": 2288.6,
+        "yPx": 1150.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2248.3,
+          1070.9,
+          2329.0,
+          1134.5
+        ]
+      },
+      "propNote": "调查写字板"
+    },
+    {
+      "wordId": "i45w_method",
+      "word": "method",
+      "ipa": "ˈmeθəd",
+      "zh": "方法",
+      "objectAnchor": {
+        "xPct": 76.0,
+        "yPct": 77.4
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 76.5,
+        "xPx": 1945.6,
+        "yPx": 1101.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1900.4,
+          1022.0,
+          1990.8,
+          1085.6
+        ]
+      },
+      "propNote": "三个依次排列的烧杯"
+    },
+    {
+      "wordId": "i45w_experiment",
+      "word": "experiment",
+      "ipa": "ɪkˈsperəmənt",
+      "zh": "实验",
+      "objectAnchor": {
+        "xPct": 68.6,
+        "yPct": 77.6
+      },
+      "labelDot": {
+        "xPct": 68.6,
+        "yPct": 76.7,
+        "xPx": 1756.2,
+        "yPx": 1104.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1694.5,
+          1024.8,
+          1817.8,
+          1088.4
+        ]
+      },
+      "propNote": "烧瓶和试管"
+    }
+  ]
+}

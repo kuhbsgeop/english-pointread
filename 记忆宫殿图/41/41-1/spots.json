@@ -1,0 +1,805 @@
+{
+  "version": 3,
+  "topic": "41",
+  "part": 1,
+  "revision": "v3-cardfix",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": "underCard",
+  "spots": [
+    {
+      "wordId": "i45w_parent",
+      "word": "parent",
+      "ipa": "ˈperənt",
+      "zh": "父亲或母亲",
+      "objectAnchor": {
+        "xPct": 9.0,
+        "yPct": 43.0,
+        "xPx": 230,
+        "yPx": 619,
+        "note": "父亲头发正上方冠顶"
+      },
+      "objectTop": {
+        "xPct": 9.0,
+        "yPct": 35.0
+      },
+      "labelDot": {
+        "xPct": 9.0,
+        "yPct": 34.097,
+        "xPx": 230,
+        "yPx": 490,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          195.4,
+          418.5,
+          265.4,
+          475.0
+        ]
+      },
+      "propNote": "父亲头发正上方冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_daughter",
+      "word": "daughter",
+      "ipa": "ˈdɔtər",
+      "zh": "女儿",
+      "objectAnchor": {
+        "xPct": 18.5,
+        "yPct": 57.0,
+        "xPx": 473,
+        "yPx": 820,
+        "note": "粉裙女儿头发冠顶"
+      },
+      "objectTop": {
+        "xPct": 18.5,
+        "yPct": 49.0
+      },
+      "labelDot": {
+        "xPct": 18.5,
+        "yPct": 48.097,
+        "xPx": 473,
+        "yPx": 692,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          429.1,
+          620.1,
+          518.1,
+          676.6
+        ]
+      },
+      "propNote": "粉裙女儿头发冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_son",
+      "word": "son",
+      "ipa": "sʌn",
+      "zh": "儿子",
+      "objectAnchor": {
+        "xPct": 25.5,
+        "yPct": 54.5,
+        "xPx": 652,
+        "yPx": 784,
+        "note": "小儿子头发冠顶（非足球）"
+      },
+      "objectTop": {
+        "xPct": 25.5,
+        "yPct": 46.5
+      },
+      "labelDot": {
+        "xPct": 25.5,
+        "yPct": 45.597,
+        "xPx": 652,
+        "yPx": 656,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          619.4,
+          584.1,
+          686.2,
+          640.6
+        ]
+      },
+      "propNote": "小儿子头发冠顶（非足球）",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_husband",
+      "word": "husband",
+      "ipa": "ˈhʌzbənd",
+      "zh": "丈夫",
+      "objectAnchor": {
+        "xPct": 34.2,
+        "yPct": 46.0,
+        "xPx": 875,
+        "yPx": 662,
+        "note": "蓝衬衫丈夫头发冠顶"
+      },
+      "objectTop": {
+        "xPct": 34.2,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 34.2,
+        "yPct": 37.097,
+        "xPx": 875,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          833.5,
+          461.7,
+          917.6,
+          518.2
+        ]
+      },
+      "propNote": "蓝衬衫丈夫头发冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_wife",
+      "word": "wife",
+      "ipa": "waɪf",
+      "zh": "妻子",
+      "objectAnchor": {
+        "xPct": 43.5,
+        "yPct": 48.5,
+        "xPx": 1113,
+        "yPx": 698,
+        "note": "提篮妻子头发冠顶"
+      },
+      "objectTop": {
+        "xPct": 43.5,
+        "yPct": 40.5
+      },
+      "labelDot": {
+        "xPct": 43.5,
+        "yPct": 39.597,
+        "xPx": 1113,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1080.2,
+          497.7,
+          1147.0,
+          554.2
+        ]
+      },
+      "propNote": "提篮妻子头发冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_couple",
+      "word": "couple",
+      "ipa": "ˈkʌpəl",
+      "zh": "夫妻；一对",
+      "objectAnchor": {
+        "xPct": 49.0,
+        "yPct": 47.0,
+        "xPx": 1254,
+        "yPx": 676,
+        "note": "挽手一对中较高男子头顶"
+      },
+      "objectTop": {
+        "xPct": 49.0,
+        "yPct": 39.0
+      },
+      "labelDot": {
+        "xPct": 49.0,
+        "yPct": 38.097,
+        "xPx": 1254,
+        "yPx": 548,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1219.6,
+          476.1,
+          1289.2,
+          532.6
+        ]
+      },
+      "propNote": "挽手一对中较高男子头顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_relative",
+      "word": "relative",
+      "ipa": "ˈrelətɪv",
+      "zh": "亲戚",
+      "objectAnchor": {
+        "xPct": 54.8,
+        "yPct": 45.0,
+        "xPx": 1402,
+        "yPx": 648,
+        "note": "家谱卷轴悬绳顶端"
+      },
+      "objectTop": {
+        "xPct": 54.8,
+        "yPct": 37.0
+      },
+      "labelDot": {
+        "xPct": 54.8,
+        "yPct": 36.097,
+        "xPx": 1402,
+        "yPx": 519,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1364.1,
+          447.3,
+          1441.6,
+          503.8
+        ]
+      },
+      "propNote": "家谱卷轴悬绳顶端",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_neighbour",
+      "word": "neighbour",
+      "ipa": "ˈneɪbər",
+      "zh": "邻居",
+      "objectAnchor": {
+        "xPct": 57.0,
+        "yPct": 66.0,
+        "xPx": 1459,
+        "yPx": 950,
+        "note": "水果礼篮果顶/把手"
+      },
+      "objectTop": {
+        "xPct": 57.0,
+        "yPct": 58.0
+      },
+      "labelDot": {
+        "xPct": 57.0,
+        "yPct": 57.097,
+        "xPx": 1459,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1410.7,
+          749.7,
+          1507.7,
+          806.2
+        ]
+      },
+      "propNote": "水果礼篮果顶/把手",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_guest",
+      "word": "guest",
+      "ipa": "ɡest",
+      "zh": "客人",
+      "objectAnchor": {
+        "xPct": 62.5,
+        "yPct": 63.0,
+        "xPx": 1600,
+        "yPx": 907,
+        "note": "换鞋凳拖鞋冠顶"
+      },
+      "objectTop": {
+        "xPct": 62.5,
+        "yPct": 55.0
+      },
+      "labelDot": {
+        "xPct": 62.5,
+        "yPct": 54.097,
+        "xPx": 1600,
+        "yPx": 779,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1566.6,
+          706.5,
+          1633.4,
+          763.0
+        ]
+      },
+      "propNote": "换鞋凳拖鞋冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_visitor",
+      "word": "visitor",
+      "ipa": "ˈvɪzɪtər",
+      "zh": "访客",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 55.5,
+        "xPx": 1702,
+        "yPx": 799,
+        "note": "门铃面板冠顶"
+      },
+      "objectTop": {
+        "xPct": 66.5,
+        "yPct": 47.5
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 46.597,
+        "xPx": 1702,
+        "yPx": 671,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1668.5,
+          598.5,
+          1736.3,
+          655.0
+        ]
+      },
+      "propNote": "门铃面板冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_adult",
+      "word": "adult",
+      "ipa": "əˈdʌlt",
+      "zh": "成年人",
+      "objectAnchor": {
+        "xPct": 73.2,
+        "yPct": 43.0,
+        "xPx": 1873,
+        "yPx": 619,
+        "note": "灰色庭院伞伞尖"
+      },
+      "objectTop": {
+        "xPct": 73.2,
+        "yPct": 35.0
+      },
+      "labelDot": {
+        "xPct": 73.2,
+        "yPct": 34.097,
+        "xPx": 1873,
+        "yPx": 490,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1840.5,
+          418.5,
+          1907.4,
+          475.0
+        ]
+      },
+      "propNote": "灰色庭院伞伞尖",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_teenager",
+      "word": "teenager",
+      "ipa": "ˈtiːnˌeɪdʒər",
+      "zh": "青少年",
+      "objectAnchor": {
+        "xPct": 69.5,
+        "yPct": 63.0,
+        "xPx": 1779,
+        "yPx": 907,
+        "note": "双肩包顶（伞左侧，已知折返）"
+      },
+      "objectTop": {
+        "xPct": 69.5,
+        "yPct": 55.0
+      },
+      "labelDot": {
+        "xPct": 69.5,
+        "yPct": 54.097,
+        "xPx": 1779,
+        "yPx": 779,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1735.3,
+          706.5,
+          1823.1,
+          763.0
+        ]
+      },
+      "propNote": "双肩包顶（伞左侧，已知折返）",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_colleague",
+      "word": "colleague",
+      "ipa": "ˈkɑliɡ",
+      "zh": "同事",
+      "objectAnchor": {
+        "xPct": 77.0,
+        "yPct": 58.5,
+        "xPx": 1971,
+        "yPx": 842,
+        "note": "左工牌上沿"
+      },
+      "objectTop": {
+        "xPct": 77.0,
+        "yPct": 50.5
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 49.597,
+        "xPx": 1971,
+        "yPx": 714,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1925.3,
+          641.7,
+          2017.1,
+          698.2
+        ]
+      },
+      "propNote": "左工牌上沿",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_classmate",
+      "word": "classmate",
+      "ipa": "ˈklæsˌmeɪt",
+      "zh": "同学",
+      "objectAnchor": {
+        "xPct": 80.8,
+        "yPct": 60.5,
+        "xPx": 2068,
+        "yPx": 871,
+        "note": "课本叠顶"
+      },
+      "objectTop": {
+        "xPct": 80.8,
+        "yPct": 52.5
+      },
+      "labelDot": {
+        "xPct": 80.8,
+        "yPct": 51.597,
+        "xPx": 2068,
+        "yPx": 743,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2021.0,
+          670.5,
+          2115.9,
+          727.0
+        ]
+      },
+      "propNote": "课本叠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_client",
+      "word": "client",
+      "ipa": "ˈklaɪənt",
+      "zh": "客户",
+      "objectAnchor": {
+        "xPct": 79.8,
+        "yPct": 70.5,
+        "xPx": 2042,
+        "yPx": 1015,
+        "note": "公文包提手冠顶"
+      },
+      "objectTop": {
+        "xPct": 79.8,
+        "yPct": 62.5
+      },
+      "labelDot": {
+        "xPct": 79.8,
+        "yPct": 61.597,
+        "xPx": 2042,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2009.4,
+          814.5,
+          2076.3,
+          871.0
+        ]
+      },
+      "propNote": "公文包提手冠顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_owner",
+      "word": "owner",
+      "ipa": "ˈoʊnər",
+      "zh": "拥有者",
+      "objectAnchor": {
+        "xPct": 77.5,
+        "yPct": 78.0,
+        "xPx": 1984,
+        "yPx": 1123,
+        "note": "公文包左侧钥匙串冠顶（已知折返）"
+      },
+      "objectTop": {
+        "xPct": 77.5,
+        "yPct": 70.0
+      },
+      "labelDot": {
+        "xPct": 77.5,
+        "yPct": 69.097,
+        "xPx": 1984,
+        "yPx": 994,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          1950.3,
+          922.5,
+          2017.7,
+          979.0
+        ]
+      },
+      "propNote": "公文包左侧钥匙串冠顶（已知折返）",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_staff",
+      "word": "staff",
+      "ipa": "stæf",
+      "zh": "员工",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 56.0,
+        "xPx": 2342,
+        "yPx": 806,
+        "note": "深蓝马甲衣架顶"
+      },
+      "objectTop": {
+        "xPct": 91.5,
+        "yPct": 48.0
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 47.097,
+        "xPx": 2342,
+        "yPx": 678,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2309.0,
+          605.7,
+          2375.8,
+          662.2
+        ]
+      },
+      "propNote": "深蓝马甲衣架顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_citizen",
+      "word": "citizen",
+      "ipa": "ˈsɪtəzən",
+      "zh": "公民",
+      "objectAnchor": {
+        "xPct": 85.0,
+        "yPct": 71.0,
+        "xPx": 2176,
+        "yPx": 1022,
+        "note": "打开证件夹上沿（马甲左侧，已知折返）"
+      },
+      "objectTop": {
+        "xPct": 85.0,
+        "yPct": 63.0
+      },
+      "labelDot": {
+        "xPct": 85.0,
+        "yPct": 62.097,
+        "xPx": 2176,
+        "yPx": 894,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2141.3,
+          821.7,
+          2210.7,
+          878.2
+        ]
+      },
+      "propNote": "打开证件夹上沿（马甲左侧，已知折返）",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_resident",
+      "word": "resident",
+      "ipa": "ˈrezɪdənt",
+      "zh": "居民",
+      "objectAnchor": {
+        "xPct": 88.0,
+        "yPct": 83.0,
+        "xPx": 2252,
+        "yPx": 1195,
+        "note": "擦鞋垫表面冠顶（门垫顶边）"
+      },
+      "objectTop": {
+        "xPct": 88.0,
+        "yPct": 75.0
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 74.097,
+        "xPx": 2252,
+        "yPx": 1067,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2211.9,
+          994.5,
+          2293.7,
+          1051.0
+        ]
+      },
+      "propNote": "擦鞋垫表面冠顶（门垫顶边）",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_community",
+      "word": "community",
+      "ipa": "kəˈmjuːnəti",
+      "zh": "社区",
+      "objectAnchor": {
+        "xPct": 90.0,
+        "yPct": 45.0,
+        "xPx": 2304,
+        "yPx": 648,
+        "note": "门洞外邻里白墙屋檐"
+      },
+      "objectTop": {
+        "xPct": 90.0,
+        "yPct": 37.0
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 36.097,
+        "xPx": 2304,
+        "yPx": 519,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2251.6,
+          447.3,
+          2356.4,
+          503.8
+        ]
+      },
+      "propNote": "门洞外邻里白墙屋檐",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_relationship",
+      "word": "relationship",
+      "ipa": "rɪˈleɪʃənˌʃɪp",
+      "zh": "关系",
+      "objectAnchor": {
+        "xPct": 96.5,
+        "yPct": 60.5,
+        "xPx": 2470,
+        "yPx": 871,
+        "note": "红绳中国结顶"
+      },
+      "objectTop": {
+        "xPct": 96.5,
+        "yPct": 52.5
+      },
+      "labelDot": {
+        "xPct": 96.5,
+        "yPct": 51.597,
+        "xPx": 2470,
+        "yPx": 743,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2415.6,
+          670.5,
+          2525.2,
+          727.0
+        ]
+      },
+      "propNote": "红绳中国结顶",
+      "extraRaisePx": 0
+    },
+    {
+      "wordId": "i45w_marriage",
+      "word": "marriage",
+      "ipa": "ˈmerɪdʒ",
+      "zh": "婚姻",
+      "objectAnchor": {
+        "xPct": 97.5,
+        "yPct": 92.0,
+        "xPx": 2496,
+        "yPx": 1324,
+        "note": "右下红盖碗/喜扇冠顶"
+      },
+      "objectTop": {
+        "xPct": 97.5,
+        "yPct": 84.0
+      },
+      "labelDot": {
+        "xPct": 97.5,
+        "yPct": 83.097,
+        "xPx": 2496,
+        "yPx": 1196,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          2451.7,
+          1124.1,
+          2540.3,
+          1180.6
+        ]
+      },
+      "propNote": "右下红盖碗/喜扇冠顶",
+      "extraRaisePx": 0
+    }
+  ]
+}

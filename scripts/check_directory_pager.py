@@ -22,6 +22,13 @@ with sync_playwright() as pw:
         directory = page.locator("#topic-directory-list .topic-link")
         assert directory.count() == 74
         assert len(set(directory.all_inner_texts())) == 74
+        assert directory.evaluate_all("""buttons => buttons.every((button, index) => {
+            const prefix = String(index + 1).padStart(2, '0') + ' - ';
+            const title = TOPIC_RECORDS[index]._shortTitle.replace(/^[0-9]+ +/, '');
+            return button.firstChild.textContent === prefix + title &&
+                button.getAttribute('aria-label').startsWith(prefix + title + '，') &&
+                !/^[0-9]+ /.test(title);
+        })""")
         assert page.locator("#word-groups").is_hidden()
         assert page.locator("#view-words .words-globals").is_hidden()
         assert page.locator(".tabs").evaluate(

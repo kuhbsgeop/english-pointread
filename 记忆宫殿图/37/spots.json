@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "37",
+  "part": "37",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w10_question",
+      "word": "question",
+      "ipa": "ˈkwestʃən",
+      "zh": "问题",
+      "objectAnchor": {
+        "xPct": 13.0,
+        "yPct": 80.0,
+        "xPx": 333,
+        "yPx": 1152,
+        "note": "左前坐垫上的木制谜题盒"
+      },
+      "objectTop": {
+        "xPct": 13.0,
+        "yPct": 76.0
+      },
+      "labelDot": {
+        "xPct": 13.0,
+        "yPct": 75.097,
+        "xPx": 333,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          272.2,
+          987.5,
+          393.4,
+          1065.4
+        ]
+      },
+      "propNote": "左前坐垫上的木制谜题盒"
+    },
+    {
+      "wordId": "w10_example",
+      "word": "example",
+      "ipa": "ɪɡˈzæmpəl",
+      "zh": "例子",
+      "objectAnchor": {
+        "xPct": 12.0,
+        "yPct": 66.0,
+        "xPx": 307,
+        "yPx": 950,
+        "note": "矮玻璃柜里的样品鞋"
+      },
+      "objectTop": {
+        "xPct": 12.0,
+        "yPct": 58.0
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 57.097,
+        "xPx": 307,
+        "yPx": 822,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          247.9,
+          728.3,
+          366.5,
+          806.2
+        ]
+      },
+      "propNote": "矮玻璃柜里的样品鞋"
+    },
+    {
+      "wordId": "w10_meaning",
+      "word": "meaning",
+      "ipa": "ˈmiːnɪŋ",
+      "zh": "意思；含义",
+      "objectAnchor": {
+        "xPct": 20.6,
+        "yPct": 46.0,
+        "xPx": 527,
+        "yPx": 662,
+        "note": "儿童桌上看图词典（仅插图无字）"
+      },
+      "objectTop": {
+        "xPct": 20.6,
+        "yPct": 40.0
+      },
+      "labelDot": {
+        "xPct": 20.6,
+        "yPct": 39.097,
+        "xPx": 527,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          466.7,
+          469.1,
+          588.1,
+          547.0
+        ]
+      },
+      "propNote": "儿童桌上看图词典（仅插图无字）"
+    },
+    {
+      "wordId": "w10_idea",
+      "word": "idea",
+      "ipa": "aɪˈdiːə",
+      "zh": "想法；主意",
+      "objectAnchor": {
+        "xPct": 20.0,
+        "yPct": 17.6,
+        "xPx": 512,
+        "yPx": 253,
+        "note": "窗边墙上的白色想法泡泡雕塑"
+      },
+      "objectTop": {
+        "xPct": 20.0,
+        "yPct": 10.6
+      },
+      "labelDot": {
+        "xPct": 20.0,
+        "yPct": 9.697,
+        "xPx": 512,
+        "yPx": 140,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          464.9,
+          45.7,
+          559.1,
+          123.6
+        ]
+      },
+      "propNote": "窗边墙上的白色想法泡泡雕塑"
+    },
+    {
+      "wordId": "w10_point",
+      "word": "point",
+      "ipa": "pɔɪnt",
+      "zh": "要点；观点",
+      "objectAnchor": {
+        "xPct": 32.6,
+        "yPct": 42.0,
+        "xPx": 835,
+        "yPx": 605,
+        "note": "靠墙的点点黑板与教鞭"
+      },
+      "objectTop": {
+        "xPct": 32.6,
+        "yPct": 34.0
+      },
+      "labelDot": {
+        "xPct": 32.6,
+        "yPct": 33.097,
+        "xPx": 835,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          787.4,
+          382.7,
+          881.7,
+          460.6
+        ]
+      },
+      "propNote": "靠墙的点点黑板与教鞭"
+    },
+    {
+      "wordId": "w10_reason",
+      "word": "reason",
+      "ipa": "ˈriːzən",
+      "zh": "原因；理由",
+      "objectAnchor": {
+        "xPct": 42.0,
+        "yPct": 36.0,
+        "xPx": 1075,
+        "yPx": 518,
+        "note": "后窗台透明花盆里露出的根"
+      },
+      "objectTop": {
+        "xPct": 42.0,
+        "yPct": 28.0
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 27.097,
+        "xPx": 1075,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1025.2,
+          296.3,
+          1125.2,
+          374.2
+        ]
+      },
+      "propNote": "后窗台透明花盆里露出的根"
+    },
+    {
+      "wordId": "w10_way",
+      "word": "way",
+      "ipa": "weɪ",
+      "zh": "方法；方式",
+      "objectAnchor": {
+        "xPct": 50.0,
+        "yPct": 40.0,
+        "xPx": 1280,
+        "yPx": 576,
+        "note": "后桌上沙盘里的踏脚石小路"
+      },
+      "objectTop": {
+        "xPct": 50.0,
+        "yPct": 34.0
+      },
+      "labelDot": {
+        "xPct": 50.0,
+        "yPct": 33.097,
+        "xPx": 1280,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1232.9,
+          382.7,
+          1327.1,
+          460.6
+        ]
+      },
+      "propNote": "后桌上沙盘里的踏脚石小路"
+    },
+    {
+      "wordId": "w10_mistake",
+      "word": "mistake",
+      "ipa": "mɪˈsteɪk",
+      "zh": "错误",
+      "objectAnchor": {
+        "xPct": 60.0,
+        "yPct": 38.2,
+        "xPx": 1536,
+        "yPx": 550,
+        "note": "后桌上的白色橡皮块与涂改纸"
+      },
+      "objectTop": {
+        "xPct": 60.0,
+        "yPct": 34.2
+      },
+      "labelDot": {
+        "xPct": 60.0,
+        "yPct": 33.297,
+        "xPx": 1536,
+        "yPx": 479,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1479.1,
+          385.6,
+          1592.9,
+          463.5
+        ]
+      },
+      "propNote": "后桌上的白色橡皮块与涂改纸"
+    },
+    {
+      "wordId": "w10_correct",
+      "word": "correct",
+      "ipa": "kəˈrekt",
+      "zh": "正确的；纠正",
+      "objectAnchor": {
+        "xPct": 68.0,
+        "yPct": 40.2,
+        "xPx": 1741,
+        "yPx": 579,
+        "note": "后桌托盘上的修正带与红笔"
+      },
+      "objectTop": {
+        "xPct": 68.0,
+        "yPct": 36.2
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 35.297,
+        "xPx": 1741,
+        "yPx": 508,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1688.0,
+          414.4,
+          1793.6,
+          492.3
+        ]
+      },
+      "propNote": "后桌托盘上的修正带与红笔"
+    },
+    {
+      "wordId": "w10_clear",
+      "word": "clear",
+      "ipa": "klɪr",
+      "zh": "清楚的",
+      "objectAnchor": {
+        "xPct": 73.0,
+        "yPct": 37.0,
+        "xPx": 1869,
+        "yPx": 533,
+        "note": "阳光里的清水杯与玻璃棱镜"
+      },
+      "objectTop": {
+        "xPct": 73.0,
+        "yPct": 32.0
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 31.097,
+        "xPx": 1869,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1821.7,
+          353.9,
+          1915.9,
+          431.8
+        ]
+      },
+      "propNote": "阳光里的清水杯与玻璃棱镜"
+    },
+    {
+      "wordId": "w10_loud",
+      "word": "loud",
+      "ipa": "laʊd",
+      "zh": "大声的",
+      "objectAnchor": {
+        "xPct": 68.6,
+        "yPct": 47.6,
+        "xPx": 1756,
+        "yPx": 685,
+        "note": "教育推车上的红色喇叭"
+      },
+      "objectTop": {
+        "xPct": 68.6,
+        "yPct": 42.6
+      },
+      "labelDot": {
+        "xPct": 68.6,
+        "yPct": 41.697,
+        "xPx": 1756,
+        "yPx": 600,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1709.0,
+          506.5,
+          1803.3,
+          584.4
+        ]
+      },
+      "propNote": "教育推车上的红色喇叭"
+    },
+    {
+      "wordId": "w10_voice",
+      "word": "voice",
+      "ipa": "vɔɪs",
+      "zh": "声音（嗓音）",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 50.0,
+        "xPx": 1997,
+        "yPx": 720,
+        "note": "右侧落地麦克风"
+      },
+      "objectTop": {
+        "xPct": 78.0,
+        "yPct": 42.0
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 41.097,
+        "xPx": 1997,
+        "yPx": 592,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1944.0,
+          497.9,
+          2049.6,
+          575.8
+        ]
+      },
+      "propNote": "右侧落地麦克风"
+    },
+    {
+      "wordId": "w10_sound",
+      "word": "sound",
+      "ipa": "saʊnd",
+      "zh": "声音；听起来",
+      "objectAnchor": {
+        "xPct": 82.6,
+        "yPct": 54.0,
+        "xPx": 2115,
+        "yPx": 778,
+        "note": "木箱上的铜锣与音叉"
+      },
+      "objectTop": {
+        "xPct": 82.6,
+        "yPct": 48.0
+      },
+      "labelDot": {
+        "xPct": 82.6,
+        "yPct": 47.097,
+        "xPx": 2115,
+        "yPx": 678,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2061.8,
+          584.3,
+          2167.3,
+          662.2
+        ]
+      },
+      "propNote": "木箱上的铜锣与音叉"
+    },
+    {
+      "wordId": "w10_picture",
+      "word": "picture",
+      "ipa": "ˈpɪktʃər",
+      "zh": "图片；图画",
+      "objectAnchor": {
+        "xPct": 90.6,
+        "yPct": 47.6,
+        "xPx": 2319,
+        "yPx": 685,
+        "note": "右后画架上的风景画"
+      },
+      "objectTop": {
+        "xPct": 90.6,
+        "yPct": 38.6
+      },
+      "labelDot": {
+        "xPct": 90.6,
+        "yPct": 37.697,
+        "xPx": 2319,
+        "yPx": 543,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2267.5,
+          448.9,
+          2371.2,
+          526.8
+        ]
+      },
+      "propNote": "右后画架上的风景画"
+    },
+    {
+      "wordId": "w10_word",
+      "word": "word",
+      "ipa": "wɜrd",
+      "zh": "单词；话",
+      "objectAnchor": {
+        "xPct": 86.0,
+        "yPct": 72.6,
+        "xPx": 2202,
+        "yPx": 1045,
+        "note": "右前圆凳上的单词卡片木盒"
+      },
+      "objectTop": {
+        "xPct": 86.0,
+        "yPct": 66.6
+      },
+      "labelDot": {
+        "xPct": 86.0,
+        "yPct": 65.697,
+        "xPx": 2202,
+        "yPx": 946,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2154.5,
+          852.1,
+          2248.7,
+          930.0
+        ]
+      },
+      "propNote": "右前圆凳上的单词卡片木盒"
+    }
+  ]
+}

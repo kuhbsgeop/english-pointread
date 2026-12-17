@@ -1,0 +1,638 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w60_red",
+      "word": "red",
+      "ipa": "red",
+      "zh": "红色的",
+      "objectAnchor": {
+        "xPct": 6,
+        "yPct": 71,
+        "xPx": 154,
+        "yPx": 1022,
+        "note": "一只红苹果"
+      },
+      "labelDot": {
+        "xPct": 6.0,
+        "yPct": 68.6,
+        "xPx": 154,
+        "yPx": 988,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          115.6,
+          908.2,
+          191.6,
+          971.8
+        ]
+      },
+      "propNote": "一只红苹果"
+    },
+    {
+      "wordId": "w60_yellow",
+      "word": "yellow",
+      "ipa": "ˈjeloʊ",
+      "zh": "黄色的",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 52.5,
+        "xPx": 282,
+        "yPx": 756,
+        "note": "一朵黄向日葵"
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 48.1,
+        "xPx": 282,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          242.0,
+          613.0,
+          321.2,
+          676.6
+        ]
+      },
+      "propNote": "一朵黄向日葵"
+    },
+    {
+      "wordId": "w60_blue",
+      "word": "blue",
+      "ipa": "bluː",
+      "zh": "蓝色的",
+      "objectAnchor": {
+        "xPct": 16,
+        "yPct": 47,
+        "xPx": 410,
+        "yPx": 677,
+        "note": "一只蓝釉碗"
+      },
+      "labelDot": {
+        "xPct": 16.0,
+        "yPct": 43.6,
+        "xPx": 410,
+        "yPx": 628,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          371.6,
+          548.2,
+          447.6,
+          611.8
+        ]
+      },
+      "propNote": "一只蓝釉碗"
+    },
+    {
+      "wordId": "w60_black",
+      "word": "black",
+      "ipa": "blæk",
+      "zh": "黑色的",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 36,
+        "xPx": 538,
+        "yPx": 518,
+        "note": "一只黑陶壶"
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 32.6,
+        "xPx": 538,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          499.6,
+          389.8,
+          575.6,
+          453.4
+        ]
+      },
+      "propNote": "一只黑陶壶"
+    },
+    {
+      "wordId": "w60_white",
+      "word": "white",
+      "ipa": "waɪt",
+      "zh": "白色的",
+      "objectAnchor": {
+        "xPct": 25,
+        "yPct": 27,
+        "xPx": 640,
+        "yPx": 389,
+        "note": "一只白瓷杯"
+      },
+      "labelDot": {
+        "xPct": 25.0,
+        "yPct": 24.6,
+        "xPx": 640,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          602.0,
+          274.6,
+          678.0,
+          338.2
+        ]
+      },
+      "propNote": "一只白瓷杯"
+    },
+    {
+      "wordId": "w60_brown",
+      "word": "brown",
+      "ipa": "braʊn",
+      "zh": "棕色的",
+      "objectAnchor": {
+        "xPct": 34,
+        "yPct": 26.5,
+        "xPx": 870,
+        "yPx": 382,
+        "note": "一只棕色泰迪熊"
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 23.6,
+        "xPx": 870,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          831.5,
+          260.2,
+          909.3,
+          323.8
+        ]
+      },
+      "propNote": "一只棕色泰迪熊"
+    },
+    {
+      "wordId": "w60_grey",
+      "word": "grey",
+      "ipa": "ɡreɪ",
+      "zh": "灰色的",
+      "objectAnchor": {
+        "xPct": 42,
+        "yPct": 28.5,
+        "xPx": 1075,
+        "yPx": 410,
+        "note": "一只灰鸽子模型"
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 25.6,
+        "xPx": 1075,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1037.2,
+          289.0,
+          1113.2,
+          352.6
+        ]
+      },
+      "propNote": "一只灰鸽子模型"
+    },
+    {
+      "wordId": "w60_pink",
+      "word": "pink",
+      "ipa": "pɪŋk",
+      "zh": "粉色的",
+      "objectAnchor": {
+        "xPct": 49,
+        "yPct": 24.5,
+        "xPx": 1254,
+        "yPx": 353,
+        "note": "一枝粉玫瑰"
+      },
+      "labelDot": {
+        "xPct": 49.0,
+        "yPct": 21.6,
+        "xPx": 1254,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1216.4,
+          231.4,
+          1292.4,
+          295.0
+        ]
+      },
+      "propNote": "一枝粉玫瑰"
+    },
+    {
+      "wordId": "w60_purple",
+      "word": "purple",
+      "ipa": "ˈpɜrpəl",
+      "zh": "紫色的",
+      "objectAnchor": {
+        "xPct": 57,
+        "yPct": 29.5,
+        "xPx": 1459,
+        "yPx": 425,
+        "note": "一串紫葡萄"
+      },
+      "labelDot": {
+        "xPct": 57.0,
+        "yPct": 26.6,
+        "xPx": 1459,
+        "yPx": 383,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1419.6,
+          303.4,
+          1498.8,
+          367.0
+        ]
+      },
+      "propNote": "一串紫葡萄"
+    },
+    {
+      "wordId": "w60_gold",
+      "word": "gold",
+      "ipa": "ɡoʊld",
+      "zh": "金色的；金子",
+      "objectAnchor": {
+        "xPct": 64,
+        "yPct": 31.5,
+        "xPx": 1638,
+        "yPx": 454,
+        "note": "一小堆金币"
+      },
+      "labelDot": {
+        "xPct": 64.0,
+        "yPct": 28.6,
+        "xPx": 1638,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1595.4,
+          332.2,
+          1681.4,
+          395.8
+        ]
+      },
+      "propNote": "一小堆金币"
+    },
+    {
+      "wordId": "w60_silver",
+      "word": "silver",
+      "ipa": "ˈsɪlvər",
+      "zh": "银色的；银",
+      "objectAnchor": {
+        "xPct": 72,
+        "yPct": 28,
+        "xPx": 1843,
+        "yPx": 403,
+        "note": "一把银勺子，放在小碟上"
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 25.9,
+        "xPx": 1843,
+        "yPx": 373,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1805.2,
+          293.3,
+          1881.2,
+          356.9
+        ]
+      },
+      "propNote": "一把银勺子，放在小碟上"
+    },
+    {
+      "wordId": "w60_colour",
+      "word": "colour",
+      "ipa": "ˈkʌlər",
+      "zh": "颜色",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 39.5,
+        "xPx": 1946,
+        "yPx": 569,
+        "note": "一块调色盘，上面有几小摊颜料"
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 36.6,
+        "xPx": 1946,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1906.8,
+          447.4,
+          1984.4,
+          511.0
+        ]
+      },
+      "propNote": "一块调色盘，上面有几小摊颜料"
+    },
+    {
+      "wordId": "w60_dark",
+      "word": "dark",
+      "ipa": "dɑrk",
+      "zh": "黑暗的；深色的",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 30.5,
+        "xPx": 2150,
+        "yPx": 439,
+        "note": "一块搭在木架上的深色布"
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 27.6,
+        "xPx": 2150,
+        "yPx": 397,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2102.2,
+          317.8,
+          2198.7,
+          381.4
+        ]
+      },
+      "propNote": "一块搭在木架上的深色布"
+    },
+    {
+      "wordId": "w60_bright",
+      "word": "bright",
+      "ipa": "braɪt",
+      "zh": "明亮的",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 45.5,
+        "xPx": 2099,
+        "yPx": 655,
+        "note": "一盏亮着的小台灯"
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 42.6,
+        "xPx": 2099,
+        "yPx": 613,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2061.0,
+          533.8,
+          2137.4,
+          597.4
+        ]
+      },
+      "propNote": "一盏亮着的小台灯"
+    },
+    {
+      "wordId": "w60_pale",
+      "word": "pale",
+      "ipa": "peɪl",
+      "zh": "苍白的；淡的",
+      "objectAnchor": {
+        "xPct": 90,
+        "yPct": 62,
+        "xPx": 2304,
+        "yPx": 893,
+        "note": "一条搭在小架上的淡色薄纱"
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 58.1,
+        "xPx": 2304,
+        "yPx": 837,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2261.0,
+          757.0,
+          2347.0,
+          820.6
+        ]
+      },
+      "propNote": "一条搭在小架上的淡色薄纱"
+    },
+    {
+      "wordId": "w60_pretty",
+      "word": "pretty",
+      "ipa": "ˈprɪti",
+      "zh": "漂亮的",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 78,
+        "xPx": 2022,
+        "yPx": 1123,
+        "note": "一个戴着小花、打扮漂亮的小人偶"
+      },
+      "labelDot": {
+        "xPct": 79.0,
+        "yPct": 72.1,
+        "xPx": 2022,
+        "yPx": 1038,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1984.0,
+          958.6,
+          2060.8,
+          1022.2
+        ]
+      },
+      "propNote": "一个戴着小花、打扮漂亮的小人偶"
+    },
+    {
+      "wordId": "w60_colourful",
+      "word": "colourful",
+      "ipa": "ˈkʌlərfəl",
+      "zh": "色彩鲜艳的",
+      "objectAnchor": {
+        "xPct": 68,
+        "yPct": 81.5,
+        "xPx": 1741,
+        "yPx": 1174,
+        "note": "一只彩色风筝"
+      },
+      "labelDot": {
+        "xPct": 68.0,
+        "yPct": 78.1,
+        "xPx": 1741,
+        "yPx": 1125,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1690.4,
+          1045.0,
+          1791.2,
+          1108.6
+        ]
+      },
+      "propNote": "一只彩色风筝"
+    },
+    {
+      "wordId": "w60_tall",
+      "word": "tall",
+      "ipa": "tɔl",
+      "zh": "高的",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 70,
+        "xPx": 1408,
+        "yPx": 1008,
+        "note": "一个站得很高的小人偶，旁边放一张矮凳作对比"
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 64.1,
+        "xPx": 1408,
+        "yPx": 923,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1370.0,
+          843.4,
+          1446.0,
+          907.0
+        ]
+      },
+      "propNote": "一个站得很高的小人偶，旁边放一张矮凳作对比"
+    },
+    {
+      "wordId": "w60_thin",
+      "word": "thin",
+      "ipa": "θɪn",
+      "zh": "瘦的；薄的",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 75.5,
+        "xPx": 538,
+        "yPx": 1087,
+        "note": "一个身材瘦削的小人偶"
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 70.1,
+        "xPx": 538,
+        "yPx": 1009,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          499.6,
+          929.8,
+          575.6,
+          993.4
+        ]
+      },
+      "propNote": "一个身材瘦削的小人偶"
+    },
+    {
+      "wordId": "w60_handsome",
+      "word": "handsome",
+      "ipa": "ˈhænsəm",
+      "zh": "英俊的",
+      "objectAnchor": {
+        "xPct": 36,
+        "yPct": 75.5,
+        "xPx": 922,
+        "yPx": 1087,
+        "note": "一个穿整齐外套的英俊小人偶"
+      },
+      "labelDot": {
+        "xPct": 36.0,
+        "yPct": 69.6,
+        "xPx": 922,
+        "yPx": 1002,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          865.1,
+          922.6,
+          978.1,
+          986.2
+        ]
+      },
+      "propNote": "一个穿整齐外套的英俊小人偶"
+    }
+  ]
+}

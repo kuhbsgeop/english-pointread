@@ -1,0 +1,910 @@
+{
+  "version": "palace-58-seminar-overlay-v1",
+  "topic": "58",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_aspect",
+      "word": "aspect",
+      "ipa": "ˈæspekt",
+      "zh": "方面",
+      "objectAnchor": {
+        "xPct": 3.75,
+        "yPct": 65.2778,
+        "xPx": 96,
+        "yPx": 940,
+        "note": "蓝色多面体"
+      },
+      "labelDot": {
+        "xPct": 3.75,
+        "yPct": 65.2778,
+        "xPx": 96,
+        "yPx": 940
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          47.34,
+          843.71,
+          144.66,
+          924.0
+        ]
+      },
+      "propNote": "蓝色多面体"
+    },
+    {
+      "wordId": "i45w_approach",
+      "word": "approach",
+      "ipa": "əˈproʊtʃ",
+      "zh": "方法；接近",
+      "objectAnchor": {
+        "xPct": 7.1875,
+        "yPct": 48.3333,
+        "xPx": 184,
+        "yPx": 696,
+        "note": "小路尽头的木门"
+      },
+      "labelDot": {
+        "xPct": 7.1875,
+        "yPct": 48.3333,
+        "xPx": 184,
+        "yPx": 696
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.53,
+        "boxPx": [
+          131.43,
+          612.82,
+          236.57,
+          680.0
+        ]
+      },
+      "propNote": "小路尽头的木门"
+    },
+    {
+      "wordId": "i45w_concept",
+      "word": "concept",
+      "ipa": "ˈkɑnsɛpt",
+      "zh": "概念",
+      "objectAnchor": {
+        "xPct": 9.5703,
+        "yPct": 38.0556,
+        "xPx": 245,
+        "yPx": 548,
+        "note": "点亮的灯泡"
+      },
+      "labelDot": {
+        "xPct": 9.5703,
+        "yPct": 38.0556,
+        "xPx": 245,
+        "yPx": 548
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          200.12,
+          466.01,
+          289.88,
+          532.0
+        ]
+      },
+      "propNote": "点亮的灯泡"
+    },
+    {
+      "wordId": "i45w_theory",
+      "word": "theory",
+      "ipa": "ˈθɪri",
+      "zh": "理论",
+      "objectAnchor": {
+        "xPct": 11.7969,
+        "yPct": 25.6944,
+        "xPx": 302,
+        "yPx": 370,
+        "note": "厚书堆"
+      },
+      "labelDot": {
+        "xPct": 11.7969,
+        "yPct": 25.6944,
+        "xPx": 302,
+        "yPx": 370
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          260.2,
+          284.43,
+          343.8,
+          354.0
+        ]
+      },
+      "propNote": "厚书堆"
+    },
+    {
+      "wordId": "i45w_argue",
+      "word": "argue",
+      "ipa": "ˈɑrɡjuː",
+      "zh": "争论；论证",
+      "objectAnchor": {
+        "xPct": 15.7422,
+        "yPct": 16.6667,
+        "xPx": 403,
+        "yPx": 240,
+        "note": "相对争论的红蓝人偶"
+      },
+      "labelDot": {
+        "xPct": 15.7422,
+        "yPct": 16.6667,
+        "xPx": 403,
+        "yPx": 240
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          353.84,
+          143.71,
+          452.16,
+          224.0
+        ]
+      },
+      "propNote": "相对争论的红蓝人偶"
+    },
+    {
+      "wordId": "i45w_claim",
+      "word": "claim",
+      "ipa": "kleɪm",
+      "zh": "声称；索赔",
+      "objectAnchor": {
+        "xPct": 23.6719,
+        "yPct": 13.4722,
+        "xPx": 606,
+        "yPx": 194,
+        "note": "手递申请单"
+      },
+      "labelDot": {
+        "xPct": 23.6719,
+        "yPct": 13.4722,
+        "xPx": 606,
+        "yPx": 194
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          556.84,
+          97.71,
+          655.16,
+          178.0
+        ]
+      },
+      "propNote": "手递申请单"
+    },
+    {
+      "wordId": "i45w_conclude",
+      "word": "conclude",
+      "ipa": "kənˈkluːd",
+      "zh": "得出结论；结束",
+      "objectAnchor": {
+        "xPct": 29.7266,
+        "yPct": 17.7778,
+        "xPx": 761,
+        "yPx": 256,
+        "note": "加盖红印的蓝色封套"
+      },
+      "labelDot": {
+        "xPct": 29.7266,
+        "yPct": 17.7778,
+        "xPx": 761,
+        "yPx": 256
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          697.84,
+          159.71,
+          824.16,
+          240.0
+        ]
+      },
+      "propNote": "加盖红印的蓝色封套"
+    },
+    {
+      "wordId": "i45w_conclusion",
+      "word": "conclusion",
+      "ipa": "kənˈkluːʒn",
+      "zh": "结论",
+      "objectAnchor": {
+        "xPct": 36.4062,
+        "yPct": 15.2778,
+        "xPx": 932,
+        "yPx": 220,
+        "note": "黑白终点旗"
+      },
+      "labelDot": {
+        "xPct": 36.4062,
+        "yPct": 15.2778,
+        "xPx": 932,
+        "yPx": 220
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          860.09,
+          123.71,
+          1003.91,
+          204.0
+        ]
+      },
+      "propNote": "黑白终点旗"
+    },
+    {
+      "wordId": "i45w_contribute",
+      "word": "contribute",
+      "ipa": "kənˈtrɪbjuːt",
+      "zh": "贡献；促成",
+      "objectAnchor": {
+        "xPct": 42.8906,
+        "yPct": 14.7917,
+        "xPx": 1098,
+        "yPx": 213,
+        "note": "手往箱中投积木"
+      },
+      "labelDot": {
+        "xPct": 42.8906,
+        "yPct": 14.7917,
+        "xPx": 1098,
+        "yPx": 213
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1034.35,
+          121.47,
+          1161.65,
+          197.0
+        ]
+      },
+      "propNote": "手往箱中投积木"
+    },
+    {
+      "wordId": "i45w_demonstrate",
+      "word": "demonstrate",
+      "ipa": "ˈdemənstreɪt",
+      "zh": "证明；演示",
+      "objectAnchor": {
+        "xPct": 48.6328,
+        "yPct": 14.375,
+        "xPx": 1245,
+        "yPx": 207,
+        "note": "讲师在展示板前演示"
+      },
+      "labelDot": {
+        "xPct": 48.6328,
+        "yPct": 14.375,
+        "xPx": 1245,
+        "yPx": 207
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.57,
+        "boxPx": [
+          1173.17,
+          119.05,
+          1316.83,
+          191.0
+        ]
+      },
+      "propNote": "讲师在展示板前演示"
+    },
+    {
+      "wordId": "i45w_determine",
+      "word": "determine",
+      "ipa": "dɪˈtɜrmən",
+      "zh": "决定；查明",
+      "objectAnchor": {
+        "xPct": 56.8359,
+        "yPct": 14.6528,
+        "xPx": 1455,
+        "yPx": 211,
+        "note": "放大镜下的宝石"
+      },
+      "labelDot": {
+        "xPct": 56.8359,
+        "yPct": 14.6528,
+        "xPx": 1455,
+        "yPx": 211
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          1392.6,
+          119.47,
+          1517.4,
+          195.0
+        ]
+      },
+      "propNote": "放大镜下的宝石"
+    },
+    {
+      "wordId": "i45w_establish",
+      "word": "establish",
+      "ipa": "ɪˈstæblɪʃ",
+      "zh": "建立",
+      "objectAnchor": {
+        "xPct": 64.1016,
+        "yPct": 15.2083,
+        "xPx": 1641,
+        "yPx": 219,
+        "note": "建筑模型"
+      },
+      "labelDot": {
+        "xPct": 64.1016,
+        "yPct": 15.2083,
+        "xPx": 1641,
+        "yPx": 219
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1579.59,
+          122.71,
+          1702.41,
+          203.0
+        ]
+      },
+      "propNote": "建筑模型"
+    },
+    {
+      "wordId": "i45w_evaluate",
+      "word": "evaluate",
+      "ipa": "ɪˈvæljueɪt",
+      "zh": "评估",
+      "objectAnchor": {
+        "xPct": 71.4062,
+        "yPct": 15.2778,
+        "xPx": 1828,
+        "yPx": 220,
+        "note": "平衡的黄铜天平"
+      },
+      "labelDot": {
+        "xPct": 71.4062,
+        "yPct": 15.2778,
+        "xPx": 1828,
+        "yPx": 220
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1770.34,
+          123.71,
+          1885.66,
+          204.0
+        ]
+      },
+      "propNote": "平衡的黄铜天平"
+    },
+    {
+      "wordId": "i45w_assess",
+      "word": "assess",
+      "ipa": "əˈses",
+      "zh": "评估",
+      "objectAnchor": {
+        "xPct": 78.125,
+        "yPct": 13.8889,
+        "xPx": 2000,
+        "yPx": 200,
+        "note": "打勾的评分板"
+      },
+      "labelDot": {
+        "xPct": 78.125,
+        "yPct": 13.8889,
+        "xPx": 2000,
+        "yPx": 200
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1949.84,
+          103.71,
+          2050.16,
+          184.0
+        ]
+      },
+      "propNote": "打勾的评分板"
+    },
+    {
+      "wordId": "i45w_examine",
+      "word": "examine",
+      "ipa": "ɪɡˈzæmɪn",
+      "zh": "检查；审查",
+      "objectAnchor": {
+        "xPct": 85.3906,
+        "yPct": 16.1806,
+        "xPx": 2186,
+        "yPx": 233,
+        "note": "样本盘与放大镜"
+      },
+      "labelDot": {
+        "xPct": 85.3906,
+        "yPct": 16.1806,
+        "xPx": 2186,
+        "yPx": 233
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          2128.34,
+          136.71,
+          2243.66,
+          217.0
+        ]
+      },
+      "propNote": "样本盘与放大镜"
+    },
+    {
+      "wordId": "i45w_indicate",
+      "word": "indicate",
+      "ipa": "ˈɪndɪkeɪt",
+      "zh": "表明；指示",
+      "objectAnchor": {
+        "xPct": 87.5,
+        "yPct": 28.6111,
+        "xPx": 2240,
+        "yPx": 412,
+        "note": "指向小球的红色指示杆"
+      },
+      "labelDot": {
+        "xPct": 87.5,
+        "yPct": 28.6111,
+        "xPx": 2240,
+        "yPx": 412
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.52,
+        "boxPx": [
+          2195.37,
+          330.01,
+          2284.63,
+          396.0
+        ]
+      },
+      "propNote": "指向小球的红色指示杆"
+    },
+    {
+      "wordId": "i45w_involve",
+      "word": "involve",
+      "ipa": "ˌɪnˈvɑlv",
+      "zh": "涉及；包含",
+      "objectAnchor": {
+        "xPct": 92.6562,
+        "yPct": 37.2917,
+        "xPx": 2372,
+        "yPx": 537,
+        "note": "装有各种物件的敞口箱"
+      },
+      "labelDot": {
+        "xPct": 92.6562,
+        "yPct": 37.2917,
+        "xPx": 2372,
+        "yPx": 537
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.51,
+        "boxPx": [
+          2330.56,
+          456.2,
+          2413.44,
+          521.0
+        ]
+      },
+      "propNote": "装有各种物件的敞口箱"
+    },
+    {
+      "wordId": "i45w_maintain",
+      "word": "maintain",
+      "ipa": "meɪnˈteɪn",
+      "zh": "维持；保养",
+      "objectAnchor": {
+        "xPct": 91.1328,
+        "yPct": 51.9444,
+        "xPx": 2333,
+        "yPx": 748,
+        "note": "保养用油壶、抹布与金属圆盘"
+      },
+      "labelDot": {
+        "xPct": 91.1328,
+        "yPct": 51.9444,
+        "xPx": 2333,
+        "yPx": 748
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.51,
+        "boxPx": [
+          2285.56,
+          667.2,
+          2380.44,
+          732.0
+        ]
+      },
+      "propNote": "保养用油壶、抹布与金属圆盘"
+    },
+    {
+      "wordId": "i45w_promote",
+      "word": "promote",
+      "ipa": "prəˈmoʊt",
+      "zh": "促进；推广",
+      "objectAnchor": {
+        "xPct": 95.3906,
+        "yPct": 64.7222,
+        "xPx": 2442,
+        "yPx": 932,
+        "note": "手掌托起红方块"
+      },
+      "labelDot": {
+        "xPct": 95.3906,
+        "yPct": 64.7222,
+        "xPx": 2442,
+        "yPx": 932
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.54,
+        "boxPx": [
+          2392.49,
+          847.63,
+          2491.51,
+          916.0
+        ]
+      },
+      "propNote": "手掌托起红方块"
+    },
+    {
+      "wordId": "i45w_essential",
+      "word": "essential",
+      "ipa": "ɪˈsenʃl",
+      "zh": "必不可少的",
+      "objectAnchor": {
+        "xPct": 91.9922,
+        "yPct": 79.1667,
+        "xPx": 2355,
+        "yPx": 1140,
+        "note": "由红色拱心石支撑的拱门"
+      },
+      "labelDot": {
+        "xPct": 91.9922,
+        "yPct": 79.1667,
+        "xPx": 2355,
+        "yPx": 1140
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2297.6,
+          1048.47,
+          2412.4,
+          1124.0
+        ]
+      },
+      "propNote": "由红色拱心石支撑的拱门"
+    },
+    {
+      "wordId": "i45w_crucial",
+      "word": "crucial",
+      "ipa": "ˈkruːʃl",
+      "zh": "至关重要的",
+      "objectAnchor": {
+        "xPct": 82.4609,
+        "yPct": 78.1944,
+        "xPx": 2111,
+        "yPx": 1126,
+        "note": "挂锁和钥匙"
+      },
+      "labelDot": {
+        "xPct": 82.4609,
+        "yPct": 78.1944,
+        "xPx": 2111,
+        "yPx": 1126
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          2061.84,
+          1029.71,
+          2160.16,
+          1110.0
+        ]
+      },
+      "propNote": "挂锁和钥匙"
+    },
+    {
+      "wordId": "i45w_significant",
+      "word": "significant",
+      "ipa": "sɪɡˈnɪfɪkənt",
+      "zh": "重大的；显著的",
+      "objectAnchor": {
+        "xPct": 73.8672,
+        "yPct": 79.7222,
+        "xPx": 1891,
+        "yPx": 1148,
+        "note": "大小红方块"
+      },
+      "labelDot": {
+        "xPct": 73.8672,
+        "yPct": 79.7222,
+        "xPx": 1891,
+        "yPx": 1148
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1822.09,
+          1051.71,
+          1959.91,
+          1132.0
+        ]
+      },
+      "propNote": "大小红方块"
+    },
+    {
+      "wordId": "i45w_sufficient",
+      "word": "sufficient",
+      "ipa": "səˈfɪʃnt",
+      "zh": "足够的",
+      "objectAnchor": {
+        "xPct": 66.0938,
+        "yPct": 77.9167,
+        "xPx": 1692,
+        "yPx": 1122,
+        "note": "装满豆子的木桶"
+      },
+      "labelDot": {
+        "xPct": 66.0938,
+        "yPct": 77.9167,
+        "xPx": 1692,
+        "yPx": 1122
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1629.09,
+          1025.71,
+          1754.91,
+          1106.0
+        ]
+      },
+      "propNote": "装满豆子的木桶"
+    },
+    {
+      "wordId": "i45w_consequence",
+      "word": "consequence",
+      "ipa": "ˈkɑnsəkwəns",
+      "zh": "后果",
+      "objectAnchor": {
+        "xPct": 59.5703,
+        "yPct": 81.1806,
+        "xPx": 1525,
+        "yPx": 1169,
+        "note": "依次倾倒的多米诺骨牌"
+      },
+      "labelDot": {
+        "xPct": 59.5703,
+        "yPct": 81.1806,
+        "xPx": 1525,
+        "yPx": 1169
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1441.09,
+          1072.71,
+          1608.91,
+          1153.0
+        ]
+      },
+      "propNote": "依次倾倒的多米诺骨牌"
+    },
+    {
+      "wordId": "i45w_tendency",
+      "word": "tendency",
+      "ipa": "ˈtendənsi",
+      "zh": "倾向",
+      "objectAnchor": {
+        "xPct": 49.8828,
+        "yPct": 78.1944,
+        "xPx": 1277,
+        "yPx": 1126,
+        "note": "倾斜的蓝方块"
+      },
+      "labelDot": {
+        "xPct": 49.8828,
+        "yPct": 78.1944,
+        "xPx": 1277,
+        "yPx": 1126
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          1214.84,
+          1029.71,
+          1339.16,
+          1110.0
+        ]
+      },
+      "propNote": "倾斜的蓝方块"
+    },
+    {
+      "wordId": "i45w_outweigh",
+      "word": "outweigh",
+      "ipa": "ˌaʊtˈweɪ",
+      "zh": "超过；比……重要",
+      "objectAnchor": {
+        "xPct": 40.9766,
+        "yPct": 78.75,
+        "xPx": 1049,
+        "yPx": 1134,
+        "note": "一侧明显下沉的天平"
+      },
+      "labelDot": {
+        "xPct": 40.9766,
+        "yPct": 78.75,
+        "xPx": 1049,
+        "yPx": 1134
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          978.84,
+          1037.71,
+          1119.16,
+          1118.0
+        ]
+      },
+      "propNote": "一侧明显下沉的天平"
+    },
+    {
+      "wordId": "i45w_despite",
+      "word": "despite",
+      "ipa": "dɪˈspaɪt",
+      "zh": "尽管",
+      "objectAnchor": {
+        "xPct": 32.3438,
+        "yPct": 76.1806,
+        "xPx": 828,
+        "yPx": 1097,
+        "note": "撑伞向前走的人偶"
+      },
+      "labelDot": {
+        "xPct": 32.3438,
+        "yPct": 76.1806,
+        "xPx": 828,
+        "yPx": 1097
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          775.59,
+          1000.71,
+          880.41,
+          1081.0
+        ]
+      },
+      "propNote": "撑伞向前走的人偶"
+    },
+    {
+      "wordId": "i45w_thus",
+      "word": "thus",
+      "ipa": "ðʌs",
+      "zh": "因此",
+      "objectAnchor": {
+        "xPct": 25.9375,
+        "yPct": 80.5556,
+        "xPx": 664,
+        "yPx": 1160,
+        "note": "小球和被撞倒的杯子"
+      },
+      "labelDot": {
+        "xPct": 25.9375,
+        "yPct": 80.5556,
+        "xPx": 664,
+        "yPx": 1160
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          615.36,
+          1063.71,
+          712.64,
+          1144.0
+        ]
+      },
+      "propNote": "小球和被撞倒的杯子"
+    },
+    {
+      "wordId": "i45w_majority",
+      "word": "majority",
+      "ipa": "məˈdʒɔrəti",
+      "zh": "大多数",
+      "objectAnchor": {
+        "xPct": 15.7422,
+        "yPct": 78.1944,
+        "xPx": 403,
+        "yPx": 1126,
+        "note": "一大堆蓝色小球"
+      },
+      "labelDot": {
+        "xPct": 15.7422,
+        "yPct": 78.1944,
+        "xPx": 403,
+        "yPx": 1126
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          346.34,
+          1029.71,
+          459.66,
+          1110.0
+        ]
+      },
+      "propNote": "一大堆蓝色小球"
+    },
+    {
+      "wordId": "i45w_minority",
+      "word": "minority",
+      "ipa": "maɪˈnɔrəti",
+      "zh": "少数",
+      "objectAnchor": {
+        "xPct": 7.3047,
+        "yPct": 82.7083,
+        "xPx": 187,
+        "yPx": 1191,
+        "note": "三颗蓝色小球"
+      },
+      "labelDot": {
+        "xPct": 7.3047,
+        "yPct": 82.7083,
+        "xPx": 187,
+        "yPx": 1191
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.64,
+        "boxPx": [
+          129.59,
+          1094.71,
+          244.41,
+          1175.0
+        ]
+      },
+      "propNote": "三颗蓝色小球"
+    }
+  ]
+}

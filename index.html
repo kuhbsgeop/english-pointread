@@ -1213,6 +1213,10 @@
       .palace-stage{position:absolute;inset:52px 0 48px;overflow:hidden;touch-action:none;
         cursor:zoom-in;display:flex;align-items:center;justify-content:center;}
       .palace-inline-zoom{flex:none;}
+      .palace-sequence-tools{position:absolute;top:52px;left:6px;display:flex;gap:5px;z-index:12;}
+      .palace-sequence-tools button{height:30px;padding:0 8px;border:0;border-radius:7px;background:#283c35;color:white;font:600 12px/1 system-ui;cursor:pointer;}
+      .palace-sequence-tools button.on{background:#087452;}
+      #palace-images .palace-stage{top:85px;}
       .palace-zoom-tools{display:flex;gap:4px;}
       .palace-zoom-tools button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;
         border-radius:9px;background:#283c35;color:#fff;cursor:pointer;}
@@ -1274,7 +1278,8 @@
       @media(max-width:600px){
         #palace-images .palace-top{flex-wrap:wrap;justify-content:center;}
         #palace-images .palace-top-titles{order:-1;flex:0 0 100%;}
-        #palace-images .palace-stage{top:78px;}
+        #palace-images .palace-stage{top:111px;}
+        .palace-sequence-tools{top:78px;}
         #palace-images .palace-top-titles strong{white-space:normal;line-height:1.15;}
       }
       .palace-dialogues-unlocked .palace-dialogue.is-dragging{cursor:grabbing;z-index:24;transition:none;}
@@ -1449,6 +1454,10 @@
               </div>
               <button type="button" id="palace-next" aria-label="下一张">›</button>
             </div>
+            <div class="palace-sequence-tools">
+              <button type="button" id="palace-inline-once">▶ 顺序连读</button>
+              <button type="button" id="palace-inline-dialogue">▶ 对话连读</button>
+            </div>
             <div class="palace-stage" id="palace-stage">
             </div>
             <div class="palace-sheet" id="palace-sheet">
@@ -1595,6 +1604,7 @@
             <p id="topic-palace-resume" class="topic-palace-resume" hidden></p>
             <div class="topic-palace-actions">
               <button id="topic-palace-once" class="ctl" type="button">▶ 顺序连读</button>
+              <button id="topic-palace-dialogue-once" class="ctl" type="button">▶ 对话连读</button>
               <button id="topic-palace-loop" class="ctl" type="button">↻ 宫殿循环</button>
             </div>
             <div id="topic-palace-scenes"></div>
@@ -1636,6 +1646,7 @@
               </button>
             </div>
             <button id="pv-once" class="pv-btn" type="button">▶ 顺序连读</button>
+            <button id="pv-dialogue-once" class="pv-btn" type="button">▶ 对话连读</button>
             <button id="pv-loop" class="pv-btn" type="button">↻ 循环</button>
             <label class="pv-hide"><input type="checkbox" id="pv-hide"> 隐藏词卡</label>
             <span id="pv-scenes" class="pv-scenes"></span>
@@ -2141,7 +2152,14 @@
         if (btn.id === "pager-topic-loop") btn._loopIcon = btn.innerHTML;
         autoBtns.push(btn);
       }
+      var palaceDialogueSequencePanel = null;
+      function closeSequenceDialogue() {
+        var previous = palaceDialogueSequencePanel;
+        palaceDialogueSequencePanel = null;
+        if (previous) previous.hide();
+      }
       function resetAutoBtns() {
+        closeSequenceDialogue();
         for (var i = 0; i < autoBtns.length; i++) {
           if (autoBtns[i]._loopIcon) autoBtns[i].innerHTML = autoBtns[i]._loopIcon;
           else autoBtns[i].textContent = autoBtns[i]._idleLabel;
@@ -2228,6 +2246,7 @@
           function advance() {
             if (advanced || my !== playToken) return;
             advanced = true;
+            if (opts.onAdvance) opts.onAdvance(cur);
             idx = cur + 1;
             setTimeout(step, opts.gapAfter ? opts.gapAfter(cur) : gapMs);
           }
@@ -3590,6 +3609,7 @@
         if (WORD_CARD_BY_ID[id]) markWordVisited(WORD_CARD_BY_ID[id]);
       }
       function applyPalaceHide(on) {
+        if (on && palaceDialogueSequencePanel) stopPlayback();
         topicPalace.classList.toggle("hide-cards", on);
         document.getElementById("palace-module").classList.toggle("hide-cards", on);
         palaceViewer.classList.toggle("hide-cards", on);
@@ -4049,6 +4069,21 @@
         }
         board._positionDialogue = layout;
         board._collapseDialogue = function () { setAll(false); };
+        board._sequenceDialogue = function (wordId) {
+          var entry = entries.find(function (item) { return item.spot.id === wordId; });
+          if (!entry) return null;
+          entry.prepare();
+          return {
+            ids: entry.sequenceIds, rows: entry.sequenceRows,
+            show: function () {
+              setAll(false);
+              setOpen(entry, true);
+              bringDialogueToFront(entry);
+              layout();
+            },
+            hide: function () { setOpen(entry, false); layout(); }
+          };
+        };
         board._setDialogueLock = function () {
           syncBoardLock();
           setAll(palaceDialogueLayout.locked === false);
@@ -4261,6 +4296,8 @@
               row.append(en, zh);
               return row;
             });
+            entry.sequenceIds = lines.map(function (line) { return line[2]; });
+            entry.sequenceRows = rows;
             text.append.apply(text, rows);
             var body = document.createElement("div");
             body.className = "palace-dialogue-body";
@@ -4494,8 +4531,77 @@
           if (fromGallery) palaceGallery.finishRoute(topic);
         }});
       }
+      // A word and its displayed dialogue form one uninterrupted group. Keep
+      // at most one panel open, close it after its final sentence, then move on.
+      // Pause restarts the current word on resume rather than skipping a line.
+      function wirePalaceDialogueSequence(button, getRoute, getTopic, fromGallery) {
+        var idle = "▶ 对话连读", previousRoute = null, pausedToken = null, cursor = 0;
+        regAuto(button, idle);
+        button.addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (button.classList.contains("on")) {
+            stopPlayback();
+            pausedToken = playToken;
+            return;
+          }
+          var route = getRoute(), topic = getTopic(), galleryMode = typeof fromGallery === "function" ? fromGallery() : fromGallery;
+          if (!route || !route.length || !topic) return;
+          var sameRoute = previousRoute && previousRoute.length === route.length &&
+            previousRoute[0].el === route[0].el;
+          var first = pausedToken === playToken && sameRoute ? cursor : 0;
+          previousRoute = route;
+          pausedToken = null;
+          applyPalaceHide(false);
+          savePalaceState(topic, {hide:false, loop:false});
+          var boards = new Set(), steps = [];
+          route.forEach(function (spot, index) {
+            var board = spot.el.closest(".palace");
+            if (board) boards.add(board);
+            var panel = board && board._sequenceDialogue ? board._sequenceDialogue(spot.id) : null;
+            steps.push({id:spot.id,el:spot.el,spot:spot,index:index,word:true,panel:panel,last:!panel || !panel.ids.length});
+            if (panel) panel.ids.forEach(function (id, i) {
+              steps.push({id:id,el:panel.rows[i],spot:spot,index:index,panel:panel,last:i===panel.ids.length-1,line:i});
+            });
+          });
+          boards.forEach(function (board) { if (board._collapseDialogue) board._collapseDialogue(); });
+          var start = steps.findIndex(function (step) { return step.index === first; });
+          playChain(steps.map(function (step) { return step.id; }),steps.map(function (step) { return step.el; }),1000,{
+            start:Math.max(0,start),
+            onStep:function(i) {
+              var step=steps[i];
+              cursor=step.index;
+              if (step.word) {
+                closeSequenceDialogue();
+                notePalaceWord(topic,step.spot.id,step.spot.scene);
+                if (palaceViewer.contains(step.spot.el)) revealPalaceScene(step.spot.el);
+                else if (!galleryMode && topicPalaceScenes.contains(step.spot.el) && topicPalaceScene!==step.spot.scene)
+                  showTopicPalaceScene(step.spot.scene);
+                if (step.panel) {
+                  step.panel.show();
+                  palaceDialogueSequencePanel=step.panel;
+                }
+              } else step.spot.el.classList.add("playing");
+            },
+            onAdvance:function(i) {
+              if (steps[i].last) closeSequenceDialogue();
+            },
+            gapAfter:function(i) {
+              var step=steps[i];
+              return step.last || step.line===1 ? 1500 : 1000;
+            },
+            onDone:function() {
+              cursor=0; pausedToken=null;
+              savePalaceState(topic,{resume:false});
+              if (galleryMode) palaceGallery.finishRoute(topic);
+            }
+          });
+          button.textContent="Ⅱ 暂停";
+          button.classList.add("on");
+        });
+      }
       function readTopicPalace(loop) { readPalaceRoute(palaceSpots, loop, palaceTopic); }
       wireToggle(document.getElementById("topic-palace-once"), "▶ 顺序连读", function () { readTopicPalace(false); });
+      wirePalaceDialogueSequence(document.getElementById("topic-palace-dialogue-once"),function(){return palaceSpots;},function(){return palaceTopic;},false);
       wireToggle(document.getElementById("topic-palace-loop"), "↻ 宫殿循环", function () { readTopicPalace(true); });
 
       /* ---- fullscreen landscape viewer ----
@@ -5024,6 +5130,9 @@
       });
       palaceViewer.addEventListener("click", function (e) { e.stopPropagation(); }); // backdrop / picture tap does not close
       wireToggle(document.getElementById("pv-once"), "▶ 顺序连读", function () { pvPlayRoute(false); });
+      wirePalaceDialogueSequence(document.getElementById("pv-dialogue-once"), function(){
+        return pvGallery ? pvRoute.filter(function(spot){return spot.scene===pvSceneIndex;}) : pvRoute;
+      },pvTopic,function(){return !!pvGallery;});
       wireToggle(document.getElementById("pv-loop"), "↻ 循环", function () { pvPlayRoute(true); });
       function onPalaceHideChange(e) {
         applyPalaceHide(e.target.checked);
@@ -6918,6 +7027,8 @@
         var active = null, topicIndex = 0, imageIndex = 0, inlineRoute = [];
         var inlineSequence = addPalaceSequenceHit(document.createDocumentFragment());
         wireToggle(inlineSequence, "", function () { readPalaceRoute(inlineRoute, false, active.topic, true); });
+        wireToggle(document.getElementById("palace-inline-once"),"▶ 顺序连读",function(){if(active)readPalaceRoute(inlineRoute,false,active.topic,true);});
+        wirePalaceDialogueSequence(document.getElementById("palace-inline-dialogue"),function(){return inlineRoute;},function(){return active&&active.topic;},true);
         var directory = document.getElementById("palace-directory");
         var directoryList = document.getElementById("palace-directory-list");
         var images = document.getElementById("palace-images");

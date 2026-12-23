@@ -1301,12 +1301,19 @@
       .palace-dialogue-controls button{display:grid;place-items:center;width:21px;height:21px;
         padding:0;border:0;border-radius:6px;background:rgba(24,80,59,.1);color:#164b36;
         font:inherit;font-weight:750;cursor:pointer;}
-      .palace-dialogue-controls button:first-child{font-size:.84em;}
+      .palace-dialogue-controls button:first-child{font-size:.84em;width:48px;white-space:nowrap;}
+      .palace-dialogue-controls button.on{background:#285544;color:#fff;}
+      .palace-dialogue-body{display:flow-root;overflow-wrap:anywhere;-webkit-text-size-adjust:none;text-size-adjust:none;}
       .palace-dialogue-row{padding:2px 0;transition:background .15s;}
       .palace-dialogue-row:focus-visible{outline:2px solid #285544;}
       .palace-dialogue-row span{width:fit-content;max-width:100%;cursor:pointer;}
       .palace-dialogue.is-resized{max-width:none;font-size:var(--dialogue-resized-font-size,13px);}
-      .palace-dialogue.is-resized .palace-dialogue-body{height:100%;overflow:auto;}
+      .palace-dialogue.is-resized{overflow:hidden;padding:.42em .58em;}
+      .palace-dialogue.is-resized .palace-dialogue-controls{gap:.25em;margin:0 0 .15em .3em;}
+      .palace-dialogue.is-resized .palace-dialogue-controls button{width:1.65em;height:1.65em;border-radius:.4em;}
+      .palace-dialogue.is-resized .palace-dialogue-controls button:first-child{width:4.3em;}
+      .palace-dialogue.is-resized .palace-dialogue-row{padding:.14em 0;}
+      .palace-dialogue.is-resized .palace-dialogue-body{height:auto;overflow:visible;}
       .palace-dialogue.is-frontmost{z-index:23;}
       .palace-dialogue.is-resizing{z-index:24;}
       .palace-dialogue-resize{position:absolute;z-index:2;width:16px;height:16px;touch-action:none;}
@@ -1323,7 +1330,7 @@
       .palace-dialogue-row.playing{background:rgba(37,144,93,.22);}
       .palace-dialogue-en{display:block;font-weight:750;font-size:1.3em;overflow-wrap:anywhere;}
       .palace-dialogue-focus{color:#073b28;font-weight:900;background:rgba(37,119,78,.15);border-radius:3px;}
-      .palace-dialogue-zh{display:block;color:#17251d;opacity:1;font-weight:650;font-size:.87em;overflow-wrap:anywhere;}
+      .palace-dialogue-zh{display:block;color:#101c15;opacity:1;font-weight:650;font-size:.87em;overflow-wrap:anywhere;}
       .palace-dialogue[hidden]{display:none;}
       .palace-dialogues-batch > .palace-dialogue:not(.is-resized){width:clamp(146px,17%,210px);font-size:clamp(10px,calc(var(--pw) * .0108),12px);}
       .palace-dialogues-batch > .palace-dialogue .palace-dialogue-word{
@@ -2139,6 +2146,7 @@
           if (autoBtns[i]._loopIcon) autoBtns[i].innerHTML = autoBtns[i]._loopIcon;
           else autoBtns[i].textContent = autoBtns[i]._idleLabel;
           autoBtns[i].classList.remove("on");
+          if (autoBtns[i].dataset.palaceRead) autoBtns[i].setAttribute("aria-pressed", "false");
         }
         if (window.updateKeepAwake) updateKeepAwake();
       }
@@ -3881,178 +3889,95 @@
           return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
             Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
         }
-        function place(visible, w, h, reserveTray) {
-          var occupied = [];
-          var bar = board.parentNode === pvWrap && document.getElementById("pv-bar");
-          if (bar && bar.offsetTop + bar.offsetHeight > board.offsetTop)
-            occupied.push(box(Math.max(0, bar.offsetLeft - board.offsetLeft), 0, bar.offsetWidth, bar.offsetTop + bar.offsetHeight - board.offsetTop));
-          if (reserveTray) occupied.push(elementBox(tray));
-          entries.forEach(function (entry) {
-            if (!entry.panel.hidden && entry.panel.parentNode === board && palaceDialoguePosition(topic, scene, entry.spot.id))
-              occupied.push(elementBox(entry.panel));
-          });
-          var wordBoxes = entries.map(function (entry) {
-            var c = entry.wordButton._rect || entry.spot.card;
-            return box(c.x * w / 100, c.y * h / 100, c.w * w / 100, c.h * h / 100);
-          });
-          var props = entries.filter(function (entry) { return entry.spot.object; }).map(function (entry) {
-            var obj = entry.spot.object;
-            return box((obj.x - obj.w / 2) * w / 100, (obj.y - obj.h / 2) * h / 100,
-              obj.w * w / 100, obj.h * h / 100);
-          });
-          var multiple = entries.filter(function (entry) { return !entry.panel.hidden; }).length > 1;
-          var choices = visible.map(function (entry) {
+        function place(visible, w, h) {
+          // Every automatic dialogue remains on its own picture, near its word.
+          // Word cards are allowed to be covered; only other dialogue panels
+          // (including user-positioned ones) count as occupied.
+          var occupied = entries.filter(function (entry) {
+            return !entry.panel.hidden && entry.panel.parentNode === board &&
+              palaceDialoguePosition(topic, scene, entry.spot.id);
+          }).map(function (entry) { return elementBox(entry.panel); });
+          var count = entries.filter(function (entry) { return !entry.panel.hidden; }).length;
+          var targetArea = w * h * .79 / Math.max(1, count);
+          visible.forEach(function (entry) {
             var panel = entry.panel;
             if (panel.parentNode !== board) board.appendChild(panel);
-            var pw = panel.offsetWidth, ph = panel.offsetHeight;
-            var card = wordBoxes[entries.indexOf(entry)];
-            var centeredX = (card.left + card.right - pw) / 2;
-            var centeredY = (card.top + card.bottom - ph) / 2;
-            var xs = [centeredX], candidates = [];
-            var distances = [0];
-            if (multiple) {
-              xs.push(centeredX - pw * .25, centeredX + pw * .25, centeredX - pw * .5, centeredX + pw * .5);
-              distances.push(Math.min(48, ph * .4), Math.min(94, ph * .75));
+            applyPanelSize(panel, 0, 0);
+            if (batch && count > 1) {
+              var width = Math.min(238, Math.max(100, Math.sqrt(targetArea * 1.55)), w - 8);
+              var height = Math.min(panel.offsetHeight, Math.max(65, targetArea / width), h - 8);
+              applyPanelSize(panel, width, height);
+            } else if (panel.offsetHeight > h - 8) {
+              applyPanelSize(panel, Math.min(panel.offsetWidth, w - 8), h - 8);
             }
-            var sides = entry.below ? ["below", "above"] : ["above", "below"];
-            function addVertical(x, distance) {
-              sides.forEach(function (side) {
-                var y = side === "above" ? card.top - ph - 6 - distance : card.bottom + 6 + distance;
-                candidates.push([x, y, side]);
-              });
-            }
-            distances.forEach(function (distance) {
-              sides.forEach(function (side) {
-                var y = side === "above" ? card.top - ph - 6 - distance : card.bottom + 6 + distance;
-                xs.forEach(function (x) { candidates.push([x, y, side]); });
-              });
-            });
-            candidates.push([card.right + 7, centeredY, "side"], [card.left - pw - 7, centeredY, "side"]);
-            if (multiple) {
-              // Match the sides and corners of the card even in a dense row.
-              [card.left, card.right - pw, card.right + 7, card.left - pw - 7].forEach(function (x) {
-                distances.forEach(function (distance) { addVertical(x, distance); });
-              });
-              [centeredX - pw * .7, centeredX + pw * .7].concat(xs).forEach(function (x) {
-                addVertical(x, Math.min(134, ph));
-              });
-              [card.top, card.bottom - ph, centeredY - ph * .3, centeredY + ph * .3].forEach(function (y) {
-                candidates.push([card.right + 7, y, "side"], [card.left - pw - 7, y, "side"]);
-              });
-              // Snap to nearby free edges between the cards, including the
-              // bottom edge of a row whose cards sit at different heights.
-              wordBoxes.forEach(function (neighbor) {
-                if (neighbor === card || Math.abs(neighbor.top - card.top) > ph + 32 ||
-                    neighbor.right < card.left - pw || neighbor.left > card.right + pw) return;
-                xs.forEach(function (x) {
-                  if (neighbor.bottom >= card.bottom && neighbor.bottom - card.bottom <= 100)
-                    candidates.push([x, neighbor.bottom + 6, "below"]);
-                  if (neighbor.top <= card.top && card.top - neighbor.top <= 100)
-                    candidates.push([x, neighbor.top - ph - 6, "above"]);
-                });
-              });
-            }
-            var blocked = occupied.concat(multiple ? wordBoxes : [card]);
-            var seen = new Set();
-            var slots = [];
-            candidates.forEach(function (candidate, index) {
-              var x = Math.round(Math.max(4, Math.min(w - pw - 4, candidate[0])));
-              var y = Math.round(Math.max(4, Math.min(h - ph - 4, candidate[1])));
-              var rect = box(x, y, pw, ph);
-              var side = candidate[2];
-              if (rect.right > w - 4 || rect.bottom > h - 4 || palaceOverlaps(rect, blocked)) return;
-              if (side === "above" && rect.bottom > card.top ||
-                  side === "below" && rect.top < card.bottom ||
-                  side === "side" && rect.left < card.right && rect.right > card.left) return;
-              var key = x + "," + y;
-              if (seen.has(key)) return;
-              seen.add(key);
-              var dx = Math.max(0, card.left - rect.right, rect.left - card.right);
-              var dy = Math.max(0, card.top - rect.bottom, rect.top - card.bottom);
-              var covered = multiple ? props.reduce(function (sum, prop) {
-                return sum + overlapArea(rect, prop);
-              }, 0) : 0;
-              var score = multiple ? covered * .25 + (dx + dy) * 7 + index * 8 : index;
-              slots.push({rect:rect, side:side, score:score});
-            });
-            slots.sort(function (a, b) { return a.score - b.score; });
-            return {entry:entry, area:pw * ph, slots:slots};
           });
-
-          function pack(constrainedFirst) {
-            var remaining = choices.slice(), placed = new Map(), used = [], area = 0;
-            while (remaining.length) {
-              var options = remaining.map(function (choice) {
-                return choice.slots.filter(function (slot) { return !palaceOverlaps(slot.rect, used); });
-              });
-              // Let a word with only a few legal spots choose before a word
-              // that has room on several sides.
-              var next = constrainedFirst ? options.reduce(function (best, slots, index) {
-                return slots.length < options[best].length ? index : best;
-              }, 0) : 0;
-              var choice = remaining.splice(next, 1)[0], slot = options[next][0];
-              if (!slot || (multiple && area + choice.area > w * h * .36)) continue;
-              used.push(slot.rect);
-              placed.set(choice.entry, slot);
-              area += choice.area;
+          // Greedy local placement: nearby free position first; if the picture
+          // is dense, a little overlap is preferable to a distant stacked tray.
+          visible.forEach(function (entry) {
+            var panel = entry.panel, pw = panel.offsetWidth, ph = panel.offsetHeight;
+            var c = entry.wordButton._rect || entry.spot.card;
+            var card = box(c.x*w/100, c.y*h/100, c.w*w/100, c.h*h/100);
+            var centerX = (card.left + card.right - pw)/2;
+            var centerY = (card.top + card.bottom - ph)/2;
+            var candidates = [];
+            var yAbove = card.top - ph - 4, yBelow = card.bottom + 4;
+            candidates.push([centerX, entry.below ? yBelow : yAbove],
+              [centerX, entry.below ? yAbove : yBelow], [centerX,centerY],
+              [card.right+4,centerY],[card.left-pw-4,centerY]);
+            for (var iy=-2; iy<=2; iy++) for (var ix=-2; ix<=2; ix++) {
+              candidates.push([centerX+ix*pw*.43,centerY+iy*ph*.43]);
+              candidates.push([centerX+ix*pw*.43,yAbove+iy*ph*.43]);
+              candidates.push([centerX+ix*pw*.43,yBelow+iy*ph*.43]);
             }
-            return placed;
-          }
-
-          var placed = pack(false);
-          if (placed.size < visible.length && multiple) {
-            var alternate = pack(true);
-            if (alternate.size > placed.size) placed = alternate;
-          }
-          // Before sending a panel to the tray, see whether shifting its
-          // one neighboring panel can make room for both.
-          if (multiple && placed.size < visible.length) {
-            var usedArea = choices.reduce(function (total, choice) {
-              return total + (placed.has(choice.entry) ? choice.area : 0);
-            }, 0);
-            choices.forEach(function (choice) {
-              if (placed.has(choice.entry) || usedArea + choice.area > w * h * .36) return;
-              choice.slots.some(function (slot) {
-                var occupants = Array.from(placed.entries());
-                var collisions = occupants.filter(function (pair) {
-                  return palaceOverlaps(slot.rect, [pair[1].rect]);
-                });
-                if (collisions.length !== 1) return false;
-                var moving = collisions[0][0];
-                var blocked = occupants.filter(function (pair) { return pair[0] !== moving; })
-                  .map(function (pair) { return pair[1].rect; });
-                blocked.push(slot.rect);
-                var partner = choices.find(function (other) { return other.entry === moving; });
-                var replacement = partner.slots.find(function (option) {
-                  return !palaceOverlaps(option.rect, blocked);
-                });
-                if (!replacement) return false;
-                placed.set(moving, replacement);
-                placed.set(choice.entry, slot);
-                usedArea += choice.area;
-                return true;
-              });
+            var best = null, score = Infinity;
+            candidates.forEach(function (candidate,index) {
+              var x=Math.round(Math.max(4,Math.min(w-pw-4,candidate[0])));
+              var y=Math.round(Math.max(4,Math.min(h-ph-4,candidate[1])));
+              var r=box(x,y,pw,ph);
+              var covered=occupied.reduce(function(sum,other){return sum+overlapArea(r,other);},0);
+              var dx=Math.max(0,card.left-r.right,r.left-card.right);
+              var dy=Math.max(0,card.top-r.bottom,r.top-card.bottom);
+              var centerDistance=Math.hypot(x-centerX,y-centerY);
+              var value=covered/Math.max(1,pw*ph)*500+Math.hypot(dx,dy)*1.8+centerDistance*.14+index*.01;
+              if(value<score){score=value;best=r;}
             });
-          }
-          return visible.filter(function (entry) {
-            var slot = placed.get(entry);
-            if (!slot) return true;
-            entry.panel.style.left = slot.rect.left + "px";
-            entry.panel.style.top = slot.rect.top + "px";
-            entry.panel.dataset.placement = slot.side;
-            return false;
+            occupied.push(best);
+            panel.style.left=best.left+"px";
+            panel.style.top=best.top+"px";
+            panel.dataset.placement="near-word";
           });
+          return [];
         }
         function dialogueBoardScale() {
           return Math.sqrt(board.clientWidth * board.clientHeight);
         }
-        function applyPanelSize(panel, width, height, fontSize) {
+        // Fit the *actual wrapped content* in both dimensions, not a saved font
+        // ratio. This is deterministic when shrinking, enlarging, or restoring
+        // a card on a different screen. No inner scroll surface is created.
+        function applyPanelSize(panel, width, height) {
           panel.classList.toggle("is-resized", width > 0);
-          // Old saved dimensions have no font ratio: keep their former width-based size.
-          var size = fontSize > 0 ? fontSize : Math.max(13, Math.min(width * .06, 26));
-          panel.style.setProperty("--dialogue-resized-font-size", width ? Math.max(8, Math.min(size, 64)) + "px" : "");
           panel.style.width = width ? width + "px" : "";
           panel.style.height = height ? height + "px" : "";
+          if (!width || !height) {
+            panel.style.removeProperty("--dialogue-resized-font-size");
+            return;
+          }
+          var body = panel.querySelector(".palace-dialogue-body");
+          if (!body || panel.hidden) return;
+          function fits(size) {
+            panel.style.setProperty("--dialogue-resized-font-size", size + "px");
+            var style = getComputedStyle(panel);
+            var innerHeight = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+            var innerWidth = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            return body.offsetHeight <= innerHeight - 1 && body.scrollWidth <= innerWidth + 1;
+          }
+          var low = 1, high = Math.min(64, width / 2);
+          for (var i = 0; i < 12; i++) {
+            var mid = (low + high) / 2;
+            if (fits(mid)) low = mid;
+            else high = mid;
+          }
+          fits(Math.floor(low * 100) / 100);
         }
         function layout() {
           var visible = entries.filter(function (entry) { return !entry.panel.hidden; });
@@ -4076,8 +4001,7 @@
             var saved = palaceDialoguePosition(topic, scene, entry.spot.id);
             if (saved.width) applyPanelSize(entry.panel,
               Math.min(w - 8, Math.max(136, saved.width * w)),
-              Math.min(h - 8, Math.max(65, saved.height * h)),
-              saved.fontRatio ? saved.fontRatio * dialogueBoardScale() : 0);
+              Math.min(h - 8, Math.max(65, saved.height * h)));
             var maxX = Math.max(0, w - entry.panel.offsetWidth - 8);
             var maxY = Math.max(0, h - entry.panel.offsetHeight - 8);
             entry.panel.style.left = (4 + saved.x * maxX) + "px";
@@ -4208,9 +4132,7 @@
               if (drag.corner[0] === "n") top = Math.max(4, Math.min(bottom - minHeight, top + dy));
               else bottom = Math.min(board.clientHeight - 4, Math.max(top + minHeight, bottom + dy));
               var newWidth = right - left, newHeight = bottom - top;
-              // Area-based scaling also increases text when only the panel height grows.
-              var scaleRatio = Math.sqrt(newWidth * newHeight / (drag.width * drag.height));
-              applyPanelSize(panel, newWidth, newHeight, drag.fontSize * scaleRatio);
+              applyPanelSize(panel, newWidth, newHeight);
             } else {
               left = Math.max(4, Math.min(board.clientWidth - drag.width - 4, left + dx));
               top = Math.max(4, Math.min(board.clientHeight - drag.height - 4, top + dy));
@@ -4236,7 +4158,7 @@
               x:maxX ? (panel.offsetLeft - 4) / maxX : 0,
               y:maxY ? (panel.offsetTop - 4) / maxY : 0
             };
-            if (finished.corner || (old && old.width)) {
+            if (finished.corner || panel.classList.contains("is-resized") || (old && old.width)) {
               position.width = panel.offsetWidth / board.clientWidth;
               position.height = panel.offsetHeight / board.clientHeight;
               position.fontRatio = parseFloat(getComputedStyle(panel).fontSize) / dialogueBoardScale();
@@ -4289,8 +4211,11 @@
             controls.className = "palace-dialogue-controls";
             var play = document.createElement("button");
             play.type = "button";
-            play.textContent = "▶";
-            play.setAttribute("aria-label", "播放对话");
+            play.textContent = "整读";
+            play.setAttribute("aria-label", "整读");
+            play.setAttribute("aria-pressed", "false");
+            play.dataset.palaceRead = "true";
+            regAuto(play, "整读");
             var close = document.createElement("button");
             close.type = "button";
             close.textContent = "⌃";
@@ -4355,14 +4280,27 @@
                 collapse();
               }
             });
+            var resumeLine = 0, currentLine = 0, pausedToken = null;
             function readDialogue() {
-              if (playingEntry === entry && playbackToken === playToken) { stopPlayback(); return; }
+              if (playingEntry === entry && playbackToken === playToken && play.classList.contains("on")) {
+                resumeLine = currentLine;
+                stopPlayback();
+                pausedToken = playToken;
+                return;
+              }
+              var start = pausedToken === playToken ? resumeLine : 0;
+              pausedToken = null;
               notePalaceWord(topic, spot.id, sceneIndex);
               playChain(lines.map(function (line) { return line[2]; }), rows, 650, {
-                onDone: function () { playingEntry = null; }
+                start: start,
+                onStep: function (i) { currentLine = i; },
+                onDone: function () { playingEntry = null; resumeLine = 0; }
               });
               playingEntry = entry;
               playbackToken = playToken;
+              play.textContent = "暂停";
+              play.classList.add("on");
+              play.setAttribute("aria-pressed", "true");
             }
             play.addEventListener("click", readDialogue);
             panel.addEventListener("click", function (e) {

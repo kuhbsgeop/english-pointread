@@ -67,7 +67,7 @@ def check_frame(page, board, full=False, cdp=None):
               window.__heard = [];
               playOne = (id, done) => { window.__heard.push(id); setTimeout(done, 10); };
             }""")
-            panel.get_by_role("button", name="播放对话").click()
+            panel.get_by_role("button", name="整读").click()
             page.wait_for_function("window.__heard.length === 4")
             assert page.evaluate("""() => {
                 const card = WORD_CARD_BY_ID.w_we;

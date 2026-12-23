@@ -24,9 +24,20 @@ def metrics(panel):
 
 def assert_style(m):
     assert abs(m["en"]/m["base"] - 1.3) < .01, m
-    assert m["color"] == "rgb(23, 37, 29)", m
+    assert m["color"] == "rgb(16, 28, 21)", m
     assert m["opacity"] == "1" and m["weight"] >= 650, m
 
+
+def assert_fit(panel):
+    m=panel.evaluate("""p => {
+      const body=p.querySelector('.palace-dialogue-body'), s=getComputedStyle(p);
+      return {overflow:getComputedStyle(body).overflowY,
+        body:body.offsetHeight,
+        room:p.clientHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom),
+        scroll:p.scrollHeight, box:p.clientHeight,
+        rows:body.querySelectorAll('.palace-dialogue-row').length};
+    }""")
+    assert m["rows"]>=2 and m["overflow"]=="visible" and m["body"]<=m["room"]+1 and m["scroll"]<=m["box"]+1,m
 
 def open_gallery(page):
     page.click("#tab-palace")
@@ -89,9 +100,7 @@ def grow(page, board, panel, axis):
     page.mouse.move(x+dx,y+dy,steps=12); page.mouse.up()
     after = metrics(panel)
     assert after[axis] > before[axis]+20, (axis,before,after)
-    expected = before["base"] * ((after["width"]*after["height"])/(before["width"]*before["height"]))**.5
-    assert abs(after["base"]-expected) < .2, (axis,before,after,expected)
-    assert after["en"] > before["en"] and after["zh"] > before["zh"], (before,after)
+    assert_fit(panel)
     assert_style(after)
     return after
 
@@ -116,11 +125,41 @@ def main():
             expect(panel).to_be_visible()
             panel_id=panel.get_attribute("id")
             panel=page.locator("#"+panel_id)
+            # All expanded cards remain on the board, each near its associated word.
+            placement=board.evaluate("""b => {
+              const panels=[...b.querySelectorAll('.palace-dialogue:not([hidden])')];
+              return panels.map(p=>({direct:p.parentNode===b,placement:p.dataset.placement,
+                left:p.offsetLeft,top:p.offsetTop, width:p.offsetWidth,height:p.offsetHeight}));
+            }""")
+            assert len(placement)>1 and all(m["direct"] and m["placement"]=="near-word" for m in placement),placement
+            assert len(set((m["left"],m["top"]) for m in placement))==len(placement),placement
+            panel.get_by_role("button",name="整读").focus()
             before=metrics(panel);assert_style(before)
             assert_frontmost(board,panel)
             wide=grow(page,board,panel,"width")
             tall=grow(page,board,panel,"height")
-            assert tall["base"] > wide["base"] > before["base"]
+            assert tall["base"] >= wide["base"] - .2
+            # Shrink from each corner and verify content fits without scrolling.
+            for corner in ("nw","ne","sw","se"):
+                prior=metrics(panel)
+                g=panel.locator(f'.palace-dialogue-resize[data-corner="{corner}"]').bounding_box()
+                x,y=g["x"]+g["width"]/2,g["y"]+g["height"]/2
+                dx=(1 if corner[1]=="w" else -1)*min(24,max(0,prior["width"]-136))
+                dy=(1 if corner[0]=="n" else -1)*min(24,max(0,prior["height"]-65))
+                page.mouse.move(x,y); page.mouse.down()
+                page.mouse.move(x+dx,y+dy,steps=8); page.mouse.up()
+                assert_fit(panel)
+                assert metrics(panel)["base"] <= prior["base"]+.2
+            tall=metrics(panel)
+            play=panel.get_by_role("button",name="整读")
+            play.click()
+            expect(play).to_have_text("暂停")
+            play.click()
+            expect(play).to_have_text("整读")
+            play.click()
+            expect(play).to_have_text("暂停")
+            play.click()
+            expect(play).to_have_text("整读")
             assert_frontmost(board,panel)
             saved=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",LAYOUT_KEY)
             assert saved["locked"] is False and any(v.get("fontRatio",0)>0 for group in saved["boards"].values() for v in group.values())
@@ -131,6 +170,7 @@ def main():
             lock.click()
             restored=page.locator("#"+panel_id)
             expect(restored).to_be_visible()
+            assert_fit(restored)
             m=metrics(restored)
             for key in ("base","en","zh","width","height"):
                 assert abs(m[key]-tall[key])<2,(key,m,tall)
@@ -141,7 +181,7 @@ def main():
             assert_style(metrics(restored))
             assert_frontmost(board,restored)
             assert not errors,errors
-            print("PASS desktop: locked startup/reload, English +30%, darker Chinese, proportional font resize, opaque panel above dots and dialogue triggers",flush=True)
+            print("PASS desktop: locked startup/reload, English +30%, darker Chinese, content-fit font resize, four-corner shrink, play/pause, no scrolling, opaque panel above dots and dialogue triggers",flush=True)
             phone=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
             mobile=phone.new_page()
             mobile.route("https://fonts.googleapis.com/**",lambda route:route.abort())

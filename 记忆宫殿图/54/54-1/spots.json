@@ -1,0 +1,855 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_although",
+      "word": "although",
+      "ipa": "ɔlˈðoʊ",
+      "zh": "虽然",
+      "objectAnchor": {
+        "xPct": 8.8,
+        "yPct": 51.5,
+        "xPx": 225,
+        "yPx": 742,
+        "note": "一扇半掩的门，门后露出另一条路"
+      },
+      "labelDot": {
+        "xPct": 8.8,
+        "yPct": 50.6,
+        "xPx": 225,
+        "yPx": 729,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          174.6,
+          649.0,
+          276.0,
+          712.6
+        ]
+      },
+      "propNote": "一扇半掩的门，门后露出另一条路"
+    },
+    {
+      "wordId": "i45w_however",
+      "word": "however",
+      "ipa": "haʊˈevər",
+      "zh": "然而",
+      "objectAnchor": {
+        "xPct": 12.8,
+        "yPct": 39.5,
+        "xPx": 328,
+        "yPx": 569,
+        "note": "一个突然转弯的箭头路标"
+      },
+      "labelDot": {
+        "xPct": 12.8,
+        "yPct": 38.6,
+        "xPx": 328,
+        "yPx": 556,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          278.9,
+          476.2,
+          376.5,
+          539.8
+        ]
+      },
+      "propNote": "一个突然转弯的箭头路标"
+    },
+    {
+      "wordId": "i45w_therefore",
+      "word": "therefore",
+      "ipa": "ˈðerfɔr",
+      "zh": "因此",
+      "objectAnchor": {
+        "xPct": 18.8,
+        "yPct": 30.5,
+        "xPx": 481,
+        "yPx": 439,
+        "note": "一串前后相连的因果积木，末端指向结果"
+      },
+      "labelDot": {
+        "xPct": 18.8,
+        "yPct": 29.6,
+        "xPx": 481,
+        "yPx": 426,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          431.5,
+          349.0,
+          531.0,
+          410.2
+        ]
+      },
+      "propNote": "一串前后相连的因果积木，末端指向结果"
+    },
+    {
+      "wordId": "i45w_instead",
+      "word": "instead",
+      "ipa": "ɪnˈsted",
+      "zh": "反而；代替",
+      "objectAnchor": {
+        "xPct": 16.5,
+        "yPct": 62.5,
+        "xPx": 422,
+        "yPx": 900,
+        "note": "一个被挪到旁边的旧杯子，原位换成新杯子"
+      },
+      "labelDot": {
+        "xPct": 16.5,
+        "yPct": 61.6,
+        "xPx": 422,
+        "yPx": 887,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          378.8,
+          807.4,
+          466.0,
+          871.0
+        ]
+      },
+      "propNote": "一个被挪到旁边的旧杯子，原位换成新杯子"
+    },
+    {
+      "wordId": "i45w_otherwise",
+      "word": "otherwise",
+      "ipa": "ˈʌðərwaɪz",
+      "zh": "否则",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 45.5,
+        "xPx": 538,
+        "yPx": 655,
+        "note": "一个警示三角，旁边是一条分叉路"
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 44.6,
+        "xPx": 538,
+        "yPx": 642,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          485.6,
+          565.0,
+          589.6,
+          626.2
+        ]
+      },
+      "propNote": "一个警示三角，旁边是一条分叉路"
+    },
+    {
+      "wordId": "i45w_while",
+      "word": "while",
+      "ipa": "waɪl",
+      "zh": "当……时；然而",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 33.5,
+        "xPx": 691,
+        "yPx": 482,
+        "note": "一个沙漏"
+      },
+      "labelDot": {
+        "xPct": 27.0,
+        "yPct": 32.6,
+        "xPx": 691,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          643.0,
+          389.8,
+          739.5,
+          453.4
+        ]
+      },
+      "propNote": "一个沙漏"
+    },
+    {
+      "wordId": "i45w_whereas",
+      "word": "whereas",
+      "ipa": "weˈræz",
+      "zh": "然而；相比之下",
+      "objectAnchor": {
+        "xPct": 28,
+        "yPct": 24.5,
+        "xPx": 717,
+        "yPx": 353,
+        "note": "左右并排的两个对比展台，一边高一边低"
+      },
+      "labelDot": {
+        "xPct": 28.0,
+        "yPct": 23.6,
+        "xPx": 717,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          668.6,
+          260.2,
+          765.1,
+          323.8
+        ]
+      },
+      "propNote": "左右并排的两个对比展台，一边高一边低"
+    },
+    {
+      "wordId": "i45w_unless",
+      "word": "unless",
+      "ipa": "ənˈles",
+      "zh": "除非",
+      "objectAnchor": {
+        "xPct": 38.2,
+        "yPct": 24.8,
+        "xPx": 978,
+        "yPx": 357,
+        "note": "一把锁"
+      },
+      "labelDot": {
+        "xPct": 38.2,
+        "yPct": 23.9,
+        "xPx": 978,
+        "yPx": 344,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          938.8,
+          264.5,
+          1017.1,
+          328.1
+        ]
+      },
+      "propNote": "一把锁"
+    },
+    {
+      "wordId": "i45w_since",
+      "word": "since",
+      "ipa": "sɪns",
+      "zh": "自从；因为",
+      "objectAnchor": {
+        "xPct": 44.5,
+        "yPct": 22,
+        "xPx": 1139,
+        "yPx": 317,
+        "note": "一个从起点开始往下漏的沙漏座"
+      },
+      "labelDot": {
+        "xPct": 44.5,
+        "yPct": 21.1,
+        "xPx": 1139,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1101.2,
+          224.2,
+          1177.2,
+          287.8
+        ]
+      },
+      "propNote": "一个从起点开始往下漏的沙漏座"
+    },
+    {
+      "wordId": "i45w_until",
+      "word": "until",
+      "ipa": "ənˈtɪl",
+      "zh": "直到",
+      "objectAnchor": {
+        "xPct": 51.2,
+        "yPct": 17,
+        "xPx": 1311,
+        "yPx": 245,
+        "note": "一面终点小旗"
+      },
+      "labelDot": {
+        "xPct": 51.2,
+        "yPct": 16.1,
+        "xPx": 1311,
+        "yPx": 232,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1272.7,
+          152.2,
+          1348.7,
+          215.8
+        ]
+      },
+      "propNote": "一面终点小旗"
+    },
+    {
+      "wordId": "i45w_during",
+      "word": "during",
+      "ipa": "ˈdʊrɪŋ",
+      "zh": "在……期间",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 24.5,
+        "xPx": 1446,
+        "yPx": 353,
+        "note": "一段被框起来的小路模型"
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 23.6,
+        "xPx": 1446,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1406.3,
+          260.2,
+          1486.5,
+          323.8
+        ]
+      },
+      "propNote": "一段被框起来的小路模型"
+    },
+    {
+      "wordId": "i45w_within",
+      "word": "within",
+      "ipa": "wɪˈðɪn",
+      "zh": "在……之内",
+      "objectAnchor": {
+        "xPct": 62,
+        "yPct": 23.5,
+        "xPx": 1587,
+        "yPx": 338,
+        "note": "一个盒子，里面放着东西"
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 22.6,
+        "xPx": 1587,
+        "yPx": 325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1547.9,
+          245.8,
+          1626.5,
+          309.4
+        ]
+      },
+      "propNote": "一个盒子，里面放着东西"
+    },
+    {
+      "wordId": "i45w_among",
+      "word": "among",
+      "ipa": "əˈmʌŋ",
+      "zh": "在……之中",
+      "objectAnchor": {
+        "xPct": 69.5,
+        "yPct": 21.5,
+        "xPx": 1779,
+        "yPx": 310,
+        "note": "一个站在一群小人偶中间的小人偶"
+      },
+      "labelDot": {
+        "xPct": 69.5,
+        "yPct": 20.6,
+        "xPx": 1779,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1737.8,
+          217.0,
+          1820.6,
+          280.6
+        ]
+      },
+      "propNote": "一个站在一群小人偶中间的小人偶"
+    },
+    {
+      "wordId": "i45w_besides",
+      "word": "besides",
+      "ipa": "bɪˈsaɪdz",
+      "zh": "此外",
+      "objectAnchor": {
+        "xPct": 76.5,
+        "yPct": 21.5,
+        "xPx": 1958,
+        "yPx": 310,
+        "note": "一个主物件旁边再放一个额外物件"
+      },
+      "labelDot": {
+        "xPct": 76.5,
+        "yPct": 20.6,
+        "xPx": 1958,
+        "yPx": 297,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1914.5,
+          217.0,
+          2002.3,
+          280.6
+        ]
+      },
+      "propNote": "一个主物件旁边再放一个额外物件"
+    },
+    {
+      "wordId": "i45w_either",
+      "word": "either",
+      "ipa": "ˈiːðər",
+      "zh": "两者之一",
+      "objectAnchor": {
+        "xPct": 80.8,
+        "yPct": 32,
+        "xPx": 2068,
+        "yPx": 461,
+        "note": "两扇小门，只打开其中一扇"
+      },
+      "labelDot": {
+        "xPct": 80.8,
+        "yPct": 31.1,
+        "xPx": 2068,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2030.5,
+          368.2,
+          2106.5,
+          431.8
+        ]
+      },
+      "propNote": "两扇小门，只打开其中一扇"
+    },
+    {
+      "wordId": "i45w_neither",
+      "word": "neither",
+      "ipa": "ˈniːðər",
+      "zh": "两者都不",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 40,
+        "xPx": 2189,
+        "yPx": 576,
+        "note": "两扇都关着的小门"
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 39.1,
+        "xPx": 2189,
+        "yPx": 563,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2145.5,
+          483.4,
+          2232.1,
+          547.0
+        ]
+      },
+      "propNote": "两扇都关着的小门"
+    },
+    {
+      "wordId": "i45w_both",
+      "word": "both",
+      "ipa": "boʊθ",
+      "zh": "两者都",
+      "objectAnchor": {
+        "xPct": 89.8,
+        "yPct": 47.5,
+        "xPx": 2299,
+        "yPx": 684,
+        "note": "两扇都打开的小门"
+      },
+      "labelDot": {
+        "xPct": 89.8,
+        "yPct": 46.6,
+        "xPx": 2299,
+        "yPx": 671,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2262.4,
+          593.8,
+          2335.4,
+          655.0
+        ]
+      },
+      "propNote": "两扇都打开的小门"
+    },
+    {
+      "wordId": "i45w_especially",
+      "word": "especially",
+      "ipa": "əˈspeʃəli",
+      "zh": "尤其",
+      "objectAnchor": {
+        "xPct": 82.2,
+        "yPct": 55.2,
+        "xPx": 2104,
+        "yPx": 795,
+        "note": "一排小星星里特别突出的一颗大星星"
+      },
+      "labelDot": {
+        "xPct": 80.64,
+        "yPct": 54.3,
+        "xPx": 2064,
+        "yPx": 782,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2014.7,
+          707.0,
+          2113.9,
+          765.9
+        ]
+      },
+      "propNote": "一排小星星里特别突出的一颗大星星"
+    },
+    {
+      "wordId": "i45w_particularly",
+      "word": "particularly",
+      "ipa": "pərˈtɪkjələrli",
+      "zh": "特别",
+      "objectAnchor": {
+        "xPct": 87.5,
+        "yPct": 66,
+        "xPx": 2240,
+        "yPx": 950,
+        "note": "一个被聚光灯单独照亮的物件"
+      },
+      "labelDot": {
+        "xPct": 87.5,
+        "yPct": 65.1,
+        "xPx": 2240,
+        "yPx": 937,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          2188.6,
+          867.3,
+          2291.4,
+          921.4
+        ]
+      },
+      "propNote": "一个被聚光灯单独照亮的物件"
+    },
+    {
+      "wordId": "i45w_mainly",
+      "word": "mainly",
+      "ipa": "ˈmeɪnli",
+      "zh": "主要",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 78,
+        "xPx": 2330,
+        "yPx": 1123,
+        "note": "一个大圆盘，旁边放几个小圆盘"
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 77.1,
+        "xPx": 2330,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2288.7,
+          1030.6,
+          2370.5,
+          1094.2
+        ]
+      },
+      "propNote": "一个大圆盘，旁边放几个小圆盘"
+    },
+    {
+      "wordId": "i45w_mostly",
+      "word": "mostly",
+      "ipa": "ˈmoʊstli",
+      "zh": "大部分",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 78,
+        "xPx": 2010,
+        "yPx": 1123,
+        "note": "一盘水果，绝大部分是同一种"
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 77.1,
+        "xPx": 2010,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1968.6,
+          1030.6,
+          2050.6,
+          1094.2
+        ]
+      },
+      "propNote": "一盘水果，绝大部分是同一种"
+    },
+    {
+      "wordId": "i45w_generally",
+      "word": "generally",
+      "ipa": "ˈdʒenərəli",
+      "zh": "通常；一般",
+      "objectAnchor": {
+        "xPct": 66,
+        "yPct": 75.5,
+        "xPx": 1690,
+        "yPx": 1087,
+        "note": "一套摆放整齐的日常餐具"
+      },
+      "labelDot": {
+        "xPct": 66.0,
+        "yPct": 74.6,
+        "xPx": 1690,
+        "yPx": 1074,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1640.4,
+          997.0,
+          1738.8,
+          1058.2
+        ]
+      },
+      "propNote": "一套摆放整齐的日常餐具"
+    },
+    {
+      "wordId": "i45w_probably",
+      "word": "probably",
+      "ipa": "ˈprɑbəbli",
+      "zh": "很可能",
+      "objectAnchor": {
+        "xPct": 54.5,
+        "yPct": 74.5,
+        "xPx": 1395,
+        "yPx": 1073,
+        "note": "一支接近靶心的飞镖"
+      },
+      "labelDot": {
+        "xPct": 54.5,
+        "yPct": 73.6,
+        "xPx": 1395,
+        "yPx": 1060,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1345.6,
+          980.2,
+          1444.8,
+          1043.8
+        ]
+      },
+      "propNote": "一支接近靶心的飞镖"
+    },
+    {
+      "wordId": "i45w_perhaps",
+      "word": "perhaps",
+      "ipa": "pərˈhæps",
+      "zh": "也许",
+      "objectAnchor": {
+        "xPct": 44.5,
+        "yPct": 74,
+        "xPx": 1139,
+        "yPx": 1066,
+        "note": "一枚正在翻转、尚未落下的硬币"
+      },
+      "labelDot": {
+        "xPct": 44.5,
+        "yPct": 73.1,
+        "xPx": 1139,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1092.7,
+          973.0,
+          1185.7,
+          1036.6
+        ]
+      },
+      "propNote": "一枚正在翻转、尚未落下的硬币"
+    },
+    {
+      "wordId": "i45w_actually",
+      "word": "actually",
+      "ipa": "ˈæktʃuəli",
+      "zh": "实际上",
+      "objectAnchor": {
+        "xPct": 34.2,
+        "yPct": 78,
+        "xPx": 876,
+        "yPx": 1123,
+        "note": "一块被揭开的布，下面露出原本的物件"
+      },
+      "labelDot": {
+        "xPct": 34.2,
+        "yPct": 77.1,
+        "xPx": 876,
+        "yPx": 1110,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          829.5,
+          1030.6,
+          921.5,
+          1094.2
+        ]
+      },
+      "propNote": "一块被揭开的布，下面露出原本的物件"
+    },
+    {
+      "wordId": "i45w_fortunately",
+      "word": "fortunately",
+      "ipa": "ˈfɔrtʃənətli",
+      "zh": "幸运地",
+      "objectAnchor": {
+        "xPct": 23,
+        "yPct": 77,
+        "xPx": 589,
+        "yPx": 1109,
+        "note": "一株四叶草"
+      },
+      "labelDot": {
+        "xPct": 23.0,
+        "yPct": 76.1,
+        "xPx": 589,
+        "yPx": 1096,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          533.0,
+          1021.0,
+          644.6,
+          1079.8
+        ]
+      },
+      "propNote": "一株四叶草"
+    },
+    {
+      "wordId": "i45w_unfortunately",
+      "word": "unfortunately",
+      "ipa": "ənˈfɔrtʃənətli",
+      "zh": "不幸地",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 78.5,
+        "xPx": 282,
+        "yPx": 1130,
+        "note": "一只打碎的花瓶"
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 77.6,
+        "xPx": 282,
+        "yPx": 1117,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          221.7,
+          1047.3,
+          341.5,
+          1101.4
+        ]
+      },
+      "propNote": "一只打碎的花瓶"
+    }
+  ]
+}

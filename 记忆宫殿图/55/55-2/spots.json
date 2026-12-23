@@ -1,0 +1,607 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_centimetre",
+      "word": "centimetre",
+      "ipa": "ˈsɛntəˌmitər",
+      "zh": "厘米",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 80,
+        "xPx": 256,
+        "yPx": 1152,
+        "note": "一把短直尺"
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 72.1,
+        "xPx": 256,
+        "yPx": 1038,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          201.6,
+          963.4,
+          310.4,
+          1022.2
+        ]
+      },
+      "propNote": "一把短直尺"
+    },
+    {
+      "wordId": "i45w_litre",
+      "word": "litre",
+      "ipa": "ˈlitər",
+      "zh": "升",
+      "objectAnchor": {
+        "xPct": 13.5,
+        "yPct": 62,
+        "xPx": 346,
+        "yPx": 893,
+        "note": "一个带刻度的量杯，刻度上不要数字"
+      },
+      "labelDot": {
+        "xPct": 13.89,
+        "yPct": 53.1,
+        "xPx": 356,
+        "yPx": 765,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          317.6,
+          685.0,
+          393.6,
+          748.6
+        ]
+      },
+      "propNote": "一个带刻度的量杯，刻度上不要数字"
+    },
+    {
+      "wordId": "i45w_kilogram",
+      "word": "kilogram",
+      "ipa": "ˈkɪləˌɡræm",
+      "zh": "千克",
+      "objectAnchor": {
+        "xPct": 18,
+        "yPct": 46,
+        "xPx": 461,
+        "yPx": 662,
+        "note": "一个大砝码"
+      },
+      "labelDot": {
+        "xPct": 18.0,
+        "yPct": 35.1,
+        "xPx": 461,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          414.7,
+          430.6,
+          506.9,
+          489.4
+        ]
+      },
+      "propNote": "一个大砝码"
+    },
+    {
+      "wordId": "i45w_gram",
+      "word": "gram",
+      "ipa": "ɡræm",
+      "zh": "克",
+      "objectAnchor": {
+        "xPct": 24.2,
+        "yPct": 57,
+        "xPx": 620,
+        "yPx": 821,
+        "note": "一个小砝码"
+      },
+      "labelDot": {
+        "xPct": 24.2,
+        "yPct": 48.1,
+        "xPx": 620,
+        "yPx": 693,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          581.5,
+          613.0,
+          657.5,
+          676.6
+        ]
+      },
+      "propNote": "一个小砝码"
+    },
+    {
+      "wordId": "i45w_percentage",
+      "word": "percentage",
+      "ipa": "pərˈsɛntɪdʒ",
+      "zh": "百分比",
+      "objectAnchor": {
+        "xPct": 30.5,
+        "yPct": 37,
+        "xPx": 781,
+        "yPx": 533,
+        "note": "一个分成许多格的圆盘"
+      },
+      "labelDot": {
+        "xPct": 30.5,
+        "yPct": 29.1,
+        "xPx": 781,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.44,
+        "boxPx": [
+          728.6,
+          346.5,
+          833.0,
+          403.0
+        ]
+      },
+      "propNote": "一个分成许多格的圆盘"
+    },
+    {
+      "wordId": "i45w_percent",
+      "word": "percent",
+      "ipa": "pərˈsɛnt",
+      "zh": "百分之",
+      "objectAnchor": {
+        "xPct": 38,
+        "yPct": 36,
+        "xPx": 973,
+        "yPx": 518,
+        "note": "一个百分号形状的立体摆件"
+      },
+      "labelDot": {
+        "xPct": 38.0,
+        "yPct": 27.1,
+        "xPx": 973,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          930.3,
+          313.0,
+          1015.3,
+          374.2
+        ]
+      },
+      "propNote": "一个百分号形状的立体摆件"
+    },
+    {
+      "wordId": "i45w_half",
+      "word": "half",
+      "ipa": "hæf",
+      "zh": "一半",
+      "objectAnchor": {
+        "xPct": 46,
+        "yPct": 42,
+        "xPx": 1178,
+        "yPx": 605,
+        "note": "一个切成两半、单独拿出一半的苹果"
+      },
+      "labelDot": {
+        "xPct": 46.0,
+        "yPct": 35.1,
+        "xPx": 1178,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1139.6,
+          425.8,
+          1215.6,
+          489.4
+        ]
+      },
+      "propNote": "一个切成两半、单独拿出一半的苹果"
+    },
+    {
+      "wordId": "i45w_twice",
+      "word": "twice",
+      "ipa": "twaɪs",
+      "zh": "两次",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 41,
+        "xPx": 1408,
+        "yPx": 590,
+        "note": "两个一模一样的杯子并排"
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 33.1,
+        "xPx": 1408,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1370.0,
+          397.0,
+          1446.0,
+          460.6
+        ]
+      },
+      "propNote": "两个一模一样的杯子并排"
+    },
+    {
+      "wordId": "i45w_several",
+      "word": "several",
+      "ipa": "ˈsɛvərəl",
+      "zh": "几个",
+      "objectAnchor": {
+        "xPct": 63.5,
+        "yPct": 38,
+        "xPx": 1626,
+        "yPx": 547,
+        "note": "一小堆数量不多的积木"
+      },
+      "labelDot": {
+        "xPct": 63.5,
+        "yPct": 28.1,
+        "xPx": 1626,
+        "yPx": 405,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1585.3,
+          327.4,
+          1665.9,
+          388.6
+        ]
+      },
+      "propNote": "一小堆数量不多的积木"
+    },
+    {
+      "wordId": "i45w_few",
+      "word": "few",
+      "ipa": "fju",
+      "zh": "少数",
+      "objectAnchor": {
+        "xPct": 71,
+        "yPct": 42,
+        "xPx": 1818,
+        "yPx": 605,
+        "note": "只有两三个小球"
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 35.1,
+        "xPx": 1818,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1779.6,
+          425.8,
+          1855.6,
+          489.4
+        ]
+      },
+      "propNote": "只有两三个小球"
+    },
+    {
+      "wordId": "i45w_less",
+      "word": "less",
+      "ipa": "lɛs",
+      "zh": "更少",
+      "objectAnchor": {
+        "xPct": 78,
+        "yPct": 46,
+        "xPx": 1997,
+        "yPx": 662,
+        "note": "一杯水明显更少的杯子"
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 37.1,
+        "xPx": 1997,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1958.8,
+          454.6,
+          2034.8,
+          518.2
+        ]
+      },
+      "propNote": "一杯水明显更少的杯子"
+    },
+    {
+      "wordId": "i45w_fewer",
+      "word": "fewer",
+      "ipa": "ˈfjuər",
+      "zh": "更少",
+      "objectAnchor": {
+        "xPct": 80,
+        "yPct": 57,
+        "xPx": 2048,
+        "yPx": 821,
+        "note": "一盘比旁边更少的水果"
+      },
+      "labelDot": {
+        "xPct": 80.0,
+        "yPct": 49.1,
+        "xPx": 2048,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2010.0,
+          627.4,
+          2086.0,
+          691.0
+        ]
+      },
+      "propNote": "一盘比旁边更少的水果"
+    },
+    {
+      "wordId": "i45w_minimum",
+      "word": "minimum",
+      "ipa": "ˈmɪnəməm",
+      "zh": "最低的",
+      "objectAnchor": {
+        "xPct": 93.5,
+        "yPct": 78,
+        "xPx": 2394,
+        "yPx": 1123,
+        "note": "一组台阶里最低的一级"
+      },
+      "labelDot": {
+        "xPct": 93.5,
+        "yPct": 69.1,
+        "xPx": 2394,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2344.9,
+          920.2,
+          2442.3,
+          979.0
+        ]
+      },
+      "propNote": "一组台阶里最低的一级"
+    },
+    {
+      "wordId": "i45w_maximum",
+      "word": "maximum",
+      "ipa": "ˈmæksəməm",
+      "zh": "最高的",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 50,
+        "xPx": 2342,
+        "yPx": 720,
+        "note": "一根单独摆放的最高立柱"
+      },
+      "labelDot": {
+        "xPct": 91.19,
+        "yPct": 26.1,
+        "xPx": 2334,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2283.8,
+          301.0,
+          2385.0,
+          359.8
+        ]
+      },
+      "propNote": "一根单独摆放的最高立柱"
+    },
+    {
+      "wordId": "i45w_average",
+      "word": "average",
+      "ipa": "ˈævərɪdʒ",
+      "zh": "平均的",
+      "objectAnchor": {
+        "xPct": 86.8,
+        "yPct": 54,
+        "xPx": 2222,
+        "yPx": 778,
+        "note": "一根中间高度的立柱"
+      },
+      "labelDot": {
+        "xPct": 86.8,
+        "yPct": 40.1,
+        "xPx": 2222,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2178.2,
+          500.2,
+          2266.0,
+          561.4
+        ]
+      },
+      "propNote": "一根中间高度的立柱"
+    },
+    {
+      "wordId": "i45w_range",
+      "word": "range",
+      "ipa": "reɪndʒ",
+      "zh": "范围",
+      "objectAnchor": {
+        "xPct": 79.5,
+        "yPct": 80,
+        "xPx": 2035,
+        "yPx": 1152,
+        "note": "一排从低到高的柱子"
+      },
+      "labelDot": {
+        "xPct": 79.5,
+        "yPct": 66.1,
+        "xPx": 2035,
+        "yPx": 952,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1997.2,
+          872.2,
+          2073.2,
+          935.8
+        ]
+      },
+      "propNote": "一排从低到高的柱子"
+    },
+    {
+      "wordId": "i45w_figure",
+      "word": "figure",
+      "ipa": "ˈfɪɡjər",
+      "zh": "数字；图形",
+      "objectAnchor": {
+        "xPct": 62,
+        "yPct": 83,
+        "xPx": 1587,
+        "yPx": 1195,
+        "note": "一个三角形几何模型"
+      },
+      "labelDot": {
+        "xPct": 62.0,
+        "yPct": 70.1,
+        "xPx": 1587,
+        "yPx": 1009,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1549.2,
+          929.8,
+          1625.2,
+          993.4
+        ]
+      },
+      "propNote": "一个三角形几何模型"
+    },
+    {
+      "wordId": "i45w_number",
+      "word": "number",
+      "ipa": "ˈnʌmbər",
+      "zh": "数字",
+      "objectAnchor": {
+        "xPct": 47,
+        "yPct": 86,
+        "xPx": 1203,
+        "yPx": 1238,
+        "note": "一串计数珠，上面不要数字"
+      },
+      "labelDot": {
+        "xPct": 47.0,
+        "yPct": 79.1,
+        "xPx": 1203,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1157.7,
+          1059.4,
+          1248.7,
+          1123.0
+        ]
+      },
+      "propNote": "一串计数珠，上面不要数字"
+    },
+    {
+      "wordId": "i45w_tonight",
+      "word": "tonight",
+      "ipa": "təˈnaɪt",
+      "zh": "今晚",
+      "objectAnchor": {
+        "xPct": 29,
+        "yPct": 84,
+        "xPx": 742,
+        "yPx": 1210,
+        "note": "一盏亮着的小夜灯，旁边配一轮小月亮"
+      },
+      "labelDot": {
+        "xPct": 29.0,
+        "yPct": 73.1,
+        "xPx": 742,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          698.7,
+          973.0,
+          786.1,
+          1036.6
+        ]
+      },
+      "propNote": "一盏亮着的小夜灯，旁边配一轮小月亮"
+    }
+  ]
+}

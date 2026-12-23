@@ -1,0 +1,26 @@
+Generate a single wide LANDSCAPE 16:9 realistic photograph, an unlabelled educational memory palace for 20 emotion words. Scene: a pleasantly sunlit old seaside ferry waiting hall, slightly elevated wide-angle camera shows full floor, side walls and back wall, a little sea glimpsed high through windows. Cream limewashed walls and old coastal green wood, clean pale blue-gray tiled floor. Large unoccupied central walking space. Show EXACTLY the following 20 main prop vignettes, each once, in the four zones and exact order described. The room is real and visually coherent. Put objects on the floor, benches, counter and window ledges. Keep distinct bright silhouettes and generous clear air directly ABOVE each focal object for a later overlaid label. Nothing is cropped, especially along the outer edges. This is a raw photograph: ABSOLUTELY no letters, words, numerals, readable clock markings, labels, diagram arrows, connector lines, dots, people, people silhouettes, or watermarks. No artificial UI. No extra decorations that could be confused for stops. Think of the center as inaccessible empty space so 20 objects all hug the four edges. Bold prop size early on, plan all twenty before finalizing.
+LEFT SIDE, five groups from lower nearer to upper farther in this exact order:
+1. At the mid-left foreground (x6%,y68%), a single oversized clearly tear-shaped blue TRANSLUCENT GLASS paperweight, pear point at top and round bottom, resting on a folded navy-blue handkerchief on a low ledge.
+2. A bright orange TOY ROCKET upright lifting off its little display stand on a short sculpted white smoke plume. Obvious cone and fins, x11%, y54%.
+3. A distinct overturned red coffee cup with visible brown coffee spill on the END OF A WOODEN WAITING BENCH, next to another passenger's olive fabric bag (no passenger), x15%,y43%.
+4. One TALL clear double bulb HOURGLASS with all pale sand in the lower bulb, by a simple empty station seat, x20%,y36%. Keep the hourglass a distinct prop next to the fallen red cup.
+5. Glossy dark brown handled CERAMIC VINEGAR CRUET with narrow spout and a shallow saucer of dark vinegar, leftmost back shelf, x25%,y29%.
+BACK WALL, five individual groups on separate low ledges and counters from left to right in this exact order:
+6. One sagging FLAT SILVER party BALLOON with a drooping ribbon from a low post, completely deflated and recognizable, x34%, y29%.
+7. A large cracked pale EGG SHELL, an unexpected vivid BLUE MECHANICAL TOY BIRD popping out of it, x45%,y32%.
+8. A model of a miniature RAILWAY SWITCH with visible branching metal rails on a flat brown wooden base, x55%,y34%, no signage or labels.
+9. A single brilliant orange RESCUE LIFEBUOY angled upright with a small BLANK thank-you card tied to it, x66%,y32%.
+10. A flipped large terracotta flowerpot with two white RABBIT EARS timidly sticking out of its side opening, x76%,y35%.
+RIGHT SIDE, separate five vignettes from farther/top toward nearer/bottom in this exact order:
+11. Large silver vintage twin-bell ALARM CLOCK with blank clock face and tiny earplugs beside it, x86%,y40%.
+12. A vivid rainbow toy PINWHEEL on a long thin stick propped in a low window stand, x88%,y50%.
+13. Wide low pale-teal cloth HAMMOCK stretched as a distinctive shallow U between two posts, leave it empty, x88%,y59%.
+14. One warm glowing gold STAR-SHAPED TABLE LAMP standing upright on a tiny table, separated from the hammock, x90%,y68%.
+15. A flat rectangular completed JIGSAW PUZZLE on a low chosen stand next to it, with one bright interlocking last piece seated in the puzzle corner, x89%,y77%.
+FRONT FOREGROUND, five separate vignettes from the lower right to the lower left, in this exact order:
+16. A broken-over silver TROPHY lying at a diagonal with separated base and a wrinkled BLANK white apology envelope, x77%,y85%.
+17. A BIG round glass MAGNIFYING GLASS with a dark handle inspecting a striped beach seashell, x64%,y87%.
+18. An old heavy rusty iron PADLOCK and a conspicuously BENT brass key stuck visibly in the keyhole, x52%,y89%.
+19. One vibrant fresh GREEN SEEDLING with two leaves growing directly from a cracked stone slab, lit by a little sunlight, x38%,y88%.
+20. A large smooth scarlet enamel HEART pendant on its own soft gray cloth and short gold chain at lower left toward center x24%,y88%. Far enough from the teardrop starting stop to make two separate corners.
+Check that ALL 20 scenes are present without duplicates. Particularly preserve four easily omitted silhouettes: the clear GLASS TEAR at stop 1, the flat silver BALLOON at stop 6, the twin-bell CLOCK at stop 11 and flat JIGSAW at stop 15. Keep all front items above the bottom 5% edge, and the blank floor in the center. Realistic photographic light and surfaces, editorial spatial staging.

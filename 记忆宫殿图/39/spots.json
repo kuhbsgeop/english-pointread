@@ -1,0 +1,544 @@
+{
+  "version": "natural-scene-varied-supports",
+  "topic": "39",
+  "part": "39",
+  "revision": "v1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "labelDotStyle": {
+    "redDiameterPx": 15,
+    "outerWhiteDiameterPx": 20,
+    "cardBottomToOuterRingTopPx": 6,
+    "dotCenterBelowCardBottomPx": 16,
+    "minRingBottomToObjectTopPx": 3
+  },
+  "spots": [
+    {
+      "wordId": "w10_wifi",
+      "word": "wifi",
+      "ipa": "ˈwaɪfaɪ",
+      "zh": "无线网络",
+      "objectAnchor": {
+        "xPct": 7.6,
+        "yPct": 67.0,
+        "xPx": 195,
+        "yPx": 965,
+        "note": "左前矮凳上的白色无线路由器"
+      },
+      "objectTop": {
+        "xPct": 7.6,
+        "yPct": 62.0
+      },
+      "labelDot": {
+        "xPct": 7.6,
+        "yPct": 61.097,
+        "xPx": 195,
+        "yPx": 880,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          147.4,
+          785.9,
+          241.7,
+          863.8
+        ]
+      },
+      "propNote": "左前矮凳上的白色无线路由器"
+    },
+    {
+      "wordId": "w10_connection",
+      "word": "connection",
+      "ipa": "kəˈnekʃən",
+      "zh": "连接；网络连接",
+      "objectAnchor": {
+        "xPct": 22.0,
+        "yPct": 73.0,
+        "xPx": 563,
+        "yPx": 1051,
+        "note": "中前桌上的蓝色网线"
+      },
+      "objectTop": {
+        "xPct": 22.0,
+        "yPct": 68.0
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 67.097,
+        "xPx": 563,
+        "yPx": 966,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          490.0,
+          872.3,
+          636.4,
+          950.2
+        ]
+      },
+      "propNote": "中前桌上的蓝色网线"
+    },
+    {
+      "wordId": "w10_signal",
+      "word": "signal",
+      "ipa": "ˈsɪɡnəl",
+      "zh": "信号",
+      "objectAnchor": {
+        "xPct": 28.6,
+        "yPct": 59.0,
+        "xPx": 732,
+        "yPx": 850,
+        "note": "通往庭院门口的三脚架天线"
+      },
+      "objectTop": {
+        "xPct": 28.6,
+        "yPct": 48.0
+      },
+      "labelDot": {
+        "xPct": 28.6,
+        "yPct": 47.097,
+        "xPx": 732,
+        "yPx": 678,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          685.0,
+          584.3,
+          779.3,
+          662.2
+        ]
+      },
+      "propNote": "通往庭院门口的三脚架天线"
+    },
+    {
+      "wordId": "w10_battery",
+      "word": "battery",
+      "ipa": "ˈbætəri",
+      "zh": "电池；电量",
+      "objectAnchor": {
+        "xPct": 47.6,
+        "yPct": 55.2,
+        "xPx": 1219,
+        "yPx": 795,
+        "note": "中间矮桌上的黑色电池包"
+      },
+      "objectTop": {
+        "xPct": 47.6,
+        "yPct": 52.2
+      },
+      "labelDot": {
+        "xPct": 47.6,
+        "yPct": 51.297,
+        "xPx": 1219,
+        "yPx": 739,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1165.0,
+          644.8,
+          1272.2,
+          722.7
+        ]
+      },
+      "propNote": "中间矮桌上的黑色电池包"
+    },
+    {
+      "wordId": "w10_charger",
+      "word": "charger",
+      "ipa": "ˈtʃɑrdʒər",
+      "zh": "充电器",
+      "objectAnchor": {
+        "xPct": 43.6,
+        "yPct": 53.0,
+        "xPx": 1116,
+        "yPx": 763,
+        "note": "中间矮桌上的白色充电器"
+      },
+      "objectTop": {
+        "xPct": 43.6,
+        "yPct": 50.0
+      },
+      "labelDot": {
+        "xPct": 43.288,
+        "yPct": 49.097,
+        "xPx": 1108,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1053.0,
+          613.1,
+          1163.4,
+          691.0
+        ]
+      },
+      "propNote": "中间矮桌上的白色充电器"
+    },
+    {
+      "wordId": "w10_keyboard",
+      "word": "keyboard",
+      "ipa": "ˈkiːbɔrd",
+      "zh": "键盘",
+      "objectAnchor": {
+        "xPct": 52.0,
+        "yPct": 41.0,
+        "xPx": 1331,
+        "yPx": 590,
+        "note": "后工作桌上的空白键帽键盘"
+      },
+      "objectTop": {
+        "xPct": 52.0,
+        "yPct": 38.0
+      },
+      "labelDot": {
+        "xPct": 52.0,
+        "yPct": 37.097,
+        "xPx": 1331,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1267.4,
+          440.3,
+          1395.0,
+          518.2
+        ]
+      },
+      "propNote": "后工作桌上的空白键帽键盘"
+    },
+    {
+      "wordId": "w10_mouse",
+      "word": "mouse",
+      "ipa": "maʊs",
+      "zh": "鼠标",
+      "objectAnchor": {
+        "xPct": 56.6,
+        "yPct": 53.0,
+        "xPx": 1449,
+        "yPx": 763,
+        "note": "中间凳子上的鼠标"
+      },
+      "objectTop": {
+        "xPct": 56.6,
+        "yPct": 50.0
+      },
+      "labelDot": {
+        "xPct": 56.6,
+        "yPct": 49.097,
+        "xPx": 1449,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1399.6,
+          613.1,
+          1498.3,
+          691.0
+        ]
+      },
+      "propNote": "中间凳子上的鼠标"
+    },
+    {
+      "wordId": "w10_speaker",
+      "word": "speaker",
+      "ipa": "ˈspiːkər",
+      "zh": "扬声器；说话者",
+      "objectAnchor": {
+        "xPct": 64.0,
+        "yPct": 30.0,
+        "xPx": 1638,
+        "yPx": 432,
+        "note": "工具柜上的监听音箱"
+      },
+      "objectTop": {
+        "xPct": 64.0,
+        "yPct": 24.0
+      },
+      "labelDot": {
+        "xPct": 64.0,
+        "yPct": 23.097,
+        "xPx": 1638,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1579.1,
+          238.7,
+          1697.7,
+          316.6
+        ]
+      },
+      "propNote": "工具柜上的监听音箱"
+    },
+    {
+      "wordId": "w10_volume",
+      "word": "volume",
+      "ipa": "ˈvɑljuːm",
+      "zh": "音量",
+      "objectAnchor": {
+        "xPct": 70.0,
+        "yPct": 39.0,
+        "xPx": 1792,
+        "yPx": 562,
+        "note": "音箱旁带大旋钮的功放"
+      },
+      "objectTop": {
+        "xPct": 70.0,
+        "yPct": 34.0
+      },
+      "labelDot": {
+        "xPct": 70.0,
+        "yPct": 33.097,
+        "xPx": 1792,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1738.5,
+          382.7,
+          1845.5,
+          460.6
+        ]
+      },
+      "propNote": "音箱旁带大旋钮的功放"
+    },
+    {
+      "wordId": "w10_settings",
+      "word": "settings",
+      "ipa": "ˈsetɪŋz",
+      "zh": "设置",
+      "objectAnchor": {
+        "xPct": 74.0,
+        "yPct": 14.6,
+        "xPx": 1894,
+        "yPx": 210,
+        "note": "洞洞板上的齿轮组"
+      },
+      "objectTop": {
+        "xPct": 74.0,
+        "yPct": 8.6
+      },
+      "labelDot": {
+        "xPct": 74.0,
+        "yPct": 7.697,
+        "xPx": 1894,
+        "yPx": 111,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          1837.3,
+          16.9,
+          1951.5,
+          94.8
+        ]
+      },
+      "propNote": "洞洞板上的齿轮组"
+    },
+    {
+      "wordId": "w10_account",
+      "word": "account",
+      "ipa": "əˈkaʊnt",
+      "zh": "账户；账号",
+      "objectAnchor": {
+        "xPct": 86.0,
+        "yPct": 24.0,
+        "xPx": 2202,
+        "yPx": 346,
+        "note": "右上搁板上的空白账本/卡包"
+      },
+      "objectTop": {
+        "xPct": 86.0,
+        "yPct": 20.0
+      },
+      "labelDot": {
+        "xPct": 86.0,
+        "yPct": 19.097,
+        "xPx": 2202,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2145.2,
+          181.1,
+          2258.0,
+          259.0
+        ]
+      },
+      "propNote": "右上搁板上的空白账本/卡包"
+    },
+    {
+      "wordId": "w10_password",
+      "word": "password",
+      "ipa": "ˈpæswɜrd",
+      "zh": "密码",
+      "objectAnchor": {
+        "xPct": 95.6,
+        "yPct": 40.0,
+        "xPx": 2447,
+        "yPx": 576,
+        "note": "右墙挂钩上的钥匙挂锁"
+      },
+      "objectTop": {
+        "xPct": 95.6,
+        "yPct": 33.0
+      },
+      "labelDot": {
+        "xPct": 96.225,
+        "yPct": 32.097,
+        "xPx": 2463,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2398.7,
+          368.3,
+          2528.1,
+          446.2
+        ]
+      },
+      "propNote": "右墙挂钩上的钥匙挂锁"
+    },
+    {
+      "wordId": "w10_username",
+      "word": "username",
+      "ipa": "ˈjuːzərneɪm",
+      "zh": "用户名",
+      "objectAnchor": {
+        "xPct": 90.0,
+        "yPct": 56.0,
+        "xPx": 2304,
+        "yPx": 806,
+        "note": "右桌木质空白姓名牌"
+      },
+      "objectTop": {
+        "xPct": 90.0,
+        "yPct": 52.0
+      },
+      "labelDot": {
+        "xPct": 90.0,
+        "yPct": 51.097,
+        "xPx": 2304,
+        "yPx": 736,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2236.7,
+          641.9,
+          2371.3,
+          719.8
+        ]
+      },
+      "propNote": "右桌木质空白姓名牌"
+    },
+    {
+      "wordId": "w10_error",
+      "word": "error",
+      "ipa": "ˈerər",
+      "zh": "错误；报错",
+      "objectAnchor": {
+        "xPct": 82.0,
+        "yPct": 56.0,
+        "xPx": 2099,
+        "yPx": 806,
+        "note": "右桌工具箱上的红色警示灯"
+      },
+      "objectTop": {
+        "xPct": 82.0,
+        "yPct": 50.0
+      },
+      "labelDot": {
+        "xPct": 82.0,
+        "yPct": 49.097,
+        "xPx": 2099,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2052.1,
+          613.1,
+          2146.3,
+          691.0
+        ]
+      },
+      "propNote": "右桌工具箱上的红色警示灯"
+    },
+    {
+      "wordId": "w10_freeze",
+      "word": "freeze",
+      "ipa": "friːz",
+      "zh": "卡住；冻结",
+      "objectAnchor": {
+        "xPct": 88.6,
+        "yPct": 74.0,
+        "xPx": 2268,
+        "yPx": 1066,
+        "note": "右前桌上封在冰块里的笔记本电脑"
+      },
+      "objectTop": {
+        "xPct": 88.6,
+        "yPct": 66.0
+      },
+      "labelDot": {
+        "xPct": 88.6,
+        "yPct": 65.097,
+        "xPx": 2268,
+        "yPx": 937,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.62,
+        "boxPx": [
+          2221.0,
+          843.5,
+          2315.3,
+          921.4
+        ]
+      },
+      "propNote": "右前桌上封在冰块里的笔记本电脑"
+    }
+  ]
+}

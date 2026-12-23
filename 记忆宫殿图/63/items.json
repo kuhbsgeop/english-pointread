@@ -1,0 +1,362 @@
+[
+  {
+    "i": 1,
+    "word": "grandmother",
+    "zh": "奶奶；外婆",
+    "wordId": "w63_grandmother",
+    "ipa": "ˈɡrændməðər",
+    "note": "紫毛线的藤篮",
+    "cxPct": 5.203,
+    "topPct": 53.135,
+    "ayPct": 53.135,
+    "cardScale": 0.58,
+    "box": [
+      59.7,
+      676.0,
+      206.7,
+      749.1
+    ],
+    "lx": 133,
+    "ly": 765
+  },
+  {
+    "i": 2,
+    "word": "grandfather",
+    "zh": "爷爷；外公",
+    "wordId": "w63_grandfather",
+    "ipa": "ˈɡrændfɑðər",
+    "note": "弯柄木拐杖",
+    "cxPct": 10.227,
+    "topPct": 31.775,
+    "ayPct": 31.775,
+    "cardScale": 0.58,
+    "box": [
+      194.3,
+      368.4,
+      329.3,
+      441.6
+    ],
+    "lx": 262,
+    "ly": 458
+  },
+  {
+    "i": 3,
+    "word": "grandparents",
+    "zh": "祖父母；外祖父母",
+    "wordId": "w63_grandparents",
+    "ipa": "ˈɡrændperənts",
+    "note": "双座摇椅",
+    "cxPct": 17.943,
+    "topPct": 37.62,
+    "ayPct": 37.62,
+    "cardScale": 0.58,
+    "box": [
+      383.6,
+      452.6,
+      535.1,
+      525.7
+    ],
+    "lx": 459,
+    "ly": 542
+  },
+  {
+    "i": 4,
+    "word": "uncle",
+    "zh": "叔叔；舅舅；伯父",
+    "wordId": "w63_uncle",
+    "ipa": "ˈʌŋkəl",
+    "note": "摊开的厚书",
+    "cxPct": 23.744,
+    "topPct": 28.374,
+    "ayPct": 28.374,
+    "cardScale": 0.58,
+    "box": [
+      546.8,
+      319.4,
+      668.9,
+      392.6
+    ],
+    "lx": 608,
+    "ly": 409
+  },
+  {
+    "i": 5,
+    "word": "aunt",
+    "zh": "阿姨；姑姑；舅妈",
+    "wordId": "w63_aunt",
+    "ipa": "ænt",
+    "note": "红色旗袍",
+    "cxPct": 32.775,
+    "topPct": 18.704,
+    "ayPct": 18.704,
+    "cardScale": 0.58,
+    "box": [
+      778.0,
+      180.2,
+      900.1,
+      253.3
+    ],
+    "lx": 839,
+    "ly": 269
+  },
+  {
+    "i": 6,
+    "word": "cousin",
+    "zh": "堂兄弟姐妹；表兄弟姐妹",
+    "wordId": "w63_cousin",
+    "ipa": "ˈkʌzən",
+    "note": "打开的黄铜怀表",
+    "cxPct": 43.361,
+    "topPct": 21.892,
+    "ayPct": 21.892,
+    "cardScale": 0.58,
+    "box": [
+      1031.0,
+      226.1,
+      1189.1,
+      299.2
+    ],
+    "lx": 1110,
+    "ly": 315
+  },
+  {
+    "i": 7,
+    "word": "nephew",
+    "zh": "侄子；外甥",
+    "wordId": "w63_nephew",
+    "ipa": "ˈnefjuː",
+    "note": "白色纸飞机",
+    "cxPct": 54.306,
+    "topPct": 28.799,
+    "ayPct": 28.799,
+    "cardScale": 0.58,
+    "box": [
+      1340.7,
+      325.6,
+      1439.8,
+      398.7
+    ],
+    "lx": 1390,
+    "ly": 415
+  },
+  {
+    "i": 8,
+    "word": "niece",
+    "zh": "侄女；外甥女",
+    "wordId": "w63_niece",
+    "ipa": "niːs",
+    "note": "靛紫色大蝴蝶结",
+    "cxPct": 63.278,
+    "topPct": 28.905,
+    "ayPct": 28.905,
+    "cardScale": 0.58,
+    "box": [
+      1570.9,
+      327.1,
+      1668.9,
+      400.2
+    ],
+    "lx": 1620,
+    "ly": 416
+  },
+  {
+    "i": 9,
+    "word": "grandson",
+    "zh": "孙子；外孙",
+    "wordId": "w63_grandson",
+    "ipa": "ˈɡrændsən",
+    "note": "蓝色拉绳陀螺",
+    "cxPct": 72.967,
+    "topPct": 25.292,
+    "ayPct": 25.292,
+    "cardScale": 0.58,
+    "box": [
+      1810.2,
+      275.1,
+      1925.7,
+      348.2
+    ],
+    "lx": 1868,
+    "ly": 364
+  },
+  {
+    "i": 10,
+    "word": "granddaughter",
+    "zh": "孙女；外孙女",
+    "wordId": "w63_granddaughter",
+    "ipa": "ˈɡrændɔtər",
+    "note": "珊瑚色贝壳音乐盒",
+    "cxPct": 87.38,
+    "topPct": 18.491,
+    "ayPct": 18.491,
+    "cardScale": 0.58,
+    "box": [
+      2154.7,
+      177.1,
+      2319.2,
+      250.3
+    ],
+    "lx": 2237,
+    "ly": 266
+  },
+  {
+    "i": 11,
+    "word": "grandchild",
+    "zh": "孙子或孙女",
+    "wordId": "w63_grandchild",
+    "ipa": "ˈɡrændtʃaɪld",
+    "note": "铺绿毯的藤摇篮",
+    "cxPct": 89.533,
+    "topPct": 37.938,
+    "ayPct": 37.938,
+    "cardScale": 0.58,
+    "box": [
+      2228.8,
+      457.2,
+      2355.3,
+      530.3
+    ],
+    "lx": 2292,
+    "ly": 546
+  },
+  {
+    "i": 12,
+    "word": "twin",
+    "zh": "双胞胎（之一）",
+    "wordId": "w63_twin",
+    "ipa": "twɪn",
+    "note": "双发条鸭中的右边一只",
+    "cxPct": 82.955,
+    "topPct": 52.497,
+    "ayPct": 52.497,
+    "cardScale": 0.58,
+    "box": [
+      2068.6,
+      666.8,
+      2178.7,
+      740.0
+    ],
+    "lx": 2124,
+    "ly": 756
+  },
+  {
+    "i": 13,
+    "word": "stepmother",
+    "zh": "继母",
+    "wordId": "w63_stepmother",
+    "ipa": "ˈstepməðər",
+    "note": "石阶上的翡翠梳",
+    "cxPct": 94.079,
+    "topPct": 59.192,
+    "ayPct": 59.192,
+    "cardScale": 0.58,
+    "box": [
+      2341.9,
+      763.2,
+      2474.9,
+      836.4
+    ],
+    "lx": 2408,
+    "ly": 852
+  },
+  {
+    "i": 14,
+    "word": "stepfather",
+    "zh": "继父",
+    "wordId": "w63_stepfather",
+    "ipa": "ˈstepfɑðər",
+    "note": "铁踏梯上的棕色工靴",
+    "cxPct": 85.108,
+    "topPct": 69.926,
+    "ayPct": 69.926,
+    "cardScale": 0.58,
+    "box": [
+      2118.2,
+      917.8,
+      2239.3,
+      990.9
+    ],
+    "lx": 2179,
+    "ly": 1007
+  },
+  {
+    "i": 15,
+    "word": "mother-in-law",
+    "zh": "岳母；婆婆",
+    "wordId": "w63_mother_in_law",
+    "ipa": "ˈmʌðər ɪn lɔ",
+    "note": "婚戒托盘上的青瓷盖碗",
+    "cxPct": 63.636,
+    "topPct": 76.302,
+    "ayPct": 76.302,
+    "cardScale": 0.58,
+    "box": [
+      1551.8,
+      1009.6,
+      1706.4,
+      1082.7
+    ],
+    "lx": 1629,
+    "ly": 1099
+  },
+  {
+    "i": 16,
+    "word": "father-in-law",
+    "zh": "岳父；公公",
+    "wordId": "w63_father_in_law",
+    "ipa": "ˈfɑðər ɪn lɔ",
+    "note": "系婚戒的高嘴铜酒壶",
+    "cxPct": 50.598,
+    "topPct": 63.762,
+    "ayPct": 63.762,
+    "cardScale": 0.58,
+    "box": [
+      1224.0,
+      829.0,
+      1366.6,
+      902.2
+    ],
+    "lx": 1295,
+    "ly": 918
+  },
+  {
+    "i": 17,
+    "word": "mum",
+    "zh": "妈妈（口语）",
+    "wordId": "w63_mum",
+    "ipa": "mʌm",
+    "note": "橙色汤锅",
+    "cxPct": 37.261,
+    "topPct": 75.983,
+    "ayPct": 75.983,
+    "cardScale": 0.58,
+    "box": [
+      904.9,
+      1005.0,
+      1002.9,
+      1078.2
+    ],
+    "lx": 954,
+    "ly": 1094
+  },
+  {
+    "i": 18,
+    "word": "dad",
+    "zh": "爸爸（口语）",
+    "wordId": "w63_dad",
+    "ipa": "dæd",
+    "note": "有儿童座椅的深蓝自行车",
+    "cxPct": 23.325,
+    "topPct": 68.757,
+    "ayPct": 68.757,
+    "cardScale": 0.58,
+    "box": [
+      548.1,
+      901.0,
+      646.1,
+      974.1
+    ],
+    "lx": 597,
+    "ly": 990
+  }
+]

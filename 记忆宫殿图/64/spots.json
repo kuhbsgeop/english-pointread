@@ -1,0 +1,638 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "64",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w64_bread",
+      "word": "bread",
+      "ipa": "bred",
+      "zh": "面包",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 78,
+        "xPx": 256,
+        "yPx": 1123,
+        "note": "案板上切开的长面包"
+      },
+      "labelDot": {
+        "xPct": 10,
+        "yPct": 68.1,
+        "xPx": 256,
+        "yPx": 981,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          218,
+          901,
+          294,
+          964.6
+        ]
+      },
+      "propNote": "案板上切开的长面包"
+    },
+    {
+      "wordId": "w64_soup",
+      "word": "soup",
+      "ipa": "suːp",
+      "zh": "汤",
+      "objectAnchor": {
+        "xPct": 8.5,
+        "yPct": 52,
+        "xPx": 218,
+        "yPx": 749,
+        "note": "冒热气的汤锅"
+      },
+      "labelDot": {
+        "xPct": 8.5,
+        "yPct": 40.1,
+        "xPx": 218,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          179.6,
+          497.8,
+          255.6,
+          561.4
+        ]
+      },
+      "propNote": "冒热气的汤锅"
+    },
+    {
+      "wordId": "w64_salad",
+      "word": "salad",
+      "ipa": "ˈsæləd",
+      "zh": "沙拉",
+      "objectAnchor": {
+        "xPct": 16.5,
+        "yPct": 38,
+        "xPx": 422,
+        "yPx": 547,
+        "note": "一大碗沙拉"
+      },
+      "labelDot": {
+        "xPct": 16.5,
+        "yPct": 29.1,
+        "xPx": 422,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          384.4,
+          339.4,
+          460.4,
+          403
+        ]
+      },
+      "propNote": "一大碗沙拉"
+    },
+    {
+      "wordId": "w64_fish",
+      "word": "fish",
+      "ipa": "fɪʃ",
+      "zh": "鱼；鱼肉",
+      "objectAnchor": {
+        "xPct": 26.5,
+        "yPct": 32,
+        "xPx": 678,
+        "yPx": 461,
+        "note": "木盘上一条完整的鱼"
+      },
+      "labelDot": {
+        "xPct": 26.5,
+        "yPct": 24.1,
+        "xPx": 678,
+        "yPx": 347,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          640.4,
+          267.4,
+          716.4,
+          331
+        ]
+      },
+      "propNote": "木盘上一条完整的鱼"
+    },
+    {
+      "wordId": "w64_butter",
+      "word": "butter",
+      "ipa": "ˈbʌtər",
+      "zh": "黄油",
+      "objectAnchor": {
+        "xPct": 31.2,
+        "yPct": 24.5,
+        "xPx": 799,
+        "yPx": 353,
+        "note": "小碟上切开的黄油"
+      },
+      "labelDot": {
+        "xPct": 31.2,
+        "yPct": 18.6,
+        "xPx": 799,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          759.6,
+          188.2,
+          837.9,
+          251.8
+        ]
+      },
+      "propNote": "小碟上切开的黄油"
+    },
+    {
+      "wordId": "w64_apple",
+      "word": "apple",
+      "ipa": "ˈæpəl",
+      "zh": "苹果",
+      "objectAnchor": {
+        "xPct": 40.6,
+        "yPct": 26.5,
+        "xPx": 1039,
+        "yPx": 382,
+        "note": "一个红苹果"
+      },
+      "labelDot": {
+        "xPct": 40.6,
+        "yPct": 20.1,
+        "xPx": 1039,
+        "yPx": 289,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1001.4,
+          209.8,
+          1077.4,
+          273.4
+        ]
+      },
+      "propNote": "一个红苹果"
+    },
+    {
+      "wordId": "w64_grape",
+      "word": "grape",
+      "ipa": "ɡreɪp",
+      "zh": "葡萄",
+      "objectAnchor": {
+        "xPct": 51,
+        "yPct": 26,
+        "xPx": 1306,
+        "yPx": 374,
+        "note": "一串紫葡萄"
+      },
+      "labelDot": {
+        "xPct": 51,
+        "yPct": 17.6,
+        "xPx": 1306,
+        "yPx": 253,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1267.6,
+          173.8,
+          1343.6,
+          237.4
+        ]
+      },
+      "propNote": "一串紫葡萄"
+    },
+    {
+      "wordId": "w64_strawberry",
+      "word": "strawberry",
+      "ipa": "ˈstrɔberi",
+      "zh": "草莓",
+      "objectAnchor": {
+        "xPct": 59.5,
+        "yPct": 26,
+        "xPx": 1523,
+        "yPx": 374,
+        "note": "一小篮草莓"
+      },
+      "labelDot": {
+        "xPct": 59.5,
+        "yPct": 17.6,
+        "xPx": 1523,
+        "yPx": 253,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1463.9,
+          173.8,
+          1582.5,
+          237.4
+        ]
+      },
+      "propNote": "一小篮草莓"
+    },
+    {
+      "wordId": "w64_carrot",
+      "word": "carrot",
+      "ipa": "ˈkærət",
+      "zh": "胡萝卜",
+      "objectAnchor": {
+        "xPct": 67.5,
+        "yPct": 30,
+        "xPx": 1728,
+        "yPx": 432,
+        "note": "一把带叶胡萝卜"
+      },
+      "labelDot": {
+        "xPct": 67.5,
+        "yPct": 23.6,
+        "xPx": 1728,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1690,
+          260.2,
+          1766,
+          323.8
+        ]
+      },
+      "propNote": "一把带叶胡萝卜"
+    },
+    {
+      "wordId": "w64_onion",
+      "word": "onion",
+      "ipa": "ˈʌnjən",
+      "zh": "洋葱",
+      "objectAnchor": {
+        "xPct": 77.5,
+        "yPct": 30.5,
+        "xPx": 1984,
+        "yPx": 439,
+        "note": "一个紫洋葱"
+      },
+      "labelDot": {
+        "xPct": 77.5,
+        "yPct": 24.6,
+        "xPx": 1984,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1946,
+          274.6,
+          2022,
+          338.2
+        ]
+      },
+      "propNote": "一个紫洋葱"
+    },
+    {
+      "wordId": "w64_garlic",
+      "word": "garlic",
+      "ipa": "ˈɡɑrlɪk",
+      "zh": "蒜",
+      "objectAnchor": {
+        "xPct": 82.5,
+        "yPct": 37,
+        "xPx": 2112,
+        "yPx": 533,
+        "note": "一头蒜"
+      },
+      "labelDot": {
+        "xPct": 82.5,
+        "yPct": 32.1,
+        "xPx": 2112,
+        "yPx": 462,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2074,
+          382.6,
+          2150,
+          446.2
+        ]
+      },
+      "propNote": "一头蒜"
+    },
+    {
+      "wordId": "w64_pepper",
+      "word": "pepper",
+      "ipa": "ˈpepər",
+      "zh": "胡椒；辣椒",
+      "objectAnchor": {
+        "xPct": 80.8,
+        "yPct": 45.5,
+        "xPx": 2068,
+        "yPx": 655,
+        "note": "几只红辣椒"
+      },
+      "labelDot": {
+        "xPct": 80.8,
+        "yPct": 39.3,
+        "xPx": 2068,
+        "yPx": 566,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2026.5,
+          486.3,
+          2110.4,
+          549.9
+        ]
+      },
+      "propNote": "几只红辣椒"
+    },
+    {
+      "wordId": "w64_noodle",
+      "word": "noodle",
+      "ipa": "ˈnuːdəl",
+      "zh": "面条",
+      "objectAnchor": {
+        "xPct": 92,
+        "yPct": 51,
+        "xPx": 2355,
+        "yPx": 734,
+        "note": "一碗细面条"
+      },
+      "labelDot": {
+        "xPct": 92,
+        "yPct": 44.1,
+        "xPx": 2355,
+        "yPx": 635,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2314.2,
+          555.4,
+          2396.2,
+          619
+        ]
+      },
+      "propNote": "一碗细面条"
+    },
+    {
+      "wordId": "w64_pasta",
+      "word": "pasta",
+      "ipa": "ˈpɑstə",
+      "zh": "意大利面",
+      "objectAnchor": {
+        "xPct": 94.5,
+        "yPct": 62.5,
+        "xPx": 2419,
+        "yPx": 900,
+        "note": "一盘宽扁意大利面"
+      },
+      "labelDot": {
+        "xPct": 94.5,
+        "yPct": 55.6,
+        "xPx": 2419,
+        "yPx": 801,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2381.2,
+          721,
+          2457.2,
+          784.6
+        ]
+      },
+      "propNote": "一盘宽扁意大利面"
+    },
+    {
+      "wordId": "w64_cake",
+      "word": "cake",
+      "ipa": "keɪk",
+      "zh": "蛋糕",
+      "objectAnchor": {
+        "xPct": 90.5,
+        "yPct": 76.5,
+        "xPx": 2317,
+        "yPx": 1102,
+        "note": "一个奶油蛋糕"
+      },
+      "labelDot": {
+        "xPct": 90.5,
+        "yPct": 67.6,
+        "xPx": 2317,
+        "yPx": 973,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2278.8,
+          893.8,
+          2354.8,
+          957.4
+        ]
+      },
+      "propNote": "一个奶油蛋糕"
+    },
+    {
+      "wordId": "w64_chocolate",
+      "word": "chocolate",
+      "ipa": "ˈtʃɔklət",
+      "zh": "巧克力",
+      "objectAnchor": {
+        "xPct": 82,
+        "yPct": 88,
+        "xPx": 2099,
+        "yPx": 1267,
+        "note": "一块掰开的巧克力"
+      },
+      "labelDot": {
+        "xPct": 82,
+        "yPct": 83.1,
+        "xPx": 2099,
+        "yPx": 1197,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2045.7,
+          1117,
+          2152.7,
+          1180.6
+        ]
+      },
+      "propNote": "一块掰开的巧克力"
+    },
+    {
+      "wordId": "w64_biscuit",
+      "word": "biscuit",
+      "ipa": "ˈbɪskət",
+      "zh": "饼干",
+      "objectAnchor": {
+        "xPct": 69,
+        "yPct": 88,
+        "xPx": 1766,
+        "yPx": 1267,
+        "note": "一碟圆饼干"
+      },
+      "labelDot": {
+        "xPct": 69,
+        "yPct": 81.1,
+        "xPx": 1766,
+        "yPx": 1168,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1726,
+          1088.2,
+          1806.8,
+          1151.8
+        ]
+      },
+      "propNote": "一碟圆饼干"
+    },
+    {
+      "wordId": "w64_yoghurt",
+      "word": "yoghurt",
+      "ipa": "ˈjoʊɡərt",
+      "zh": "酸奶",
+      "objectAnchor": {
+        "xPct": 54,
+        "yPct": 88,
+        "xPx": 1382,
+        "yPx": 1267,
+        "note": "一小罐酸奶，旁边小勺"
+      },
+      "labelDot": {
+        "xPct": 54,
+        "yPct": 79.6,
+        "xPx": 1382,
+        "yPx": 1146,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1336.2,
+          1066.6,
+          1428.6,
+          1130.2
+        ]
+      },
+      "propNote": "一小罐酸奶，旁边小勺"
+    },
+    {
+      "wordId": "w64_lemon",
+      "word": "lemon",
+      "ipa": "ˈlemən",
+      "zh": "柠檬",
+      "objectAnchor": {
+        "xPct": 38.5,
+        "yPct": 88,
+        "xPx": 986,
+        "yPx": 1267,
+        "note": "一个黄柠檬"
+      },
+      "labelDot": {
+        "xPct": 38.5,
+        "yPct": 81.1,
+        "xPx": 986,
+        "yPx": 1168,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          947,
+          1088.2,
+          1024.2,
+          1151.8
+        ]
+      },
+      "propNote": "一个黄柠檬"
+    },
+    {
+      "wordId": "w64_mushroom",
+      "word": "mushroom",
+      "ipa": "ˈmʌʃruːm",
+      "zh": "蘑菇",
+      "objectAnchor": {
+        "xPct": 27,
+        "yPct": 88,
+        "xPx": 691,
+        "yPx": 1267,
+        "note": "一丛蘑菇"
+      },
+      "labelDot": {
+        "xPct": 27,
+        "yPct": 79.6,
+        "xPx": 691,
+        "yPx": 1146,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          633,
+          1066.6,
+          749.4,
+          1130.2
+        ]
+      },
+      "propNote": "一丛蘑菇"
+    }
+  ]
+}

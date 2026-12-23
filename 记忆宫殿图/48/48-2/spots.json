@@ -1,0 +1,443 @@
+{
+  "version": "palace-batch-overlay",
+  "topic": 48,
+  "part": "48-2",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_calorie",
+      "word": "calorie",
+      "ipa": "ˈkæləri",
+      "zh": "卡路里",
+      "objectAnchor": {
+        "xPct": 6.2,
+        "yPct": 51.7
+      },
+      "labelDot": {
+        "xPct": 6.2,
+        "yPct": 50.797,
+        "xPx": 158.7,
+        "yPx": 731.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          117.9,
+          651.9,
+          199.6,
+          715.5
+        ]
+      },
+      "propNote": "空白热量卡片和火焰热量小碗"
+    },
+    {
+      "wordId": "i45w_protein",
+      "word": "protein",
+      "ipa": "ˈproʊˌtin",
+      "zh": "蛋白质",
+      "objectAnchor": {
+        "xPct": 20.0,
+        "yPct": 57.0
+      },
+      "labelDot": {
+        "xPct": 20.0,
+        "yPct": 56.097,
+        "xPx": 512.0,
+        "yPx": 807.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          468.8,
+          728.2,
+          555.2,
+          791.8
+        ]
+      },
+      "propNote": "一碗蛋白和两枚鸡蛋"
+    },
+    {
+      "wordId": "i45w_vitamin",
+      "word": "vitamin",
+      "ipa": "ˈvaɪtəmən",
+      "zh": "维生素",
+      "objectAnchor": {
+        "xPct": 8.0,
+        "yPct": 36.5
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 35.597,
+        "xPx": 204.8,
+        "yPx": 512.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          159.2,
+          433.0,
+          250.4,
+          496.6
+        ]
+      },
+      "propNote": "一瓶维生素片"
+    },
+    {
+      "wordId": "i45w_mental",
+      "word": "mental",
+      "ipa": "ˈmɛntəl",
+      "zh": "心理的",
+      "objectAnchor": {
+        "xPct": 16.5,
+        "yPct": 31.5
+      },
+      "labelDot": {
+        "xPct": 16.5,
+        "yPct": 30.597,
+        "xPx": 422.4,
+        "yPx": 440.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          380.2,
+          361.0,
+          464.6,
+          424.6
+        ]
+      },
+      "propNote": "大脑模型"
+    },
+    {
+      "wordId": "i45w_physical",
+      "word": "physical",
+      "ipa": "ˈfɪzɪkəl",
+      "zh": "身体的",
+      "objectAnchor": {
+        "xPct": 23.5,
+        "yPct": 7.5
+      },
+      "labelDot": {
+        "xPct": 23.5,
+        "yPct": 6.597,
+        "xPx": 601.6,
+        "yPx": 95.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          558.7,
+          20.2,
+          644.5,
+          79.0
+        ]
+      },
+      "propNote": "人体躯干模型"
+    },
+    {
+      "wordId": "i45w_active",
+      "word": "active",
+      "ipa": "ˈæktɪv",
+      "zh": "活跃的",
+      "objectAnchor": {
+        "xPct": 33.0,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 33.0,
+        "yPct": 18.597,
+        "xPx": 844.8,
+        "yPx": 267.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          806.8,
+          188.2,
+          882.8,
+          251.8
+        ]
+      },
+      "propNote": "正在跳跃的小人偶"
+    },
+    {
+      "wordId": "i45w_dangerous",
+      "word": "dangerous",
+      "ipa": "ˈdeɪndʒərəs",
+      "zh": "危险的",
+      "objectAnchor": {
+        "xPct": 43.5,
+        "yPct": 20.5
+      },
+      "labelDot": {
+        "xPct": 43.5,
+        "yPct": 19.597,
+        "xPx": 1113.6,
+        "yPx": 282.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1056.3,
+          202.6,
+          1170.9,
+          266.2
+        ]
+      },
+      "propNote": "黄黑危险警示牌"
+    },
+    {
+      "wordId": "i45w_prevent",
+      "word": "prevent",
+      "ipa": "prɪˈvɛnt",
+      "zh": "预防",
+      "objectAnchor": {
+        "xPct": 56.5,
+        "yPct": 21.0
+      },
+      "labelDot": {
+        "xPct": 56.5,
+        "yPct": 20.097,
+        "xPx": 1446.4,
+        "yPx": 289.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1401.2,
+          209.8,
+          1491.6,
+          273.4
+        ]
+      },
+      "propNote": "预防针和小盾牌"
+    },
+    {
+      "wordId": "i45w_avoid",
+      "word": "avoid",
+      "ipa": "əˈvɔɪd",
+      "zh": "避免",
+      "objectAnchor": {
+        "xPct": 67.0,
+        "yPct": 19.5
+      },
+      "labelDot": {
+        "xPct": 67.0,
+        "yPct": 18.597,
+        "xPx": 1715.2,
+        "yPx": 267.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1677.2,
+          188.2,
+          1753.2,
+          251.8
+        ]
+      },
+      "propNote": "绕行箭头牌"
+    },
+    {
+      "wordId": "i45w_recover",
+      "word": "recover",
+      "ipa": "rɪˈkʌvər",
+      "zh": "恢复",
+      "objectAnchor": {
+        "xPct": 77.0,
+        "yPct": 7.5
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 6.597,
+        "xPx": 1971.2,
+        "yPx": 95.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1930.7,
+          20.2,
+          2011.7,
+          79.0
+        ]
+      },
+      "propNote": "康复拐杖"
+    },
+    {
+      "wordId": "i45w_regular",
+      "word": "regular",
+      "ipa": "ˈrɛɡjələr",
+      "zh": "定期的；规律的",
+      "objectAnchor": {
+        "xPct": 90.5,
+        "yPct": 11.5
+      },
+      "labelDot": {
+        "xPct": 90.5,
+        "yPct": 10.597,
+        "xPx": 2316.8,
+        "yPx": 152.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2270.7,
+          75.4,
+          2362.9,
+          136.6
+        ]
+      },
+      "propNote": "打勾日历和闹钟"
+    },
+    {
+      "wordId": "i45w_lifestyle",
+      "word": "lifestyle",
+      "ipa": "ˈlaɪfˌstaɪl",
+      "zh": "生活方式",
+      "objectAnchor": {
+        "xPct": 78.0,
+        "yPct": 41.5
+      },
+      "labelDot": {
+        "xPct": 78.0,
+        "yPct": 40.597,
+        "xPx": 1996.8,
+        "yPx": 584.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1950.6,
+          505.0,
+          2043.0,
+          568.6
+        ]
+      },
+      "propNote": "拖鞋、水杯和作息本"
+    },
+    {
+      "wordId": "i45w_obesity",
+      "word": "obesity",
+      "ipa": "oʊˈbisəti",
+      "zh": "肥胖",
+      "objectAnchor": {
+        "xPct": 89.6,
+        "yPct": 47.2
+      },
+      "labelDot": {
+        "xPct": 89.6,
+        "yPct": 46.297,
+        "xPx": 2293.8,
+        "yPx": 666.7
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2250.6,
+          587.1,
+          2337.0,
+          650.7
+        ]
+      },
+      "propNote": "站在体重秤上的圆胖人偶"
+    },
+    {
+      "wordId": "i45w_balanced",
+      "word": "balanced",
+      "ipa": "ˈbælənst",
+      "zh": "均衡的",
+      "objectAnchor": {
+        "xPct": 76.8,
+        "yPct": 78.5
+      },
+      "labelDot": {
+        "xPct": 76.8,
+        "yPct": 77.597,
+        "xPx": 1966.1,
+        "yPx": 1117.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1915.5,
+          1037.8,
+          2016.6,
+          1101.4
+        ]
+      },
+      "propNote": "两端放着食物的天平"
+    },
+    {
+      "wordId": "i45w_junk",
+      "word": "junk",
+      "ipa": "ˈdʒʌŋk",
+      "zh": "垃圾；无用的东西",
+      "objectAnchor": {
+        "xPct": 65.0,
+        "yPct": 64.0
+      },
+      "labelDot": {
+        "xPct": 65.0,
+        "yPct": 63.097,
+        "xPx": 1664.0,
+        "yPx": 908.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1610.5,
+          829.0,
+          1717.5,
+          892.6
+        ]
+      },
+      "propNote": "垃圾桶里的垃圾食品"
+    },
+    {
+      "wordId": "i45w_stressful",
+      "word": "stressful",
+      "ipa": "ˈstrɛsfəl",
+      "zh": "压力大的",
+      "objectAnchor": {
+        "xPct": 42.0,
+        "yPct": 78.5
+      },
+      "labelDot": {
+        "xPct": 42.0,
+        "yPct": 77.597,
+        "xPx": 1075.2,
+        "yPx": 1117.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1026.4,
+          1037.8,
+          1124.0,
+          1101.4
+        ]
+      },
+      "propNote": "压力表和被压住的文件"
+    }
+  ]
+}

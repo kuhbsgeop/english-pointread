@@ -189,8 +189,8 @@ try:
                 page.locator("#topic-palace-hide").uncheck()
                 assert "_review.webp" in page.locator("#topic-palace .palace-bg").first.get_attribute("src")
             # topics without palace data are unchanged
-            no_palace = page.evaluate("""(names) => TOPIC_RECORDS.filter(t => names.indexOf(t.group.name) < 0)
-                .map(t => t.group.name)""", list(DATA))
+            no_palace = page.evaluate("""() => TOPIC_RECORDS.filter(t => !palaceDataFor(t))
+                .map(t => t.group.name)""")
             for name in (no_palace[0], no_palace[-1]):
                 open_topic(page, name)
                 assert page.locator("#topic-palace").is_hidden(), name

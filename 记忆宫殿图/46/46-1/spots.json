@@ -1,0 +1,612 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "46",
+  "part": "46-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "用户于 2026-12-12 确认。明亮求职接待大厅。",
+  "spots": [
+    {
+      "wordId": "i45w_employment",
+      "word": "employment",
+      "ipa": "ɪmˈplɔɪmənt",
+      "zh": "就业",
+      "objectAnchor": {
+        "xPct": 7.0,
+        "yPct": 29.5,
+        "xPx": 179,
+        "yPx": 425
+      },
+      "labelDot": {
+        "xPct": 7.0,
+        "yPct": 28.6,
+        "xPx": 179,
+        "yPx": 412,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          113.0,
+          332.2,
+          245.4,
+          395.8
+        ]
+      },
+      "propNote": "左前招聘展板"
+    },
+    {
+      "wordId": "i45w_employer",
+      "word": "employer",
+      "ipa": "ɪmˈplɔɪər",
+      "zh": "雇主",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 41.4,
+        "xPx": 550,
+        "yPx": 596
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 40.5,
+        "xPx": 550,
+        "yPx": 583,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          498.1,
+          503.6,
+          602.7,
+          567.2
+        ]
+      },
+      "propNote": "雇主椅和名牌"
+    },
+    {
+      "wordId": "i45w_employee",
+      "word": "employee",
+      "ipa": "ɪmˌplɔɪˈiː",
+      "zh": "员工",
+      "objectAnchor": {
+        "xPct": 24.8,
+        "yPct": 8.2,
+        "xPx": 635,
+        "yPx": 118
+      },
+      "labelDot": {
+        "xPct": 24.8,
+        "yPct": 7.3,
+        "xPx": 635,
+        "yPx": 105,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          581.3,
+          25.5,
+          688.5,
+          89.1
+        ]
+      },
+      "propNote": "挂工牌外套"
+    },
+    {
+      "wordId": "i45w_industry",
+      "word": "industry",
+      "ipa": "ˈɪndəstri",
+      "zh": "行业",
+      "objectAnchor": {
+        "xPct": 36.6,
+        "yPct": 22.8,
+        "xPx": 937,
+        "yPx": 328
+      },
+      "labelDot": {
+        "xPct": 36.6,
+        "yPct": 21.9,
+        "xPx": 937,
+        "yPx": 315,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          889.2,
+          235.7,
+          984.7,
+          299.3
+        ]
+      },
+      "propNote": "工厂模型"
+    },
+    {
+      "wordId": "i45w_department",
+      "word": "department",
+      "ipa": "dɪˈpɑrtmənt",
+      "zh": "部门",
+      "objectAnchor": {
+        "xPct": 44.0,
+        "yPct": 22.0,
+        "xPx": 1126,
+        "yPx": 317
+      },
+      "labelDot": {
+        "xPct": 44.0,
+        "yPct": 21.1,
+        "xPx": 1126,
+        "yPx": 304,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1063.1,
+          224.2,
+          1189.7,
+          287.8
+        ]
+      },
+      "propNote": "彩色部门文件夹"
+    },
+    {
+      "wordId": "i45w_position",
+      "word": "position",
+      "ipa": "pəˈzɪʃən",
+      "zh": "职位；位置",
+      "objectAnchor": {
+        "xPct": 50.5,
+        "yPct": 24.0,
+        "xPx": 1293,
+        "yPx": 346
+      },
+      "labelDot": {
+        "xPct": 50.5,
+        "yPct": 23.1,
+        "xPx": 1293,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1246.2,
+          253.0,
+          1339.4,
+          316.6
+        ]
+      },
+      "propNote": "职位椅"
+    },
+    {
+      "wordId": "i45w_vacancy",
+      "word": "vacancy",
+      "ipa": "ˈveɪkənsi",
+      "zh": "职位空缺",
+      "objectAnchor": {
+        "xPct": 57.0,
+        "yPct": 19.5,
+        "xPx": 1459,
+        "yPx": 281
+      },
+      "labelDot": {
+        "xPct": 57.0,
+        "yPct": 18.6,
+        "xPx": 1459,
+        "yPx": 268,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1412.8,
+          188.2,
+          1505.6,
+          251.8
+        ]
+      },
+      "propNote": "空画框"
+    },
+    {
+      "wordId": "i45w_application",
+      "word": "application",
+      "ipa": "ˌæpləˈkeɪʃən",
+      "zh": "申请",
+      "objectAnchor": {
+        "xPct": 63.0,
+        "yPct": 24.5,
+        "xPx": 1613,
+        "yPx": 353
+      },
+      "labelDot": {
+        "xPct": 63.0,
+        "yPct": 23.6,
+        "xPx": 1613,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1553.0,
+          260.2,
+          1672.6,
+          323.8
+        ]
+      },
+      "propNote": "申请表"
+    },
+    {
+      "wordId": "i45w_apply",
+      "word": "apply",
+      "ipa": "əˈplaɪ",
+      "zh": "申请",
+      "objectAnchor": {
+        "xPct": 69.0,
+        "yPct": 26.0,
+        "xPx": 1766,
+        "yPx": 374
+      },
+      "labelDot": {
+        "xPct": 69.0,
+        "yPct": 25.1,
+        "xPx": 1766,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1728.4,
+          281.8,
+          1804.4,
+          345.4
+        ]
+      },
+      "propNote": "投入申请箱的信封"
+    },
+    {
+      "wordId": "i45w_resume",
+      "word": "resume",
+      "ipa": "ˈrezəˌmeɪ",
+      "zh": "简历",
+      "objectAnchor": {
+        "xPct": 75.0,
+        "yPct": 28.5,
+        "xPx": 1920,
+        "yPx": 410
+      },
+      "labelDot": {
+        "xPct": 75.0,
+        "yPct": 27.6,
+        "xPx": 1920,
+        "yPx": 397,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1876.2,
+          317.8,
+          1963.8,
+          381.4
+        ]
+      },
+      "propNote": "简历夹"
+    },
+    {
+      "wordId": "i45w_qualification",
+      "word": "qualification",
+      "ipa": "ˌkwɑləfəˈkeɪʃən",
+      "zh": "资历；资格",
+      "objectAnchor": {
+        "xPct": 80.5,
+        "yPct": 20.5,
+        "xPx": 2061,
+        "yPx": 295
+      },
+      "labelDot": {
+        "xPct": 80.5,
+        "yPct": 19.6,
+        "xPx": 2061,
+        "yPx": 282,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1994.7,
+          202.6,
+          2126.9,
+          266.2
+        ]
+      },
+      "propNote": "证书框"
+    },
+    {
+      "wordId": "i45w_training",
+      "word": "training",
+      "ipa": "ˈtreɪnɪŋ",
+      "zh": "培训",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 27.0,
+        "xPx": 2189,
+        "yPx": 389
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 26.1,
+        "xPx": 2189,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2142.7,
+          296.2,
+          2234.9,
+          359.8
+        ]
+      },
+      "propNote": "培训手册"
+    },
+    {
+      "wordId": "i45w_professional",
+      "word": "professional",
+      "ipa": "prəˈfeʃənəl",
+      "zh": "专业的",
+      "objectAnchor": {
+        "xPct": 93.0,
+        "yPct": 11.5,
+        "xPx": 2381,
+        "yPx": 166
+      },
+      "labelDot": {
+        "xPct": 93.0,
+        "yPct": 10.6,
+        "xPx": 2381,
+        "yPx": 153,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2316.2,
+          73.0,
+          2445.4,
+          136.6
+        ]
+      },
+      "propNote": "职业套装"
+    },
+    {
+      "wordId": "i45w_wage",
+      "word": "wage",
+      "ipa": "weɪdʒ",
+      "zh": "薪酬",
+      "objectAnchor": {
+        "xPct": 81.8,
+        "yPct": 39.6,
+        "xPx": 2094,
+        "yPx": 570
+      },
+      "labelDot": {
+        "xPct": 81.8,
+        "yPct": 38.7,
+        "xPx": 2094,
+        "yPx": 557,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2056.1,
+          477.6,
+          2132.1,
+          541.2
+        ]
+      },
+      "propNote": "工资现金"
+    },
+    {
+      "wordId": "i45w_income",
+      "word": "income",
+      "ipa": "ˈɪnkʌm",
+      "zh": "收入",
+      "objectAnchor": {
+        "xPct": 82.6,
+        "yPct": 52.6,
+        "xPx": 2115,
+        "yPx": 757
+      },
+      "labelDot": {
+        "xPct": 82.6,
+        "yPct": 51.7,
+        "xPx": 2115,
+        "yPx": 744,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2071.4,
+          664.8,
+          2157.7,
+          728.4
+        ]
+      },
+      "propNote": "钱币缸"
+    },
+    {
+      "wordId": "i45w_expense",
+      "word": "expense",
+      "ipa": "ɪkˈspens",
+      "zh": "支出",
+      "objectAnchor": {
+        "xPct": 91.3,
+        "yPct": 59.2,
+        "xPx": 2337,
+        "yPx": 852
+      },
+      "labelDot": {
+        "xPct": 91.3,
+        "yPct": 58.3,
+        "xPx": 2337,
+        "yPx": 839,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2290.0,
+          759.9,
+          2384.5,
+          823.5
+        ]
+      },
+      "propNote": "支出票据"
+    },
+    {
+      "wordId": "i45w_budget",
+      "word": "budget",
+      "ipa": "ˈbʌdʒɪt",
+      "zh": "预算",
+      "objectAnchor": {
+        "xPct": 86.2,
+        "yPct": 71.6,
+        "xPx": 2207,
+        "yPx": 1031
+      },
+      "labelDot": {
+        "xPct": 86.2,
+        "yPct": 70.7,
+        "xPx": 2207,
+        "yPx": 1018,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2164.4,
+          938.4,
+          2249.0,
+          1002.0
+        ]
+      },
+      "propNote": "分格预算盒"
+    },
+    {
+      "wordId": "i45w_earn",
+      "word": "earn",
+      "ipa": "ɜrn",
+      "zh": "挣得",
+      "objectAnchor": {
+        "xPct": 72.2,
+        "yPct": 61.0,
+        "xPx": 1848,
+        "yPx": 878
+      },
+      "labelDot": {
+        "xPct": 72.2,
+        "yPct": 60.1,
+        "xPx": 1848,
+        "yPx": 865,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1810.3,
+          785.8,
+          1886.3,
+          849.4
+        ]
+      },
+      "propNote": "存钱罐"
+    },
+    {
+      "wordId": "i45w_borrow",
+      "word": "borrow",
+      "ipa": "ˈbɑroʊ",
+      "zh": "借入",
+      "objectAnchor": {
+        "xPct": 68.8,
+        "yPct": 80.6,
+        "xPx": 1761,
+        "yPx": 1161
+      },
+      "labelDot": {
+        "xPct": 68.8,
+        "yPct": 79.7,
+        "xPx": 1761,
+        "yPx": 1148,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1718.7,
+          1068.0,
+          1803.8,
+          1131.6
+        ]
+      },
+      "propNote": "蜡封信封"
+    },
+    {
+      "wordId": "i45w_lend",
+      "word": "lend",
+      "ipa": "lend",
+      "zh": "借出",
+      "objectAnchor": {
+        "xPct": 47.2,
+        "yPct": 77.6,
+        "xPx": 1208,
+        "yPx": 1117
+      },
+      "labelDot": {
+        "xPct": 47.2,
+        "yPct": 76.7,
+        "xPx": 1208,
+        "yPx": 1104,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1170.3,
+          1024.8,
+          1246.3,
+          1088.4
+        ]
+      },
+      "propNote": "白信封"
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_music",
+      "word": "music",
+      "ipa": "ˈmjuzɪk",
+      "zh": "音乐",
+      "objectAnchor": {
+        "xPct": 7.4,
+        "yPct": 65.5,
+        "xPx": 189,
+        "yPx": 943,
+        "note": "一枚大音符"
+      },
+      "labelDot": {
+        "xPct": 7.4,
+        "yPct": 64.6,
+        "xPx": 189,
+        "yPx": 930,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          151.4,
+          850.6,
+          227.4,
+          914.2
+        ]
+      },
+      "propNote": "一枚大音符"
+    },
+    {
+      "wordId": "i45w_song",
+      "word": "song",
+      "ipa": "sɔŋ",
+      "zh": "歌曲",
+      "objectAnchor": {
+        "xPct": 13,
+        "yPct": 49.5,
+        "xPx": 333,
+        "yPx": 713,
+        "note": "一本打开的歌本"
+      },
+      "labelDot": {
+        "xPct": 13.0,
+        "yPct": 48.6,
+        "xPx": 333,
+        "yPx": 700,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          294.8,
+          620.2,
+          370.8,
+          683.8
+        ]
+      },
+      "propNote": "一本打开的歌本"
+    },
+    {
+      "wordId": "i45w_painting",
+      "word": "painting",
+      "ipa": "ˈpeɪntɪŋ",
+      "zh": "绘画",
+      "objectAnchor": {
+        "xPct": 17.6,
+        "yPct": 23.8,
+        "xPx": 451,
+        "yPx": 343,
+        "note": "画架上的一幅画，旁边放画笔"
+      },
+      "labelDot": {
+        "xPct": 17.6,
+        "yPct": 22.9,
+        "xPx": 451,
+        "yPx": 330,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          405.3,
+          252.5,
+          495.8,
+          313.7
+        ]
+      },
+      "propNote": "画架上的一幅画，旁边放画笔"
+    },
+    {
+      "wordId": "i45w_art",
+      "word": "art",
+      "ipa": "ɑrt",
+      "zh": "艺术",
+      "objectAnchor": {
+        "xPct": 21.2,
+        "yPct": 55.8,
+        "xPx": 543,
+        "yPx": 804,
+        "note": "一块调色盘"
+      },
+      "labelDot": {
+        "xPct": 21.2,
+        "yPct": 54.9,
+        "xPx": 543,
+        "yPx": 791,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          504.7,
+          710.9,
+          580.7,
+          774.5
+        ]
+      },
+      "propNote": "一块调色盘"
+    },
+    {
+      "wordId": "i45w_artist",
+      "word": "artist",
+      "ipa": "ˈɑrtəst",
+      "zh": "艺术家",
+      "objectAnchor": {
+        "xPct": 25,
+        "yPct": 30.2,
+        "xPx": 640,
+        "yPx": 435,
+        "note": "戴贝雷帽、拿画笔的画家人偶"
+      },
+      "labelDot": {
+        "xPct": 25.0,
+        "yPct": 29.3,
+        "xPx": 640,
+        "yPx": 422,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          602.0,
+          342.3,
+          678.0,
+          405.9
+        ]
+      },
+      "propNote": "戴贝雷帽、拿画笔的画家人偶"
+    },
+    {
+      "wordId": "i45w_photography",
+      "word": "photography",
+      "ipa": "fəˈtɑɡrəfi",
+      "zh": "摄影",
+      "objectAnchor": {
+        "xPct": 29.8,
+        "yPct": 28.2,
+        "xPx": 763,
+        "yPx": 406,
+        "note": "一台相机"
+      },
+      "labelDot": {
+        "xPct": 29.8,
+        "yPct": 27.3,
+        "xPx": 763,
+        "yPx": 393,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          701.2,
+          318.2,
+          824.5,
+          377.1
+        ]
+      },
+      "propNote": "一台相机"
+    },
+    {
+      "wordId": "i45w_novel",
+      "word": "novel",
+      "ipa": "ˈnɑvəl",
+      "zh": "小说",
+      "objectAnchor": {
+        "xPct": 34,
+        "yPct": 33.5,
+        "xPx": 870,
+        "yPx": 482,
+        "note": "一本厚小说"
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 32.6,
+        "xPx": 870,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          832.4,
+          389.8,
+          908.4,
+          453.4
+        ]
+      },
+      "propNote": "一本厚小说"
+    },
+    {
+      "wordId": "i45w_story",
+      "word": "story",
+      "ipa": "ˈstɔri",
+      "zh": "故事",
+      "objectAnchor": {
+        "xPct": 40.8,
+        "yPct": 35.5,
+        "xPx": 1044,
+        "yPx": 511,
+        "note": "一本打开的图画故事书"
+      },
+      "labelDot": {
+        "xPct": 40.8,
+        "yPct": 34.6,
+        "xPx": 1044,
+        "yPx": 498,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1006.5,
+          418.6,
+          1082.5,
+          482.2
+        ]
+      },
+      "propNote": "一本打开的图画故事书"
+    },
+    {
+      "wordId": "i45w_poem",
+      "word": "poem",
+      "ipa": "ˈpoʊəm",
+      "zh": "诗",
+      "objectAnchor": {
+        "xPct": 47.2,
+        "yPct": 32.5,
+        "xPx": 1208,
+        "yPx": 468,
+        "note": "一张诗笺，旁边放羽毛笔"
+      },
+      "labelDot": {
+        "xPct": 47.2,
+        "yPct": 31.6,
+        "xPx": 1208,
+        "yPx": 455,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1170.3,
+          375.4,
+          1246.3,
+          439.0
+        ]
+      },
+      "propNote": "一张诗笺，旁边放羽毛笔"
+    },
+    {
+      "wordId": "i45w_culture",
+      "word": "culture",
+      "ipa": "ˈkʌltʃər",
+      "zh": "文化",
+      "objectAnchor": {
+        "xPct": 54.5,
+        "yPct": 28,
+        "xPx": 1395,
+        "yPx": 403,
+        "note": "一只文物陶罐"
+      },
+      "labelDot": {
+        "xPct": 54.5,
+        "yPct": 27.1,
+        "xPx": 1395,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1352.7,
+          310.6,
+          1437.7,
+          374.2
+        ]
+      },
+      "propNote": "一只文物陶罐"
+    },
+    {
+      "wordId": "i45w_custom",
+      "word": "custom",
+      "ipa": "ˈkʌstəm",
+      "zh": "习俗",
+      "objectAnchor": {
+        "xPct": 61.5,
+        "yPct": 25,
+        "xPx": 1574,
+        "yPx": 360,
+        "note": "一扇贴着春联的小门"
+      },
+      "labelDot": {
+        "xPct": 61.5,
+        "yPct": 24.1,
+        "xPx": 1574,
+        "yPx": 347,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1531.0,
+          267.4,
+          1617.8,
+          331.0
+        ]
+      },
+      "propNote": "一扇贴着春联的小门"
+    },
+    {
+      "wordId": "i45w_tradition",
+      "word": "tradition",
+      "ipa": "trəˈdɪʃən",
+      "zh": "传统",
+      "objectAnchor": {
+        "xPct": 67.8,
+        "yPct": 26,
+        "xPx": 1736,
+        "yPx": 374,
+        "note": "一个中国结"
+      },
+      "labelDot": {
+        "xPct": 67.8,
+        "yPct": 25.1,
+        "xPx": 1736,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1688.7,
+          284.2,
+          1782.7,
+          345.4
+        ]
+      },
+      "propNote": "一个中国结"
+    },
+    {
+      "wordId": "i45w_history",
+      "word": "history",
+      "ipa": "ˈhɪstəri",
+      "zh": "历史",
+      "objectAnchor": {
+        "xPct": 73.8,
+        "yPct": 37.5,
+        "xPx": 1889,
+        "yPx": 540,
+        "note": "一卷竹简"
+      },
+      "labelDot": {
+        "xPct": 73.8,
+        "yPct": 36.6,
+        "xPx": 1889,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1847.2,
+          447.4,
+          1931.4,
+          511.0
+        ]
+      },
+      "propNote": "一卷竹简"
+    },
+    {
+      "wordId": "i45w_historical",
+      "word": "historical",
+      "ipa": "hɪˈstɔrɪkəl",
+      "zh": "历史的",
+      "objectAnchor": {
+        "xPct": 83.2,
+        "yPct": 34.5,
+        "xPx": 2130,
+        "yPx": 497,
+        "note": "一座古城墙模型"
+      },
+      "labelDot": {
+        "xPct": 83.2,
+        "yPct": 33.6,
+        "xPx": 2130,
+        "yPx": 484,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2082.2,
+          409.0,
+          2177.6,
+          467.8
+        ]
+      },
+      "propNote": "一座古城墙模型"
+    },
+    {
+      "wordId": "i45w_event",
+      "word": "event",
+      "ipa": "ɪˈvent",
+      "zh": "活动；事件",
+      "objectAnchor": {
+        "xPct": 93.8,
+        "yPct": 26.5,
+        "xPx": 2401,
+        "yPx": 382,
+        "note": "一块活动告示牌"
+      },
+      "labelDot": {
+        "xPct": 93.8,
+        "yPct": 25.6,
+        "xPx": 2401,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2363.3,
+          289.0,
+          2439.3,
+          352.6
+        ]
+      },
+      "propNote": "一块活动告示牌"
+    },
+    {
+      "wordId": "i45w_audience",
+      "word": "audience",
+      "ipa": "ˈɑdiəns",
+      "zh": "观众",
+      "objectAnchor": {
+        "xPct": 88.5,
+        "yPct": 48.8,
+        "xPx": 2266,
+        "yPx": 703,
+        "note": "一排坐着的观众小人"
+      },
+      "labelDot": {
+        "xPct": 88.5,
+        "yPct": 47.9,
+        "xPx": 2266,
+        "yPx": 690,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2217.5,
+          612.5,
+          2313.7,
+          673.7
+        ]
+      },
+      "propNote": "一排坐着的观众小人"
+    },
+    {
+      "wordId": "i45w_enjoy",
+      "word": "enjoy",
+      "ipa": "ɪnˈdʒɔɪ",
+      "zh": "享受",
+      "objectAnchor": {
+        "xPct": 76.2,
+        "yPct": 50.2,
+        "xPx": 1951,
+        "yPx": 723,
+        "note": "一张笑脸牌，旁边放一杯饮品"
+      },
+      "labelDot": {
+        "xPct": 76.2,
+        "yPct": 49.3,
+        "xPx": 1951,
+        "yPx": 710,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1912.7,
+          630.3,
+          1988.7,
+          693.9
+        ]
+      },
+      "propNote": "一张笑脸牌，旁边放一杯饮品"
+    },
+    {
+      "wordId": "i45w_interesting",
+      "word": "interesting",
+      "ipa": "ˈɪntrəstɪŋ",
+      "zh": "有趣的",
+      "objectAnchor": {
+        "xPct": 71,
+        "yPct": 70.5,
+        "xPx": 1818,
+        "yPx": 1015,
+        "note": "一幅打开的趣味拼图"
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 69.6,
+        "xPx": 1818,
+        "yPx": 1002,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1763.2,
+          927.4,
+          1872.0,
+          986.2
+        ]
+      },
+      "propNote": "一幅打开的趣味拼图"
+    },
+    {
+      "wordId": "i45w_boring",
+      "word": "boring",
+      "ipa": "ˈbɔrɪŋ",
+      "zh": "无聊的",
+      "objectAnchor": {
+        "xPct": 76.8,
+        "yPct": 82.5,
+        "xPx": 1966,
+        "yPx": 1188,
+        "note": "一张打哈欠的表情牌"
+      },
+      "labelDot": {
+        "xPct": 76.8,
+        "yPct": 81.6,
+        "xPx": 1966,
+        "yPx": 1175,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1926.3,
+          1095.4,
+          2005.9,
+          1159.0
+        ]
+      },
+      "propNote": "一张打哈欠的表情牌"
+    },
+    {
+      "wordId": "i45w_exciting",
+      "word": "exciting",
+      "ipa": "ɪkˈsaɪtɪŋ",
+      "zh": "令人兴奋的",
+      "objectAnchor": {
+        "xPct": 85,
+        "yPct": 72.5,
+        "xPx": 2176,
+        "yPx": 1044,
+        "note": "一束烟花"
+      },
+      "labelDot": {
+        "xPct": 85.0,
+        "yPct": 71.6,
+        "xPx": 2176,
+        "yPx": 1031,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2132.4,
+          953.8,
+          2219.6,
+          1015.0
+        ]
+      },
+      "propNote": "一束烟花"
+    },
+    {
+      "wordId": "i45w_creative",
+      "word": "creative",
+      "ipa": "kriˈeɪtɪv",
+      "zh": "有创造力的",
+      "objectAnchor": {
+        "xPct": 94,
+        "yPct": 87,
+        "xPx": 2406,
+        "yPx": 1253,
+        "note": "一幅剪纸，旁边放剪刀"
+      },
+      "labelDot": {
+        "xPct": 94.0,
+        "yPct": 86.1,
+        "xPx": 2406,
+        "yPx": 1240,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2362.2,
+          1162.6,
+          2450.6,
+          1223.8
+        ]
+      },
+      "propNote": "一幅剪纸，旁边放剪刀"
+    },
+    {
+      "wordId": "i45w_memorable",
+      "word": "memorable",
+      "ipa": "ˈmemərəbl",
+      "zh": "难忘的",
+      "objectAnchor": {
+        "xPct": 31,
+        "yPct": 83.5,
+        "xPx": 794,
+        "yPx": 1202,
+        "note": "一本纪念相册"
+      },
+      "labelDot": {
+        "xPct": 31.0,
+        "yPct": 82.6,
+        "xPx": 794,
+        "yPx": 1189,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          736.0,
+          1112.2,
+          851.2,
+          1173.4
+        ]
+      },
+      "propNote": "一本纪念相册"
+    }
+  ]
+}

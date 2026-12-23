@@ -1,0 +1,362 @@
+[
+  {
+    "i": 1,
+    "wordId": "w68_democracy",
+    "word": "democracy",
+    "ipa": "dɪˈmɑkrəsi",
+    "zh": "民主",
+    "note": "围着等高彩凳的圆桌",
+    "cxPct": 9.45,
+    "topPct": 56.854,
+    "ayPct": 56.854,
+    "cardScale": 0.58,
+    "box": [
+      176.9,
+      729.6,
+      306.9,
+      802.7
+    ],
+    "lx": 242,
+    "ly": 819
+  },
+  {
+    "i": 2,
+    "wordId": "w68_election",
+    "word": "election",
+    "ipa": "ɪˈlɛkʃən",
+    "zh": "选举",
+    "note": "蓝帘和浅色帘的双投票亭",
+    "cxPct": 8.194,
+    "topPct": 31.243,
+    "ayPct": 31.243,
+    "cardScale": 0.58,
+    "box": [
+      159.5,
+      360.8,
+      260.0,
+      433.9
+    ],
+    "lx": 210,
+    "ly": 450
+  },
+  {
+    "i": 3,
+    "wordId": "w68_vote",
+    "word": "vote",
+    "ipa": "voʊt",
+    "zh": "投票；选票",
+    "note": "透明投票箱及一张投入的选票",
+    "cxPct": 19.258,
+    "topPct": 32.519,
+    "ayPct": 32.519,
+    "cardScale": 0.58,
+    "box": [
+      448.9,
+      379.1,
+      537.1,
+      452.3
+    ],
+    "lx": 493,
+    "ly": 468
+  },
+  {
+    "i": 4,
+    "wordId": "w68_parliament",
+    "word": "parliament",
+    "ipa": "ˈpɑrləmənt",
+    "zh": "议会",
+    "note": "半圆阶梯式议会座席模型",
+    "cxPct": 26.854,
+    "topPct": 26.249,
+    "ayPct": 26.249,
+    "cardScale": 0.58,
+    "box": [
+      624.7,
+      288.8,
+      750.2,
+      362.0
+    ],
+    "lx": 687,
+    "ly": 378
+  },
+  {
+    "i": 5,
+    "wordId": "w68_politician",
+    "word": "politician",
+    "ipa": "ˌpɑləˈtɪʃən",
+    "zh": "政治家",
+    "note": "带细麦克风的公共演讲台",
+    "cxPct": 35.526,
+    "topPct": 24.336,
+    "ayPct": 24.336,
+    "cardScale": 0.58,
+    "box": [
+      853.2,
+      261.3,
+      965.7,
+      334.4
+    ],
+    "lx": 909,
+    "ly": 350
+  },
+  {
+    "i": 6,
+    "wordId": "w68_rights",
+    "word": "rights",
+    "ipa": "raɪts",
+    "zh": "权利",
+    "note": "刻有抬手图案的蓝色护盾",
+    "cxPct": 43.122,
+    "topPct": 21.573,
+    "ayPct": 21.573,
+    "cardScale": 0.58,
+    "box": [
+      1059.8,
+      221.5,
+      1148.0,
+      294.6
+    ],
+    "lx": 1104,
+    "ly": 311
+  },
+  {
+    "i": 7,
+    "wordId": "w68_reform",
+    "word": "reform",
+    "ipa": "rɪˈfɔrm",
+    "zh": "改革",
+    "note": "换上新黄铜齿轮的机器与旧齿轮",
+    "cxPct": 51.435,
+    "topPct": 23.167,
+    "ayPct": 23.167,
+    "cardScale": 0.58,
+    "box": [
+      1272.7,
+      244.5,
+      1360.8,
+      317.6
+    ],
+    "lx": 1317,
+    "ly": 334
+  },
+  {
+    "i": 8,
+    "wordId": "w68_political",
+    "word": "political",
+    "ipa": "pəˈlɪtɪkəl",
+    "zh": "政治的",
+    "note": "棋盘上面对面的蓝、金棋王",
+    "cxPct": 60.467,
+    "topPct": 24.442,
+    "ayPct": 24.442,
+    "cardScale": 0.58,
+    "box": [
+      1497.7,
+      262.8,
+      1598.2,
+      336.0
+    ],
+    "lx": 1548,
+    "ly": 352
+  },
+  {
+    "i": 9,
+    "wordId": "w68_minister",
+    "word": "minister",
+    "ipa": "ˈmɪnəstər",
+    "zh": "部长；大臣",
+    "note": "有黄铜提把的深绿公务文件包",
+    "cxPct": 70.574,
+    "topPct": 24.548,
+    "ayPct": 24.548,
+    "cardScale": 0.58,
+    "box": [
+      1755.4,
+      264.4,
+      1858.0,
+      337.5
+    ],
+    "lx": 1807,
+    "ly": 353
+  },
+  {
+    "i": 10,
+    "wordId": "w68_president",
+    "word": "president",
+    "ipa": "ˈprɛzədənt",
+    "zh": "总统；主席",
+    "note": "搭蓝礼带的高背行政座椅",
+    "cxPct": 81.878,
+    "topPct": 22.954,
+    "ayPct": 22.954,
+    "cardScale": 0.58,
+    "box": [
+      2038.8,
+      241.4,
+      2153.3,
+      314.5
+    ],
+    "lx": 2096,
+    "ly": 331
+  },
+  {
+    "i": 11,
+    "wordId": "w68_protest",
+    "word": "protest",
+    "ipa": "ˈproʊtɛst",
+    "zh": "抗议",
+    "note": "三块无字的举牌",
+    "cxPct": 90.311,
+    "topPct": 28.905,
+    "ayPct": 28.905,
+    "cardScale": 0.58,
+    "box": [
+      2265.7,
+      327.1,
+      2358.2,
+      400.2
+    ],
+    "lx": 2312,
+    "ly": 416
+  },
+  {
+    "i": 12,
+    "wordId": "w68_council",
+    "word": "council",
+    "ipa": "ˈkaʊnsəl",
+    "zh": "市政委员会；理事会",
+    "note": "铺着城市规划模型的长方形委员会桌",
+    "cxPct": 87.859,
+    "topPct": 43.464,
+    "ayPct": 43.464,
+    "cardScale": 0.58,
+    "box": [
+      2182.2,
+      536.7,
+      2316.2,
+      609.9
+    ],
+    "lx": 2249,
+    "ly": 626
+  },
+  {
+    "i": 13,
+    "wordId": "w68_mayor",
+    "word": "mayor",
+    "ipa": "ˈmeɪər",
+    "zh": "市长",
+    "note": "带城门坠饰的金色市长礼链",
+    "cxPct": 92.404,
+    "topPct": 53.454,
+    "ayPct": 53.454,
+    "cardScale": 0.58,
+    "box": [
+      2321.5,
+      680.6,
+      2409.6,
+      753.7
+    ],
+    "lx": 2366,
+    "ly": 770
+  },
+  {
+    "i": 14,
+    "wordId": "w68_official",
+    "word": "official",
+    "ipa": "əˈfɪʃəl",
+    "zh": "官员；官方的",
+    "note": "空白蓝框官员证牌和桌面印章",
+    "cxPct": 87.859,
+    "topPct": 81.828,
+    "ayPct": 81.828,
+    "cardScale": 0.58,
+    "box": [
+      2200.2,
+      1089.2,
+      2298.2,
+      1162.3
+    ],
+    "lx": 2249,
+    "ly": 1178
+  },
+  {
+    "i": 15,
+    "wordId": "w68_constitution",
+    "word": "constitution",
+    "ipa": "ˌkɑnstəˈtuʃən",
+    "zh": "宪法",
+    "note": "系红书签的敞开宪法大书",
+    "cxPct": 67.404,
+    "topPct": 72.051,
+    "ayPct": 72.051,
+    "cardScale": 0.58,
+    "box": [
+      1656.3,
+      948.4,
+      1794.8,
+      1021.5
+    ],
+    "lx": 1726,
+    "ly": 1038
+  },
+  {
+    "i": 16,
+    "wordId": "w68_subsidy",
+    "word": "subsidy",
+    "ipa": "ˈsʌbsədi",
+    "zh": "补贴",
+    "note": "布袋硬币流向苗盘",
+    "cxPct": 44.916,
+    "topPct": 77.365,
+    "ayPct": 77.365,
+    "cardScale": 0.58,
+    "box": [
+      1099.6,
+      1024.9,
+      1200.1,
+      1098.0
+    ],
+    "lx": 1150,
+    "ly": 1114
+  },
+  {
+    "i": 17,
+    "wordId": "w68_liberty",
+    "word": "liberty",
+    "ipa": "ˈlɪbərti",
+    "zh": "自由",
+    "note": "飞出敞开鸟笼的青蓝色鸟",
+    "cxPct": 33.672,
+    "topPct": 74.814,
+    "ayPct": 74.814,
+    "cardScale": 0.58,
+    "box": [
+      817.9,
+      988.2,
+      906.1,
+      1061.3
+    ],
+    "lx": 862,
+    "ly": 1077
+  },
+  {
+    "i": 18,
+    "wordId": "w68_corruption",
+    "word": "corruption",
+    "ipa": "kəˈrʌpʃən",
+    "zh": "腐败",
+    "note": "抽屉里的红信封",
+    "cxPct": 11.005,
+    "topPct": 85.547,
+    "ayPct": 85.547,
+    "cardScale": 0.58,
+    "box": [
+      219.7,
+      1142.7,
+      343.7,
+      1215.9
+    ],
+    "lx": 282,
+    "ly": 1232
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "i": 1,
+    "wordId": "w69_advertising",
+    "word": "advertising",
+    "ipa": "ˈædvərtaɪzɪŋ",
+    "zh": "广告（活动）",
+    "note": "红银色广告飞艇",
+    "cxPct": 7.65625,
+    "topPct": 11.59722,
+    "ayPct": 11.59722,
+    "extraRaisePx": -13,
+    "cardScale": 0.66,
+    "box": [
+      121.46,
+      68.32,
+      270.54,
+      151.0
+    ],
+    "lx": 196,
+    "ly": 167
+  },
+  {
+    "i": 2,
+    "wordId": "w69_consumer",
+    "word": "consumer",
+    "ipa": "kənˈsuːmər",
+    "zh": "消费者",
+    "note": "拆封试吃饼干的顾客模型",
+    "cxPct": 13.94531,
+    "topPct": 38.125,
+    "ayPct": 38.125,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      294.6,
+      457.47,
+      419.4,
+      533.0
+    ],
+    "lx": 357,
+    "ly": 549
+  },
+  {
+    "i": 3,
+    "wordId": "w69_brand",
+    "word": "brand",
+    "ipa": "brænd",
+    "zh": "品牌",
+    "note": "蓝白条纹的系列包装",
+    "cxPct": 20.15625,
+    "topPct": 40.06944,
+    "ayPct": 40.06944,
+    "extraRaisePx": -13,
+    "cardScale": 0.56,
+    "box": [
+      473.44,
+      490.24,
+      558.56,
+      561.0
+    ],
+    "lx": 516,
+    "ly": 577
+  },
+  {
+    "i": 4,
+    "wordId": "w69_commercial",
+    "word": "commercial",
+    "ipa": "kəˈmɝʃəl",
+    "zh": "商业广告；商业的",
+    "note": "播放饮料广告的复古电视机",
+    "cxPct": 25.0,
+    "topPct": 27.01389,
+    "ayPct": 27.01389,
+    "extraRaisePx": -13,
+    "cardScale": 0.59,
+    "box": [
+      571.29,
+      298.67,
+      708.71,
+      373.0
+    ],
+    "lx": 640,
+    "ly": 389
+  },
+  {
+    "i": 5,
+    "wordId": "w69_persuade",
+    "word": "persuade",
+    "ipa": "pərˈsweɪd",
+    "zh": "说服",
+    "note": "托起香水试用装的手型广告",
+    "cxPct": 35.03906,
+    "topPct": 26.875,
+    "ayPct": 26.875,
+    "extraRaisePx": -13,
+    "cardScale": 0.62,
+    "box": [
+      836.72,
+      293.09,
+      957.28,
+      371.0
+    ],
+    "lx": 897,
+    "ly": 387
+  },
+  {
+    "i": 6,
+    "wordId": "w69_celebrity",
+    "word": "celebrity",
+    "ipa": "səˈlɛbrəti",
+    "zh": "名人",
+    "note": "相机闪光灯围绕的明星剪影",
+    "cxPct": 43.67188,
+    "topPct": 32.01389,
+    "ayPct": 32.01389,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1055.33,
+      359.94,
+      1180.67,
+      445.0
+    ],
+    "lx": 1118,
+    "ly": 461
+  },
+  {
+    "i": 7,
+    "wordId": "w69_campaign",
+    "word": "campaign",
+    "ipa": "kæmˈpeɪn",
+    "zh": "活动；宣传活动",
+    "note": "鲜花装饰的巡游宣传车",
+    "cxPct": 53.82812,
+    "topPct": 29.02778,
+    "ayPct": 29.02778,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1309.08,
+      316.94,
+      1446.92,
+      402.0
+    ],
+    "lx": 1378,
+    "ly": 418
+  },
+  {
+    "i": 8,
+    "wordId": "w69_slogan",
+    "word": "slogan",
+    "ipa": "ˈsloʊɡən",
+    "zh": "口号；标语",
+    "note": "系红飘带的喊话筒",
+    "cxPct": 61.28906,
+    "topPct": 29.51389,
+    "ayPct": 29.51389,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1516.58,
+      323.94,
+      1621.42,
+      409.0
+    ],
+    "lx": 1569,
+    "ly": 425
+  },
+  {
+    "i": 9,
+    "wordId": "w69_target",
+    "word": "target",
+    "ipa": "ˈtɑrɡət",
+    "zh": "目标；目标受众",
+    "note": "框住三名顾客的取景框",
+    "cxPct": 69.96094,
+    "topPct": 29.44444,
+    "ayPct": 29.44444,
+    "extraRaisePx": -13,
+    "cardScale": 0.61,
+    "box": [
+      1730.16,
+      331.28,
+      1851.84,
+      408.0
+    ],
+    "lx": 1791,
+    "ly": 424
+  },
+  {
+    "i": 10,
+    "wordId": "w69_sponsor",
+    "word": "sponsor",
+    "ipa": "ˈspɑnsər",
+    "zh": "赞助；赞助商",
+    "note": "胸前带赞助徽章的蓝色球衣",
+    "cxPct": 79.29688,
+    "topPct": 32.84722,
+    "ayPct": 32.84722,
+    "extraRaisePx": -13,
+    "cardScale": 0.59,
+    "box": [
+      1977.79,
+      382.67,
+      2082.21,
+      457.0
+    ],
+    "lx": 2030,
+    "ly": 473
+  },
+  {
+    "i": 11,
+    "wordId": "w69_logo",
+    "word": "logo",
+    "ipa": "ˈloʊɡoʊ",
+    "zh": "标志",
+    "note": "立体蜂鸟标志",
+    "cxPct": 84.375,
+    "topPct": 25.20833,
+    "ayPct": 25.20833,
+    "extraRaisePx": -13,
+    "cardScale": 0.51,
+    "box": [
+      2121.24,
+      282.2,
+      2198.76,
+      347.0
+    ],
+    "lx": 2160,
+    "ly": 363
+  },
+  {
+    "i": 12,
+    "wordId": "w69_billboard",
+    "word": "billboard",
+    "ipa": "ˈbɪlbɔrd",
+    "zh": "广告牌",
+    "note": "立柱上的双面灯箱",
+    "cxPct": 85.15625,
+    "topPct": 32.22222,
+    "ayPct": 32.22222,
+    "extraRaisePx": -13,
+    "cardScale": 0.53,
+    "box": [
+      2129.93,
+      380.82,
+      2230.07,
+      448.0
+    ],
+    "lx": 2180,
+    "ly": 464
+  },
+  {
+    "i": 13,
+    "wordId": "w69_luxury",
+    "word": "luxury",
+    "ipa": "ˈlʌɡʒəri",
+    "zh": "奢侈的；奢侈品",
+    "note": "丝绒盒内的钻石项链",
+    "cxPct": 95.97656,
+    "topPct": 32.63889,
+    "ayPct": 32.63889,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      2398.1,
+      378.47,
+      2515.9,
+      454.0
+    ],
+    "lx": 2457,
+    "ly": 470
+  },
+  {
+    "i": 14,
+    "wordId": "w69_retail",
+    "word": "retail",
+    "ipa": "ˈriːteɪl",
+    "zh": "零售",
+    "note": "逐件摆放商品的零售架",
+    "cxPct": 93.78906,
+    "topPct": 63.75,
+    "ayPct": 63.75,
+    "extraRaisePx": -13,
+    "cardScale": 0.63,
+    "box": [
+      2353.12,
+      822.9,
+      2448.88,
+      902.0
+    ],
+    "lx": 2401,
+    "ly": 918
+  },
+  {
+    "i": 15,
+    "wordId": "w69_bargain",
+    "word": "bargain",
+    "ipa": "ˈbɑrɡən",
+    "zh": "便宜货；划算的买卖",
+    "note": "一枚金币与三卷彩袜",
+    "cxPct": 71.99219,
+    "topPct": 77.5,
+    "ayPct": 77.5,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1760.58,
+      1014.94,
+      1925.42,
+      1100.0
+    ],
+    "lx": 1843,
+    "ly": 1116
+  },
+  {
+    "i": 16,
+    "wordId": "w69_marketing",
+    "word": "marketing",
+    "ipa": "ˈmɑrkətɪŋ",
+    "zh": "市场营销",
+    "note": "分三路配送样品的黄色货车",
+    "cxPct": 49.21875,
+    "topPct": 80.90278,
+    "ayPct": 80.90278,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1189.83,
+      1063.94,
+      1330.17,
+      1149.0
+    ],
+    "lx": 1260,
+    "ly": 1165
+  },
+  {
+    "i": 17,
+    "wordId": "w69_purchase",
+    "word": "purchase",
+    "ipa": "ˈpɝtʃəs",
+    "zh": "购买",
+    "note": "插入银行卡的支付终端",
+    "cxPct": 28.82812,
+    "topPct": 62.15278,
+    "ayPct": 62.15278,
+    "extraRaisePx": -13,
+    "cardScale": 0.58,
+    "box": [
+      681.23,
+      805.86,
+      794.77,
+      879.0
+    ],
+    "lx": 738,
+    "ly": 895
+  },
+  {
+    "i": 18,
+    "wordId": "w69_popularity",
+    "word": "popularity",
+    "ipa": "ˌpɑpjəˈlærəti",
+    "zh": "受欢迎；流行度",
+    "note": "收银台前排长队的顾客",
+    "cxPct": 9.14062,
+    "topPct": 54.93056,
+    "ayPct": 54.93056,
+    "extraRaisePx": -13,
+    "cardScale": 0.65,
+    "box": [
+      166.65,
+      693.51,
+      301.35,
+      775.0
+    ],
+    "lx": 234,
+    "ly": 791
+  }
+]

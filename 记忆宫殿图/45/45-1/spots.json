@@ -1,0 +1,605 @@
+{
+  "version": "confirmed-2026-12-12",
+  "topic": "45",
+  "part": "45-1",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_reservation",
+      "word": "reservation",
+      "ipa": "ˌrezərˈveɪʃən",
+      "zh": "预订",
+      "objectAnchor": {
+        "xPct": 10.0,
+        "yPct": 78.0
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 77.097,
+        "xPx": 256.0,
+        "yPx": 1110.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          194.7,
+          1030.6,
+          317.3,
+          1094.2
+        ]
+      },
+      "propNote": "打开的预订簿"
+    },
+    {
+      "wordId": "i45w_booking",
+      "word": "booking",
+      "ipa": "ˈbʊkɪŋ",
+      "zh": "预订",
+      "objectAnchor": {
+        "xPct": 7.5,
+        "yPct": 54.0
+      },
+      "labelDot": {
+        "xPct": 7.5,
+        "yPct": 53.097,
+        "xPx": 192.0,
+        "yPx": 764.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          145.3,
+          685.0,
+          238.7,
+          748.6
+        ]
+      },
+      "propNote": "立着的空白预订日历"
+    },
+    {
+      "wordId": "i45w_accommodation",
+      "word": "accommodation",
+      "ipa": "əˌkɑməˈdeɪʃən",
+      "zh": "住宿",
+      "objectAnchor": {
+        "xPct": 6.0,
+        "yPct": 33.0
+      },
+      "labelDot": {
+        "xPct": 6.0,
+        "yPct": 32.097,
+        "xPx": 153.6,
+        "yPx": 462.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          72.5,
+          382.6,
+          234.7,
+          446.2
+        ]
+      },
+      "propNote": "矮墙上的整栋小屋模型"
+    },
+    {
+      "wordId": "i45w_hostel",
+      "word": "hostel",
+      "ipa": "ˈhɑstəl",
+      "zh": "青年旅舍",
+      "objectAnchor": {
+        "xPct": 16.0,
+        "yPct": 10.4
+      },
+      "labelDot": {
+        "xPct": 16.0,
+        "yPct": 9.497,
+        "xPx": 409.6,
+        "yPx": 136.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          371.2,
+          57.2,
+          448.0,
+          120.8
+        ]
+      },
+      "propNote": "墙上的一排房间钥匙"
+    },
+    {
+      "wordId": "i45w_host",
+      "word": "host",
+      "ipa": "hoʊst",
+      "zh": "主人；主持人",
+      "objectAnchor": {
+        "xPct": 16.5,
+        "yPct": 34.5
+      },
+      "labelDot": {
+        "xPct": 16.5,
+        "yPct": 33.597,
+        "xPx": 422.4,
+        "yPx": 483.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          379.4,
+          404.2,
+          465.4,
+          467.8
+        ]
+      },
+      "propNote": "主人的欢迎茶盘和围裙"
+    },
+    {
+      "wordId": "i45w_reception",
+      "word": "reception",
+      "ipa": "rɪˈsepʃən",
+      "zh": "接待处",
+      "objectAnchor": {
+        "xPct": 32.0,
+        "yPct": 32.5
+      },
+      "labelDot": {
+        "xPct": 32.0,
+        "yPct": 31.597,
+        "xPx": 819.2,
+        "yPx": 455.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          766.4,
+          375.4,
+          872.0,
+          439.0
+        ]
+      },
+      "propNote": "接待台上的服务铃"
+    },
+    {
+      "wordId": "i45w_receptionist",
+      "word": "receptionist",
+      "ipa": "rɪˈsepʃənɪst",
+      "zh": "接待员",
+      "objectAnchor": {
+        "xPct": 36.2,
+        "yPct": 25.5
+      },
+      "labelDot": {
+        "xPct": 36.2,
+        "yPct": 24.597,
+        "xPx": 926.7,
+        "yPx": 354.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          863.1,
+          274.6,
+          990.3,
+          338.2
+        ]
+      },
+      "propNote": "椅背上的接待员马甲和名牌"
+    },
+    {
+      "wordId": "i45w_available",
+      "word": "available",
+      "ipa": "əˈveɪləbəl",
+      "zh": "有空的；可用的",
+      "objectAnchor": {
+        "xPct": 43.8,
+        "yPct": 29.5
+      },
+      "labelDot": {
+        "xPct": 43.8,
+        "yPct": 28.597,
+        "xPx": 1121.3,
+        "yPx": 411.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1070.8,
+          332.2,
+          1171.8,
+          395.8
+        ]
+      },
+      "propNote": "一盏绿灯和一把备用钥匙"
+    },
+    {
+      "wordId": "i45w_vacant",
+      "word": "vacant",
+      "ipa": "ˈveɪkənt",
+      "zh": "空着的",
+      "objectAnchor": {
+        "xPct": 53.0,
+        "yPct": 14.0
+      },
+      "labelDot": {
+        "xPct": 53.0,
+        "yPct": 13.097,
+        "xPx": 1356.8,
+        "yPx": 188.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1316.1,
+          109.0,
+          1397.5,
+          172.6
+        ]
+      },
+      "propNote": "敞开的空房间，里面是铺好的空床"
+    },
+    {
+      "wordId": "i45w_occupied",
+      "word": "occupied",
+      "ipa": "ˈɑkjəˌpaɪd",
+      "zh": "被占用的",
+      "objectAnchor": {
+        "xPct": 62.5,
+        "yPct": 13.5
+      },
+      "labelDot": {
+        "xPct": 62.5,
+        "yPct": 12.597,
+        "xPx": 1600.0,
+        "yPx": 181.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1549.9,
+          101.8,
+          1650.1,
+          165.4
+        ]
+      },
+      "propNote": "门上挂着占用牌，门口放着拖鞋"
+    },
+    {
+      "wordId": "i45w_facility",
+      "word": "facility",
+      "ipa": "fəˈsɪlɪti",
+      "zh": "设施",
+      "objectAnchor": {
+        "xPct": 71.0,
+        "yPct": 16.0
+      },
+      "labelDot": {
+        "xPct": 71.0,
+        "yPct": 15.097,
+        "xPx": 1817.6,
+        "yPx": 217.4
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1776.3,
+          137.8,
+          1858.9,
+          201.4
+        ]
+      },
+      "propNote": "毛巾架和叠好的毛巾"
+    },
+    {
+      "wordId": "i45w_amenity",
+      "word": "amenity",
+      "ipa": "əˈmenəti",
+      "zh": "便利设施",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 34.0
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 33.097,
+        "xPx": 1804.8,
+        "yPx": 476.6
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1757.5,
+          397.0,
+          1852.1,
+          460.6
+        ]
+      },
+      "propNote": "洗漱套装、拖鞋和水瓶"
+    },
+    {
+      "wordId": "i45w_double",
+      "word": "double",
+      "ipa": "ˈdʌbəl",
+      "zh": "双人的；双倍",
+      "objectAnchor": {
+        "xPct": 80.2,
+        "yPct": 29.2
+      },
+      "labelDot": {
+        "xPct": 80.2,
+        "yPct": 28.297,
+        "xPx": 2053.1,
+        "yPx": 407.5
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2010.1,
+          327.9,
+          2096.1,
+          391.5
+        ]
+      },
+      "propNote": "一张双人床"
+    },
+    {
+      "wordId": "i45w_suite",
+      "word": "suite",
+      "ipa": "swiːt",
+      "zh": "套房",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 35.5
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 34.597,
+        "xPx": 2188.8,
+        "yPx": 498.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2150.8,
+          418.6,
+          2226.8,
+          482.2
+        ]
+      },
+      "propNote": "带沙发和茶几的套房起坐角"
+    },
+    {
+      "wordId": "i45w_check_in",
+      "word": "check-in",
+      "ipa": "ˈtʃekˌɪn",
+      "zh": "入住登记",
+      "objectAnchor": {
+        "xPct": 93.6,
+        "yPct": 41.2
+      },
+      "labelDot": {
+        "xPct": 93.6,
+        "yPct": 40.297,
+        "xPx": 2396.2,
+        "yPx": 580.3
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2348.6,
+          500.7,
+          2443.8,
+          564.3
+        ]
+      },
+      "propNote": "刚推进门的行李箱"
+    },
+    {
+      "wordId": "i45w_check_out",
+      "word": "check-out",
+      "ipa": "ˈtʃekˌaʊt",
+      "zh": "退房",
+      "objectAnchor": {
+        "xPct": 83.5,
+        "yPct": 57.0
+      },
+      "labelDot": {
+        "xPct": 83.5,
+        "yPct": 56.097,
+        "xPx": 2137.6,
+        "yPx": 807.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2083.5,
+          728.2,
+          2191.7,
+          791.8
+        ]
+      },
+      "propNote": "打开的空行李箱和钥匙托盘"
+    },
+    {
+      "wordId": "i45w_payment",
+      "word": "payment",
+      "ipa": "ˈpeɪmənt",
+      "zh": "付款",
+      "objectAnchor": {
+        "xPct": 95.6,
+        "yPct": 73.6
+      },
+      "labelDot": {
+        "xPct": 95.6,
+        "yPct": 72.697,
+        "xPx": 2447.4,
+        "yPx": 1046.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2397.3,
+          967.2,
+          2497.4,
+          1030.8
+        ]
+      },
+      "propNote": "刷卡机和托盘"
+    },
+    {
+      "wordId": "i45w_fee",
+      "word": "fee",
+      "ipa": "fiː",
+      "zh": "费用",
+      "objectAnchor": {
+        "xPct": 75.2,
+        "yPct": 77.5
+      },
+      "labelDot": {
+        "xPct": 75.2,
+        "yPct": 76.597,
+        "xPx": 1925.1,
+        "yPx": 1103.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1887.1,
+          1023.4,
+          1963.1,
+          1087.0
+        ]
+      },
+      "propNote": "收银匣"
+    },
+    {
+      "wordId": "i45w_charge",
+      "word": "charge",
+      "ipa": "tʃɑrdʒ",
+      "zh": "收费",
+      "objectAnchor": {
+        "xPct": 64.0,
+        "yPct": 79.5
+      },
+      "labelDot": {
+        "xPct": 64.0,
+        "yPct": 78.597,
+        "xPx": 1638.4,
+        "yPx": 1131.8
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1597.3,
+          1052.2,
+          1679.5,
+          1115.8
+        ]
+      },
+      "propNote": "空白账单夹"
+    },
+    {
+      "wordId": "i45w_refund",
+      "word": "refund",
+      "ipa": "ˈriːˌfʌnd",
+      "zh": "退款",
+      "objectAnchor": {
+        "xPct": 57.2,
+        "yPct": 85.5
+      },
+      "labelDot": {
+        "xPct": 57.2,
+        "yPct": 84.597,
+        "xPx": 1464.3,
+        "yPx": 1218.2
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1423.9,
+          1138.6,
+          1504.7,
+          1202.2
+        ]
+      },
+      "propNote": "退回的零钱和空白收据"
+    },
+    {
+      "wordId": "i45w_cancellation",
+      "word": "cancellation",
+      "ipa": "ˌkænsəˈleɪʃən",
+      "zh": "取消",
+      "objectAnchor": {
+        "xPct": 56.4,
+        "yPct": 91.6
+      },
+      "labelDot": {
+        "xPct": 56.4,
+        "yPct": 90.697,
+        "xPx": 1443.8,
+        "yPx": 1306.0
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1379.6,
+          1226.4,
+          1508.1,
+          1290.0
+        ]
+      },
+      "propNote": "撕开的空白预订卡"
+    },
+    {
+      "wordId": "i45w_confirmation",
+      "word": "confirmation",
+      "ipa": "ˌkɑnfərˈmeɪʃən",
+      "zh": "确认",
+      "objectAnchor": {
+        "xPct": 40.2,
+        "yPct": 90.2
+      },
+      "labelDot": {
+        "xPct": 40.2,
+        "yPct": 89.297,
+        "xPx": 1029.1,
+        "yPx": 1285.9
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          961.3,
+          1206.3,
+          1096.9,
+          1269.9
+        ]
+      },
+      "propNote": "蜡封的空白确认函"
+    }
+  ]
+}

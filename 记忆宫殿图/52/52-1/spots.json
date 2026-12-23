@@ -1,0 +1,793 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_afraid",
+      "word": "afraid",
+      "ipa": "əˈfreɪd",
+      "zh": "害怕的",
+      "objectAnchor": {
+        "xPct": 10,
+        "yPct": 75.8,
+        "xPx": 256,
+        "yPx": 1092,
+        "note": "一只缩成一团、用爪子捂住眼睛的小猫"
+      },
+      "labelDot": {
+        "xPct": 10.0,
+        "yPct": 74.9,
+        "xPx": 256,
+        "yPx": 1079,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          218.0,
+          998.9,
+          294.0,
+          1062.5
+        ]
+      },
+      "propNote": "一只缩成一团、用爪子捂住眼睛的小猫"
+    },
+    {
+      "wordId": "i45w_anxious",
+      "word": "anxious",
+      "ipa": "ˈæŋkʃəs",
+      "zh": "焦虑的",
+      "objectAnchor": {
+        "xPct": 5.2,
+        "yPct": 54.5,
+        "xPx": 133,
+        "yPx": 785,
+        "note": "一个咬着指甲的小人偶"
+      },
+      "labelDot": {
+        "xPct": 5.2,
+        "yPct": 53.6,
+        "xPx": 133,
+        "yPx": 772,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          87.8,
+          692.2,
+          178.5,
+          755.8
+        ]
+      },
+      "propNote": "一个咬着指甲的小人偶"
+    },
+    {
+      "wordId": "i45w_worried",
+      "word": "worried",
+      "ipa": "ˈwɜrid",
+      "zh": "担心的",
+      "objectAnchor": {
+        "xPct": 11.8,
+        "yPct": 33.8,
+        "xPx": 302,
+        "yPx": 487,
+        "note": "一个皱眉托腮的小人偶"
+      },
+      "labelDot": {
+        "xPct": 11.8,
+        "yPct": 32.9,
+        "xPx": 302,
+        "yPx": 474,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          256.8,
+          394.1,
+          347.4,
+          457.7
+        ]
+      },
+      "propNote": "一个皱眉托腮的小人偶"
+    },
+    {
+      "wordId": "i45w_nervous",
+      "word": "nervous",
+      "ipa": "ˈnɜrvəs",
+      "zh": "紧张的",
+      "objectAnchor": {
+        "xPct": 19.8,
+        "yPct": 45.5,
+        "xPx": 507,
+        "yPx": 655,
+        "note": "一双冒汗、紧紧攥住的手模型"
+      },
+      "labelDot": {
+        "xPct": 19.8,
+        "yPct": 44.6,
+        "xPx": 507,
+        "yPx": 642,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          460.4,
+          562.6,
+          553.3,
+          626.2
+        ]
+      },
+      "propNote": "一双冒汗、紧紧攥住的手模型"
+    },
+    {
+      "wordId": "i45w_confident",
+      "word": "confident",
+      "ipa": "ˈkɑnfɪdənt",
+      "zh": "自信的",
+      "objectAnchor": {
+        "xPct": 21.2,
+        "yPct": 27.8,
+        "xPx": 543,
+        "yPx": 400,
+        "note": "一个挺胸叉腰、胸前挂奖牌的小人偶"
+      },
+      "labelDot": {
+        "xPct": 21.2,
+        "yPct": 26.9,
+        "xPx": 543,
+        "yPx": 387,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          492.6,
+          310.1,
+          592.8,
+          371.3
+        ]
+      },
+      "propNote": "一个挺胸叉腰、胸前挂奖牌的小人偶"
+    },
+    {
+      "wordId": "i45w_comfortable",
+      "word": "comfortable",
+      "ipa": "ˈkʌmftəbl",
+      "zh": "舒适的",
+      "objectAnchor": {
+        "xPct": 28.8,
+        "yPct": 24.8,
+        "xPx": 737,
+        "yPx": 357,
+        "note": "一张软沙发"
+      },
+      "labelDot": {
+        "xPct": 28.8,
+        "yPct": 23.9,
+        "xPx": 737,
+        "yPx": 344,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          678.2,
+          269.3,
+          796.4,
+          328.1
+        ]
+      },
+      "propNote": "一张软沙发"
+    },
+    {
+      "wordId": "i45w_uncomfortable",
+      "word": "uncomfortable",
+      "ipa": "ʌnˈkʌmftəbl",
+      "zh": "不舒服的",
+      "objectAnchor": {
+        "xPct": 36.8,
+        "yPct": 24.8,
+        "xPx": 942,
+        "yPx": 357,
+        "note": "一把坐垫上放着仙人掌的硬椅子"
+      },
+      "labelDot": {
+        "xPct": 36.8,
+        "yPct": 23.9,
+        "xPx": 942,
+        "yPx": 344,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          879.2,
+          274.1,
+          1005.0,
+          328.1
+        ]
+      },
+      "propNote": "一把坐垫上放着仙人掌的硬椅子"
+    },
+    {
+      "wordId": "i45w_pleased",
+      "word": "pleased",
+      "ipa": "plizd",
+      "zh": "高兴的",
+      "objectAnchor": {
+        "xPct": 43.2,
+        "yPct": 24.2,
+        "xPx": 1106,
+        "yPx": 348,
+        "note": "一张笑脸贺卡，旁边放一小束花"
+      },
+      "labelDot": {
+        "xPct": 43.2,
+        "yPct": 23.3,
+        "xPx": 1106,
+        "yPx": 335,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1061.1,
+          255.9,
+          1150.7,
+          319.5
+        ]
+      },
+      "propNote": "一张笑脸贺卡，旁边放一小束花"
+    },
+    {
+      "wordId": "i45w_proud",
+      "word": "proud",
+      "ipa": "praʊd",
+      "zh": "自豪的",
+      "objectAnchor": {
+        "xPct": 50.2,
+        "yPct": 21.8,
+        "xPx": 1285,
+        "yPx": 314,
+        "note": "一只开屏的孔雀"
+      },
+      "labelDot": {
+        "xPct": 50.2,
+        "yPct": 20.9,
+        "xPx": 1285,
+        "yPx": 301,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1247.1,
+          221.3,
+          1323.1,
+          284.9
+        ]
+      },
+      "propNote": "一只开屏的孔雀"
+    },
+    {
+      "wordId": "i45w_lonely",
+      "word": "lonely",
+      "ipa": "ˈloʊnli",
+      "zh": "孤独的",
+      "objectAnchor": {
+        "xPct": 57.8,
+        "yPct": 24.8,
+        "xPx": 1480,
+        "yPx": 357,
+        "note": "一把孤零零的空椅子"
+      },
+      "labelDot": {
+        "xPct": 57.8,
+        "yPct": 23.9,
+        "xPx": 1480,
+        "yPx": 344,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1441.7,
+          264.5,
+          1517.7,
+          328.1
+        ]
+      },
+      "propNote": "一把孤零零的空椅子"
+    },
+    {
+      "wordId": "i45w_angry",
+      "word": "angry",
+      "ipa": "ˈæŋɡri",
+      "zh": "生气的",
+      "objectAnchor": {
+        "xPct": 65.2,
+        "yPct": 23.8,
+        "xPx": 1669,
+        "yPx": 343,
+        "note": "一张涨红的怒脸牌，头顶冒着蒸汽"
+      },
+      "labelDot": {
+        "xPct": 65.2,
+        "yPct": 22.9,
+        "xPx": 1669,
+        "yPx": 330,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1631.1,
+          250.1,
+          1707.1,
+          313.7
+        ]
+      },
+      "propNote": "一张涨红的怒脸牌，头顶冒着蒸汽"
+    },
+    {
+      "wordId": "i45w_upset",
+      "word": "upset",
+      "ipa": "ʌpˈsɛt",
+      "zh": "难过的",
+      "objectAnchor": {
+        "xPct": 72.2,
+        "yPct": 24.2,
+        "xPx": 1848,
+        "yPx": 348,
+        "note": "一张流泪的脸牌，旁边放一包纸巾"
+      },
+      "labelDot": {
+        "xPct": 72.2,
+        "yPct": 23.3,
+        "xPx": 1848,
+        "yPx": 335,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1810.3,
+          255.9,
+          1886.3,
+          319.5
+        ]
+      },
+      "propNote": "一张流泪的脸牌，旁边放一包纸巾"
+    },
+    {
+      "wordId": "i45w_calm",
+      "word": "calm",
+      "ipa": "kɑm",
+      "zh": "平静的",
+      "objectAnchor": {
+        "xPct": 78.8,
+        "yPct": 27.8,
+        "xPx": 2017,
+        "yPx": 400,
+        "note": "一碗平静无波的清水，旁边放一杯茶"
+      },
+      "labelDot": {
+        "xPct": 78.8,
+        "yPct": 26.9,
+        "xPx": 2017,
+        "yPx": 387,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1979.3,
+          307.7,
+          2055.3,
+          371.3
+        ]
+      },
+      "propNote": "一碗平静无波的清水，旁边放一杯茶"
+    },
+    {
+      "wordId": "i45w_rude",
+      "word": "rude",
+      "ipa": "rud",
+      "zh": "粗鲁的",
+      "objectAnchor": {
+        "xPct": 89.5,
+        "yPct": 29.8,
+        "xPx": 2291,
+        "yPx": 429,
+        "note": "一个把脚翘上桌子、伸手指人的小人偶"
+      },
+      "labelDot": {
+        "xPct": 89.5,
+        "yPct": 28.9,
+        "xPx": 2291,
+        "yPx": 416,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2253.2,
+          336.5,
+          2329.2,
+          400.1
+        ]
+      },
+      "propNote": "一个把脚翘上桌子、伸手指人的小人偶"
+    },
+    {
+      "wordId": "i45w_kind",
+      "word": "kind",
+      "ipa": "kaɪnd",
+      "zh": "友善的",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 38.2,
+        "xPx": 1946,
+        "yPx": 550,
+        "note": "一只递出爱心的手模型"
+      },
+      "labelDot": {
+        "xPct": 76.0,
+        "yPct": 37.3,
+        "xPx": 1946,
+        "yPx": 537,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1907.6,
+          457.5,
+          1983.6,
+          521.1
+        ]
+      },
+      "propNote": "一只递出爱心的手模型"
+    },
+    {
+      "wordId": "i45w_generous",
+      "word": "generous",
+      "ipa": "ˈdʒɛnərəs",
+      "zh": "慷慨的",
+      "objectAnchor": {
+        "xPct": 83.5,
+        "yPct": 45.8,
+        "xPx": 2138,
+        "yPx": 660,
+        "note": "一个打开、正往外送礼物的礼盒"
+      },
+      "labelDot": {
+        "xPct": 83.5,
+        "yPct": 44.9,
+        "xPx": 2138,
+        "yPx": 647,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2088.5,
+          569.3,
+          2186.7,
+          630.5
+        ]
+      },
+      "propNote": "一个打开、正往外送礼物的礼盒"
+    },
+    {
+      "wordId": "i45w_lazy",
+      "word": "lazy",
+      "ipa": "ˈleɪzi",
+      "zh": "懒惰的",
+      "objectAnchor": {
+        "xPct": 94.2,
+        "yPct": 43.2,
+        "xPx": 2412,
+        "yPx": 622,
+        "note": "一只躺在吊床上睡觉的猫"
+      },
+      "labelDot": {
+        "xPct": 94.2,
+        "yPct": 42.3,
+        "xPx": 2412,
+        "yPx": 609,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2373.5,
+          529.5,
+          2449.5,
+          593.1
+        ]
+      },
+      "propNote": "一只躺在吊床上睡觉的猫"
+    },
+    {
+      "wordId": "i45w_hardworking",
+      "word": "hardworking",
+      "ipa": "ˈhɑrdˌwɜrkɪŋ",
+      "zh": "勤奋的",
+      "objectAnchor": {
+        "xPct": 88.2,
+        "yPct": 55.5,
+        "xPx": 2258,
+        "yPx": 799,
+        "note": "一个伏案苦读、旁边堆着书的小人偶"
+      },
+      "labelDot": {
+        "xPct": 88.2,
+        "yPct": 54.6,
+        "xPx": 2258,
+        "yPx": 786,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.42,
+        "boxPx": [
+          2202.0,
+          716.1,
+          2313.8,
+          770.2
+        ]
+      },
+      "propNote": "一个伏案苦读、旁边堆着书的小人偶"
+    },
+    {
+      "wordId": "i45w_careful",
+      "word": "careful",
+      "ipa": "ˈkɛrfəl",
+      "zh": "仔细的",
+      "objectAnchor": {
+        "xPct": 89.8,
+        "yPct": 69.5,
+        "xPx": 2299,
+        "yPx": 1001,
+        "note": "一个放大镜"
+      },
+      "labelDot": {
+        "xPct": 89.8,
+        "yPct": 68.6,
+        "xPx": 2299,
+        "yPx": 988,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2257.2,
+          908.2,
+          2340.5,
+          971.8
+        ]
+      },
+      "propNote": "一个放大镜"
+    },
+    {
+      "wordId": "i45w_careless",
+      "word": "careless",
+      "ipa": "ˈkɛrləs",
+      "zh": "粗心的",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 85.5,
+        "xPx": 2010,
+        "yPx": 1231,
+        "note": "一只打碎的杯子，旁边洒出墨水"
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 84.6,
+        "xPx": 2010,
+        "yPx": 1218,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1963.1,
+          1138.6,
+          2056.1,
+          1202.2
+        ]
+      },
+      "propNote": "一只打碎的杯子，旁边洒出墨水"
+    },
+    {
+      "wordId": "i45w_impatient",
+      "word": "impatient",
+      "ipa": "ɪmˈpeɪʃənt",
+      "zh": "不耐烦的",
+      "objectAnchor": {
+        "xPct": 73,
+        "yPct": 61.5,
+        "xPx": 1869,
+        "yPx": 886,
+        "note": "一个跺着脚、盯着手表的小人偶"
+      },
+      "labelDot": {
+        "xPct": 73.0,
+        "yPct": 60.6,
+        "xPx": 1869,
+        "yPx": 873,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1819.2,
+          797.8,
+          1918.4,
+          856.6
+        ]
+      },
+      "propNote": "一个跺着脚、盯着手表的小人偶"
+    },
+    {
+      "wordId": "i45w_serious",
+      "word": "serious",
+      "ipa": "ˈsɪriəs",
+      "zh": "严肃的",
+      "objectAnchor": {
+        "xPct": 56,
+        "yPct": 74.5,
+        "xPx": 1434,
+        "yPx": 1073,
+        "note": "一张板着脸的法官半身像，旁边放一把法槌"
+      },
+      "labelDot": {
+        "xPct": 56.0,
+        "yPct": 73.6,
+        "xPx": 1434,
+        "yPx": 1060,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1390.8,
+          980.2,
+          1476.4,
+          1043.8
+        ]
+      },
+      "propNote": "一张板着脸的法官半身像，旁边放一把法槌"
+    },
+    {
+      "wordId": "i45w_funny",
+      "word": "funny",
+      "ipa": "ˈfʌni",
+      "zh": "有趣的",
+      "objectAnchor": {
+        "xPct": 65.8,
+        "yPct": 70.2,
+        "xPx": 1684,
+        "yPx": 1011,
+        "note": "一个小丑人偶"
+      },
+      "labelDot": {
+        "xPct": 65.8,
+        "yPct": 69.3,
+        "xPx": 1684,
+        "yPx": 998,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1646.5,
+          918.3,
+          1722.5,
+          981.9
+        ]
+      },
+      "propNote": "一个小丑人偶"
+    },
+    {
+      "wordId": "i45w_humorous",
+      "word": "humorous",
+      "ipa": "ˈhjumərəs",
+      "zh": "幽默的",
+      "objectAnchor": {
+        "xPct": 41.2,
+        "yPct": 77.5,
+        "xPx": 1055,
+        "yPx": 1116,
+        "note": "一本打开的笑话书"
+      },
+      "labelDot": {
+        "xPct": 41.2,
+        "yPct": 76.6,
+        "xPx": 1055,
+        "yPx": 1103,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1002.2,
+          1025.8,
+          1107.2,
+          1087.0
+        ]
+      },
+      "propNote": "一本打开的笑话书"
+    },
+    {
+      "wordId": "i45w_quiet",
+      "word": "quiet",
+      "ipa": "ˈkwaɪət",
+      "zh": "安静的",
+      "objectAnchor": {
+        "xPct": 27.2,
+        "yPct": 74.8,
+        "xPx": 696,
+        "yPx": 1077,
+        "note": "一块竖起食指贴在嘴唇上的手势牌"
+      },
+      "labelDot": {
+        "xPct": 27.2,
+        "yPct": 73.9,
+        "xPx": 696,
+        "yPx": 1064,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          658.3,
+          984.5,
+          734.3,
+          1048.1
+        ]
+      },
+      "propNote": "一块竖起食指贴在嘴唇上的手势牌"
+    }
+  ]
+}

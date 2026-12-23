@@ -1,0 +1,670 @@
+{
+  "version": "palace-59-overlay-v1",
+  "topic": "59",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "i45w_proportion",
+      "word": "proportion",
+      "ipa": "prəˈpɔrʃən",
+      "zh": "比例",
+      "objectAnchor": {
+        "xPct": 8.5547,
+        "yPct": 68.9583,
+        "xPx": 219,
+        "yPx": 993,
+        "note": "双色比例圆饼和切出的扇形"
+      },
+      "labelDot": {
+        "xPct": 8.5547,
+        "yPct": 68.9583,
+        "xPx": 219,
+        "yPx": 993
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          153.85,
+          901.47,
+          284.15,
+          977.0
+        ]
+      },
+      "propNote": "双色比例圆饼和切出的扇形"
+    },
+    {
+      "wordId": "i45w_overall",
+      "word": "overall",
+      "ipa": "ˈoʊvərɔl",
+      "zh": "总体的；总体上",
+      "objectAnchor": {
+        "xPct": 16.6797,
+        "yPct": 53.5417,
+        "xPx": 427,
+        "yPx": 771,
+        "note": "公园全景沙盘"
+      },
+      "labelDot": {
+        "xPct": 16.6797,
+        "yPct": 53.5417,
+        "xPx": 427,
+        "yPx": 771
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.53,
+        "boxPx": [
+          374.68,
+          687.82,
+          479.32,
+          755.0
+        ]
+      },
+      "propNote": "公园全景沙盘"
+    },
+    {
+      "wordId": "i45w_fluctuate",
+      "word": "fluctuate",
+      "ipa": "ˈflʌktʃəweɪt",
+      "zh": "波动",
+      "objectAnchor": {
+        "xPct": 12.8125,
+        "yPct": 44.2361,
+        "xPx": 328,
+        "yPx": 637,
+        "note": "起伏的波浪形木条"
+      },
+      "labelDot": {
+        "xPct": 12.8125,
+        "yPct": 44.2361,
+        "xPx": 328,
+        "yPx": 637
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          273.98,
+          547.86,
+          382.02,
+          621.0
+        ]
+      },
+      "propNote": "起伏的波浪形木条"
+    },
+    {
+      "wordId": "i45w_fluctuation",
+      "word": "fluctuation",
+      "ipa": "fləktʃuːˈeɪʃən",
+      "zh": "波动",
+      "objectAnchor": {
+        "xPct": 6.4062,
+        "yPct": 34.5139,
+        "xPx": 164,
+        "yPx": 497,
+        "note": "浮在海面的红白浮标"
+      },
+      "labelDot": {
+        "xPct": 6.4062,
+        "yPct": 34.5139,
+        "xPx": 164,
+        "yPx": 497
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          104.05,
+          411.43,
+          223.95,
+          481.0
+        ]
+      },
+      "propNote": "浮在海面的红白浮标"
+    },
+    {
+      "wordId": "i45w_steady",
+      "word": "steady",
+      "ipa": "ˈstedi",
+      "zh": "稳定的",
+      "objectAnchor": {
+        "xPct": 11.0156,
+        "yPct": 23.1944,
+        "xPx": 282,
+        "yPx": 334,
+        "note": "宽底石墩"
+      },
+      "labelDot": {
+        "xPct": 11.0156,
+        "yPct": 23.1944,
+        "xPx": 282,
+        "yPx": 334
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          230.32,
+          232.94,
+          333.68,
+          318.0
+        ]
+      },
+      "propNote": "宽底石墩"
+    },
+    {
+      "wordId": "i45w_steadily",
+      "word": "steadily",
+      "ipa": "ˈstedəli",
+      "zh": "稳步地",
+      "objectAnchor": {
+        "xPct": 28.6328,
+        "yPct": 20.2083,
+        "xPx": 733,
+        "yPx": 291,
+        "note": "沙地上一串脚印"
+      },
+      "labelDot": {
+        "xPct": 28.6328,
+        "yPct": 20.2083,
+        "xPx": 733,
+        "yPx": 291
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          674.83,
+          189.94,
+          791.17,
+          275.0
+        ]
+      },
+      "propNote": "沙地上一串脚印"
+    },
+    {
+      "wordId": "i45w_sharp",
+      "word": "sharp",
+      "ipa": "ʃɑrp",
+      "zh": "急剧的；锋利的",
+      "objectAnchor": {
+        "xPct": 36.9141,
+        "yPct": 7.6389,
+        "xPx": 945,
+        "yPx": 110,
+        "note": "尖峭的岩峰"
+      },
+      "labelDot": {
+        "xPct": 36.9141,
+        "yPct": 7.6389,
+        "xPx": 945,
+        "yPx": 110
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.54,
+        "boxPx": [
+          890.74,
+          25.63,
+          999.26,
+          94.0
+        ]
+      },
+      "propNote": "尖峭的岩峰"
+    },
+    {
+      "wordId": "i45w_sharply",
+      "word": "sharply",
+      "ipa": "ˈʃɑrpli",
+      "zh": "急剧地",
+      "objectAnchor": {
+        "xPct": 45.3906,
+        "yPct": 10.2083,
+        "xPx": 1162,
+        "yPx": 147,
+        "note": "陡直向下的蓝色滑道"
+      },
+      "labelDot": {
+        "xPct": 45.3906,
+        "yPct": 10.2083,
+        "xPx": 1162,
+        "yPx": 147
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.56,
+        "boxPx": [
+          1115.61,
+          60.24,
+          1208.39,
+          131.0
+        ]
+      },
+      "propNote": "陡直向下的蓝色滑道"
+    },
+    {
+      "wordId": "i45w_gradual",
+      "word": "gradual",
+      "ipa": "ˈɡrædʒuːəl",
+      "zh": "逐渐的",
+      "objectAnchor": {
+        "xPct": 54.0625,
+        "yPct": 16.6667,
+        "xPx": 1384,
+        "yPx": 240,
+        "note": "缓缓上升的木坡"
+      },
+      "labelDot": {
+        "xPct": 54.0625,
+        "yPct": 16.6667,
+        "xPx": 1384,
+        "yPx": 240
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1327.33,
+          138.94,
+          1440.67,
+          224.0
+        ]
+      },
+      "propNote": "缓缓上升的木坡"
+    },
+    {
+      "wordId": "i45w_gradually",
+      "word": "gradually",
+      "ipa": "ˈɡrædʒuːəli",
+      "zh": "逐渐地",
+      "objectAnchor": {
+        "xPct": 63.3203,
+        "yPct": 10.7639,
+        "xPx": 1621,
+        "yPx": 155,
+        "note": "爬坡的蜗牛"
+      },
+      "labelDot": {
+        "xPct": 63.3203,
+        "yPct": 10.7639,
+        "xPx": 1621,
+        "yPx": 155
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1564.23,
+          65.86,
+          1677.77,
+          139.0
+        ]
+      },
+      "propNote": "爬坡的蜗牛"
+    },
+    {
+      "wordId": "i45w_dramatic",
+      "word": "dramatic",
+      "ipa": "drəˈmætɪk",
+      "zh": "巨大的；戏剧性的",
+      "objectAnchor": {
+        "xPct": 77.1484,
+        "yPct": 11.875,
+        "xPx": 1975,
+        "yPx": 171,
+        "note": "露天剧场的金色面具"
+      },
+      "labelDot": {
+        "xPct": 77.1484,
+        "yPct": 11.875,
+        "xPx": 1975,
+        "yPx": 171
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          1900.08,
+          69.94,
+          2049.92,
+          155.0
+        ]
+      },
+      "propNote": "露天剧场的金色面具"
+    },
+    {
+      "wordId": "i45w_dramatically",
+      "word": "dramatically",
+      "ipa": "drəˈmætɪkli",
+      "zh": "显著地",
+      "objectAnchor": {
+        "xPct": 89.2188,
+        "yPct": 10.4861,
+        "xPx": 2284,
+        "yPx": 151,
+        "note": "高低双塔"
+      },
+      "labelDot": {
+        "xPct": 89.2188,
+        "yPct": 10.4861,
+        "xPx": 2284,
+        "yPx": 151
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.6,
+        "boxPx": [
+          2210.85,
+          59.47,
+          2357.15,
+          135.0
+        ]
+      },
+      "propNote": "高低双塔"
+    },
+    {
+      "wordId": "i45w_considerable",
+      "word": "considerable",
+      "ipa": "kənˈsɪdərəbəl",
+      "zh": "相当大的",
+      "objectAnchor": {
+        "xPct": 87.6172,
+        "yPct": 20.8333,
+        "xPx": 2243,
+        "yPx": 300,
+        "note": "巨大的圆石"
+      },
+      "labelDot": {
+        "xPct": 87.6172,
+        "yPct": 20.8333,
+        "xPx": 2243,
+        "yPx": 300
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.53,
+        "boxPx": [
+          2175.43,
+          216.82,
+          2310.57,
+          284.0
+        ]
+      },
+      "propNote": "巨大的圆石"
+    },
+    {
+      "wordId": "i45w_significantly",
+      "word": "significantly",
+      "ipa": "sɪɡˈnɪfɪkəntli",
+      "zh": "显著地",
+      "objectAnchor": {
+        "xPct": 95.1562,
+        "yPct": 22.6389,
+        "xPx": 2436,
+        "yPx": 326,
+        "note": "醒目的红白灯塔"
+      },
+      "labelDot": {
+        "xPct": 95.1562,
+        "yPct": 22.6389,
+        "xPx": 2436,
+        "yPx": 326
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.49,
+        "boxPx": [
+          2377.19,
+          247.59,
+          2494.81,
+          310.0
+        ]
+      },
+      "propNote": "醒目的红白灯塔"
+    },
+    {
+      "wordId": "i45w_decline",
+      "word": "decline",
+      "ipa": "dɪˈklaɪn",
+      "zh": "下降；衰退",
+      "objectAnchor": {
+        "xPct": 94.8438,
+        "yPct": 43.3333,
+        "xPx": 2428,
+        "yPx": 624,
+        "note": "叶片下垂的盆栽"
+      },
+      "labelDot": {
+        "xPct": 94.8438,
+        "yPct": 43.3333,
+        "xPx": 2428,
+        "yPx": 624
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          2373.08,
+          522.94,
+          2482.92,
+          608.0
+        ]
+      },
+      "propNote": "叶片下垂的盆栽"
+    },
+    {
+      "wordId": "i45w_growth",
+      "word": "growth",
+      "ipa": "ɡroʊθ",
+      "zh": "增长",
+      "objectAnchor": {
+        "xPct": 83.5547,
+        "yPct": 43.3333,
+        "xPx": 2139,
+        "yPx": 624,
+        "note": "长高的小树和旁边的小树苗"
+      },
+      "labelDot": {
+        "xPct": 83.5547,
+        "yPct": 43.3333,
+        "xPx": 2139,
+        "yPx": 624
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.55,
+        "boxPx": [
+          2095.55,
+          538.43,
+          2182.45,
+          608.0
+        ]
+      },
+      "propNote": "长高的小树和旁边的小树苗"
+    },
+    {
+      "wordId": "i45w_remain",
+      "word": "remain",
+      "ipa": "rɪˈmeɪn",
+      "zh": "保持；仍然",
+      "objectAnchor": {
+        "xPct": 89.6484,
+        "yPct": 63.8889,
+        "xPx": 2295,
+        "yPx": 920,
+        "note": "被两块石头卡住的木轮"
+      },
+      "labelDot": {
+        "xPct": 89.6484,
+        "yPct": 63.8889,
+        "xPx": 2295,
+        "yPx": 920
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          2242.08,
+          818.94,
+          2347.92,
+          904.0
+        ]
+      },
+      "propNote": "被两块石头卡住的木轮"
+    },
+    {
+      "wordId": "i45w_reach",
+      "word": "reach",
+      "ipa": "riːtʃ",
+      "zh": "达到；到达",
+      "objectAnchor": {
+        "xPct": 84.8047,
+        "yPct": 80.7639,
+        "xPx": 2171,
+        "yPx": 1163,
+        "note": "够向旗子的木手"
+      },
+      "labelDot": {
+        "xPct": 84.8047,
+        "yPct": 80.7639,
+        "xPx": 2171,
+        "yPx": 1163
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          2118.58,
+          1061.94,
+          2223.42,
+          1147.0
+        ]
+      },
+      "propNote": "够向旗子的木手"
+    },
+    {
+      "wordId": "i45w_respectively",
+      "word": "respectively",
+      "ipa": "rɪˈspektɪvli",
+      "zh": "分别地",
+      "objectAnchor": {
+        "xPct": 57.8516,
+        "yPct": 83.3333,
+        "xPx": 1481,
+        "yPx": 1200,
+        "note": "苹果和梨分别放在两个托盘里"
+      },
+      "labelDot": {
+        "xPct": 57.8516,
+        "yPct": 83.3333,
+        "xPx": 1481,
+        "yPx": 1200
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.65,
+        "boxPx": [
+          1403.9,
+          1102.51,
+          1558.1,
+          1184.0
+        ]
+      },
+      "propNote": "苹果和梨分别放在两个托盘里"
+    },
+    {
+      "wordId": "i45w_compared",
+      "word": "compared",
+      "ipa": "kəmˈperd",
+      "zh": "相比",
+      "objectAnchor": {
+        "xPct": 37.9688,
+        "yPct": 82.9861,
+        "xPx": 972,
+        "yPx": 1195,
+        "note": "大小两个瓷杯"
+      },
+      "labelDot": {
+        "xPct": 37.9688,
+        "yPct": 82.9861,
+        "xPx": 972,
+        "yPx": 1195
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          901.83,
+          1093.94,
+          1042.17,
+          1179.0
+        ]
+      },
+      "propNote": "大小两个瓷杯"
+    },
+    {
+      "wordId": "i45w_triple",
+      "word": "triple",
+      "ipa": "ˈtrɪpəl",
+      "zh": "三倍；增至三倍",
+      "objectAnchor": {
+        "xPct": 27.3828,
+        "yPct": 76.5972,
+        "xPx": 701,
+        "yPx": 1103,
+        "note": "三层彩色积木"
+      },
+      "labelDot": {
+        "xPct": 27.3828,
+        "yPct": 76.5972,
+        "xPx": 701,
+        "yPx": 1103
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.68,
+        "boxPx": [
+          633.58,
+          1001.94,
+          768.42,
+          1087.0
+        ]
+      },
+      "propNote": "三层彩色积木"
+    },
+    {
+      "wordId": "i45w_estimate",
+      "word": "estimate",
+      "ipa": "ˈestəmət",
+      "zh": "估计",
+      "objectAnchor": {
+        "xPct": 16.875,
+        "yPct": 80.9722,
+        "xPx": 432,
+        "yPx": 1166,
+        "note": "木块旁的黄色折尺"
+      },
+      "labelDot": {
+        "xPct": 16.875,
+        "yPct": 80.9722,
+        "xPx": 432,
+        "yPx": 1166
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.56,
+        "boxPx": [
+          380.61,
+          1079.24,
+          483.39,
+          1150.0
+        ]
+      },
+      "propNote": "木块旁的黄色折尺"
+    }
+  ]
+}

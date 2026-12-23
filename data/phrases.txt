@@ -1,0 +1,100 @@
+1|1:where|pick up|去取|Where can I pick up my bag?|我在哪儿取包？
+2|2:need,24:break|take a break|休息一下|You need to take a break.|你得歇一会儿。
+3|3:water,4:cold|sounds good|听起来不错|How about some cold water?|来点凉水怎么样？|Sounds good, thanks.|好啊，谢谢。
+4|4:today|in person|亲自到场|Can I pay in person today?|我今天可以当面付款吗？
+5|6:try|ready for|准备好迎接|Ready for another try?|准备好再试一次了吗？
+6|7:phone,55:number|keep in touch|保持联系|Here's my phone number. Let's keep in touch.|这是我的电话号码，常联系。
+7|5:with,11:milk|instead of|代替|Tea with milk?|茶里加牛奶吗？|Lemon instead of milk, please.|请把牛奶换成柠檬。
+8|8:long,61:dress|a little bit|一点儿|This dress is a little bit too long.|这条裙子有点长。
+9|7:door,7:hand|give me a hand|帮我一下|Could you give me a hand with this door?|能帮我开一下这扇门吗？
+10|9:when,10:call|book a table|订位|When should I book a table?|我该什么时候订位？|Call now, before they get busy.|趁他们还没忙起来，现在就打吧。
+3|10:drive,12:tired|to be honest|说实话|Can you drive us home?|你能开车送我们回家吗？|To be honest, I'm too tired.|说实话，我太累了。
+1|11:rice|run out of|用完|We've run out of rice again.|家里又没米了。
+8|12:busy|most of the time|大部分时间|The café is busy most of the time.|这家咖啡馆大部分时间都很忙。
+2|10:walk,15:park|save time|省时间|Let's walk through the park to save time.|咱们穿过公园走，能省点时间。
+10|13:your,13:name|fill in a form|填表|Do I need to fill in a form?|我需要填表吗？|Just write your name here.|在这里写上名字就行。
+4|14:forget,61:coat|by mistake|不小心弄错|Did you forget your coat?|你忘拿外套了吗？|No, I took yours by mistake.|没有，我错拿了你的。
+6|12:hungry,42:lunch|in the same boat|处境相同|I'm hungry, but I forgot my lunch.|我饿了，可忘带午饭了。|We're in the same boat. Let's grab a sandwich.|我也一样，咱们去买个三明治吧。
+5|15:station|familiar with|熟悉|Are you familiar with the area around the station?|你熟悉车站周围这一带吗？
+9|14:learn,14:swim|get better at|更擅长|I want to learn to swim and get better at diving.|我想学游泳，再把跳水练得好一些。
+7|16:week,28:return|as long as|只要|You can keep the book for a week as long as you return it by Friday.|这本书可以借一周，只要周五之前还就行。
+4|17:outside,27:ticket|in advance|提前|Do we need to pay in advance?|我们要提前付款吗？|No, there's a ticket booth outside.|不用，外面有售票亭。
+10|18:send,43:receipt|get a refund|获得退款|Send them the receipt to get a refund.|把收据发给他们就能退款。
+2|19:rain,11:night|heavy rain|大雨|Heavy rain woke me up last night.|昨晚大雨把我吵醒了。
+8|20:often|hardly ever|几乎从不|How often do you eat out?|你多久出去吃一次？|Hardly ever. I love cooking.|几乎不去，我喜欢自己做饭。
+1|17:behind|catch up with|追上|I'm a few steps behind. I'll catch up with you at the lights.|我在你后面几步，到红绿灯那儿就能追上你。
+7|18:cost,61:boots|even though|虽然|I kept the boots even though they cost more than I'd planned to spend.|虽然这双靴子超了预算，我还是留下了。
+9|19:garden,62:summer|look after|照看|Could you look after my garden while I'm away this summer?|今年夏天我不在时，你能帮我照管一下花园吗？
+5|20:really,36:early|keen on|喜欢|Do you want to go fishing tomorrow?|明天想去钓鱼吗？|I'm not really keen on early mornings.|我不太喜欢早起。
+3|15:market,64:cake|that reminds me|这倒提醒我了|The market closes at noon.|市场中午就关门。|That reminds me, we still need eggs for the cake.|这倒提醒我了，做蛋糕还缺鸡蛋。
+6|16:two|get the hang of|掌握窍门|It took me two whole afternoons to get the hang of riding a bike.|我花了整整两个下午才掌握骑车的窍门。
+10|21:course,51:photography|sign up for|报名参加|I'd like to sign up for the evening course in photography.|我想报名参加晚上的摄影课。
+4|22:interview,42:lift|on time|准时|Did you make it to the interview on time?|你准时赶到面试地点了吗？|Just barely. The lift was broken.|差一点就迟到了，电梯坏了。
+1|23:report,27:trip|put off|推迟|Let's put off the trip until we finish this report.|我们把旅行推迟到写完报告之后吧。
+3|24:campus,21:library|as far as I know|据我所知|Is there a cash machine on campus?|校园里有取款机吗？|As far as I know, there's one by the library.|据我所知，图书馆旁边有一台。
+6|21:exam,21:practice|a piece of cake|轻而易举的事|After all that practice, the driving exam was a piece of cake.|练了那么久，驾照考试变得轻而易举。
+2|22:manager,57:decision|make a decision|做决定|Our manager wants to hear from everyone before we make a decision.|经理想在我们做决定之前听听大家的意见。
+5|23:explain|willing to|愿意|Would you be willing to explain the rules to our new players?|你愿意给新队员讲讲规则吗？
+7|24:classroom,61:sweater|in case|以防|Take a sweater in case the classroom gets cold after lunch.|带件毛衣吧，免得午饭后教室里冷。
+8|25:exercise,19:river|every now and then|偶尔|Do you exercise regularly?|你经常锻炼吗？|I go for a run every now and then, usually along the river.|我偶尔跑跑步，一般沿着河跑。
+9|26:stress,10:sleep|cut down on|减少|I'm trying to cut down on overtime because the stress is starting to affect my sleep.|我正尽量少加班，因为压力已经开始影响睡眠了。
+5|27:luggage|responsible for|负责|Who's responsible for loading the luggage onto the coach?|谁负责把行李装上大巴？
+2|28:route,49:coast|avoid the crowds|避开人群|Which route would you take to avoid the crowds?|走哪条路能避开人群？|I'd take the path along the coast.|我会走沿海的那条小路。
+8|29:screen,60:bright|far too|实在太|The screen is far too bright for reading in bed.|屏幕太亮了，躺在床上看书很刺眼。
+1|30:install,29:software|set up|设置|Can you help me set up the printer?|你能帮我设置一下打印机吗？|Sure. Let's install the software first.|可以，咱们先装软件。
+7|31:waste,3:food|rather than|而不是|We weigh food waste every evening rather than guess how much we throw away.|每天晚上我们都会称一称厨余垃圾，不用靠猜来估计扔了多少。
+3|32:noise,42:awake|the thing is|问题在于|Why are you moving out so soon?|你怎么这么快就要搬走？|The thing is, the noise from downstairs keeps me awake.|问题是楼下太吵，我总睡不着。
+10|27:flight,45:booking|change a booking|更改预订|I need to change a booking because my flight now leaves a day earlier.|我的航班提前了一天，所以我要改一下预订。
+9|28:view,7:room|go for|选择|Which room would you go for?|你会选哪个房间？|The smaller one. It has a better view of the mountains.|小的那间，山景更好。
+4|31:energy,18:save|in the long run|从长远来看|Better windows cost more upfront, but they save energy in the long run.|好一点的窗户前期花费更高，但长期来看更节能。
+6|32:problem,44:parking|get out of hand|失去控制|We should talk to the neighbours about the parking problem before things get out of hand.|趁停车问题还没失控，我们得先跟邻居谈谈。
+2|33:feedback,33:score|make progress|取得进步|Specific feedback helps me make progress much faster than a score alone.|比起只看分数，具体的反馈能让我进步得更快。
+10|34:link,50:browser|join a meeting|加入会议|Can I join a meeting without an account?|没有账号能参加会议吗？|Yes, just open the link in your browser.|能，用浏览器打开链接就行。
+3|35:pronounce,38:anyone|come to think of it|仔细想想|Come to think of it, I've never heard anyone pronounce her last name.|仔细想想，我从没听过别人念她的姓。
+8|36:schedule,42:dinner|a couple of|两三个|We still have a couple of hours free in our schedule before dinner.|按照日程安排，晚饭前我们还有两三个小时的空闲。
+6|37:mistake,33:chapter|learn the hard way|吃过亏才学会|Why do you always save a spare copy?|你怎么总要多存一份？|I had to learn the hard way. One mistake cost me a whole chapter.|我吃过亏才学乖的。一次失误让我丢了整整一章。
+1|38:team,46:product|come up with|想出|Our team had ten minutes to come up with a name for the new product.|我们团队只有十分钟来给新产品起名字。
+4|39:signal,42:shelf|out of reach|够不着|The signal is better now, but the router is out of reach on that high shelf.|现在信号好多了，可路由器放在那么高的架子上，我够不到。
+5|40:draft,37:point|happy with|对……满意|Are you happy with the first draft?|你对初稿满意吗？|Mostly, but the opening still takes too long to get to the point.|大体满意，不过开头还是绕了太久才说到重点。
+9|33:assignment,47:class|hand in|提交|If you hand in the assignment by noon, I'll have time to read it before class.|你要是中午前交作业，我就有时间在上课前看完。
+7|33:deadline,25:sick|as a result|因此|Two people were off sick. As a result, we had to move the deadline back a week.|有两个人请了病假，所以我们不得不把截止日期推迟一周。
+1|41:neighbour,46:borrow|drop by|顺路拜访|My neighbour might drop by after work to borrow a ladder.|邻居下班后可能会过来借把梯子。
+5|42:balcony,31:plant|suitable for|适合|Is this plant suitable for a sunny balcony?|这种植物适合放在阳光充足的阳台上吗？|Yes, but water it more often in summer.|适合，不过夏天得多浇水。
+10|43:menu,42:bill|split the bill|分摊账单|The set menu is the same price for everyone, so let's split the bill evenly.|每个人的套餐价格都一样，咱们就平摊吧。
+6|44:traffic,28:train|cut it close|时间留得很紧|We might cut it close with all this traffic.|这么堵车，我们赶过去时间很紧。|Relax. The train's running late too.|别急，火车也晚点了。
+3|45:reservation,51:party|in that case|既然这样|The terrace is closed for a private party.|露台有私人聚会，暂不开放。|In that case, could we move our reservation indoors?|那能把我们预订的座位改到室内吗？
+9|46:budget,54:within|take into account|考虑到|Did you take into account the cost of delivery?|你把运费算进去了吗？|Yes, and we're still well within budget.|算了，预算还剩不少。
+2|47:survey,47:data|collect data|收集数据|We used a short survey to collect data on how students travel to school.|我们用一份简短的问卷调查学生上学的交通方式。
+4|48:clinic,16:twenty|on foot|步行|The clinic looks close on the map, but it takes twenty minutes to get there on foot.|诊所在地图上看着不远，可走过去要二十分钟。
+7|49:storm,19:wind|even if|即使|Even if the storm misses our town, the wind could still bring down a few trees.|即使暴风雨绕过我们镇，大风也可能刮倒几棵树。
+8|50:laptop|pretty much|基本上|What do you use your laptop for these days?|你最近用笔记本电脑做什么？|Pretty much everything, from editing photos to ordering groceries.|几乎什么都用，从修照片到买菜。
+8|51:concert,55:twice|once or twice a year|一年一两次|We go to a concert once or twice a year, usually for someone's birthday.|我们一年去听一两次音乐会，一般是给谁过生日。
+6|52:nervous|break the ice|打破冷场|I was nervous about meeting the other parents, so I told a joke to break the ice.|见其他家长时我有点紧张，就讲了个笑话活跃气氛。
+4|53:replace,28:arrive|out of date|过时的|This map is out of date. We should replace it before the visitors arrive.|这张地图过时了，得趁客人来之前换掉。
+1|54:recently,24:desk|take up|开始学、开始从事|Why did you take up pottery?|你怎么开始学陶艺了？|I recently switched to a desk job and missed working with my hands.|我最近换了份坐办公室的工作，很怀念动手做东西的感觉。
+10|55:afternoon,41:daughter|take time off|请假|Could I take time off on Friday afternoon to watch my daughter perform in the school play?|周五下午我能请假去看女儿参加学校的戏剧演出吗？
+3|56:diagram,45:detail|what I mean is|我的意思是|Should I add more detail to the diagram?|我要给示意图再加点细节吗？|No, what I mean is that the labels need to be bigger.|不用，我的意思是标注的字得大一点。
+7|57:charity|as well as|除了……还|The charity offers free driving lessons as well as help with the cost of the test.|这家慈善机构既提供免费驾驶课，也帮忙支付考试费用。
+2|58:approach,2:make|make a difference|起作用|Did the new approach make a difference?|新方法管用吗？|Yes. Even the quietest students started asking questions.|管用，连最不爱说话的学生都开始提问了。
+5|59:decline,52:likely|likely to|很可能|Demand is likely to decline once the holidays are over and families settle back into their routines.|等假期结束、各家恢复日常作息后，需求很可能会下降。
+9|44:commute,10:read|put up with|忍受|I can put up with a long commute if I get a seat and have time to read.|通勤时间长一点我能接受，只要有座位，还能看看书。
+3|60:blue,60:white|if you ask me|要我说|If you ask me, the dark blue looks better against the white wall.|要我说，白墙衬着深蓝色更好看。
+10|61:jacket,43:size|try on|试穿|Could I try on that jacket in a smaller size?|我能试试那件小一号的夹克吗？|Of course. I'll bring you two sizes to compare.|当然，我拿两个尺码来给你比较。
+7|62:winter,53:check|after all|毕竟|Let's check the heating before we sign the lease. We'll be living here all winter, after all.|签租约前先检查一下暖气吧，毕竟我们整个冬天都要住在这里。
+2|63:cousin,30:share|share a passion for|都热爱|My cousin and I share a passion for sailing, even though we grew up miles from the sea.|我和表弟都热爱帆船运动，尽管我们从小住的地方离海很远。
+4|64:soup,54:almost|from scratch|从头做起|Did you make this soup from scratch?|这汤是你从备料开始自己做的吗？|Almost. I used some stock from the freezer.|差不多，高汤用的是冰箱里冻好的。
+1|65:tap,55:less|turn off|关掉|Please turn off the tap while you brush your teeth. We're trying to use less water.|刷牙时请关掉水龙头。我们想省点水。
+8|66:surprised,46:training|not at all|一点也不|Were you surprised when Maya won?|玛雅获胜时你意外吗？|Not at all. She'd been training before sunrise for months.|一点也不。好几个月来，她每天都在日出前训练。
+5|67:legal,68:rights|aware of|意识到、知道|Were you aware of your legal rights when the shop refused to replace the faulty washing machine?|商店拒绝更换有故障的洗衣机时，你知道自己有哪些合法权益吗？
+6|68:council,28:local|have a say|有发言权|Local families want to have a say in how the council spends the money set aside for playgrounds.|当地家庭希望能参与决定市政会怎么用那笔预留的游乐场经费。
+9|69:brand,61:shoes|stick with|继续选用|Why stick with the same brand when there are cheaper options?|有更便宜的可选，为什么一直买这个牌子？|Their shoes fit me well, and each pair lasts for years.|他们家的鞋合脚，而且每双都能穿好几年。
+10|70:sample,55:noon|make an appointment|预约|Do I need to make an appointment to drop off a water sample at the lab?|把水样送到实验室需要预约吗？|No, just come before noon.|不用，中午前来就行。
+1|71:orchestra,3:people|show up|到场|We expected a few dozen people to show up, but the orchestra ended up playing to a full house.|我们以为只会来几十个人，没想到乐团演出时全场满座。
+4|72:landfill,17:near|at risk|面临风险|People living near the landfill worry that the water supply could be at risk after heavy flooding.|住在垃圾填埋场附近的人担心，大洪水过后供水可能会受影响。
+2|73:recovery,42:stairs|make a full recovery|完全康复|How long did it take you to make a full recovery?|你花了多久才完全康复？|About six months. Climbing the stairs was the hardest part at first.|大约半年。刚开始最难的是爬楼梯。
+7|74:savings,65:roof|in other words|换句话说|We've spent half our savings on the roof. In other words, the kitchen will have to wait.|修屋顶花掉了我们一半的积蓄。换句话说，厨房得晚点再装修。
+6|46:income,42:rarely|make ends meet|维持收支平衡|How did you make ends meet on just one income?|你们当时靠一份收入怎么维持生活？|We rented out the spare room and sold the car we rarely used.|我们把空房租了出去，还卖掉了那辆很少开的车。
+8|49:plastic,36:weekly|a lot less|少得多|Since the market introduced refill stations, we've been bringing home a lot less plastic with our weekly shopping.|自从市场设置了补充装自取区，我们每周采购带回家的塑料就少多了。
+3|51:theatre,18:change|not necessarily|不一定|Does a bigger theatre mean a better show?|剧院越大，演出就越好吗？|Not necessarily. In a smaller space, you can see every change in an actor's expression.|不一定。在小剧场里，演员脸上每一丝表情变化你都看得清。
+9|57:housing,23:decide|play a role in|在……中起作用|Housing costs play a role in where graduates decide to live, especially when starting salaries are low.|住房成本会影响毕业生选择在哪里生活，特别是起薪不高的时候。
+5|74:afford,54:probably|I'm used to|习惯于|Could you afford to move closer to work?|你负担得起搬到离单位更近的地方吗？|Probably, but I'm used to having a garden, and I'd miss growing my own vegetables.|大概可以，不过我已经习惯了有个花园，会想念自己种菜的日子。

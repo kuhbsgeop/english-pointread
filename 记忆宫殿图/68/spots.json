@@ -1,0 +1,550 @@
+{
+  "version": "palace-68-civic-overlay-v1",
+  "topic": "68",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "spots": [
+    {
+      "wordId": "w68_democracy",
+      "word": "democracy",
+      "ipa": "dɪˈmɑkrəsi",
+      "zh": "民主",
+      "objectAnchor": {
+        "xPct": 9.45,
+        "yPct": 56.854,
+        "xPx": 242,
+        "yPx": 819,
+        "note": "围着等高彩凳的圆桌"
+      },
+      "labelDot": {
+        "xPct": 9.45,
+        "yPct": 56.854,
+        "xPx": 242,
+        "yPx": 819
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          176.9,
+          729.6,
+          306.9,
+          802.7
+        ]
+      },
+      "propNote": "围着等高彩凳的圆桌"
+    },
+    {
+      "wordId": "w68_election",
+      "word": "election",
+      "ipa": "ɪˈlɛkʃən",
+      "zh": "选举",
+      "objectAnchor": {
+        "xPct": 8.194,
+        "yPct": 31.243,
+        "xPx": 210,
+        "yPx": 450,
+        "note": "蓝帘和浅色帘的双投票亭"
+      },
+      "labelDot": {
+        "xPct": 8.194,
+        "yPct": 31.243,
+        "xPx": 210,
+        "yPx": 450
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          159.5,
+          360.8,
+          260.0,
+          433.9
+        ]
+      },
+      "propNote": "蓝帘和浅色帘的双投票亭"
+    },
+    {
+      "wordId": "w68_vote",
+      "word": "vote",
+      "ipa": "voʊt",
+      "zh": "投票；选票",
+      "objectAnchor": {
+        "xPct": 19.258,
+        "yPct": 32.519,
+        "xPx": 493,
+        "yPx": 468,
+        "note": "透明投票箱及一张投入的选票"
+      },
+      "labelDot": {
+        "xPct": 19.258,
+        "yPct": 32.519,
+        "xPx": 493,
+        "yPx": 468
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          448.9,
+          379.1,
+          537.1,
+          452.3
+        ]
+      },
+      "propNote": "透明投票箱及一张投入的选票"
+    },
+    {
+      "wordId": "w68_parliament",
+      "word": "parliament",
+      "ipa": "ˈpɑrləmənt",
+      "zh": "议会",
+      "objectAnchor": {
+        "xPct": 26.854,
+        "yPct": 26.249,
+        "xPx": 687,
+        "yPx": 378,
+        "note": "半圆阶梯式议会座席模型"
+      },
+      "labelDot": {
+        "xPct": 26.854,
+        "yPct": 26.249,
+        "xPx": 687,
+        "yPx": 378
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          624.7,
+          288.8,
+          750.2,
+          362.0
+        ]
+      },
+      "propNote": "半圆阶梯式议会座席模型"
+    },
+    {
+      "wordId": "w68_politician",
+      "word": "politician",
+      "ipa": "ˌpɑləˈtɪʃən",
+      "zh": "政治家",
+      "objectAnchor": {
+        "xPct": 35.526,
+        "yPct": 24.336,
+        "xPx": 909,
+        "yPx": 350,
+        "note": "带细麦克风的公共演讲台"
+      },
+      "labelDot": {
+        "xPct": 35.526,
+        "yPct": 24.336,
+        "xPx": 909,
+        "yPx": 350
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          853.2,
+          261.3,
+          965.7,
+          334.4
+        ]
+      },
+      "propNote": "带细麦克风的公共演讲台"
+    },
+    {
+      "wordId": "w68_rights",
+      "word": "rights",
+      "ipa": "raɪts",
+      "zh": "权利",
+      "objectAnchor": {
+        "xPct": 43.122,
+        "yPct": 21.573,
+        "xPx": 1104,
+        "yPx": 311,
+        "note": "刻有抬手图案的蓝色护盾"
+      },
+      "labelDot": {
+        "xPct": 43.122,
+        "yPct": 21.573,
+        "xPx": 1104,
+        "yPx": 311
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1059.8,
+          221.5,
+          1148.0,
+          294.6
+        ]
+      },
+      "propNote": "刻有抬手图案的蓝色护盾"
+    },
+    {
+      "wordId": "w68_reform",
+      "word": "reform",
+      "ipa": "rɪˈfɔrm",
+      "zh": "改革",
+      "objectAnchor": {
+        "xPct": 51.435,
+        "yPct": 23.167,
+        "xPx": 1317,
+        "yPx": 334,
+        "note": "换上新黄铜齿轮的机器与旧齿轮"
+      },
+      "labelDot": {
+        "xPct": 51.435,
+        "yPct": 23.167,
+        "xPx": 1317,
+        "yPx": 334
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1272.7,
+          244.5,
+          1360.8,
+          317.6
+        ]
+      },
+      "propNote": "换上新黄铜齿轮的机器与旧齿轮"
+    },
+    {
+      "wordId": "w68_political",
+      "word": "political",
+      "ipa": "pəˈlɪtɪkəl",
+      "zh": "政治的",
+      "objectAnchor": {
+        "xPct": 60.467,
+        "yPct": 24.442,
+        "xPx": 1548,
+        "yPx": 352,
+        "note": "棋盘上面对面的蓝、金棋王"
+      },
+      "labelDot": {
+        "xPct": 60.467,
+        "yPct": 24.442,
+        "xPx": 1548,
+        "yPx": 352
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1497.7,
+          262.8,
+          1598.2,
+          336.0
+        ]
+      },
+      "propNote": "棋盘上面对面的蓝、金棋王"
+    },
+    {
+      "wordId": "w68_minister",
+      "word": "minister",
+      "ipa": "ˈmɪnəstər",
+      "zh": "部长；大臣",
+      "objectAnchor": {
+        "xPct": 70.574,
+        "yPct": 24.548,
+        "xPx": 1807,
+        "yPx": 353,
+        "note": "有黄铜提把的深绿公务文件包"
+      },
+      "labelDot": {
+        "xPct": 70.574,
+        "yPct": 24.548,
+        "xPx": 1807,
+        "yPx": 353
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1755.4,
+          264.4,
+          1858.0,
+          337.5
+        ]
+      },
+      "propNote": "有黄铜提把的深绿公务文件包"
+    },
+    {
+      "wordId": "w68_president",
+      "word": "president",
+      "ipa": "ˈprɛzədənt",
+      "zh": "总统；主席",
+      "objectAnchor": {
+        "xPct": 81.878,
+        "yPct": 22.954,
+        "xPx": 2096,
+        "yPx": 331,
+        "note": "搭蓝礼带的高背行政座椅"
+      },
+      "labelDot": {
+        "xPct": 81.878,
+        "yPct": 22.954,
+        "xPx": 2096,
+        "yPx": 331
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2038.8,
+          241.4,
+          2153.3,
+          314.5
+        ]
+      },
+      "propNote": "搭蓝礼带的高背行政座椅"
+    },
+    {
+      "wordId": "w68_protest",
+      "word": "protest",
+      "ipa": "ˈproʊtɛst",
+      "zh": "抗议",
+      "objectAnchor": {
+        "xPct": 90.311,
+        "yPct": 28.905,
+        "xPx": 2312,
+        "yPx": 416,
+        "note": "三块无字的举牌"
+      },
+      "labelDot": {
+        "xPct": 90.311,
+        "yPct": 28.905,
+        "xPx": 2312,
+        "yPx": 416
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2265.7,
+          327.1,
+          2358.2,
+          400.2
+        ]
+      },
+      "propNote": "三块无字的举牌"
+    },
+    {
+      "wordId": "w68_council",
+      "word": "council",
+      "ipa": "ˈkaʊnsəl",
+      "zh": "市政委员会；理事会",
+      "objectAnchor": {
+        "xPct": 87.859,
+        "yPct": 43.464,
+        "xPx": 2249,
+        "yPx": 626,
+        "note": "铺着城市规划模型的长方形委员会桌"
+      },
+      "labelDot": {
+        "xPct": 87.859,
+        "yPct": 43.464,
+        "xPx": 2249,
+        "yPx": 626
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2182.2,
+          536.7,
+          2316.2,
+          609.9
+        ]
+      },
+      "propNote": "铺着城市规划模型的长方形委员会桌"
+    },
+    {
+      "wordId": "w68_mayor",
+      "word": "mayor",
+      "ipa": "ˈmeɪər",
+      "zh": "市长",
+      "objectAnchor": {
+        "xPct": 92.404,
+        "yPct": 53.454,
+        "xPx": 2366,
+        "yPx": 770,
+        "note": "带城门坠饰的金色市长礼链"
+      },
+      "labelDot": {
+        "xPct": 92.404,
+        "yPct": 53.454,
+        "xPx": 2366,
+        "yPx": 770
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2321.5,
+          680.6,
+          2409.6,
+          753.7
+        ]
+      },
+      "propNote": "带城门坠饰的金色市长礼链"
+    },
+    {
+      "wordId": "w68_official",
+      "word": "official",
+      "ipa": "əˈfɪʃəl",
+      "zh": "官员；官方的",
+      "objectAnchor": {
+        "xPct": 87.859,
+        "yPct": 81.828,
+        "xPx": 2249,
+        "yPx": 1178,
+        "note": "空白蓝框官员证牌和桌面印章"
+      },
+      "labelDot": {
+        "xPct": 87.859,
+        "yPct": 81.828,
+        "xPx": 2249,
+        "yPx": 1178
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          2200.2,
+          1089.2,
+          2298.2,
+          1162.3
+        ]
+      },
+      "propNote": "空白蓝框官员证牌和桌面印章"
+    },
+    {
+      "wordId": "w68_constitution",
+      "word": "constitution",
+      "ipa": "ˌkɑnstəˈtuʃən",
+      "zh": "宪法",
+      "objectAnchor": {
+        "xPct": 67.404,
+        "yPct": 72.051,
+        "xPx": 1726,
+        "yPx": 1038,
+        "note": "系红书签的敞开宪法大书"
+      },
+      "labelDot": {
+        "xPct": 67.404,
+        "yPct": 72.051,
+        "xPx": 1726,
+        "yPx": 1038
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1656.3,
+          948.4,
+          1794.8,
+          1021.5
+        ]
+      },
+      "propNote": "系红书签的敞开宪法大书"
+    },
+    {
+      "wordId": "w68_subsidy",
+      "word": "subsidy",
+      "ipa": "ˈsʌbsədi",
+      "zh": "补贴",
+      "objectAnchor": {
+        "xPct": 44.916,
+        "yPct": 77.365,
+        "xPx": 1150,
+        "yPx": 1114,
+        "note": "布袋硬币流向苗盘"
+      },
+      "labelDot": {
+        "xPct": 44.916,
+        "yPct": 77.365,
+        "xPx": 1150,
+        "yPx": 1114
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          1099.6,
+          1024.9,
+          1200.1,
+          1098.0
+        ]
+      },
+      "propNote": "布袋硬币流向苗盘"
+    },
+    {
+      "wordId": "w68_liberty",
+      "word": "liberty",
+      "ipa": "ˈlɪbərti",
+      "zh": "自由",
+      "objectAnchor": {
+        "xPct": 33.672,
+        "yPct": 74.814,
+        "xPx": 862,
+        "yPx": 1077,
+        "note": "飞出敞开鸟笼的青蓝色鸟"
+      },
+      "labelDot": {
+        "xPct": 33.672,
+        "yPct": 74.814,
+        "xPx": 862,
+        "yPx": 1077
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          817.9,
+          988.2,
+          906.1,
+          1061.3
+        ]
+      },
+      "propNote": "飞出敞开鸟笼的青蓝色鸟"
+    },
+    {
+      "wordId": "w68_corruption",
+      "word": "corruption",
+      "ipa": "kəˈrʌpʃən",
+      "zh": "腐败",
+      "objectAnchor": {
+        "xPct": 11.005,
+        "yPct": 85.547,
+        "xPx": 282,
+        "yPx": 1232,
+        "note": "抽屉里的红信封"
+      },
+      "labelDot": {
+        "xPct": 11.005,
+        "yPct": 85.547,
+        "xPx": 282,
+        "yPx": 1232
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.58,
+        "boxPx": [
+          219.7,
+          1142.7,
+          343.7,
+          1215.9
+        ]
+      },
+      "propNote": "抽屉里的红信封"
+    }
+  ]
+}

@@ -1,0 +1,380 @@
+[
+  {
+    "i": 1,
+    "wordId": "w70_science",
+    "word": "science",
+    "ipa": "ˈsaɪəns",
+    "zh": "科学",
+    "note": "蓝色发光原子模型",
+    "cxPct": 7.46094,
+    "topPct": 45.83333,
+    "ayPct": 45.83333,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      133.33,
+      558.94,
+      248.67,
+      644.0
+    ],
+    "lx": 191,
+    "ly": 660
+  },
+  {
+    "i": 2,
+    "wordId": "w70_scientist",
+    "word": "scientist",
+    "ipa": "ˈsaɪəntɪst",
+    "zh": "科学家",
+    "note": "衣架上的白大褂",
+    "cxPct": 13.63281,
+    "topPct": 34.51389,
+    "ayPct": 34.51389,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      293.85,
+      405.47,
+      404.15,
+      481.0
+    ],
+    "lx": 349,
+    "ly": 497
+  },
+  {
+    "i": 3,
+    "wordId": "w70_laboratory",
+    "word": "laboratory",
+    "ipa": "ˈlæbrətɔri",
+    "zh": "实验室",
+    "note": "实验室玻璃通风柜",
+    "cxPct": 18.16406,
+    "topPct": 25.41667,
+    "ayPct": 25.41667,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      401.35,
+      274.47,
+      528.65,
+      350.0
+    ],
+    "lx": 465,
+    "ly": 366
+  },
+  {
+    "i": 4,
+    "wordId": "w70_discovery",
+    "word": "discovery",
+    "ipa": "dɪˈskʌvəri",
+    "zh": "发现",
+    "note": "剖开的紫色晶洞",
+    "cxPct": 24.88281,
+    "topPct": 29.30556,
+    "ayPct": 29.30556,
+    "extraRaisePx": -13,
+    "cardScale": 0.58,
+    "box": [
+      577.98,
+      332.86,
+      696.02,
+      406.0
+    ],
+    "lx": 637,
+    "ly": 422
+  },
+  {
+    "i": 5,
+    "wordId": "w70_analyse",
+    "word": "analyse",
+    "ipa": "ˈænəlaɪz",
+    "zh": "分析",
+    "note": "分解白光的三棱镜",
+    "cxPct": 32.07031,
+    "topPct": 33.26389,
+    "ayPct": 33.26389,
+    "extraRaisePx": -13,
+    "cardScale": 0.59,
+    "box": [
+      771.54,
+      388.67,
+      870.46,
+      463.0
+    ],
+    "lx": 821,
+    "ly": 479
+  },
+  {
+    "i": 6,
+    "wordId": "w70_hypothesis",
+    "word": "hypothesis",
+    "ipa": "haɪˈpɑθəsɪs",
+    "zh": "假设；假说",
+    "note": "带虚线轨道的行星模型",
+    "cxPct": 42.22656,
+    "topPct": 30.27778,
+    "ayPct": 30.27778,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1005.08,
+      334.94,
+      1156.92,
+      420.0
+    ],
+    "lx": 1081,
+    "ly": 436
+  },
+  {
+    "i": 7,
+    "wordId": "w70_principle",
+    "word": "principle",
+    "ipa": "ˈprɪnsəpəl",
+    "zh": "原则",
+    "note": "红色复合滑轮组",
+    "cxPct": 51.01562,
+    "topPct": 24.65278,
+    "ayPct": 24.65278,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1242.83,
+      253.94,
+      1369.17,
+      339.0
+    ],
+    "lx": 1306,
+    "ly": 355
+  },
+  {
+    "i": 8,
+    "wordId": "w70_physics",
+    "word": "physics",
+    "ipa": "ˈfɪzɪks",
+    "zh": "物理",
+    "note": "银色牛顿摆",
+    "cxPct": 58.75,
+    "topPct": 30.48611,
+    "ayPct": 30.48611,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      1452.35,
+      347.47,
+      1555.65,
+      423.0
+    ],
+    "lx": 1504,
+    "ly": 439
+  },
+  {
+    "i": 9,
+    "wordId": "w70_chemistry",
+    "word": "chemistry",
+    "ipa": "ˈkɛmɪstri",
+    "zh": "化学",
+    "note": "彩色化学烧瓶",
+    "cxPct": 66.25,
+    "topPct": 31.66667,
+    "ayPct": 31.66667,
+    "extraRaisePx": -13,
+    "cardScale": 0.6,
+    "box": [
+      1634.1,
+      364.47,
+      1757.9,
+      440.0
+    ],
+    "lx": 1696,
+    "ly": 456
+  },
+  {
+    "i": 10,
+    "wordId": "w70_biology",
+    "word": "biology",
+    "ipa": "baɪˈɑlədʒi",
+    "zh": "生物",
+    "note": "绿色植物细胞模型",
+    "cxPct": 75.0,
+    "topPct": 28.47222,
+    "ayPct": 28.47222,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1864.08,
+      308.94,
+      1975.92,
+      394.0
+    ],
+    "lx": 1920,
+    "ly": 410
+  },
+  {
+    "i": 11,
+    "wordId": "w70_observe",
+    "word": "observe",
+    "ipa": "əbˈzɝv",
+    "zh": "观察",
+    "note": "黄铜天文望远镜",
+    "cxPct": 87.85156,
+    "topPct": 23.05556,
+    "ayPct": 23.05556,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      2189.58,
+      230.94,
+      2308.42,
+      316.0
+    ],
+    "lx": 2249,
+    "ly": 332
+  },
+  {
+    "i": 12,
+    "wordId": "w70_invent",
+    "word": "invent",
+    "ipa": "ɪnˈvɛnt",
+    "zh": "发明",
+    "note": "木质扑翼飞行器",
+    "cxPct": 91.91406,
+    "topPct": 39.72222,
+    "ayPct": 39.72222,
+    "extraRaisePx": -13,
+    "cardScale": 0.57,
+    "box": [
+      2309.68,
+      484.05,
+      2396.32,
+      556.0
+    ],
+    "lx": 2353,
+    "ly": 572
+  },
+  {
+    "i": 13,
+    "wordId": "w70_scientific",
+    "word": "scientific",
+    "ipa": "ˌsaɪənˈtɪfɪk",
+    "zh": "科学的",
+    "note": "带表盘的精密校准仪",
+    "cxPct": 96.36719,
+    "topPct": 52.15278,
+    "ayPct": 52.15278,
+    "extraRaisePx": -13,
+    "cardScale": 0.53,
+    "box": [
+      2415.93,
+      667.82,
+      2518.07,
+      735.0
+    ],
+    "lx": 2467,
+    "ly": 751
+  },
+  {
+    "i": 14,
+    "wordId": "w70_formula",
+    "word": "formula",
+    "ipa": "ˈfɔrmjələ",
+    "zh": "公式；配方",
+    "note": "分子球棍模型",
+    "cxPct": 78.90625,
+    "topPct": 64.58333,
+    "ayPct": 64.58333,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1962.83,
+      828.94,
+      2077.17,
+      914.0
+    ],
+    "lx": 2020,
+    "ly": 930
+  },
+  {
+    "i": 15,
+    "wordId": "w70_gene",
+    "word": "gene",
+    "ipa": "dʒiːn",
+    "zh": "基因",
+    "note": "双螺旋模型",
+    "cxPct": 64.21875,
+    "topPct": 60.69444,
+    "ayPct": 60.69444,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1592.32,
+      772.94,
+      1695.68,
+      858.0
+    ],
+    "lx": 1644,
+    "ly": 874
+  },
+  {
+    "i": 16,
+    "wordId": "w70_sample",
+    "word": "sample",
+    "ipa": "ˈsæmpəl",
+    "zh": "样本",
+    "note": "抽屉中的地质岩芯样本",
+    "cxPct": 42.22656,
+    "topPct": 67.29167,
+    "ayPct": 67.29167,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      1026.08,
+      867.94,
+      1135.92,
+      953.0
+    ],
+    "lx": 1081,
+    "ly": 969
+  },
+  {
+    "i": 17,
+    "wordId": "w70_findings",
+    "word": "findings",
+    "ipa": "ˈfaɪndɪŋz",
+    "zh": "研究结果",
+    "note": "立体数据柱",
+    "cxPct": 31.17188,
+    "topPct": 63.88889,
+    "ayPct": 63.88889,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      738.33,
+      818.94,
+      857.67,
+      904.0
+    ],
+    "lx": 798,
+    "ly": 920
+  },
+  {
+    "i": 18,
+    "wordId": "w70_microscope",
+    "word": "microscope",
+    "ipa": "ˈmaɪkrəskoʊp",
+    "zh": "显微镜",
+    "note": "黑白光学显微镜",
+    "cxPct": 19.96094,
+    "topPct": 59.93056,
+    "ayPct": 59.93056,
+    "extraRaisePx": -13,
+    "cardScale": 0.68,
+    "box": [
+      431.08,
+      761.94,
+      590.92,
+      847.0
+    ],
+    "lx": 511,
+    "ly": 863
+  }
+]

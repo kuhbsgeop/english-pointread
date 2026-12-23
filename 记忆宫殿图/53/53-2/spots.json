@@ -1,0 +1,483 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_discover",
+      "word": "discover",
+      "ipa": "dɪˈskʌvər",
+      "zh": "发现",
+      "objectAnchor": {
+        "xPct": 11.8,
+        "yPct": 54.8,
+        "xPx": 302,
+        "yPx": 789,
+        "note": "一个打开的宝箱，里面露出找到的东西"
+      },
+      "labelDot": {
+        "xPct": 11.8,
+        "yPct": 53.9,
+        "xPx": 302,
+        "yPx": 776,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          254.5,
+          696.5,
+          349.7,
+          760.1
+        ]
+      },
+      "propNote": "一个打开的宝箱，里面露出找到的东西"
+    },
+    {
+      "wordId": "i45w_express",
+      "word": "express",
+      "ipa": "ɪkˈsprɛs",
+      "zh": "表达",
+      "objectAnchor": {
+        "xPct": 22.2,
+        "yPct": 52.8,
+        "xPx": 568,
+        "yPx": 760,
+        "note": "一个张开的口型模型，旁边放一个话筒"
+      },
+      "labelDot": {
+        "xPct": 22.2,
+        "yPct": 51.9,
+        "xPx": 568,
+        "yPx": 747,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          523.8,
+          667.7,
+          612.9,
+          731.3
+        ]
+      },
+      "propNote": "一个张开的口型模型，旁边放一个话筒"
+    },
+    {
+      "wordId": "i45w_imagine",
+      "word": "imagine",
+      "ipa": "ɪˈmædʒɪn",
+      "zh": "想象",
+      "objectAnchor": {
+        "xPct": 17.5,
+        "yPct": 28.2,
+        "xPx": 448,
+        "yPx": 406,
+        "note": "一个头顶冒出想法云朵的小人偶"
+      },
+      "labelDot": {
+        "xPct": 17.5,
+        "yPct": 27.3,
+        "xPx": 448,
+        "yPx": 393,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          401.5,
+          313.5,
+          494.5,
+          377.1
+        ]
+      },
+      "propNote": "一个头顶冒出想法云朵的小人偶"
+    },
+    {
+      "wordId": "i45w_include",
+      "word": "include",
+      "ipa": "ɪnˈklud",
+      "zh": "包括",
+      "objectAnchor": {
+        "xPct": 29.5,
+        "yPct": 28.8,
+        "xPx": 755,
+        "yPx": 415,
+        "note": "一个打开的大盒子，里面装着几个小物件"
+      },
+      "labelDot": {
+        "xPct": 29.5,
+        "yPct": 27.9,
+        "xPx": 755,
+        "yPx": 402,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          712.2,
+          322.1,
+          798.2,
+          385.7
+        ]
+      },
+      "propNote": "一个打开的大盒子，里面装着几个小物件"
+    },
+    {
+      "wordId": "i45w_influence",
+      "word": "influence",
+      "ipa": "ˈɪnfluəns",
+      "zh": "影响",
+      "objectAnchor": {
+        "xPct": 40.2,
+        "yPct": 22.8,
+        "xPx": 1029,
+        "yPx": 328,
+        "note": "一块磁铁，吸着一撮铁屑"
+      },
+      "labelDot": {
+        "xPct": 40.2,
+        "yPct": 21.9,
+        "xPx": 1029,
+        "yPx": 315,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          980.1,
+          238.1,
+          1078.2,
+          299.3
+        ]
+      },
+      "propNote": "一块磁铁，吸着一撮铁屑"
+    },
+    {
+      "wordId": "i45w_keep",
+      "word": "keep",
+      "ipa": "kip",
+      "zh": "保持",
+      "objectAnchor": {
+        "xPct": 52,
+        "yPct": 22.8,
+        "xPx": 1331,
+        "yPx": 328,
+        "note": "一个盖紧的玻璃罐"
+      },
+      "labelDot": {
+        "xPct": 52.0,
+        "yPct": 21.9,
+        "xPx": 1331,
+        "yPx": 315,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1293.2,
+          235.7,
+          1369.2,
+          299.3
+        ]
+      },
+      "propNote": "一个盖紧的玻璃罐"
+    },
+    {
+      "wordId": "i45w_mention",
+      "word": "mention",
+      "ipa": "ˈmɛnʃən",
+      "zh": "提到",
+      "objectAnchor": {
+        "xPct": 63,
+        "yPct": 24,
+        "xPx": 1613,
+        "yPx": 346,
+        "note": "一根指向旁边物件的手指模型"
+      },
+      "labelDot": {
+        "xPct": 63.0,
+        "yPct": 23.1,
+        "xPx": 1613,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1564.8,
+          253.0,
+          1660.8,
+          316.6
+        ]
+      },
+      "propNote": "一根指向旁边物件的手指模型"
+    },
+    {
+      "wordId": "i45w_notice",
+      "word": "notice",
+      "ipa": "ˈnoʊtɪs",
+      "zh": "注意到",
+      "objectAnchor": {
+        "xPct": 72,
+        "yPct": 26.5,
+        "xPx": 1843,
+        "yPx": 382,
+        "note": "一双睁大的眼睛模型"
+      },
+      "labelDot": {
+        "xPct": 72.0,
+        "yPct": 25.6,
+        "xPx": 1843,
+        "yPx": 369,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1804.7,
+          289.0,
+          1881.7,
+          352.6
+        ]
+      },
+      "propNote": "一双睁大的眼睛模型"
+    },
+    {
+      "wordId": "i45w_provide",
+      "word": "provide",
+      "ipa": "prəˈvaɪd",
+      "zh": "提供",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 30.8,
+        "xPx": 2125,
+        "yPx": 444,
+        "note": "一双手递出一篮食物"
+      },
+      "labelDot": {
+        "xPct": 83.0,
+        "yPct": 29.9,
+        "xPx": 2125,
+        "yPx": 431,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2080.8,
+          350.9,
+          2168.8,
+          414.5
+        ]
+      },
+      "propNote": "一双手递出一篮食物"
+    },
+    {
+      "wordId": "i45w_realise",
+      "word": "realise",
+      "ipa": "ˈriəˌlaɪz",
+      "zh": "意识到",
+      "objectAnchor": {
+        "xPct": 91.5,
+        "yPct": 34.8,
+        "xPx": 2342,
+        "yPx": 501,
+        "note": "一个头顶亮起灯泡的小人偶"
+      },
+      "labelDot": {
+        "xPct": 91.5,
+        "yPct": 33.9,
+        "xPx": 2342,
+        "yPx": 488,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2302.1,
+          408.5,
+          2382.7,
+          472.1
+        ]
+      },
+      "propNote": "一个头顶亮起灯泡的小人偶"
+    },
+    {
+      "wordId": "i45w_replace",
+      "word": "replace",
+      "ipa": "rɪˈpleɪs",
+      "zh": "替换",
+      "objectAnchor": {
+        "xPct": 90.8,
+        "yPct": 58.8,
+        "xPx": 2324,
+        "yPx": 847,
+        "note": "一个旧零件旁边放着准备换上的新零件"
+      },
+      "labelDot": {
+        "xPct": 90.8,
+        "yPct": 57.9,
+        "xPx": 2324,
+        "yPx": 834,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2283.5,
+          756.5,
+          2365.5,
+          817.7
+        ]
+      },
+      "propNote": "一个旧零件旁边放着准备换上的新零件"
+    },
+    {
+      "wordId": "i45w_respond",
+      "word": "respond",
+      "ipa": "rɪˈspɑnd",
+      "zh": "回应",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 69.2,
+        "xPx": 2010,
+        "yPx": 996,
+        "note": "一部电话听筒"
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 68.3,
+        "xPx": 2010,
+        "yPx": 983,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1963.1,
+          903.9,
+          2056.1,
+          967.5
+        ]
+      },
+      "propNote": "一部电话听筒"
+    },
+    {
+      "wordId": "i45w_solve",
+      "word": "solve",
+      "ipa": "sɑlv",
+      "zh": "解决",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 79.2,
+        "xPx": 1562,
+        "yPx": 1140,
+        "note": "一块已经拼好的拼图"
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 78.3,
+        "xPx": 1562,
+        "yPx": 1127,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1523.6,
+          1047.9,
+          1599.6,
+          1111.5
+        ]
+      },
+      "propNote": "一块已经拼好的拼图"
+    },
+    {
+      "wordId": "i45w_use",
+      "word": "use",
+      "ipa": "juz",
+      "zh": "使用",
+      "objectAnchor": {
+        "xPct": 43.5,
+        "yPct": 68.5,
+        "xPx": 1114,
+        "yPx": 986,
+        "note": "一只正在使用锤子的手模型"
+      },
+      "labelDot": {
+        "xPct": 43.5,
+        "yPct": 67.6,
+        "xPx": 1114,
+        "yPx": 973,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1075.6,
+          893.8,
+          1151.6,
+          957.4
+        ]
+      },
+      "propNote": "一只正在使用锤子的手模型"
+    },
+    {
+      "wordId": "i45w_volunteer",
+      "word": "volunteer",
+      "ipa": "ˌvɑlənˈtɪr",
+      "zh": "志愿者；志愿做",
+      "objectAnchor": {
+        "xPct": 27.2,
+        "yPct": 71.8,
+        "xPx": 696,
+        "yPx": 1034,
+        "note": "一件志愿马甲，旁边放一只举起的手模型"
+      },
+      "labelDot": {
+        "xPct": 27.2,
+        "yPct": 70.9,
+        "xPx": 696,
+        "yPx": 1021,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          647.1,
+          946.1,
+          745.5,
+          1004.9
+        ]
+      },
+      "propNote": "一件志愿马甲，旁边放一只举起的手模型"
+    }
+  ]
+}

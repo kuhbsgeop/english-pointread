@@ -1,0 +1,618 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_society",
+      "word": "society",
+      "ipa": "səˈsaɪəti",
+      "zh": "社会",
+      "objectAnchor": {
+        "xPct": 11.5,
+        "yPct": 79,
+        "xPx": 294,
+        "yPx": 1138,
+        "note": "一群小人偶围成一圈"
+      },
+      "labelDot": {
+        "xPct": 11.5,
+        "yPct": 63.1,
+        "xPx": 294,
+        "yPx": 909,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 11.5,
+        "bottomPct": 62,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_government",
+      "word": "government",
+      "ipa": "ˈɡʌvərmənt",
+      "zh": "政府",
+      "objectAnchor": {
+        "xPct": 13,
+        "yPct": 54,
+        "xPx": 333,
+        "yPx": 778,
+        "note": "带柱廊的小型政府建筑模型"
+      },
+      "labelDot": {
+        "xPct": 13,
+        "yPct": 40.1,
+        "xPx": 333,
+        "yPx": 577,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 13,
+        "bottomPct": 39,
+        "scale": 0.42
+      }
+    },
+    {
+      "wordId": "i45w_policy",
+      "word": "policy",
+      "ipa": "ˈpɑləsi",
+      "zh": "政策",
+      "objectAnchor": {
+        "xPct": 21.5,
+        "yPct": 59,
+        "xPx": 550,
+        "yPx": 850,
+        "note": "展开的政策文书卷"
+      },
+      "labelDot": {
+        "xPct": 21.5,
+        "yPct": 49.1,
+        "xPx": 550,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 21.5,
+        "bottomPct": 48,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_law",
+      "word": "law",
+      "ipa": "lɔ",
+      "zh": "法律",
+      "objectAnchor": {
+        "xPct": 28.8,
+        "yPct": 46,
+        "xPx": 737,
+        "yPx": 662,
+        "note": "法槌"
+      },
+      "labelDot": {
+        "xPct": 28.8,
+        "yPct": 33.1,
+        "xPx": 737,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 28.8,
+        "bottomPct": 32,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_rule",
+      "word": "rule",
+      "ipa": "ruːl",
+      "zh": "规则",
+      "objectAnchor": {
+        "xPct": 9,
+        "yPct": 38,
+        "xPx": 230,
+        "yPx": 547,
+        "note": "画着横线的规则告示牌"
+      },
+      "labelDot": {
+        "xPct": 9,
+        "yPct": 23.1,
+        "xPx": 230,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 9,
+        "bottomPct": 22,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_regulation",
+      "word": "regulation",
+      "ipa": "reɡjəˈleɪʃən",
+      "zh": "法规",
+      "objectAnchor": {
+        "xPct": 22.5,
+        "yPct": 35,
+        "xPx": 576,
+        "yPx": 504,
+        "note": "厚厚的法规册"
+      },
+      "labelDot": {
+        "xPct": 22.5,
+        "yPct": 20.1,
+        "xPx": 576,
+        "yPx": 289,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 22.5,
+        "bottomPct": 19,
+        "scale": 0.42
+      }
+    },
+    {
+      "wordId": "i45w_authority",
+      "word": "authority",
+      "ipa": "əˈθɔrəti",
+      "zh": "当局；权威",
+      "objectAnchor": {
+        "xPct": 33.2,
+        "yPct": 32,
+        "xPx": 850,
+        "yPx": 461,
+        "note": "官印"
+      },
+      "labelDot": {
+        "xPct": 33.2,
+        "yPct": 17.1,
+        "xPx": 850,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 33.2,
+        "bottomPct": 16,
+        "scale": 0.46
+      }
+    },
+    {
+      "wordId": "i45w_individual",
+      "word": "individual",
+      "ipa": "ɪndəˈvɪdʒəwəl",
+      "zh": "个人",
+      "objectAnchor": {
+        "xPct": 41.2,
+        "yPct": 32,
+        "xPx": 1055,
+        "yPx": 461,
+        "note": "单独站着的小人偶"
+      },
+      "labelDot": {
+        "xPct": 41.2,
+        "yPct": 17.1,
+        "xPx": 1055,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 41.2,
+        "bottomPct": 16,
+        "scale": 0.46
+      }
+    },
+    {
+      "wordId": "i45w_charity",
+      "word": "charity",
+      "ipa": "ˈtʃerɪti",
+      "zh": "慈善",
+      "objectAnchor": {
+        "xPct": 49,
+        "yPct": 36,
+        "xPx": 1254,
+        "yPx": 518,
+        "note": "带爱心标记的捐助箱"
+      },
+      "labelDot": {
+        "xPct": 49,
+        "yPct": 23.1,
+        "xPx": 1254,
+        "yPx": 333,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 49,
+        "bottomPct": 22,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_donation",
+      "word": "donation",
+      "ipa": "doʊˈneɪʃən",
+      "zh": "捐赠",
+      "objectAnchor": {
+        "xPct": 57,
+        "yPct": 36,
+        "xPx": 1459,
+        "yPx": 518,
+        "note": "手把硬币放进捐款箱"
+      },
+      "labelDot": {
+        "xPct": 57,
+        "yPct": 22.1,
+        "xPx": 1459,
+        "yPx": 318,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 57,
+        "bottomPct": 21,
+        "scale": 0.46
+      }
+    },
+    {
+      "wordId": "i45w_poverty",
+      "word": "poverty",
+      "ipa": "ˈpɑvərti",
+      "zh": "贫困",
+      "objectAnchor": {
+        "xPct": 64.5,
+        "yPct": 39,
+        "xPx": 1651,
+        "yPx": 562,
+        "note": "空碗"
+      },
+      "labelDot": {
+        "xPct": 64.5,
+        "yPct": 26.1,
+        "xPx": 1651,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 64.5,
+        "bottomPct": 25,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_wealth",
+      "word": "wealth",
+      "ipa": "welθ",
+      "zh": "财富",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 38,
+        "xPx": 1830,
+        "yPx": 547,
+        "note": "一堆金币"
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 25.1,
+        "xPx": 1830,
+        "yPx": 361,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 71.5,
+        "bottomPct": 24,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_rich",
+      "word": "rich",
+      "ipa": "rɪtʃ",
+      "zh": "富有的",
+      "objectAnchor": {
+        "xPct": 76,
+        "yPct": 42,
+        "xPx": 1946,
+        "yPx": 605,
+        "note": "衣着华丽、身边放着金币的小人偶"
+      },
+      "labelDot": {
+        "xPct": 76,
+        "yPct": 27.1,
+        "xPx": 1946,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 76,
+        "bottomPct": 26,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_poor",
+      "word": "poor",
+      "ipa": "puːr",
+      "zh": "贫穷的",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 52,
+        "xPx": 2125,
+        "yPx": 749,
+        "note": "衣着破旧、身边只有空碗的小人偶"
+      },
+      "labelDot": {
+        "xPct": 83,
+        "yPct": 37.1,
+        "xPx": 2125,
+        "yPx": 534,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 83,
+        "bottomPct": 36,
+        "scale": 0.5
+      }
+    },
+    {
+      "wordId": "i45w_equality",
+      "word": "equality",
+      "ipa": "ɪˈkwɑləti",
+      "zh": "平等",
+      "objectAnchor": {
+        "xPct": 75.5,
+        "yPct": 68,
+        "xPx": 1933,
+        "yPx": 979,
+        "note": "两边一样高的天平"
+      },
+      "labelDot": {
+        "xPct": 75.5,
+        "yPct": 55.1,
+        "xPx": 1933,
+        "yPx": 793,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 75.5,
+        "bottomPct": 54,
+        "scale": 0.46
+      }
+    },
+    {
+      "wordId": "i45w_opportunity",
+      "word": "opportunity",
+      "ipa": "ɑpərˈtuːnəti",
+      "zh": "机会",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 66,
+        "xPx": 2253,
+        "yPx": 950,
+        "note": "一扇打开的门"
+      },
+      "labelDot": {
+        "xPct": 88,
+        "yPct": 49.1,
+        "xPx": 2253,
+        "yPx": 707,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 88,
+        "bottomPct": 48,
+        "scale": 0.42
+      }
+    },
+    {
+      "wordId": "i45w_challenge",
+      "word": "challenge",
+      "ipa": "ˈtʃæləndʒ",
+      "zh": "挑战",
+      "objectAnchor": {
+        "xPct": 83,
+        "yPct": 78,
+        "xPx": 2125,
+        "yPx": 1123,
+        "note": "需要向上攀的小坡"
+      },
+      "labelDot": {
+        "xPct": 83,
+        "yPct": 67.1,
+        "xPx": 2125,
+        "yPx": 966,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 83,
+        "bottomPct": 66,
+        "scale": 0.46
+      }
+    },
+    {
+      "wordId": "i45w_difficulty",
+      "word": "difficulty",
+      "ipa": "ˈdɪfəkəlti",
+      "zh": "困难",
+      "objectAnchor": {
+        "xPct": 70.5,
+        "yPct": 86,
+        "xPx": 1805,
+        "yPx": 1238,
+        "note": "挡在路上的大石头"
+      },
+      "labelDot": {
+        "xPct": 70.5,
+        "yPct": 74.1,
+        "xPx": 1805,
+        "yPx": 1067,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 70.5,
+        "bottomPct": 73,
+        "scale": 0.44
+      }
+    },
+    {
+      "wordId": "i45w_barrier",
+      "word": "barrier",
+      "ipa": "ˈbæriər",
+      "zh": "障碍",
+      "objectAnchor": {
+        "xPct": 79,
+        "yPct": 96,
+        "xPx": 2022,
+        "yPx": 1382,
+        "note": "横杆路障"
+      },
+      "labelDot": {
+        "xPct": 79,
+        "yPct": 86.1,
+        "xPx": 2022,
+        "yPx": 1240,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 79,
+        "bottomPct": 85,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_ability",
+      "word": "ability",
+      "ipa": "əˈbɪlətiː",
+      "zh": "能力",
+      "objectAnchor": {
+        "xPct": 64,
+        "yPct": 90,
+        "xPx": 1638,
+        "yPx": 1296,
+        "note": "举起小哑铃的小人偶"
+      },
+      "labelDot": {
+        "xPct": 64,
+        "yPct": 73.1,
+        "xPx": 1638,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 64,
+        "bottomPct": 72,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_talent",
+      "word": "talent",
+      "ipa": "ˈtælənt",
+      "zh": "天赋",
+      "objectAnchor": {
+        "xPct": 52,
+        "yPct": 90,
+        "xPx": 1331,
+        "yPx": 1296,
+        "note": "正在拉小提琴的小人偶"
+      },
+      "labelDot": {
+        "xPct": 52,
+        "yPct": 73.1,
+        "xPx": 1331,
+        "yPx": 1053,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 52,
+        "bottomPct": 72,
+        "scale": 0.48
+      }
+    },
+    {
+      "wordId": "i45w_confidence",
+      "word": "confidence",
+      "ipa": "ˈkɑnfədəns",
+      "zh": "信心",
+      "objectAnchor": {
+        "xPct": 19.2,
+        "yPct": 88,
+        "xPx": 492,
+        "yPx": 1267,
+        "note": "挺胸站立、双手叉腰的小人偶"
+      },
+      "labelDot": {
+        "xPct": 19.2,
+        "yPct": 70.1,
+        "xPx": 492,
+        "yPx": 1009,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 19.2,
+        "bottomPct": 69,
+        "scale": 0.42
+      }
+    },
+    {
+      "wordId": "i45w_motivation",
+      "word": "motivation",
+      "ipa": "moʊtəˈveɪʃən",
+      "zh": "动力",
+      "objectAnchor": {
+        "xPct": 27.5,
+        "yPct": 91,
+        "xPx": 704,
+        "yPx": 1310,
+        "note": "上紧了发条的玩具"
+      },
+      "labelDot": {
+        "xPct": 27.5,
+        "yPct": 75.1,
+        "xPx": 704,
+        "yPx": 1081,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 27.5,
+        "bottomPct": 74,
+        "scale": 0.44
+      }
+    },
+    {
+      "wordId": "i45w_ambition",
+      "word": "ambition",
+      "ipa": "æmˈbɪʃən",
+      "zh": "志向",
+      "objectAnchor": {
+        "xPct": 39,
+        "yPct": 90,
+        "xPx": 998,
+        "yPx": 1296,
+        "note": "指向高处小旗的小人偶"
+      },
+      "labelDot": {
+        "xPct": 39,
+        "yPct": 71.1,
+        "xPx": 998,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cxPct": 39,
+        "bottomPct": 70,
+        "scale": 0.46
+      }
+    }
+  ]
+}

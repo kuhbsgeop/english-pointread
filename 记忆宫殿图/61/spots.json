@@ -1,0 +1,638 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "w61_clothes",
+      "word": "clothes",
+      "ipa": "kloʊðz",
+      "zh": "衣服",
+      "objectAnchor": {
+        "xPct": 8,
+        "yPct": 78,
+        "xPx": 205,
+        "yPx": 1123,
+        "note": "一只藤篮，里面叠着几件不同的衣服"
+      },
+      "labelDot": {
+        "xPct": 8.0,
+        "yPct": 69.1,
+        "xPx": 205,
+        "yPx": 995,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          162.0,
+          915.4,
+          247.6,
+          979.0
+        ]
+      },
+      "propNote": "一只藤篮，里面叠着几件不同的衣服"
+    },
+    {
+      "wordId": "w61_shirt",
+      "word": "shirt",
+      "ipa": "ʃɜrt",
+      "zh": "衬衫",
+      "objectAnchor": {
+        "xPct": 12,
+        "yPct": 36,
+        "xPx": 307,
+        "yPx": 518,
+        "note": "一件挂在木衣架上的衬衫"
+      },
+      "labelDot": {
+        "xPct": 12.0,
+        "yPct": 27.1,
+        "xPx": 307,
+        "yPx": 390,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          269.2,
+          310.6,
+          345.2,
+          374.2
+        ]
+      },
+      "propNote": "一件挂在木衣架上的衬衫"
+    },
+    {
+      "wordId": "w61_trousers",
+      "word": "trousers",
+      "ipa": "ˈtraʊzərz",
+      "zh": "裤子",
+      "objectAnchor": {
+        "xPct": 21,
+        "yPct": 42,
+        "xPx": 538,
+        "yPx": 605,
+        "note": "一条搭在木凳上的素色长裤"
+      },
+      "labelDot": {
+        "xPct": 21.0,
+        "yPct": 35.1,
+        "xPx": 538,
+        "yPx": 505,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          489.9,
+          425.8,
+          585.3,
+          489.4
+        ]
+      },
+      "propNote": "一条搭在木凳上的素色长裤"
+    },
+    {
+      "wordId": "w61_jeans",
+      "word": "jeans",
+      "ipa": "dʒiːnz",
+      "zh": "牛仔裤",
+      "objectAnchor": {
+        "xPct": 29,
+        "yPct": 38,
+        "xPx": 742,
+        "yPx": 547,
+        "note": "一条蓝色牛仔长裤"
+      },
+      "labelDot": {
+        "xPct": 29.0,
+        "yPct": 29.1,
+        "xPx": 742,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          704.4,
+          339.4,
+          780.4,
+          403.0
+        ]
+      },
+      "propNote": "一条蓝色牛仔长裤"
+    },
+    {
+      "wordId": "w61_dress",
+      "word": "dress",
+      "ipa": "dres",
+      "zh": "连衣裙；女装",
+      "objectAnchor": {
+        "xPct": 34,
+        "yPct": 26,
+        "xPx": 870,
+        "yPx": 374,
+        "note": "一条挂着的连衣裙"
+      },
+      "labelDot": {
+        "xPct": 34.0,
+        "yPct": 19.1,
+        "xPx": 870,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          827.4,
+          195.4,
+          913.4,
+          259.0
+        ]
+      },
+      "propNote": "一条挂着的连衣裙"
+    },
+    {
+      "wordId": "w61_skirt",
+      "word": "skirt",
+      "ipa": "skɜrt",
+      "zh": "裙子",
+      "objectAnchor": {
+        "xPct": 41,
+        "yPct": 25,
+        "xPx": 1050,
+        "yPx": 360,
+        "note": "一条短裙，挂在衣架上"
+      },
+      "labelDot": {
+        "xPct": 41.0,
+        "yPct": 19.1,
+        "xPx": 1050,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1011.6,
+          195.4,
+          1087.6,
+          259.0
+        ]
+      },
+      "propNote": "一条短裙，挂在衣架上"
+    },
+    {
+      "wordId": "w61_coat",
+      "word": "coat",
+      "ipa": "koʊt",
+      "zh": "外套；大衣",
+      "objectAnchor": {
+        "xPct": 48,
+        "yPct": 26,
+        "xPx": 1229,
+        "yPx": 374,
+        "note": "一件长款大衣"
+      },
+      "labelDot": {
+        "xPct": 48.0,
+        "yPct": 17.1,
+        "xPx": 1229,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1190.8,
+          166.6,
+          1266.8,
+          230.2
+        ]
+      },
+      "propNote": "一件长款大衣"
+    },
+    {
+      "wordId": "w61_jacket",
+      "word": "jacket",
+      "ipa": "ˈdʒækət",
+      "zh": "夹克",
+      "objectAnchor": {
+        "xPct": 55,
+        "yPct": 24,
+        "xPx": 1408,
+        "yPx": 346,
+        "note": "一件短款夹克"
+      },
+      "labelDot": {
+        "xPct": 55.0,
+        "yPct": 17.1,
+        "xPx": 1408,
+        "yPx": 246,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1368.9,
+          166.6,
+          1447.1,
+          230.2
+        ]
+      },
+      "propNote": "一件短款夹克"
+    },
+    {
+      "wordId": "w61_sweater",
+      "word": "sweater",
+      "ipa": "ˈswetər",
+      "zh": "毛衣",
+      "objectAnchor": {
+        "xPct": 61,
+        "yPct": 36,
+        "xPx": 1562,
+        "yPx": 518,
+        "note": "一件叠好的针织毛衣"
+      },
+      "labelDot": {
+        "xPct": 61.0,
+        "yPct": 31.1,
+        "xPx": 1562,
+        "yPx": 448,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1515.1,
+          368.2,
+          1608.1,
+          431.8
+        ]
+      },
+      "propNote": "一件叠好的针织毛衣"
+    },
+    {
+      "wordId": "w61_socks",
+      "word": "socks",
+      "ipa": "sɑks",
+      "zh": "袜子",
+      "objectAnchor": {
+        "xPct": 66.5,
+        "yPct": 40,
+        "xPx": 1702,
+        "yPx": 576,
+        "note": "一双袜子"
+      },
+      "labelDot": {
+        "xPct": 66.5,
+        "yPct": 36.6,
+        "xPx": 1702,
+        "yPx": 527,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1664.4,
+          447.4,
+          1740.4,
+          511.0
+        ]
+      },
+      "propNote": "一双袜子"
+    },
+    {
+      "wordId": "w61_shoes",
+      "word": "shoes",
+      "ipa": "ʃuːz",
+      "zh": "鞋子",
+      "objectAnchor": {
+        "xPct": 71.5,
+        "yPct": 43,
+        "xPx": 1830,
+        "yPx": 619,
+        "note": "一双矮帮鞋"
+      },
+      "labelDot": {
+        "xPct": 71.5,
+        "yPct": 39.6,
+        "xPx": 1830,
+        "yPx": 570,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1792.4,
+          490.6,
+          1868.4,
+          554.2
+        ]
+      },
+      "propNote": "一双矮帮鞋"
+    },
+    {
+      "wordId": "w61_boots",
+      "word": "boots",
+      "ipa": "buːts",
+      "zh": "靴子",
+      "objectAnchor": {
+        "xPct": 77,
+        "yPct": 39,
+        "xPx": 1971,
+        "yPx": 562,
+        "note": "一双高筒靴"
+      },
+      "labelDot": {
+        "xPct": 77.0,
+        "yPct": 31.6,
+        "xPx": 1971,
+        "yPx": 455,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1933.2,
+          375.4,
+          2009.2,
+          439.0
+        ]
+      },
+      "propNote": "一双高筒靴"
+    },
+    {
+      "wordId": "w61_hat",
+      "word": "hat",
+      "ipa": "hæt",
+      "zh": "帽子",
+      "objectAnchor": {
+        "xPct": 82.5,
+        "yPct": 16.5,
+        "xPx": 2112,
+        "yPx": 238,
+        "note": "一顶帽子，放在帽架上"
+      },
+      "labelDot": {
+        "xPct": 82.5,
+        "yPct": 12.6,
+        "xPx": 2112,
+        "yPx": 181,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2074.0,
+          101.8,
+          2150.0,
+          165.4
+        ]
+      },
+      "propNote": "一顶帽子，放在帽架上"
+    },
+    {
+      "wordId": "w61_suit",
+      "word": "suit",
+      "ipa": "suːt",
+      "zh": "西装；套装",
+      "objectAnchor": {
+        "xPct": 91,
+        "yPct": 28,
+        "xPx": 2330,
+        "yPx": 403,
+        "note": "一套挂着的西装"
+      },
+      "labelDot": {
+        "xPct": 91.0,
+        "yPct": 19.1,
+        "xPx": 2330,
+        "yPx": 275,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2291.6,
+          195.4,
+          2367.6,
+          259.0
+        ]
+      },
+      "propNote": "一套挂着的西装"
+    },
+    {
+      "wordId": "w61_tie",
+      "word": "tie",
+      "ipa": "taɪ",
+      "zh": "领带",
+      "objectAnchor": {
+        "xPct": 96,
+        "yPct": 41,
+        "xPx": 2458,
+        "yPx": 590,
+        "note": "一条搭在小架上的领带"
+      },
+      "labelDot": {
+        "xPct": 96.0,
+        "yPct": 33.1,
+        "xPx": 2458,
+        "yPx": 477,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2419.6,
+          397.0,
+          2495.6,
+          460.6
+        ]
+      },
+      "propNote": "一条搭在小架上的领带"
+    },
+    {
+      "wordId": "w61_fashion",
+      "word": "fashion",
+      "ipa": "ˈfæʃən",
+      "zh": "时尚",
+      "objectAnchor": {
+        "xPct": 87,
+        "yPct": 60,
+        "xPx": 2227,
+        "yPx": 864,
+        "note": "一个穿戴讲究的时装人台，戴着墨镜和小帽"
+      },
+      "labelDot": {
+        "xPct": 87.0,
+        "yPct": 50.6,
+        "xPx": 2227,
+        "yPx": 729,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2183.6,
+          649.0,
+          2270.8,
+          712.6
+        ]
+      },
+      "propNote": "一个穿戴讲究的时装人台，戴着墨镜和小帽"
+    },
+    {
+      "wordId": "w61_cotton",
+      "word": "cotton",
+      "ipa": "ˈkɑtən",
+      "zh": "棉；棉质的",
+      "objectAnchor": {
+        "xPct": 78.5,
+        "yPct": 95,
+        "xPx": 2010,
+        "yPx": 1368,
+        "note": "一小篮棉花桃"
+      },
+      "labelDot": {
+        "xPct": 78.5,
+        "yPct": 89.1,
+        "xPx": 2010,
+        "yPx": 1283,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1969.7,
+          1203.4,
+          2049.5,
+          1267.0
+        ]
+      },
+      "propNote": "一小篮棉花桃"
+    },
+    {
+      "wordId": "w61_umbrella",
+      "word": "umbrella",
+      "ipa": "əmˈbrelə",
+      "zh": "雨伞",
+      "objectAnchor": {
+        "xPct": 72.5,
+        "yPct": 85,
+        "xPx": 1856,
+        "yPx": 1224,
+        "note": "一把收拢的雨伞，靠在伞架上"
+      },
+      "labelDot": {
+        "xPct": 72.5,
+        "yPct": 77.6,
+        "xPx": 1856,
+        "yPx": 1117,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1805.8,
+          1037.8,
+          1906.2,
+          1101.4
+        ]
+      },
+      "propNote": "一把收拢的雨伞，靠在伞架上"
+    },
+    {
+      "wordId": "w61_wear",
+      "word": "wear",
+      "ipa": "wer",
+      "zh": "穿；戴",
+      "objectAnchor": {
+        "xPct": 33.5,
+        "yPct": 85,
+        "xPx": 858,
+        "yPx": 1224,
+        "note": "一个小人偶正在把外套穿上身"
+      },
+      "labelDot": {
+        "xPct": 33.5,
+        "yPct": 77.6,
+        "xPx": 858,
+        "yPx": 1117,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          819.6,
+          1037.8,
+          895.6,
+          1101.4
+        ]
+      },
+      "propNote": "一个小人偶正在把外套穿上身"
+    },
+    {
+      "wordId": "w61_scarf",
+      "word": "scarf",
+      "ipa": "skɑrf",
+      "zh": "围巾",
+      "objectAnchor": {
+        "xPct": 22,
+        "yPct": 68,
+        "xPx": 563,
+        "yPx": 979,
+        "note": "一条搭在木钩上的围巾"
+      },
+      "labelDot": {
+        "xPct": 22.0,
+        "yPct": 59.1,
+        "xPx": 563,
+        "yPx": 851,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          525.2,
+          771.4,
+          601.2,
+          835.0
+        ]
+      },
+      "propNote": "一条搭在木钩上的围巾"
+    }
+  ]
+}

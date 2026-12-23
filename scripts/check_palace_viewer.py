@@ -251,7 +251,7 @@ try:
         assert shrunk["scale"] == 1 and shrunk["panX"] == 0, shrunk
         pinch([[1, 560, 400], [2, 640, 400]], [[1, 200, 400], [2, 980, 400]])
         zoomed = page.evaluate("() => __palaceZoom()")
-        assert zoomed["scale"] > 2, zoomed
+        assert zoomed["scale"] == 1.4, zoomed
         assert page.locator("#palace-viewer").is_visible(), "pinch must not close the viewer"
         pinch([[1, 200, 300], [2, 980, 300]], [[1, 560, 300], [2, 620, 300]])
         back = page.evaluate("() => __palaceZoom()")
@@ -368,7 +368,7 @@ try:
         browser.close()
     print("PASS palace viewer: blank tap opens, only × closes (not back or Escape), "
           "CSS landscape on every portrait viewport including iPad, upright on landscape, "
-          "pinch zoom min scale is the fit size, collapse/expand control bar, "
+          "pinch zoom stays between the fit size and 140%, collapse/expand control bar, "
           "native landscape via Android bridge, cards/dots/chain/loop/hide in viewer, "
           "saved progress + hide/loop restored after reload, keep-awake on/off")
 finally:

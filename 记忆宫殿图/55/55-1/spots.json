@@ -1,0 +1,607 @@
+{
+  "version": "palace-batch1-overlay",
+  "topic": "review",
+  "canvas": {
+    "width": 2560,
+    "height": 1440
+  },
+  "note": "预览叠图层坐标，不是点读热点部署。labelDot 在词框正下方；objectAnchor 是物品主体参考锚点，画面上不再绘制。未部署、未改 Mac。",
+  "labelDotStyle": {
+    "role": "underCardLabel_notObjectHotspot",
+    "diameterPx": 15,
+    "outlinePx": 2.5,
+    "gapFromCardBottomToRingTopPx": 6,
+    "centerOffsetBelowCardPx": 16
+  },
+  "spots": [
+    {
+      "wordId": "i45w_afternoon",
+      "word": "afternoon",
+      "ipa": "ˌæftərˈnun",
+      "zh": "下午",
+      "objectAnchor": {
+        "xPct": 11,
+        "yPct": 70,
+        "xPx": 282,
+        "yPx": 1008,
+        "note": "一个西斜的太阳模型，光线偏暖"
+      },
+      "labelDot": {
+        "xPct": 11.0,
+        "yPct": 62.6,
+        "xPx": 282,
+        "yPx": 901,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          229.7,
+          824.2,
+          333.5,
+          885.4
+        ]
+      },
+      "propNote": "一个西斜的太阳模型，光线偏暖"
+    },
+    {
+      "wordId": "i45w_evening",
+      "word": "evening",
+      "ipa": "ˈivnɪŋ",
+      "zh": "傍晚",
+      "objectAnchor": {
+        "xPct": 13.2,
+        "yPct": 55.5,
+        "xPx": 338,
+        "yPx": 799,
+        "note": "一轮落在地平线模型上的夕阳"
+      },
+      "labelDot": {
+        "xPct": 13.2,
+        "yPct": 47.6,
+        "xPx": 338,
+        "yPx": 685,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          292.0,
+          605.8,
+          383.8,
+          669.4
+        ]
+      },
+      "propNote": "一轮落在地平线模型上的夕阳"
+    },
+    {
+      "wordId": "i45w_midnight",
+      "word": "midnight",
+      "ipa": "ˈmɪdnaɪt",
+      "zh": "午夜",
+      "objectAnchor": {
+        "xPct": 16.8,
+        "yPct": 45.5,
+        "xPx": 430,
+        "yPx": 655,
+        "note": "一轮月亮配几颗星的夜空圆盘"
+      },
+      "labelDot": {
+        "xPct": 16.8,
+        "yPct": 38.1,
+        "xPx": 430,
+        "yPx": 549,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          381.8,
+          471.4,
+          478.4,
+          532.6
+        ]
+      },
+      "propNote": "一轮月亮配几颗星的夜空圆盘"
+    },
+    {
+      "wordId": "i45w_noon",
+      "word": "noon",
+      "ipa": "nun",
+      "zh": "中午",
+      "objectAnchor": {
+        "xPct": 22.2,
+        "yPct": 36.5,
+        "xPx": 568,
+        "yPx": 526,
+        "note": "一轮升到正上方的太阳，影子很短"
+      },
+      "labelDot": {
+        "xPct": 22.51,
+        "yPct": 29.1,
+        "xPx": 576,
+        "yPx": 419,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          538.3,
+          339.4,
+          614.3,
+          403.0
+        ]
+      },
+      "propNote": "一轮升到正上方的太阳，影子很短"
+    },
+    {
+      "wordId": "i45w_weekday",
+      "word": "weekday",
+      "ipa": "ˈwikdeɪ",
+      "zh": "工作日",
+      "objectAnchor": {
+        "xPct": 28.4,
+        "yPct": 33,
+        "xPx": 727,
+        "yPx": 475,
+        "note": "一个公文包"
+      },
+      "labelDot": {
+        "xPct": 28.4,
+        "yPct": 26.1,
+        "xPx": 727,
+        "yPx": 376,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          679.4,
+          298.6,
+          774.7,
+          359.8
+        ]
+      },
+      "propNote": "一个公文包"
+    },
+    {
+      "wordId": "i45w_weekend",
+      "word": "weekend",
+      "ipa": "ˌwikˈɛnd",
+      "zh": "周末",
+      "objectAnchor": {
+        "xPct": 36.8,
+        "yPct": 32,
+        "xPx": 942,
+        "yPx": 461,
+        "note": "一个野餐篮"
+      },
+      "labelDot": {
+        "xPct": 36.8,
+        "yPct": 24.6,
+        "xPx": 942,
+        "yPx": 354,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          891.2,
+          274.6,
+          993.0,
+          338.2
+        ]
+      },
+      "propNote": "一个野餐篮"
+    },
+    {
+      "wordId": "i45w_fortnight",
+      "word": "fortnight",
+      "ipa": "ˈfɔrtnaɪt",
+      "zh": "两周",
+      "objectAnchor": {
+        "xPct": 44.8,
+        "yPct": 30,
+        "xPx": 1147,
+        "yPx": 432,
+        "note": "两本并排的周计划本"
+      },
+      "labelDot": {
+        "xPct": 44.8,
+        "yPct": 22.6,
+        "xPx": 1147,
+        "yPx": 325,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1100.1,
+          250.6,
+          1193.6,
+          309.4
+        ]
+      },
+      "propNote": "两本并排的周计划本"
+    },
+    {
+      "wordId": "i45w_quarter",
+      "word": "quarter",
+      "ipa": "ˈkwɔrtər",
+      "zh": "四分之一；季度",
+      "objectAnchor": {
+        "xPct": 53,
+        "yPct": 29,
+        "xPx": 1357,
+        "yPx": 418,
+        "note": "一个切成四块、单独拿出一块的圆饼"
+      },
+      "labelDot": {
+        "xPct": 53.0,
+        "yPct": 21.6,
+        "xPx": 1357,
+        "yPx": 311,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1310.7,
+          233.8,
+          1402.9,
+          295.0
+        ]
+      },
+      "propNote": "一个切成四块、单独拿出一块的圆饼"
+    },
+    {
+      "wordId": "i45w_century",
+      "word": "century",
+      "ipa": "ˈsɛntʃəri",
+      "zh": "世纪",
+      "objectAnchor": {
+        "xPct": 61.5,
+        "yPct": 28,
+        "xPx": 1574,
+        "yPx": 403,
+        "note": "一截年轮很多的老树桩"
+      },
+      "labelDot": {
+        "xPct": 61.5,
+        "yPct": 17.6,
+        "xPx": 1574,
+        "yPx": 253,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          1531.7,
+          176.2,
+          1617.1,
+          237.4
+        ]
+      },
+      "propNote": "一截年轮很多的老树桩"
+    },
+    {
+      "wordId": "i45w_decade",
+      "word": "decade",
+      "ipa": "ˈdɛkeɪd",
+      "zh": "十年",
+      "objectAnchor": {
+        "xPct": 69.2,
+        "yPct": 30.5,
+        "xPx": 1772,
+        "yPx": 439,
+        "note": "一截年轮明显更少的小树桩"
+      },
+      "labelDot": {
+        "xPct": 69.2,
+        "yPct": 23.6,
+        "xPx": 1772,
+        "yPx": 340,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1729.2,
+          260.2,
+          1813.8,
+          323.8
+        ]
+      },
+      "propNote": "一截年轮明显更少的小树桩"
+    },
+    {
+      "wordId": "i45w_annual",
+      "word": "annual",
+      "ipa": "ˈænjuəl",
+      "zh": "每年的",
+      "objectAnchor": {
+        "xPct": 77.2,
+        "yPct": 31.5,
+        "xPx": 1976,
+        "yPx": 454,
+        "note": "一片完整的年轮木片"
+      },
+      "labelDot": {
+        "xPct": 77.2,
+        "yPct": 24.1,
+        "xPx": 1976,
+        "yPx": 347,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1935.0,
+          267.4,
+          2017.6,
+          331.0
+        ]
+      },
+      "propNote": "一片完整的年轮木片"
+    },
+    {
+      "wordId": "i45w_monthly",
+      "word": "monthly",
+      "ipa": "ˈmʌnθli",
+      "zh": "每月的",
+      "objectAnchor": {
+        "xPct": 85.5,
+        "yPct": 40.5,
+        "xPx": 2189,
+        "yPx": 583,
+        "note": "一块月相圆盘"
+      },
+      "labelDot": {
+        "xPct": 85.5,
+        "yPct": 32.6,
+        "xPx": 2189,
+        "yPx": 469,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.48,
+        "boxPx": [
+          2143.5,
+          392.2,
+          2234.1,
+          453.4
+        ]
+      },
+      "propNote": "一块月相圆盘"
+    },
+    {
+      "wordId": "i45w_hourly",
+      "word": "hourly",
+      "ipa": "ˈaʊərli",
+      "zh": "每小时的",
+      "objectAnchor": {
+        "xPct": 74.8,
+        "yPct": 53,
+        "xPx": 1915,
+        "yPx": 763,
+        "note": "一个小号沙漏"
+      },
+      "labelDot": {
+        "xPct": 74.8,
+        "yPct": 45.1,
+        "xPx": 1915,
+        "yPx": 649,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1875.3,
+          569.8,
+          1954.5,
+          633.4
+        ]
+      },
+      "propNote": "一个小号沙漏"
+    },
+    {
+      "wordId": "i45w_duration",
+      "word": "duration",
+      "ipa": "dʊˈreɪʃən",
+      "zh": "持续时间",
+      "objectAnchor": {
+        "xPct": 87.5,
+        "yPct": 60,
+        "xPx": 2240,
+        "yPx": 864,
+        "note": "一条拉长的计时带，两端有起点和终点"
+      },
+      "labelDot": {
+        "xPct": 87.5,
+        "yPct": 53.6,
+        "xPx": 2240,
+        "yPx": 772,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2195.2,
+          697.0,
+          2284.8,
+          755.8
+        ]
+      },
+      "propNote": "一条拉长的计时带，两端有起点和终点"
+    },
+    {
+      "wordId": "i45w_period",
+      "word": "period",
+      "ipa": "ˈpɪriəd",
+      "zh": "时期",
+      "objectAnchor": {
+        "xPct": 84,
+        "yPct": 71,
+        "xPx": 2150,
+        "yPx": 1022,
+        "note": "一段被框起来的时间轴模型"
+      },
+      "labelDot": {
+        "xPct": 84.0,
+        "yPct": 64.6,
+        "xPx": 2150,
+        "yPx": 930,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          2111.0,
+          850.6,
+          2189.8,
+          914.2
+        ]
+      },
+      "propNote": "一段被框起来的时间轴模型"
+    },
+    {
+      "wordId": "i45w_frequency",
+      "word": "frequency",
+      "ipa": "ˈfrikwənsi",
+      "zh": "频率",
+      "objectAnchor": {
+        "xPct": 88,
+        "yPct": 84,
+        "xPx": 2253,
+        "yPx": 1210,
+        "note": "一排等距重复的小球"
+      },
+      "labelDot": {
+        "xPct": 88.0,
+        "yPct": 79.1,
+        "xPx": 2253,
+        "yPx": 1139,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          2202.4,
+          1064.2,
+          2303.2,
+          1123.0
+        ]
+      },
+      "propNote": "一排等距重复的小球"
+    },
+    {
+      "wordId": "i45w_punctual",
+      "word": "punctual",
+      "ipa": "ˈpʌŋktʃuəl",
+      "zh": "准时的",
+      "objectAnchor": {
+        "xPct": 71.2,
+        "yPct": 78,
+        "xPx": 1823,
+        "yPx": 1123,
+        "note": "一个站在约定石旁、手里拿着怀表的小人偶"
+      },
+      "labelDot": {
+        "xPct": 71.67,
+        "yPct": 62.1,
+        "xPx": 1835,
+        "yPx": 894,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.46,
+        "boxPx": [
+          1789.1,
+          819.4,
+          1880.4,
+          878.2
+        ]
+      },
+      "propNote": "一个站在约定石旁、手里拿着怀表的小人偶"
+    },
+    {
+      "wordId": "i45w_minute",
+      "word": "minute",
+      "ipa": "ˈmɪnɪt",
+      "zh": "分钟",
+      "objectAnchor": {
+        "xPct": 61.2,
+        "yPct": 78.5,
+        "xPx": 1567,
+        "yPx": 1130,
+        "note": "一个沙子很少的迷你沙漏"
+      },
+      "labelDot": {
+        "xPct": 60.89,
+        "yPct": 71.1,
+        "xPx": 1559,
+        "yPx": 1024,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1516.0,
+          944.2,
+          1601.4,
+          1007.8
+        ]
+      },
+      "propNote": "一个沙子很少的迷你沙漏"
+    },
+    {
+      "wordId": "i45w_metre",
+      "word": "metre",
+      "ipa": "ˈmitər",
+      "zh": "米",
+      "objectAnchor": {
+        "xPct": 42.5,
+        "yPct": 83.5,
+        "xPx": 1088,
+        "yPx": 1202,
+        "note": "一把展开的长卷尺"
+      },
+      "labelDot": {
+        "xPct": 42.5,
+        "yPct": 78.1,
+        "xPx": 1088,
+        "yPx": 1125,
+        "role": "underCardLabel_notObjectHotspot"
+      },
+      "card": {
+        "cardPos": "above",
+        "cardScale": 0.5,
+        "boxPx": [
+          1050.0,
+          1045.0,
+          1126.0,
+          1108.6
+        ]
+      },
+      "propNote": "一把展开的长卷尺"
+    }
+  ]
+}
